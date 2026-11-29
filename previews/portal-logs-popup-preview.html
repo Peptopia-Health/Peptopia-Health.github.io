@@ -981,7 +981,7 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
 <div class="cmd-card"><span class="kind-badge kb-doc">DOC</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/sbar-handover.html" target="_blank" rel="noopener">📋 SBAR Handover</a></div><p>One-page shift handover sheet for the unit.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-guide">GUIDE</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/medpass-one-page.html" target="_blank" rel="noopener">🕐 MedPass One-Pager</a></div><p>The window med-pass workflow on one page.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-doc">DOC</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/essential-drugs.html" target="_blank" rel="noopener">💊 50 Essential Drugs</a></div><p>Your NotebookLM drug list, cleaned and verified — class, use, and one watch-for on every drug.</p></div>
-<div class="cmd-card"><span class="kind-badge kb-tool">TOOL</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/med-companion.html" target="_blank" rel="noopener">🩺 Med Companion</a></div><p>The Medication Safety Co-Pilot — an Eight Rights walk-through at the window, with the Pain Points Log. No patient data, ever.</p></div>
+<div class="cmd-card"><span class="kind-badge kb-tool">TOOL</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/medbuddy.html" target="_blank" rel="noopener">🩺 MedBuddy</a></div><p>An Eight Rights walk-through at the window, with the Pain Points Log. No patient data, ever.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-guide">GUIDE</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/mental-health/medication-administration.html" target="_blank" rel="noopener">📘 Med Admin Guide</a></div><p>The full medication administration guide — the med-pass cycle, PINCH, and the 65-drug dictionary.</p></div>
   </div>
 </section>
@@ -1681,7 +1681,7 @@ html.dark .lg-del{color:#FCA5A5}
       <button type="button" class="logs-tab" id="logsTabChange" role="tab" aria-selected="false">Change Log</button>
     </div>
     <div id="logsPainView">
-      <p class="modal-what">Catch the moments the system fights you — workarounds, scanner fights, unclear orders. General terms only. This is the same log as Med Companion — entries saved here show there, and the other way around.</p>
+      <p class="modal-what">Catch the moments the system fights you — workarounds, scanner fights, unclear orders. General terms only. This is the same log as MedBuddy — entries saved here show there, and the other way around.</p>
       <div class="lg-weekbar">
         <div class="lg-wt"><span>This week</span><span id="lgWeekCount">0 of 3 entries (target)</span></div>
         <div class="lg-track"><div class="lg-fill" id="lgWeekFill"></div></div>
@@ -1741,15 +1741,22 @@ html.dark .lg-del{color:#FCA5A5}
   ovl.addEventListener('click',function(ev){ if(ev.target===ovl){ closeLogs(); } });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && ovl.classList.contains('open')){ closeLogs(); } });
 
-  /* ----- Pain Points Log — same store as Med Companion (medcompanion.painlog.v1) ----- */
-  var LOG_KEY="medcompanion.painlog.v1";
+  /* ----- Pain Points Log — same store as MedBuddy (medbuddy.painlog.v1) ----- */
+  var LOG_KEY="medbuddy.painlog.v1";
+  var LEGACY_LOG_KEY="medcompanion.painlog.v1";
   var entries=[];
   var entriesEl=document.getElementById('lgEntries');
   var weekCountEl=document.getElementById('lgWeekCount'), weekFill=document.getElementById('lgWeekFill');
   var fCat=document.getElementById('lgCat'), fNote=document.getElementById('lgNote'), fErr=document.getElementById('lgErr');
   function loadLog(){
     entries=[];
-    try { var raw=JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); if (Array.isArray(raw)) entries=raw; } catch(e){ entries=[]; }
+    try {
+      if (!localStorage.getItem(LOG_KEY)) {
+        var legacy=localStorage.getItem(LEGACY_LOG_KEY);
+        if (legacy) localStorage.setItem(LOG_KEY, legacy);
+      }
+      var raw=JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); if (Array.isArray(raw)) entries=raw;
+    } catch(e){ entries=[]; }
   }
   function saveLog(){ try { localStorage.setItem(LOG_KEY, JSON.stringify(entries)); } catch(e){} }
   function weekStart(d){

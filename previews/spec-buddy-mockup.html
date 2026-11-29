@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Buddy — Mockup · Final Effect Colors</title>
+<meta property="og:title" content="Spec Buddy — Mockup">
+<meta property="og:image" content="https://x-peps.com/og-rome-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6FA; --card:#FFFFFF; --ink:#0F172A; --line:#D9E0EC; --mut:#475569;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);
+    --font-head:'Outfit',sans-serif; --font-body:'DM Sans',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+  h1{font-family:var(--font-head);font-weight:800;color:#F06000;font-size:30px;margin:0 0 4px;line-height:1.15}
+  .lede{color:var(--mut);font-size:15px;margin:0 0 6px}
+  /* ===== the picker, exactly as it sits on Rome (same CSS) ===== */
+  .qp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin:18px 0 6px}
+  .qp h2{margin:0 0 2px;font-family:var(--font-head);font-weight:800}
+  .qp .sub{color:var(--mut);margin:0}
+  .qp-wheel{position:relative;width:min(390px,96vw);aspect-ratio:1/1;margin:8px auto 40px}
+  .qp-spoke{position:absolute;left:50%;top:50%;width:37.5%;height:2px;background:var(--line);transform-origin:0 50%;border-radius:2px}
+  .qp-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:color-mix(in srgb,#0090FF 13%,var(--card));border:3px solid #0057B8;display:flex;align-items:center;justify-content:center;font-size:60px;z-index:2;padding:0;box-shadow:inset 0 3px 4px rgba(255,255,255,.6),inset 0 -4px 7px rgba(0,0,0,.15),0 5px 9px rgba(0,0,0,.22)}
+  .qp-node{position:absolute;transform:translate(-50%,-50%);width:106px;height:106px;border-radius:50%;background:color-mix(in srgb,var(--nc) 13%,var(--card));border:3px solid var(--nb,var(--nc));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:3;padding:0;font-family:var(--font-head);box-shadow:inset 0 3px 4px rgba(255,255,255,.6),inset 0 -4px 7px rgba(0,0,0,.15),0 5px 9px rgba(0,0,0,.22)}
+  .qp-node .qp-emo{font-size:30px;line-height:1}
+  .qp-node small{font-size:25px;font-weight:700;letter-spacing:.03em}
+  .qp-why{font-size:15px;margin:0 0 6px}
+  /* hex captions under each disc (mockup only — not part of the Rome build) */
+  .hexcap{position:absolute;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:var(--mut);white-space:nowrap;z-index:4;letter-spacing:.01em}
+  .hexcap b{color:var(--ink)}
+  /* selected-state strip */
+  h3{font-family:var(--font-head);font-weight:800;font-size:19px;margin:26px 0 4px}
+  .strip{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .sdisc{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px}
+  .sdisc .d{width:84px;height:84px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border:3px solid;font-family:var(--font-head);box-shadow:inset 0 3px 4px rgba(255,255,255,.35),inset 0 -4px 7px rgba(0,0,0,.18),0 5px 9px rgba(0,0,0,.22)}
+  .sdisc .d .e{font-size:24px;line-height:1}
+  .sdisc .d small{font-size:16px;font-weight:700}
+  .sdisc .h{font-size:10.5px;font-weight:700;color:var(--mut);text-align:center;line-height:1.35}
+  .sdisc .h b{color:var(--ink)}
+  /* legend */
+  table{border-collapse:collapse;width:100%;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:8px 12px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--font-head);font-weight:800;background:#F8FAFC}
+  tr:last-child td{border-bottom:none}
+  .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:8px;border:2px solid rgba(15,23,42,.25)}
+  .note{color:var(--mut);font-size:13.5px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Spec Buddy — Mockup</h1>
+  <p class="lede">The Rome effect picker in the <b>final</b> effect colors — the palette approved November 26, 2026. Each disc carries its hex underneath so the colors can be checked against that approval. Disc fill = the standard color washed over the card, ring = the dark tier; the strip below shows each disc pressed, at full standard strength.</p>
+
+  <section class="qp">
+    <h2>🌿 Spec Buddy</h2>
+    <p class="sub">Kratom Quick Pick, from your own shelf — one tap: the pick, the batch, and why. Ratings from your guides.</p>
+    <div class="qp-wheel">
+      <span class="qp-spoke" style="transform:rotate(-90deg)"></span>
+      <span class="qp-spoke" style="transform:rotate(-30deg)"></span>
+      <span class="qp-spoke" style="transform:rotate(30deg)"></span>
+      <span class="qp-spoke" style="transform:rotate(90deg)"></span>
+      <span class="qp-spoke" style="transform:rotate(150deg)"></span>
+      <span class="qp-spoke" style="transform:rotate(210deg)"></span>
+      <span class="qp-hub">🌿</span>
+      <span class="hexcap" style="left:50%;top:calc(50% + 52px)"><b>Hub</b> #0090FF · ring #0057B8</span>
+      <button type="button" class="qp-node" style="left:50%;top:12.5%;--nc:#FF6700;--nb:#C25200"><span class="qp-emo">⚡</span><small>Energy</small></button>
+      <span class="hexcap" style="left:50%;top:calc(12.5% + 60px)"><b>#FF6700</b> · ring #C25200</span>
+      <button type="button" class="qp-node" style="left:82.5%;top:31.3%;--nc:#0090FF;--nb:#0057B8"><span class="qp-emo">🎯</span><small>Focus</small></button>
+      <span class="hexcap" style="left:82.5%;top:calc(31.3% + 60px)"><b>#0090FF</b> · ring #0057B8</span>
+      <button type="button" class="qp-node" style="left:82.5%;top:68.7%;--nc:#FFE500;--nb:#8A6D00"><span class="qp-emo">🧡</span><small>Mood</small></button>
+      <span class="hexcap" style="left:82.5%;top:calc(68.7% + 60px)"><b>#FFE500</b> · ring #8A6D00</span>
+      <button type="button" class="qp-node" style="left:50%;top:87.5%;--nc:#9040FF;--nb:#3D1FA8"><span class="qp-emo">😴</span><small>Sleep</small></button>
+      <span class="hexcap" style="left:50%;top:calc(87.5% + 60px)"><b>#9040FF</b> · ring #3D1FA8</span>
+      <button type="button" class="qp-node" style="left:17.5%;top:68.7%;--nc:#FF073A;--nb:#8F0218"><span class="qp-emo">🩹</span><small>Relief</small></button>
+      <span class="hexcap" style="left:17.5%;top:calc(68.7% + 60px)"><b>#FF073A</b> · ring #8F0218</span>
+      <button type="button" class="qp-node" style="left:17.5%;top:31.3%;--nc:#00E065;--nb:#007A3D"><span class="qp-emo">😌</span><small>Calm</small></button>
+      <span class="hexcap" style="left:17.5%;top:calc(31.3% + 60px)"><b>#00E065</b> · ring #007A3D</span>
+    </div>
+    <p class="qp-why">Tap how you feel — get the pick.</p>
+  </section>
+
+  <h3>Pressed — full standard color</h3>
+  <div class="strip">
+    <div class="sdisc"><span class="d" style="background:#FF6700;border-color:#C25200"><span class="e">⚡</span><small>Energy</small></span><span class="h"><b>#FF6700</b><br>ring #C25200</span></div>
+    <div class="sdisc"><span class="d" style="background:#0090FF;border-color:#0057B8"><span class="e">🎯</span><small>Focus</small></span><span class="h"><b>#0090FF</b><br>ring #0057B8</span></div>
+    <div class="sdisc"><span class="d" style="background:#FFE500;border-color:#8A6D00;color:#8A6D00"><span class="e">🧡</span><small>Mood</small></span><span class="h"><b>#FFE500</b><br>ring #8A6D00</span></div>
+    <div class="sdisc"><span class="d" style="background:#00E065;border-color:#007A3D"><span class="e">😌</span><small>Calm</small></span><span class="h"><b>#00E065</b><br>ring #007A3D</span></div>
+    <div class="sdisc"><span class="d" style="background:#FF073A;border-color:#8F0218"><span class="e">🩹</span><small>Relief</small></span><span class="h"><b>#FF073A</b><br>ring #8F0218</span></div>
+    <div class="sdisc"><span class="d" style="background:#9040FF;border-color:#3D1FA8"><span class="e">😴</span><small>Sleep</small></span><span class="h"><b>#9040FF</b><br>ring #3D1FA8</span></div>
+  </div>
+
+  <h3>The palette, in full</h3>
+  <table>
+    <tr><th>Effect</th><th>Standard (fill)</th><th>Dark (ring / text)</th><th>Light (wash tier)</th></tr>
+    <tr><td><span class="sw" style="background:#FF6700"></span>Energy</td><td>#FF6700</td><td>#C25200</td><td>#FFD8AD</td></tr>
+    <tr><td><span class="sw" style="background:#0090FF"></span>Focus</td><td>#0090FF</td><td>#0057B8</td><td>#C0E5FF</td></tr>
+    <tr><td><span class="sw" style="background:#FFE500"></span>Mood</td><td>#FFE500</td><td>#8A6D00</td><td>#FFF6A5</td></tr>
+    <tr><td><span class="sw" style="background:#00E065"></span>Calm</td><td>#00E065</td><td>#007A3D</td><td>#B5FFD9</td></tr>
+    <tr><td><span class="sw" style="background:#FF073A"></span>Relief (= Pain)</td><td>#FF073A</td><td>#8F0218</td><td>#FFC3CC</td></tr>
+    <tr><td><span class="sw" style="background:#9040FF"></span>Sleep</td><td>#9040FF</td><td>#3D1FA8</td><td>#DFD3FF</td></tr>
+    <tr><td><span class="sw" style="background:#0090FF"></span>Center hub (Default)</td><td>#0090FF</td><td>#0057B8</td><td>#C0E5FF</td></tr>
+  </table>
+  <p class="note">Relief on the picker is the palette's Pain effect. Source: effect-palette.css / effect-palette.json — the single source of truth, finalized November 26, 2026. Mockup only — the hex captions and this legend are checking aids and are not part of the Rome build.</p>
+</div>
+</body>
+</html>

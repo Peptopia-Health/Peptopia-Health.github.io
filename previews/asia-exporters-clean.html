@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<title>Direct-from-Asia Kratom Exporters</title>
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#faf7ef; --paper2:#f3eee1; --card:#ffffff; --ink:#2e2a24; --muted:#6f675a; --line:#ddd3bd;
+  --accent:#08672B; --accent-dk:#054A1F; --orange:#F06000;
+  --red-soft:#f9e9e6; --gold-soft:#faf3dd;
+  --hdr-ink:#1e1b4b; --hdr-sub:#5B6B82;
+  --fx-energy:#FF6700; --fx-focus:#0090FF; --fx-mood:#FFE500; --fx-sleep:#9040FF;
+  --fx-calm:#00E065; --fx-analgesia:#FF073A; --fx-default:#0090FF;
+  --fx-energy-dk:#C25200; --fx-energy-lt:#FFD8AD; --fx-focus-dk:#0057B8; --fx-focus-lt:#C0E5FF; --fx-mood-dk:#8A6D00; --fx-mood-lt:#FFF6A5; --fx-sleep-dk:#3D1FA8; --fx-sleep-lt:#DFD3FF;
+  --fx-calm-dk:#007A3D; --fx-calm-lt:#B5FFD9; --fx-analgesia-dk:#8F0218; --fx-analgesia-lt:#FFC3CC; --fx-default-dk:#0057B8;
+}
+html.dark{
+  --paper:#131815; --paper2:#1b211d; --card:#1e2621; --ink:#ece7db; --muted:#a79c88; --line:#3d4741;
+  --accent:#5cc47a; --accent-dk:#8fdba4;
+  --red-soft:rgba(224,16,32,.16); --gold-soft:rgba(240,240,0,.10);
+  --hdr-ink:#f1f5f9; --hdr-sub:#94a3b8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.65}
+h1,h2,h3,h4{font-family:'Outfit','DM Sans',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+/* ---------- standard header (clamped to the content column) ---------- */
+.hdr-brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.hdr-brand img{width:46px;height:46px;border-radius:50%;flex:none;
+  box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.hdr-word{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:var(--hdr-ink);line-height:1.15;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--hdr-sub);text-transform:uppercase;white-space:nowrap}
+.hdr-icons{display:flex;gap:.55rem;align-items:center;flex:none}
+.hdr-icons a,.hdr-icons button{width:38px;height:38px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;flex:none;
+  display:flex;align-items:center;justify-content:center}
+.hdr-icons img{width:38px;height:38px;border-radius:50%;display:block;
+  box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.hdr-icons a:active img,.hdr-icons button:active img{transform:translateY(1px)}
+.hdr-icons img.ic-sun{display:none}
+html.dark .hdr-icons img.ic-sun{display:block}
+html.dark .hdr-icons img.ic-moon{display:none}
+@media(max-width:640px){
+  .hdr-brand img{width:38px;height:38px}
+  .hdr-icons{gap:5px}
+  .hdr-icons a,.hdr-icons button,.hdr-icons img{width:34px;height:34px}
+}
+@media(max-width:400px){
+  .hdr-brand img{width:34px;height:34px}
+  .hdr-icons a,.hdr-icons button,.hdr-icons img{width:32px;height:32px}
+}
+/* ---------- title (straight to content, no filler) ---------- */
+.titleblock{padding:8px 0 2px}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--orange);margin:0 0 4px;line-height:1.12}
+.tagline{margin:0;color:var(--muted);font-weight:500;white-space:nowrap;font-size:min(16.5px,calc(100vw * .0365 - .9px))}
+/* ---------- index chips ---------- */
+.chiprow{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 4px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;text-decoration:none;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;color:var(--ink);
+  background:linear-gradient(180deg,#ffffff,#eef4ea);border:1.5px solid var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(8,103,43,.18),0 3px 8px rgba(60,50,30,.18)}
+html.dark .chip{background:linear-gradient(180deg,#2a332d,#20261f);color:var(--ink)}
+.chip:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(60,50,30,.2)}
+/* ---------- section bands ---------- */
+.colorband{border-radius:14px;padding:20px 24px;margin:34px 0 18px;color:#fff;position:relative}
+.colorband h2{margin:0;font-size:27px;font-weight:800;padding-right:56px}
+.colorband p{margin:3px 0 0;opacity:.94;font-size:15px;padding-right:56px}
+.band-green{background:linear-gradient(120deg,#054A1F,#08672B)}
+.band-cobalt{background:linear-gradient(120deg,#0284C7,#0090FF)}
+.band-teal{background:linear-gradient(120deg,#0B5345,#0E7C66)}
+.band-red{background:linear-gradient(120deg,#7e241a,#b03a2e)}
+.band-purple{background:linear-gradient(120deg,#4a3369,#6C4FE0)}
+.band-neutral{background:linear-gradient(120deg,#1E4D3B,#2e6b52)}
+.bandbtn{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.75);color:#fff;font-size:17px;line-height:1;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(0,0,0,.18));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 3px 8px rgba(0,0,0,.3);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.bandbtn:active{transform:translateY(2px)}
+section.closed .bandbtn{transform:rotate(-90deg)}
+section.closed .bandbody{display:none}
+.lead{font-size:16px;margin:0 0 18px}
+.hl{background:var(--red-soft);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;border-radius:3px}
+.hl-g{background:#e6f2ea;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;border-radius:3px}
+html.dark .hl-g{background:rgba(16,192,0,.16)}
+/* ---------- exporter cards ---------- */
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 20px;overflow:hidden;
+  box-shadow:0 3px 12px rgba(60,50,30,.05)}
+.xhead{display:flex;align-items:center;gap:10px;padding:13px 20px;color:#fff;flex-wrap:wrap}
+.xhead h3{margin:0;font-size:21px;font-weight:700;flex:1;min-width:180px}
+.xchip{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+  padding:3px 12px;border-radius:999px;white-space:nowrap}
+.x-ranah .xhead{background:linear-gradient(100deg,#054A1F,#08672B)}
+.x-nusa .xhead{background:linear-gradient(100deg,#0284C7,#0090FF)}
+.x-one .xhead{background:linear-gradient(100deg,#4a3369,#6C4FE0)}
+.x-near .xhead{background:linear-gradient(100deg,#A63E00,#F06000)}
+.x-hindia .xhead{background:linear-gradient(100deg,#0B5345,#0E7C66)}
+.x-harmony .xhead{background:linear-gradient(100deg,#7d5f06,#b8860b)}
+.x-sulawesi .xhead{background:linear-gradient(100deg,#7e241a,#b03a2e)}
+.xbody{padding:16px 22px 18px}
+.xbody p{margin:8px 0;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px 20px;margin:2px 0 12px}
+.fact>b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fact span{font-size:14.5px}
+.watch{border-left:4px solid var(--fx-analgesia);background:var(--red-soft);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:12px 0 4px;font-size:14.5px}
+.watch b{color:var(--fx-analgesia-dk)}
+html.dark .watch b{color:#ff8a94}
+.cardfoot{display:flex;justify-content:flex-end;margin-top:12px}
+.sitebtn{display:inline-flex;align-items:center;min-height:36px;padding:6px 18px;border-radius:999px;text-decoration:none;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;color:#12300f;
+  background:linear-gradient(180deg,#eafbe7,#c9efc2);border:1.5px solid #0A7300;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(10,115,0,.22),0 3px 8px rgba(60,50,30,.18)}
+.sitebtn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(60,50,30,.2)}
+/* ---------- comparison ---------- */
+.tblwrap{border:2.5px solid var(--accent);border-radius:12px;overflow:hidden;margin:14px 0;background:var(--card)}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid th{background:var(--accent-dk);color:#fff;padding:10px 12px;text-align:left;font-size:13px;font-family:'Outfit',sans-serif}
+html.dark table.grid th{background:#0d3520}
+table.grid td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.grid tr:nth-child(even) td{background:var(--paper2)}
+.bars{margin:18px 0 4px}
+.bars h4{margin:14px 0 8px;font-size:16px;color:var(--accent-dk)}
+html.dark .bars h4{color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 118px;gap:12px;align-items:center;margin:7px 0;font-size:14px}
+.bar-name{font-weight:700;text-align:right}
+.bar{height:16px;border-radius:8px;box-shadow:inset 0 1px 2px rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.22)}
+.bar-val{font-weight:700;white-space:nowrap}
+@media(max-width:640px){.bar-row{grid-template-columns:96px 1fr 92px;font-size:12.5px}}
+/* ---------- route diagram ---------- */
+.routebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px;margin:14px 0}
+.routebox svg{width:100%;height:auto;display:block}
+.enlargerow{display:flex;justify-content:flex-end;padding:4px 2px 6px}
+.enlargebtn{min-height:36px;padding:6px 16px;border-radius:999px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;
+  color:var(--ink);background:linear-gradient(180deg,#ffffff,#eef4ea);border:1.5px solid var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(60,50,30,.18)}
+.enlargebtn:active{transform:translateY(2px)}
+.modal{position:fixed;inset:0;background:rgba(10,14,12,.88);display:none;align-items:center;justify-content:center;z-index:90;padding:14px}
+.modal.open{display:flex}
+.modal .mbox{background:var(--paper);border-radius:14px;padding:18px;max-width:1100px;width:100%}
+.modal .mbox svg{width:100%;height:auto}
+.modal .mclose{float:right;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--accent);background:var(--card);
+  color:var(--ink);font-size:17px;cursor:pointer}
+/* ---------- checklist ---------- */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+@media(max-width:680px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.stepnum{flex:none;width:40px;height:40px;border-radius:50%;color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;
+  background:radial-gradient(circle at 32% 28%,#a58ae8,#6C4FE0 55%,#4a3369);border:2px solid #4a3369;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 3px 8px rgba(0,0,0,.25)}
+.step h4{margin:2px 0 5px;font-size:16.5px}
+.step p{margin:0;font-size:14.5px}
+/* ---------- sources & footer ---------- */
+.biblio{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 28px;margin:14px 0 8px}
+.biblio ul{margin:6px 0;padding-left:20px}
+.biblio li{margin:7px 0;font-size:14.5px}
+a.wc-srcname{font-weight:700;color:var(--accent-dk);text-decoration:none}
+html.dark a.wc-srcname{color:var(--accent)}
+a.wc-srcname:hover{text-decoration:underline}
+footer.site{text-align:center;color:var(--muted);font-size:13.5px;padding:30px 0 42px;line-height:1.7}
+footer.site .credit{font-size:12.5px}
+/* ---------- back to top ---------- */
+#toTop{position:fixed;bottom:18px;right:18px;width:46px;height:46px;border-radius:50%;cursor:pointer;z-index:60;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),#a7d3b4 46%,#7fb069);border:2px solid #08672B;color:#08672B;
+  display:none;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.35)}
+#toTop.show{display:flex}
+#toTop:active{transform:translateY(2px)}
+@media print{
+  .hdr-icons,.bandbtn,#toTop,.enlargerow,.chiprow{display:none!important}
+  section.closed .bandbody{display:block!important}
+  .xcard,.step,.tblwrap{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+<style id="autofit-std">
+/* AUTO-FIT — GDS (Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+.colorband{width:var(--uw,fit-content);margin-left:auto;margin-right:auto}
+</style>
+<style>/* WIDTH-FIX: no section may exceed the wrap content box */
+.wcsec,.index,.legend,.panels,.wk-lead{max-width:100%!important}.wrap>table{display:block;overflow-x:auto;max-width:100%}</style>
+<style id="asia-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+@page{size:Letter;margin:.6in}
+@media (max-width:640px){
+  table.grid{font-size:12px}
+  table.grid th,table.grid td{padding:6px 7px}
+  .xhead h3{font-size:19px}
+  .colorband h2{font-size:23px}
+  .steps{grid-template-columns:1fr}
+  .panels{grid-template-columns:1fr}
+}
+@media (max-width:400px){
+  .bar-val{white-space:normal}
+}
+@media print{
+  html,body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff}
+  .hdr-icons,.bandbtn,#toTop,.enlargerow,.chiprow,.modal{display:none!important}
+  section.closed .bandbody{display:block!important}
+  .xcard,.step,.tblwrap,.biblio{break-inside:avoid}
+  .colorband{break-inside:avoid;break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="titleblock">
+    <h1>Direct-from-Asia Kratom Exporters</h1>
+    <p class="tagline">Minimums, terms, and the border — verified at the source.</p>
+  </div>
+
+  <nav class="chiprow" aria-label="Guide sections">
+    <a class="chip" href="#exporters">🌿 The Exporters</a>
+    <a class="chip" href="#compare">📊 Side-by-Side</a>
+    <a class="chip" href="#route">🛫 The Route</a>
+    <a class="chip" href="#import-reality">⚖️ Import Reality</a>
+    <a class="chip" href="#safe-first">✅ Safe First Purchase</a>
+    <a class="chip" href="#sources">📖 Sources</a>
+  </nav>
+
+  <section id="exporters">
+    <div class="colorband band-green">
+      <h2>🌿 The Exporters</h2>
+      <p>Seven Indonesian suppliers who sell direct to US buyers</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <p class="lead">Nearly every kilo of kratom sold in the United States starts in one place — <b>Pontianak, West Kalimantan</b>, on the island of Borneo. These seven exporters sit at that source and sell direct, cutting out the US wholesale layer entirely. Every fact on their cards below was <span class="hl-g">checked against the exporter's own site on <b>November 23, 2026</b></span> — where a figure comes from a review profile instead, the card says so.</p>
+
+      <article class="xcard x-ranah">
+        <div class="xhead"><h3>Ranah Botanical</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">Since 2015</span></div>
+        <div class="xbody">
+          <p>A true manufacturer: its own facility, its own leaf supply — wild and plantation-grown — and no collectors or intermediaries in between. The most complete documentation package on this list, with sample lab reports published openly on the site.</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span><b>25 kg</b> per shipment; tiers at <b>100 kg</b>, <b>500 kg</b>, and multi-ton containers (<b>13–27 MT</b>)</span></div>
+            <div class="fact"><b>Terms</b><span>FOB / CIF / DAP · sea or air freight · transit <b>14–35 days</b></span></div>
+            <div class="fact"><b>Payment</b><span>Wire transfer (TT) <b>50/50</b> · letter of credit at sight for established buyers · Western Union for smaller purchases · USD / EUR / GBP</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Exporter Registration (ET) + Export Permit (PE) · COA with every batch — independent third-party lab: mitragynine, 7-OH, heavy metals, micro, moisture, and a <b>69</b>-parameter pesticide panel · phytosanitary + certificate of origin</span></div>
+            <div class="fact"><b>Catalog</b><span><b>36</b> varieties + <b>2</b> extracts (65% and 85% mitragynine) · typical leaf mitragynine <b>1.5–1.8%</b></span></div>
+            <div class="fact"><b>Contact</b><span>Quote request + WhatsApp via the site</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> Business-to-business scale: the <b>25 kg</b> floor and 50/50 wire terms are set up for distributors, and there is no published per-kilo price list — pricing is quoted per shipment.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://ranahbotanical.com/" target="_blank" rel="noopener">ranahbotanical.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-nusa">
+        <div class="xhead"><h3>Nusa Botanicals</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">US + Europe Warehouses</span></div>
+        <div class="xbody">
+          <p>A wholesale house built for retailers, distributors, and private-label brands, with headquarters beside the source in Pontianak and fulfilment warehouses in the United States and Europe — the stateside stock removes the border from the equation entirely.</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span>From <b>10 kg</b>, scaling through pallets to full containers of about <b>27 metric tons</b></span></div>
+            <div class="fact"><b>Terms</b><span>Quoted per purchase — product, quantity, packaging, and destination set the price · private label available</span></div>
+            <div class="fact"><b>Payment</b><span>Agreed during the quote process</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Sold as fresh, traceable, and lab-tested; the batch documentation available for a given purchase is discussed with the wholesale team</span></div>
+            <div class="fact"><b>Catalog</b><span>Green, red, and white vein powders, regional and specialty strains, custom selections for recurring buyers</span></div>
+            <div class="fact"><b>Contact</b><span>Wholesale inquiry form on the site</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> No published prices and no published lab reports: everything runs through the quote conversation, so the batch paperwork needs to be pinned down in writing before any money moves.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://nusabotanicals.com/kratom-wholesale/" target="_blank" rel="noopener">nusabotanicals.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-one">
+        <div class="xhead"><h3>ONE Kratom</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">US Partner in Maryland</span></div>
+        <div class="xbody">
+          <p>Built around one idea: the exporter handles the whole journey — shipping, customs handling, and brokerage included — and the buyer pays half up front and the balance after the shipment arrives. A US partner company (One Kratom Herbal, LLC, Rockville, Maryland) stands behind the program.</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span><b>50 kg</b> through the Partnership Program (their standard powder minimum is <b>100 kg</b> per variant) · extracts from <b>5 kg</b></span></div>
+            <div class="fact"><b>Published prices</b><span><b>$44/kg</b> at 50 kg · <b>$43</b> at 100 kg · <b>$42</b> at 200 kg · <b>$41</b> at 400 kg · <b>$40</b> at 1 ton · <b>$25</b> at 2 tons by sea · <b>$21</b> for a 27-ton container — shipping included</span></div>
+            <div class="fact"><b>Payment</b><span><b>50%</b> down, balance after delivery · bank transfer (SWIFT / TT) or cryptocurrency (USDT / BTC) · import duties are the buyer's, paid to customs directly</span></div>
+            <div class="fact"><b>Shipping</b><span>Door-to-door, customs + brokerage handled · air <b>7–10</b> business days · sea <b>45–60 days</b></span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Every batch screened for salmonella, E. coli, and coliforms, plus heavy metals and mitragynine / 7-OH profiling · extract potency guarantee (price difference refunded if a lab shows less) · free <b>100 g</b> sample with a full alkaloid report</span></div>
+            <div class="fact"><b>Contact</b><span>export@one-kratom.com · WhatsApp +62 812 7777 3488</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> The “zero risk” headline is marketing. Door-to-door handling is their service claim, but FDA detention under Import Alert 54-15 is a federal action no shipper can contract away — and duties still land on the buyer.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://one-kratom.com" target="_blank" rel="noopener">one-kratom.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-near">
+        <div class="xhead"><h3>Kratom Near</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">Est. 2020</span></div>
+        <div class="xbody">
+          <p>The lowest front door on this list: a first purchase can start at a single kilo, with a full COA included free and samples actively encouraged before any bulk commitment.</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span><b>1 kg</b> for first-time buyers · better tiers at <b>10</b>, <b>50</b>, and <b>100+ kg</b></span></div>
+            <div class="fact"><b>Terms</b><span>Price list by request — strain, form, and volume set the quote · white label / private label available</span></div>
+            <div class="fact"><b>Payment</b><span>Confirmed at quotation</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Third-party tested every batch · full COA included with every purchase at no extra cost · phytosanitary + customs documentation</span></div>
+            <div class="fact"><b>Catalog</b><span><b>50+</b> strains across red, green, and white vein · extracts at <b>60–90%</b> mitragynine</span></div>
+            <div class="fact"><b>Shipping</b><span><b>5–14</b> business days internationally, tracked · exports to <b>14+</b> countries</span></div>
+            <div class="fact"><b>Contact</b><span>WhatsApp +62 878-2280-4217 · info@kratomnear.com</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> The youngest name here (2020) and no published price list — numbers arrive by WhatsApp quote. The sample-first path they offer is the right way in.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://kratomnear.com/" target="_blank" rel="noopener">kratomnear.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-hindia">
+        <div class="xhead"><h3>Hindia EverLeaf</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">1 kg – 1,000 kg+</span></div>
+        <div class="xbody">
+          <p>A small, named team (owner Farhan Budi) running a fully manual, human-led process — inquiry, quotation, confirmation, payment, then shipping coordination — from an address in Pontianak.</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span>From <b>1 kg</b>, with supply scale stated to <b>1,000 kg+</b></span></div>
+            <div class="fact"><b>Terms</b><span>Every price is a manual quotation — “indicative” pricing only, negotiated to a final agreement</span></div>
+            <div class="fact"><b>Payment</b><span>PayPal · bank transfer · Western Union · MoneyGram · cryptocurrency · letter of credit — instructions issued only after the official quotation is confirmed</span></div>
+            <div class="fact"><b>Shipping</b><span>DHL · UPS · FedEx · Pos Indonesia · air cargo · sea cargo, coordinated per destination</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Nothing published — see the watch-out</span></div>
+            <div class="fact"><b>Contact</b><span>WhatsApp +62 877 2598 6695 · hindiaeverleaf@gmail.com</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> The only exporter here with <b>no lab-testing or COA program published anywhere on its site</b>. Before any purchase, the testing question — which lab, which batch, which panels — needs an answer in writing.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://hindiaeverleaf.com/" target="_blank" rel="noopener">hindiaeverleaf.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-harmony">
+        <div class="xhead"><h3>Green Harmony Indonesia</h3><span class="xchip">West Kalimantan</span><span class="xchip">Since 2015</span></div>
+        <div class="xbody">
+          <p>The old name in direct-from-Indonesia buying — exporting since <b>2015</b>, accredited by Indonesia's Ministry of Industry, with every product lab-tested by <b>Sucofindo</b>, the state testing body whose analysis Indonesian licensing requires. Alongside direct shipments it stocks a US warehouse catalog. (Pricing and policy details below are as recorded in its kratom.org vendor profile.)</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span><b>1 kg</b> — sold by the kilo only</span></div>
+            <div class="fact"><b>Prices (profile)</b><span>Strains listed at about <b>$20/kg</b> · direct shipping averages about <b>$79</b>, landing a single kilo near <b>$99</b> · US warehouse catalog about <b>$75/kg</b> with free domestic shipping</span></div>
+            <div class="fact"><b>Payment (profile)</b><span>PayPal · cards · money orders · checks · cash on delivery</span></div>
+            <div class="fact"><b>Shipping</b><span>DHL Express · EMS · air cargo · USPS — or domestic shipment from the US warehouse</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Sucofindo lab analysis · certificates of analysis accompany products · Ministry of Industry accreditation</span></div>
+            <div class="fact"><b>Contact</b><span>greenharmonyid.com</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> <b>No refund if US customs seizes or delays a direct shipment</b> — and no refunds generally; redelivery only when a package is lost or destroyed. Reviews are mixed (kratom.org rates the company <b>3 of 5</b>). The US-warehouse route removes the seizure risk at a higher per-kilo price.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://www.greenharmonyid.com/" target="_blank" rel="noopener">greenharmonyid.com ↗</a></div>
+        </div>
+      </article>
+
+      <article class="xcard x-sulawesi">
+        <div class="xhead"><h3>Sulawesi Kratom</h3><span class="xchip">Pontianak, West Kalimantan</span><span class="xchip">Est. 2015</span></div>
+        <div class="xbody">
+          <p>Farmer-run since <b>2015</b> and built around one specialty — genuine Sulawesi cultivars grown by its own farming families — inside a broad catalog of vein powders. (Pricing and policy details below are as recorded in the Golden Monk vendor review.)</p>
+          <div class="facts">
+            <div class="fact"><b>Minimum</b><span><b>2 items</b> per purchase</span></div>
+            <div class="fact"><b>Prices (review)</b><span>Kilos from <b>$35</b> · split kilos: 2-way <b>$50</b>, 4-way <b>$60</b>, 5-way <b>$65</b> · <b>5 kg for $300</b> · <b>10 kg for $550</b></span></div>
+            <div class="fact"><b>Payment</b><span>PayPal · bank transfer · Bitcoin / altcoin · MoneyGram · Western Union</span></div>
+            <div class="fact"><b>Shipping</b><span>DHL Express Worldwide from their Indonesian fulfillment center · allow <b>2–3 weeks</b> — the review's test purchase of 2 kg ran <b>$70</b> in product and <b>$90</b> in shipping</span></div>
+            <div class="fact"><b>Lab &amp; documents</b><span>Every batch third-party tested for microbes and heavy metals · COAs published on the site's Lab Test page</span></div>
+            <div class="fact"><b>Contact</b><span>kratomsulawesi.com · phone +1 866 845 7202 (per the review)</span></div>
+          </div>
+          <div class="watch"><b>⚠ Watch-out —</b> Two things: shipping is the real price — small purchases land near <b>$100/kg</b> all-in — and the review record flags slow customer service, with email replies the weak point. One genuine plus, per the same review: they refund or replace a package customs seizes — the opposite of Green Harmony's policy.</div>
+          <div class="cardfoot"><a class="sitebtn" href="https://kratomsulawesi.com" target="_blank" rel="noopener">kratomsulawesi.com ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="colorband band-cobalt">
+      <h2>📊 Side-by-Side</h2>
+      <p>Minimums, entry prices, and payment shapes at a glance</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <div class="tblwrap">
+        <table class="grid">
+          <tr><th>Exporter</th><th>Minimum</th><th>Entry price</th><th>Payment shape</th><th>Shipping</th></tr>
+          <tr><td><b>Ranah Botanical</b></td><td><b>25 kg</b></td><td>Quoted per shipment</td><td>Wire 50/50 · LC for established buyers</td><td>Sea / air, <b>14–35 days</b></td></tr>
+          <tr><td><b>Nusa Botanicals</b></td><td><b>10 kg</b></td><td>Quoted per purchase</td><td>Set at quotation</td><td>International + US / EU warehouses</td></tr>
+          <tr><td><b>ONE Kratom</b></td><td><b>50 kg</b> (program)</td><td><b>$44/kg</b>, shipping included</td><td>50% down, balance on arrival</td><td>Door-to-door · air <b>7–10 days</b></td></tr>
+          <tr><td><b>Kratom Near</b></td><td><b>1 kg</b></td><td>Price list on request</td><td>Set at quotation</td><td><b>5–14</b> business days</td></tr>
+          <tr><td><b>Hindia EverLeaf</b></td><td><b>1 kg</b></td><td>Manual quotation</td><td>PayPal · wire · WU · MoneyGram · crypto · LC</td><td>DHL / UPS / FedEx / cargo</td></tr>
+          <tr><td><b>Green Harmony</b></td><td><b>1 kg</b></td><td>~<b>$20/kg</b> list · ~<b>$75/kg</b> US warehouse</td><td>PayPal · cards · money orders · checks</td><td>DHL / EMS / cargo / US warehouse</td></tr>
+          <tr><td><b>Sulawesi Kratom</b></td><td><b>2 items</b></td><td><b>$35/kg</b> list</td><td>PayPal · wire · crypto · MoneyGram · WU</td><td>DHL Express · <b>2–3 weeks</b></td></tr>
+        </table>
+      </div>
+      <div class="bars">
+        <h4>Minimum quantity (kg)</h4>
+        <div class="bar-row"><span class="bar-name">Kratom Near</span><div class="bar" style="width:14%;background:linear-gradient(90deg,#A63E00,#F06000)"></div><span class="bar-val">1 kg</span></div>
+        <div class="bar-row"><span class="bar-name">Green Harmony</span><div class="bar" style="width:14%;background:linear-gradient(90deg,#7d5f06,#b8860b)"></div><span class="bar-val">1 kg</span></div>
+        <div class="bar-row"><span class="bar-name">Hindia EverLeaf</span><div class="bar" style="width:14%;background:linear-gradient(90deg,#0B5345,#0E7C66)"></div><span class="bar-val">1 kg</span></div>
+        <div class="bar-row"><span class="bar-name">Nusa Botanicals</span><div class="bar" style="width:45%;background:linear-gradient(90deg,#0284C7,#0090FF)"></div><span class="bar-val">10 kg</span></div>
+        <div class="bar-row"><span class="bar-name">Ranah Botanical</span><div class="bar" style="width:71%;background:linear-gradient(90deg,#054A1F,#08672B)"></div><span class="bar-val">25 kg</span></div>
+        <div class="bar-row"><span class="bar-name">ONE Kratom</span><div class="bar" style="width:100%;background:linear-gradient(90deg,#4a3369,#6C4FE0)"></div><span class="bar-val">50 kg</span></div>
+        <h4>Published entry price per kg (where one exists)</h4>
+        <div class="bar-row"><span class="bar-name">Green Harmony</span><div class="bar" style="width:45%;background:linear-gradient(90deg,#7d5f06,#b8860b)"></div><span class="bar-val">~$20 list</span></div>
+        <div class="bar-row"><span class="bar-name">Sulawesi</span><div class="bar" style="width:80%;background:linear-gradient(90deg,#7e241a,#b03a2e)"></div><span class="bar-val">$35 list</span></div>
+        <div class="bar-row"><span class="bar-name">ONE Kratom</span><div class="bar" style="width:100%;background:linear-gradient(90deg,#4a3369,#6C4FE0)"></div><span class="bar-val">$44 delivered</span></div>
+        <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">List prices are not landed prices: Green Harmony's single direct kilo lands near <b>$99</b> after shipping, and Sulawesi's near <b>$100/kg</b> on small purchases. ONE Kratom's figure already includes shipping and brokerage. The other four exporters quote per purchase.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="route">
+    <div class="colorband band-teal">
+      <h2>🛫 The Route</h2>
+      <p>How a direct purchase actually travels</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <div class="routebox">
+        <svg viewBox="0 0 916 168" role="img" aria-label="Diagram: kratom travels from a Pontianak facility through export documents, air or sea freight, US customs under Import Alert 54-15, and a broker, to the buyer">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f675a"/></marker>
+          </defs>
+          <g font-family="Outfit, sans-serif">
+            <rect x="4" y="34" width="158" height="100" rx="12" fill="#08672B"/>
+            <text x="83" y="72" text-anchor="middle" fill="#fff" font-size="16.5" font-weight="800">PONTIANAK</text>
+            <text x="83" y="94" text-anchor="middle" fill="#dff2e4" font-size="12.5">Facility &amp; farms</text>
+            <text x="83" y="112" text-anchor="middle" fill="#dff2e4" font-size="12.5">West Kalimantan</text>
+            <rect x="192" y="34" width="158" height="100" rx="12" fill="#0E7C66"/>
+            <text x="271" y="72" text-anchor="middle" fill="#fff" font-size="16.5" font-weight="800">EXPORT PAPER</text>
+            <text x="271" y="94" text-anchor="middle" fill="#dcf5ee" font-size="12.5">ET + PE permits</text>
+            <text x="271" y="112" text-anchor="middle" fill="#dcf5ee" font-size="12.5">COA · phytosanitary</text>
+            <rect x="380" y="34" width="158" height="100" rx="12" fill="#0070D0"/>
+            <text x="459" y="72" text-anchor="middle" fill="#fff" font-size="16.5" font-weight="800">FREIGHT</text>
+            <text x="459" y="94" text-anchor="middle" fill="#e0eefb" font-size="12.5">Air: 5–14 days</text>
+            <text x="459" y="112" text-anchor="middle" fill="#e0eefb" font-size="12.5">Sea: 2–8 weeks</text>
+            <rect x="568" y="34" width="158" height="100" rx="12" fill="#b03a2e"/>
+            <text x="647" y="72" text-anchor="middle" fill="#fff" font-size="16.5" font-weight="800">US CUSTOMS</text>
+            <text x="647" y="94" text-anchor="middle" fill="#fbe3df" font-size="12.5">Import Alert 54-15</text>
+            <text x="647" y="112" text-anchor="middle" fill="#fbe3df" font-size="12.5">Detention risk lives here</text>
+            <rect x="756" y="34" width="156" height="100" rx="12" fill="#6C4FE0"/>
+            <text x="834" y="72" text-anchor="middle" fill="#fff" font-size="16.5" font-weight="800">YOUR DOOR</text>
+            <text x="834" y="94" text-anchor="middle" fill="#e9e2fb" font-size="12.5">Via broker / importer</text>
+            <text x="834" y="112" text-anchor="middle" fill="#e9e2fb" font-size="12.5">of record, or direct</text>
+            <line x1="164" y1="84" x2="188" y2="84" stroke="#6f675a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="352" y1="84" x2="376" y2="84" stroke="#6f675a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="540" y1="84" x2="564" y2="84" stroke="#6f675a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="728" y1="84" x2="752" y2="84" stroke="#6f675a" stroke-width="3" marker-end="url(#arr)"/>
+          </g>
+        </svg>
+        <div class="enlargerow"><button type="button" class="enlargebtn" id="routeEnlarge">⛶ Enlarge</button></div>
+      </div>
+      <p style="font-size:15px">Most of the journey is logistics and paper. The fourth box — the border — is the one that decides whether a direct purchase was a bargain or a total loss, which is why the next section matters more than any price on this page.</p>
+    </div>
+  </section>
+
+  <section id="import-reality">
+    <div class="colorband band-red">
+      <h2>⚖️ Import Reality</h2>
+      <p>The border is the price nobody lists</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <p style="font-size:15.5px">The FDA has never approved kratom for any use. It treats kratom as an unlawful dietary ingredient and an unsafe food additive, and it <b>detains imports under Import Alert 54-15</b> (last revised <b>August 17, 2026</b>) — an alert that lets officers hold a shipment at the border <b>without physically examining it</b>. That single fact shapes everything about buying direct:</p>
+      <ul style="font-size:15.5px;padding-left:22px">
+        <li style="margin:7px 0"><b>The loss lands where the seller's policy puts it.</b> <span class="hl">When a shipment is detained, somebody eats the full value of the goods and the freight — and the seller's refund policy, read before wiring, decides who.</span> Green Harmony states it plainly: seizure means no refund. Sulawesi, per its review record, refunds or replaces. Same border, opposite outcomes.</li>
+        <li style="margin:7px 0"><b>“Door-to-door” is a service, not a shield.</b> An exporter can handle brokerage and paperwork — ONE Kratom builds its whole offer on it — but detention is a federal action. No contract term repeals an import alert.</li>
+        <li style="margin:7px 0"><b>This is why US vendors import the way they do.</b> Established importers work through customs brokers and importers of record, keep documentation identical shipment after shipment — COA, phytosanitary certificate, certificate of origin — and move volume by scheduled air and sea freight. The wholesale markup US vendors charge is, in large part, the price of that machinery.</li>
+        <li style="margin:7px 0"><b>Warehouses are the other answer.</b> Nusa Botanicals and Green Harmony both stock product stateside. A US-warehouse kilo costs more per kilo and carries no border risk at all — for a first test of a new supplier, that trade is often worth it.</li>
+        <li style="margin:7px 0"><b>The Indonesian side has paperwork too.</b> A legitimate exporter holds Exporter Registration (ET) and an Export Permit (PE), and state lab analysis (Sucofindo) sits inside Indonesian licensing. A seller who cannot show ET/PE documentation is not an exporter of record, whatever the website says.</li>
+        <li style="margin:7px 0"><b>Leaf is not the current federal target.</b> The pending federal scheduling action aims at concentrated 7-OH products above set thresholds; natural leaf below those thresholds sits expressly outside it. Import detention under 54-15, however, applies to kratom shipments as they arrive, leaf included.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="safe-first">
+    <div class="colorband band-purple">
+      <h2>✅ Safe First Purchase</h2>
+      <p>Six steps that keep a first direct buy small, documented, and provable</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <div class="steps">
+        <div class="step"><div class="stepnum">1</div><div><h4>Sample before scale</h4><p>ONE Kratom ships a free <b>100 g</b> sample with a full alkaloid report; Kratom Near encourages sample purchases; Sulawesi's 2-item minimum works as a test buy. Nobody reputable refuses a small first step.</p></div></div>
+        <div class="step"><div class="stepnum">2</div><div><h4>Get the batch COA before any wire</h4><p>The certificate for <b>your</b> batch — mitragynine, heavy metals, microbials — not a sample report from last year. Ranah publishes sample COAs openly and supplies batch COAs per shipment; Kratom Near includes the COA free with every purchase.</p></div></div>
+        <div class="step"><div class="stepnum">3</div><div><h4>Split the payment</h4><p><b>50/50</b> is the honest shape of this market: Ranah's standard wire terms are 50/50, and ONE Kratom takes half down with the balance after delivery. Full prepayment to a first-time seller is how money disappears.</p></div></div>
+        <div class="step"><div class="stepnum">4</div><div><h4>Test it again on arrival</h4><p>An independent US lab panel on the landed goods: heavy metals (Arsenic <b>As</b> · Lead <b>Pb</b> · Cadmium <b>Cd</b> · Mercury <b>Hg</b>), salmonella and microbials, and mitragynine percentage. The exporter's COA is a claim; the arrival test is the check.</p></div></div>
+        <div class="step"><div class="stepnum">5</div><div><h4>Match the paper to the bags</h4><p>Invoice, packing list, phytosanitary certificate, and COA should all name the same lot that actually lands. A batch number that changes between documents is a stop sign.</p></div></div>
+        <div class="step"><div class="stepnum">6</div><div><h4>Scale on evidence</h4><p>The second purchase gets bigger only after the first has landed clean — delivered, documented, and tested. Two clean arrivals is a supplier; one is an anecdote.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="colorband band-neutral">
+      <h2>📖 Sources</h2>
+      <p>Every fact above, traced to where it was read</p>
+      <button type="button" class="bandbtn" aria-label="Collapse or reopen this section">▾</button>
+    </div>
+    <div class="bandbody">
+      <div class="biblio">
+        <ul>
+          <li><a class="wc-srcname" href="https://ranahbotanical.com/" target="_blank" rel="noopener">Ranah Botanical</a> — manufacturer site: minimums, terms, payment, permits, COA program, catalog (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://nusabotanicals.com/kratom-wholesale/" target="_blank" rel="noopener">Nusa Botanicals — Kratom Wholesale</a> — 10 kg start, container scale, US/Europe warehousing (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://one-kratom.com" target="_blank" rel="noopener">ONE Kratom</a> — partnership price table, 50/50 terms, shipping windows, sample program, company details (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://kratomnear.com/" target="_blank" rel="noopener">Kratom Near</a> — company profile, 1 kg start, COA policy, shipping times, contacts (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://hindiaeverleaf.com/" target="_blank" rel="noopener">Hindia EverLeaf</a> — supply scale, process, payment methods, carriers, contacts (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://www.greenharmonyid.com/" target="_blank" rel="noopener">Green Harmony Indonesia</a> — exporting since 2015, Sucofindo lab testing, wholesale program (read Nov 23, 2026).</li>
+          <li><a class="wc-srcname" href="https://kratom.org/vendors/green-harmony-indonesia/" target="_blank" rel="noopener">Kratom.org — Green Harmony Indonesia profile</a> — pricing, US warehouse, refund and seizure policy, ratings.</li>
+          <li><a class="wc-srcname" href="https://goldenmonk.com/kratom-vendors/sulawesi-kratom-review/" target="_blank" rel="noopener">Golden Monk — Sulawesi Kratom review</a> — pricing, splits, shipping costs, seizure policy, service record.</li>
+          <li><a class="wc-srcname" href="https://kratomsulawesi.com" target="_blank" rel="noopener">Sulawesi Kratom</a> — the supplier's own storefront.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    Direct-from-Asia Kratom Exporters · Independent Customer Research · November 2026
+  </footer>
+</div>
+
+<div class="modal" id="routeModal" role="dialog" aria-modal="true" aria-label="The route, enlarged">
+  <div class="mbox">
+    <button type="button" class="mclose iconbtn" id="routeClose" aria-label="Close"><span aria-hidden="true" style="font-size:22px;line-height:1;display:block;padding:8px">✕</span></button>
+    <div id="routeBig"></div>
+  </div>
+</div>
+
+<button type="button" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path d="M24 5 L39 21 H30 V43 H18 V21 H9 Z" fill="currentColor"/></svg>
+</button>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var _tb=document.getElementById('themeBtn'); if(_tb) _tb.addEventListener('click',function(){ root.classList.toggle('dark'); });
+  var _pb=document.getElementById('printBtn'); if(_pb) _pb.addEventListener('click',function(){ window.print(); });
+  var bands=document.querySelectorAll('section .bandbtn');
+  bands.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var sec=btn.closest('section');
+      sec.classList.toggle('closed');
+      btn.textContent = sec.classList.contains('closed') ? '▸' : '▾';
+    });
+  });
+  var modal=document.getElementById('routeModal'), big=document.getElementById('routeBig');
+  function openRoute(){
+    var svg=document.querySelector('.routebox svg');
+    big.innerHTML = svg ? svg.outerHTML : '';
+    modal.classList.add('open');
+  }
+  function closeRoute(){ modal.classList.remove('open'); big.innerHTML=''; }
+  document.getElementById('routeEnlarge').addEventListener('click',openRoute);
+  document.querySelector('.routebox svg').addEventListener('click',openRoute);
+  document.getElementById('routeClose').addEventListener('click',closeRoute);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeRoute(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeRoute(); });
+  var top=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){ top.classList.toggle('show', window.scrollY>600); },{passive:true});
+  top.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
+<style id="close-icon-css">
+.iconbtn{background:transparent;border:0;padding:0;cursor:pointer;line-height:0;border-radius:50%}
+.iconbtn img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
+.iconbtn.mclose{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important}
+</style>
+<script type="application/json" id="a6-exporter-data">{"exporters": [{"name": "Ranah Botanical", "facts": ["Pontianak, West Kalimantan", "Since 2015"], "url": "https://ranahbotanical.com/"}, {"name": "Nusa Botanicals", "facts": ["Pontianak, West Kalimantan", "US + Europe Warehouses"], "url": "https://nusabotanicals.com/kratom-wholesale/"}, {"name": "ONE Kratom", "facts": ["Pontianak, West Kalimantan", "US Partner in Maryland"], "url": "https://one-kratom.com"}, {"name": "Kratom Near", "facts": ["Pontianak, West Kalimantan", "Est. 2020"], "url": "https://kratomnear.com/"}, {"name": "Hindia EverLeaf", "facts": ["Pontianak, West Kalimantan", "1 kg – 1,000 kg+"], "url": "https://hindiaeverleaf.com/"}, {"name": "Green Harmony Indonesia", "facts": ["West Kalimantan", "Since 2015"], "url": "https://www.greenharmonyid.com/"}, {"name": "Sulawesi Kratom", "facts": ["Pontianak, West Kalimantan", "Est. 2015"], "url": "https://kratomsulawesi.com"}]}</script>
+<script>
+/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box */
+(function(){
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);document.documentElement.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function go(){requestAnimationFrame(measure);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(measure,30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(measure,180);});
+})();
+</script>
+</body>
+</html>

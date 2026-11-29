@@ -815,6 +815,7 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
     paint();
   })();
   </script>
+<div class="logs-strip"><button type="button" class="pushbtn" id="logsOpenBtn">Logs</button></div>
 <div class="ship-panel"><span class="kind-badge kb-live">LIVE</span>
   <div class="pc-top"><span class="cmd-phrase">📦 Shipments</span><span class="ship-fresh">Updated Nov 24, 2026</span></div>
   <div class="ship-chips">
@@ -980,7 +981,7 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
 <div class="cmd-card"><span class="kind-badge kb-doc">DOC</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/sbar-handover.html" target="_blank" rel="noopener">📋 SBAR Handover</a></div><p>One-page shift handover sheet for the unit.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-guide">GUIDE</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/medpass-one-page.html" target="_blank" rel="noopener">🕐 MedPass One-Pager</a></div><p>The window med-pass workflow on one page.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-doc">DOC</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/essential-drugs.html" target="_blank" rel="noopener">💊 50 Essential Drugs</a></div><p>Your NotebookLM drug list, cleaned and verified — class, use, and one watch-for on every drug.</p></div>
-<div class="cmd-card"><span class="kind-badge kb-tool">TOOL</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/med-companion.html" target="_blank" rel="noopener">🩺 Med Companion</a></div><p>The Medication Safety Co-Pilot — an Eight Rights walk-through at the window, with the Pain Points Log. No patient data, ever.</p></div>
+<div class="cmd-card"><span class="kind-badge kb-tool">TOOL</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/admin-portal/medbuddy.html" target="_blank" rel="noopener">🩺 MedBuddy</a></div><p>An Eight Rights walk-through at the window, with the Pain Points Log. No patient data, ever.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-guide">GUIDE</span><div class="pc-top"><a class="btn cardbtn b-cyan" href="https://x-peps.com/mental-health/medication-administration.html" target="_blank" rel="noopener">📘 Med Admin Guide</a></div><p>The full medication administration guide — the med-pass cycle, PINCH, and the 65-drug dictionary.</p></div>
   </div>
 </section>
@@ -1633,6 +1634,201 @@ function toggleTheme(){
     <div id="modalBody"></div>
   </div>
 </div>
+<style id="logs-popup-css">
+/* ===== Logs popup (preview build, Nov 29, 2026) ===== */
+.logs-strip{display:flex;margin:-4px 0 16px}
+.logs-tabs{display:flex;gap:8px;margin:0 0 14px}
+.logs-tab{flex:1 1 0;min-height:48px;padding:10px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--t1);font-family:var(--font-head);font-weight:700;font-size:.95rem;cursor:pointer}
+.logs-tab.on{background:linear-gradient(180deg,#3B82F6,#2563EB);border-color:#1D4ED8;color:#fff}
+.logs-tab:active{transform:translateY(1px)}
+.logs-fld{display:block;font-family:var(--font-head);font-weight:700;font-size:.85rem;color:var(--t1);margin:12px 0 5px}
+#logsModal select,#logsModal textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card-sub);color:var(--t1);font-family:var(--font-body);font-size:1rem}
+#logsModal textarea{min-height:84px;resize:vertical}
+.logs-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.logs-ferr{display:none;color:#B91C1C;font-size:.88rem;margin:8px 0 0}
+html.dark .logs-ferr{color:#FCA5A5}
+.logs-ferr.on{display:block}
+.logs-sent{display:none;color:#15803D;font-weight:700;font-size:.95rem;margin:10px 0 0}
+html.dark .logs-sent{color:#4ADE80}
+.logs-sent.on{display:block}
+.lg-weekbar{margin-top:4px}
+.lg-wt{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;font-family:var(--font-head)}
+.lg-wt span:last-child{color:var(--t2)}
+.lg-track{height:12px;border-radius:999px;background:var(--card-sub);border:1px solid var(--border);overflow:hidden;margin-top:5px}
+.lg-fill{height:100%;width:0;background:linear-gradient(90deg,#1D4ED8,#2563EB);transition:width .3s}
+.lg-entries{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.lg-entry{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:9px 11px;background:var(--card-sub)}
+.lg-em{flex:1 1 auto;min-width:0}
+.lg-et{font-size:.78rem;color:var(--t2);font-weight:700}
+.lg-ec{display:inline-block;font-family:var(--font-head);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--border);margin-right:6px;color:var(--t1)}
+.lg-en{font-size:.94rem;margin-top:2px;overflow-wrap:break-word}
+.lg-del{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:#B91C1C;font-family:var(--font-head);font-weight:700;cursor:pointer;font-size:.8rem}
+html.dark .lg-del{color:#FCA5A5}
+.lg-del:active{transform:translateY(1px)}
+.lg-empty{color:var(--t2);font-size:.92rem;padding:6px 2px;margin:0}
+@media (max-width:640px){
+  #logsModal{align-items:flex-end;padding:0}
+  #logsModal .modal-card{width:100%;max-width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:22px 16px 20px}
+}
+@media print{#logsModal,.logs-strip{display:none!important}}
+</style>
+<div class="modal-ovl" id="logsModal" role="dialog" aria-modal="true" aria-label="Logs">
+  <div class="modal-card">
+    <button type="button" class="modal-x iconbtn" id="logsX" aria-label="Close" title="Close"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button>
+    <h3 class="modal-title">Logs</h3>
+    <div class="logs-tabs" role="tablist" aria-label="Choose a log">
+      <button type="button" class="logs-tab on" id="logsTabPain" role="tab" aria-selected="true">Pain Points Log</button>
+      <button type="button" class="logs-tab" id="logsTabChange" role="tab" aria-selected="false">Change Log</button>
+    </div>
+    <div id="logsPainView">
+      <p class="modal-what">Catch the moments the system fights you — workarounds, scanner fights, unclear orders. General terms only. This is the same log as MedBuddy — entries saved here show there, and the other way around.</p>
+      <div class="lg-weekbar">
+        <div class="lg-wt"><span>This week</span><span id="lgWeekCount">0 of 3 entries (target)</span></div>
+        <div class="lg-track"><div class="lg-fill" id="lgWeekFill"></div></div>
+      </div>
+      <label class="logs-fld" for="lgCat">Category</label>
+      <select id="lgCat">
+        <option>Medication check</option>
+        <option>BCMA</option>
+        <option>Dispensing cabinet</option>
+        <option>Order clarity</option>
+        <option>Other</option>
+      </select>
+      <label class="logs-fld" for="lgNote">What happened — general terms only</label>
+      <textarea id="lgNote" maxlength="240" placeholder="e.g. Scanner would not read the wristband; had to reprint it twice."></textarea>
+      <p class="logs-ferr" id="lgErr">Write a short note in general terms first — no names, no identifiers.</p>
+      <div class="logs-btnrow">
+        <button type="button" class="pushbtn" id="lgAdd">Add entry</button>
+      </div>
+      <div class="lg-entries" id="lgEntries"></div>
+    </div>
+    <div id="logsChangeView" hidden>
+      <p class="modal-what">Every request is recorded in the Change Log — the request in the exact words it was sent, with a green check once it is done and verified live.</p>
+      <p style="margin:12px 0 2px"><a class="pushbtn" href="https://x-peps.com/admin-portal/change-log.html">Open the full Change Log</a></p>
+      <label class="logs-fld" for="lgReq">Add a request</label>
+      <textarea id="lgReq" maxlength="1000" placeholder="Type the change you want — it goes straight to Muse."></textarea>
+      <p class="logs-ferr" id="lgSendErr">Could not send — check your connection and try again, or say it in chat.</p>
+      <div class="logs-btnrow">
+        <button type="button" class="pushbtn" id="lgSend">Submit</button>
+      </div>
+      <p class="logs-sent" id="lgSent">Sent — it will appear in the Change Log.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var ovl=document.getElementById('logsModal');
+  var painView=document.getElementById('logsPainView'), changeView=document.getElementById('logsChangeView');
+  var tabPain=document.getElementById('logsTabPain'), tabChange=document.getElementById('logsTabChange');
+  function showPain(){
+    painView.hidden=false; changeView.hidden=true;
+    tabPain.classList.add('on'); tabChange.classList.remove('on');
+    tabPain.setAttribute('aria-selected','true'); tabChange.setAttribute('aria-selected','false');
+    loadLog(); renderLog();
+  }
+  function showChange(){
+    painView.hidden=true; changeView.hidden=false;
+    tabPain.classList.remove('on'); tabChange.classList.add('on');
+    tabPain.setAttribute('aria-selected','false'); tabChange.setAttribute('aria-selected','true');
+  }
+  tabPain.addEventListener('click',showPain);
+  tabChange.addEventListener('click',showChange);
+  function openLogs(){ ovl.classList.add('open'); showPain(); }
+  function closeLogs(){ ovl.classList.remove('open'); }
+  document.getElementById('logsOpenBtn').addEventListener('click',openLogs);
+  document.getElementById('logsX').addEventListener('click',closeLogs);
+  ovl.addEventListener('click',function(ev){ if(ev.target===ovl){ closeLogs(); } });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && ovl.classList.contains('open')){ closeLogs(); } });
+
+  /* ----- Pain Points Log — same store as MedBuddy (medbuddy.painlog.v1) ----- */
+  var LOG_KEY="medbuddy.painlog.v1";
+  var LEGACY_LOG_KEY="medcompanion.painlog.v1";
+  var entries=[];
+  var entriesEl=document.getElementById('lgEntries');
+  var weekCountEl=document.getElementById('lgWeekCount'), weekFill=document.getElementById('lgWeekFill');
+  var fCat=document.getElementById('lgCat'), fNote=document.getElementById('lgNote'), fErr=document.getElementById('lgErr');
+  function loadLog(){
+    entries=[];
+    try {
+      if (!localStorage.getItem(LOG_KEY)) {
+        var legacy=localStorage.getItem(LEGACY_LOG_KEY);
+        if (legacy) localStorage.setItem(LOG_KEY, legacy);
+      }
+      var raw=JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); if (Array.isArray(raw)) entries=raw;
+    } catch(e){ entries=[]; }
+  }
+  function saveLog(){ try { localStorage.setItem(LOG_KEY, JSON.stringify(entries)); } catch(e){} }
+  function weekStart(d){
+    var x=new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dow=(x.getDay()+6)%7;
+    x.setDate(x.getDate()-dow);
+    return x.getTime();
+  }
+  function fmtTime(ts){
+    var d=new Date(ts);
+    return d.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
+           d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  }
+  function renderLog(){
+    var ws=weekStart(new Date());
+    var n=entries.filter(function(e){ return e.ts>=ws; }).length;
+    weekCountEl.textContent=n + " of 3 entries (target)";
+    weekFill.style.width=Math.min(n/3,1)*100 + "%";
+    entriesEl.innerHTML="";
+    if(!entries.length){
+      var p=document.createElement("p"); p.className="lg-empty";
+      p.textContent="No entries yet. The first pain you catch is the first piece of evidence.";
+      entriesEl.appendChild(p); return;
+    }
+    entries.slice().sort(function(a,b){ return b.ts-a.ts; }).forEach(function(e){
+      var row=document.createElement("div"); row.className="lg-entry";
+      var em=document.createElement("div"); em.className="lg-em";
+      var et=document.createElement("div"); et.className="lg-et";
+      var ec=document.createElement("span"); ec.className="lg-ec"; ec.textContent=e.cat;
+      et.appendChild(ec); et.appendChild(document.createTextNode(fmtTime(e.ts)));
+      var en=document.createElement("div"); en.className="lg-en"; en.textContent=e.note;
+      em.appendChild(et); em.appendChild(en);
+      var del=document.createElement("button"); del.type="button"; del.className="lg-del"; del.textContent="Delete";
+      del.setAttribute("aria-label","Delete this entry");
+      del.addEventListener("click",function(){
+        entries=entries.filter(function(x){ return x.id!==e.id; });
+        saveLog(); renderLog();
+      });
+      row.appendChild(em); row.appendChild(del);
+      entriesEl.appendChild(row);
+    });
+  }
+  document.getElementById('lgAdd').addEventListener('click',function(){
+    var note=fNote.value.trim();
+    if(!note){ fErr.classList.add('on'); fNote.focus(); return; }
+    fErr.classList.remove('on');
+    loadLog();
+    entries.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2,7), ts: Date.now(), cat: fCat.value, note: note });
+    saveLog(); renderLog();
+    fNote.value="";
+  });
+
+  /* ----- Change Log — add a request (Web3Forms, same pattern as the Today checklist) ----- */
+  var reqEl=document.getElementById('lgReq'), sentEl=document.getElementById('lgSent'), sendErr=document.getElementById('lgSendErr');
+  var sendBtn=document.getElementById('lgSend');
+  sendBtn.addEventListener('click',function(){
+    var text=reqEl.value.trim();
+    if(!text){ sendErr.textContent="Write the request first, then Submit."; sendErr.classList.add('on'); reqEl.focus(); return; }
+    sendErr.classList.remove('on'); sentEl.classList.remove('on');
+    var payload={access_key:'c3378175-a412-4313-bf5b-12fae9f925f3',subject:'Change Log Request',from_name:'Peptopia Health Admin Portal',request:text,submitted_at:new Date().toISOString(),source:'Admin Portal Logs popup'};
+    sendBtn.disabled=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('send failed'); return r.json(); })
+      .then(function(j){ if(j && j.success===false) throw new Error('send failed');
+        sendBtn.disabled=false; reqEl.value=""; sentEl.classList.add('on'); })
+      .catch(function(){ sendBtn.disabled=false; sendErr.textContent="Could not send — check your connection and try again, or say it in chat."; sendErr.classList.add('on'); });
+  });
+
+  loadLog(); renderLog();
+})();
+</script>
+
 <div class="modal-src" id="m-guide" hidden>
     <h3 class="modal-title">Full Guide: [topic]</h3>
     <p class="modal-what">Builds a complete Peptopia guide in the house standard — research, build, audio summary in chat, published on your approval.</p>

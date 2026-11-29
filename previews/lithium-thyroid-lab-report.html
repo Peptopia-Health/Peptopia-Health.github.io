@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endocrine &amp; Lithium Monitoring Panel — Visual Lab Report (2-Page Print)</title>
+<link rel="icon" href="https://x-peps.com/btn-guides-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-guides-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1830; --muted:#5b5470; --violet:#5a1abb; --violet-deep:#3d1fa8;
+  --line:#ddd6f3; --panel:#f7f4ff; --panel2:#efe9fd;
+  --ok:#047857; --ok-bg:#d9f5e7; --warn:#b45309; --warn-bg:#fdeed3; --bad:#b91c1c; --bad-bg:#fbdede;
+  --low:#7db4e8; --norm:#34c47c; --caution:#f5b93f; --tox:#ef5350;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif; background:#e9e5f7; color:var(--ink); font-size:15px; line-height:1.42;}
+h1,h2,h3,.hd-font{font-family:"Outfit","DM Sans",sans-serif;}
+
+/* ---------- Screen-only toolbar ---------- */
+.toolbar{position:sticky; top:0; z-index:50; background:#241b4d; color:#fff; padding:8px 14px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:center;}
+.toolbar .tb-title{font-family:"Outfit",sans-serif; font-weight:700; font-size:.86rem; letter-spacing:.02em; margin-right:2px;}
+.toolbar label{font-size:.82rem; font-weight:500;}
+.toolbar input[type=number]{width:74px; padding:5px 7px; border-radius:8px; border:1px solid #6f5fc0; background:#fff; color:var(--ink); font:inherit; font-size:.86rem;}
+.preset{border:1px solid #8f7fe0; background:#3a2a78; color:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; min-height:32px;}
+.preset:hover{background:#4a37a0;}
+.switch{display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:.82rem; font-weight:500;}
+.switch input{display:none;}
+.switch .track{width:40px; height:22px; border-radius:999px; background:#6f5fc0; position:relative; flex:none; transition:background .15s;}
+.switch .track::after{content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .15s;}
+.switch input:checked + .track{background:#ef5350;}
+.switch input:checked + .track::after{left:21px;}
+.print-btn{background:none; border:none; cursor:pointer; padding:0; line-height:0;}
+.print-btn img{width:38px; height:38px; border-radius:50%; display:block;}
+.tb-print{display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:600;}
+
+/* ---------- Sheets (Letter portrait) ---------- */
+.sheets{padding:18px 8px 30px;}
+.sheet{background:#fff; width:8.5in; max-width:100%; min-height:10.6in; margin:0 auto 20px; padding:.42in .5in .38in; border:1px solid #cfc6ec; border-radius:6px;}
+.page-tag{text-align:right; font-size:.72rem; color:var(--muted); font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
+.report-head{border-bottom:3px solid var(--violet); padding-bottom:8px; margin-bottom:10px;}
+.report-head h1{font-size:1.42rem; font-weight:800; color:var(--violet-deep); letter-spacing:.01em;}
+.report-head .sub{font-size:.83rem; color:var(--muted); font-weight:500;}
+.meta-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 12px;}
+.meta-cell{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:7px 10px;}
+.meta-cell .k{font-size:.66rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--violet);}
+.meta-cell .v{font-size:.86rem; font-weight:700; margin-top:1px;}
+.edit-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+.edit-box{border:1.5px dashed #b7a8ea; border-radius:10px; padding:8px 10px; background:#fcfbff;}
+.edit-box .k{font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--violet-deep); margin-bottom:3px;}
+.edit-box .txt{font-size:.83rem; min-height:52px; outline:none;}
+.edit-box .txt:focus{background:#fff8e1;}
+.sec-title{font-family:"Outfit",sans-serif; font-weight:700; font-size:1rem; color:var(--violet-deep); margin:12px 0 4px;}
+.sec-note{font-size:.76rem; color:var(--muted); margin-bottom:8px;}
+
+/* ---------- Biomarker cards ---------- */
+.lab-card{border:1.5px solid var(--line); border-radius:12px; padding:10px 12px 11px; margin-bottom:9px; background:#fff;}
+.lab-card.flag-normal{border-color:#9adbbd;}
+.lab-card.flag-caution{border-color:#f0cd7e;}
+.lab-card.flag-critical{border-color:#f2a3a3; background:#fff8f8;}
+.lab-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.lab-ico{width:34px; height:34px; flex:none;}
+.lab-name{font-family:"Outfit",sans-serif; font-weight:700; font-size:.98rem;}
+.lab-name small{display:block; font-family:"DM Sans",sans-serif; font-weight:500; font-size:.72rem; color:var(--muted);}
+.lab-read{margin-left:auto; font-family:"Outfit",sans-serif; font-weight:800; font-size:1.28rem;}
+.pill{font-size:.72rem; font-weight:700; border-radius:999px; padding:3px 10px; white-space:nowrap;}
+.pill-normal{background:var(--ok-bg); color:var(--ok);}
+.pill-caution{background:var(--warn-bg); color:var(--warn);}
+.pill-critical{background:var(--bad-bg); color:var(--bad);}
+.pill-high{background:var(--warn-bg); color:var(--warn);}
+.pill-low{background:var(--warn-bg); color:var(--warn);}
+.rangebar{position:relative; height:16px; border-radius:8px; overflow:visible; display:flex; margin:12px 2px 4px;}
+.rangebar .zone{height:16px;}
+.zone.low{background:var(--low); border-radius:8px 0 0 8px;}
+.zone.norm{background:var(--norm);}
+.zone.caution{background:var(--caution);}
+.zone.high{background:#f08a4b;}
+.zone.tox{background:var(--tox); border-radius:0 8px 8px 0;}
+.marker{position:absolute; top:-5px; width:4px; height:26px; background:#191233; border-radius:2px; transform:translateX(-50%); z-index:2;}
+.marker::after{content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%); border:5px solid transparent; border-top:6px solid #191233;}
+.range-labels{display:flex; justify-content:space-between; font-size:.7rem; color:var(--muted); font-weight:600; margin-top:5px;}
+.range-labels .mid{flex:1; text-align:center;}
+
+/* ---------- Diagrams ---------- */
+.diagram-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;}
+.diagram{border:1px solid var(--line); border-radius:12px; padding:9px 11px; background:var(--panel);}
+.diagram h3{font-size:.86rem; font-weight:700; color:var(--violet-deep); margin-bottom:5px;}
+.diagram svg{width:100%; height:auto; display:block;}
+.diagram .cap{font-size:.72rem; color:var(--muted); margin-top:5px;}
+.foot{display:flex; justify-content:space-between; font-size:.7rem; color:var(--muted); font-weight:600; margin-top:12px; border-top:1px solid var(--line); padding-top:6px;}
+
+/* ---------- Page 2 ---------- */
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.panel{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff;}
+.panel h3{font-size:.92rem; font-weight:700; color:var(--violet-deep); margin-bottom:5px;}
+.panel p, .panel li{font-size:.83rem;}
+.panel ul{margin:4px 0 0 16px;}
+.panel li{margin-bottom:3px;}
+.caution-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:2px;}
+.caution-card{border:1.5px solid #f0cd7e; border-radius:12px; padding:10px 12px; background:#fffdf4;}
+.caution-card h3{font-size:.9rem; font-weight:700; color:var(--warn); margin-bottom:6px;}
+.caution-card .row{display:flex; gap:8px; font-size:.8rem; margin-bottom:5px;}
+.caution-card .row .ic{font-size:1rem; line-height:1.2; flex:none;}
+.caution-card .row b{display:block; font-size:.78rem;}
+.emergency{margin-top:10px; border:2px solid var(--bad); border-radius:12px; overflow:hidden;}
+.emergency .e-head{background:var(--bad); color:#fff; padding:8px 12px; font-family:"Outfit",sans-serif; font-weight:700; font-size:.94rem;}
+.emergency .e-sub{font-size:.78rem; padding:7px 12px 0;}
+.ladder{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:9px 12px 11px;}
+.ladder .col h4{font-family:"Outfit",sans-serif; font-size:.84rem; color:var(--bad); margin-bottom:4px;}
+.ladder .col p{font-size:.79rem;}
+
+/* ---------- Redaction ---------- */
+body.redact-mode .commentary{position:relative;}
+body.redact-mode .commentary > *{visibility:hidden;}
+body.redact-mode .commentary::after{content:"COMMENTARY REDACTED — switch off “Redact Commentary” to view"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; background:#241b4d; color:#fff; font-family:"Outfit",sans-serif; font-weight:700; font-size:.82rem; letter-spacing:.05em; border-radius:12px; padding:10px; visibility:visible;}
+
+/* ---------- Print: strict 2-page Letter ---------- */
+@page{size:Letter portrait; margin:0;}
+@media print{
+  body{background:#fff;}
+  .toolbar{display:none !important;}
+  .sheets{padding:0;}
+  .sheet{border:none; border-radius:0; margin:0; width:8.5in; min-height:11in; height:11in; overflow:hidden; padding:.4in .48in .35in; page-break-after:always;}
+  .sheet:last-child{page-break-after:auto;}
+  .edit-box .txt{min-height:0;}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+}
+@media (max-width:700px){
+  .meta-grid{grid-template-columns:1fr 1fr;}
+  .edit-grid,.two-col,.caution-grid,.diagram-row{grid-template-columns:1fr;}
+  .ladder{grid-template-columns:1fr;}
+  .sheet{padding:18px 14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Screen-only toolbar -->
+<div class="toolbar">
+  <span class="tb-title">🧪 Visual Lab Report</span>
+  <label>Sim Lithium (mEq/L):
+    <input type="number" id="lithiumInput" min="0" max="2.5" step="0.1" value="0.9">
+  </label>
+  <button class="preset" type="button" onclick="setLithium(0.9)">0.9 Therapeutic</button>
+  <button class="preset" type="button" onclick="setLithium(1.6)">1.6 Toxic</button>
+  <label class="switch">Redact Commentary
+    <input type="checkbox" id="redactToggle"><span class="track"></span>
+  </label>
+  <span class="tb-print">
+    <button class="print-btn" type="button" onclick="window.print()" title="Print / Save PDF" aria-label="Print / Save PDF"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    Print / Save PDF
+  </span>
+</div>
+
+<div class="sheets">
+
+<!-- ================= PAGE 1 ================= -->
+<section class="sheet">
+  <div class="page-tag">Page 1 of 2</div>
+  <header class="report-head">
+    <h1>ENDOCRINE &amp; LITHIUM MONITORING PANEL</h1>
+    <div class="sub">Visual Diagnostic Summary • Simulated Patient Experience</div>
+  </header>
+
+  <div class="meta-grid">
+    <div class="meta-cell"><div class="k">Collection Time</div><div class="v">Nov 28, 2026 @ 06:00</div></div>
+    <div class="meta-cell"><div class="k">Clinical Context</div><div class="v">Lithium Therapy Monitoring</div></div>
+    <div class="meta-cell"><div class="k">Primary Pattern</div><div class="v">High TSH / Low Free T4</div></div>
+    <div class="meta-cell"><div class="k">Lithium Target</div><div class="v">0.6 – 1.2 mEq/L</div></div>
+  </div>
+
+  <div class="edit-grid">
+    <div class="edit-box">
+      <div class="k">📋 Specific Patient Symptoms (Printable Header)</div>
+      <div class="txt" contenteditable="true">Fatigue, sluggishness, cold intolerance, mild brain fog, dry skin, and constipation over past 3 weeks. Denies coarse hand tremor, slurred speech, unsteady gait.</div>
+    </div>
+    <div class="edit-box">
+      <div class="k">🩺 Clinical Chart Notes (Printable Header)</div>
+      <div class="txt" contenteditable="true">Long-term lithium maintenance therapy; morning 06:00 fasting draw. Note: Original printout reflects thyroid panel; simulated serum lithium plotted below to evaluate combined risk.</div>
+    </div>
+  </div>
+
+  <h2 class="sec-title">Condensed Lab Snapshot &amp; Quantitative Range Bars</h2>
+  <div class="sec-note">Dark marker = Measured / Simulated Level</div>
+
+  <!-- TSH -->
+  <div class="lab-card">
+    <div class="lab-top">
+      <svg class="lab-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#efe9fd" stroke="#5a1abb" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#5a1abb"/><circle cx="20" cy="7" r="3" fill="#9040ff"/><circle cx="31" cy="27" r="3" fill="#9040ff"/><circle cx="9" cy="27" r="3" fill="#9040ff"/></svg>
+      <div class="lab-name">hTSH<small>Pituitary Thyroid-Stimulating Hormone</small></div>
+      <div class="lab-read" style="color:#b45309;">5.48 <span style="font-size:.8rem;">H mIU/mL</span></div>
+      <span class="pill pill-high">🟡 High</span>
+    </div>
+    <div class="rangebar">
+      <div class="zone low" style="width:4.6%"></div><div class="zone norm" style="width:59.4%"></div><div class="zone high" style="width:36%"></div>
+      <div class="marker" style="left:68.5%"></div>
+    </div>
+    <div class="range-labels"><span>Low (&lt;0.37)</span><span class="mid">Normal Ref: 0.37 – 5.12 mIU/mL</span><span>High (&gt;5.12)</span></div>
+  </div>
+
+  <!-- Free T4 -->
+  <div class="lab-card">
+    <div class="lab-top">
+      <svg class="lab-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#e8f3ff" stroke="#0090ff" stroke-width="2"/><path d="M13 26 L20 12 L27 26 Z" fill="none" stroke="#0090ff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="21" r="2.6" fill="#0090ff"/></svg>
+      <div class="lab-name">FREE T4<small>Unbound Circulating Thyroxine</small></div>
+      <div class="lab-read" style="color:#b45309;">0.49 <span style="font-size:.8rem;">L ng/dL</span></div>
+      <span class="pill pill-low">🟡 Low</span>
+    </div>
+    <div class="rangebar">
+      <div class="zone low" style="width:23.2%"></div><div class="zone norm" style="width:42.4%"></div><div class="zone high" style="width:34.4%"></div>
+      <div class="marker" style="left:19.6%"></div>
+    </div>
+    <div class="range-labels"><span>Low (&lt;0.58)</span><span class="mid">Normal Ref: 0.58 – 1.64 ng/dL</span><span>High (&gt;1.64)</span></div>
+  </div>
+
+  <!-- Lithium (simulated, interactive) -->
+  <div class="lab-card flag-normal" id="lithiumCard">
+    <div class="lab-top">
+      <svg class="lab-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C20 4 9 18 9 25 a11 11 0 0 0 22 0 C31 18 20 4 20 4 Z" fill="#fdeed3" stroke="#b45309" stroke-width="2"/><text x="20" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" font-family="Outfit,sans-serif">Li</text></svg>
+      <div class="lab-name">SERUM LITHIUM<small>Simulated Trough Comparison — adjust in the toolbar</small></div>
+      <div class="lab-read" id="lithiumReadout" style="color:#047857;">0.90 mEq/L</div>
+      <span class="pill pill-normal" id="lithiumPill">🟢 Therapeutic</span>
+    </div>
+    <div class="rangebar">
+      <div class="zone low" style="width:24%"></div><div class="zone norm" style="width:24%"></div><div class="zone caution" style="width:12%"></div><div class="zone tox" style="width:40%"></div>
+      <div class="marker" id="lithiumMarker" style="left:36%"></div>
+    </div>
+    <div class="range-labels"><span>Sub (&lt;0.6)</span><span class="mid">Therapeutic: 0.6 – 1.2 mEq/L</span><span>Toxic &gt; 1.5–2.0</span></div>
+  </div>
+
+  <div class="diagram-row">
+    <div class="diagram">
+      <h3>How Lithium Impacts the HPT Feedback Loop</h3>
+      <svg viewBox="0 0 300 168" role="img" aria-label="HPT feedback loop diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a1abb"/></marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/></marker>
+        </defs>
+        <rect x="95" y="6" width="110" height="34" rx="9" fill="#efe9fd" stroke="#5a1abb" stroke-width="1.6"/>
+        <text x="150" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3d1fa8" font-family="Outfit,sans-serif">PITUITARY GLAND</text>
+        <text x="150" y="33" text-anchor="middle" font-size="9" fill="#1c1830">hTSH ↑ 5.48 H</text>
+        <rect x="8" y="66" width="112" height="34" rx="9" fill="#e8f3ff" stroke="#0090ff" stroke-width="1.6"/>
+        <text x="64" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0057b8" font-family="Outfit,sans-serif">THYROID GLAND</text>
+        <text x="64" y="93" text-anchor="middle" font-size="9" fill="#1c1830">T4 Release Slowed</text>
+        <rect x="180" y="66" width="112" height="34" rx="9" fill="#fdeed3" stroke="#b45309" stroke-width="1.6"/>
+        <text x="236" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" font-family="Outfit,sans-serif">LITHIUM THERAPY</text>
+        <text x="236" y="93" text-anchor="middle" font-size="9" fill="#1c1830">Inhibits T4 Secretion</text>
+        <rect x="95" y="126" width="110" height="34" rx="9" fill="#fdeeee" stroke="#ef5350" stroke-width="1.6"/>
+        <text x="150" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c" font-family="Outfit,sans-serif">BLOODSTREAM</text>
+        <text x="150" y="153" text-anchor="middle" font-size="9" fill="#1c1830">FREE T4 ↓ 0.49 L</text>
+        <path d="M118 40 L76 62" stroke="#5a1abb" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+        <text x="72" y="52" font-size="8.5" fill="#5a1abb" font-weight="600">Stimulates</text>
+        <path d="M182 40 L224 62" stroke="#b91c1c" stroke-width="1.8" fill="none" marker-end="url(#arrR)"/>
+        <path d="M150 126 L150 106" stroke="#5a1abb" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+        <text x="156" y="118" font-size="8.5" fill="#5a1abb" font-weight="600">Low T4 triggers higher TSH</text>
+        <path d="M120 100 C110 116 118 122 128 126" stroke="#0090ff" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
+        <text x="30" y="120" font-size="8.5" fill="#0057b8" font-weight="600">T4 →</text>
+      </svg>
+      <div class="cap">The pituitary senses low Free T4 and raises TSH; lithium inside the thyroid slows T4 release, so the loop keeps calling for more.</div>
+    </div>
+    <div class="diagram">
+      <h3>Endocrine Axis &amp; Follicular Mechanism</h3>
+      <svg viewBox="0 0 300 168" role="img" aria-label="Thyroid follicle mechanism illustration">
+        <circle cx="118" cy="84" r="52" fill="#fdf3d8" stroke="#b45309" stroke-width="1.6"/>
+        <circle cx="118" cy="84" r="34" fill="#fbe3a1"/>
+        <text x="118" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#7c4a03" font-family="Outfit,sans-serif">COLLOID</text>
+        <text x="118" y="93" text-anchor="middle" font-size="8" fill="#7c4a03">T4 stored here</text>
+        <g fill="#e8f3ff" stroke="#0090ff" stroke-width="1.4">
+          <circle cx="118" cy="26" r="8"/><circle cx="160" cy="48" r="8"/><circle cx="168" cy="88" r="8"/>
+          <circle cx="152" cy="126" r="8"/><circle cx="110" cy="140" r="8"/><circle cx="74" cy="122" r="8"/>
+          <circle cx="66" cy="82" r="8"/><circle cx="78" cy="44" r="8"/>
+        </g>
+        <text x="118" y="166" text-anchor="middle" font-size="8.5" fill="#5b5470">Follicular cells ring the colloid</text>
+        <rect x="196" y="30" width="98" height="52" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.4"/>
+        <text x="245" y="47" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309" font-family="Outfit,sans-serif">LITHIUM BLOCKS</text>
+        <text x="245" y="60" text-anchor="middle" font-size="8.2" fill="#1c1830">iodine coupling</text>
+        <text x="245" y="72" text-anchor="middle" font-size="8.2" fill="#1c1830">+ T4 secretion</text>
+        <path d="M196 56 L172 66" stroke="#b91c1c" stroke-width="1.8" fill="none"/>
+        <path d="M164 58 L180 74 M180 58 L164 74" stroke="#b91c1c" stroke-width="2.2"/>
+        <rect x="196" y="96" width="98" height="52" rx="8" fill="#fff" stroke="#0090ff" stroke-width="1.4"/>
+        <text x="245" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0057b8" font-family="Outfit,sans-serif">NET RESULT</text>
+        <text x="245" y="126" text-anchor="middle" font-size="8.2" fill="#1c1830">less T4 released</text>
+        <text x="245" y="138" text-anchor="middle" font-size="8.2" fill="#1c1830">→ TSH climbs</text>
+        <path d="M196 122 L176 104" stroke="#0090ff" stroke-width="1.8" fill="none"/>
+      </svg>
+      <div class="cap">Lithium concentrates inside thyroid follicular cells, blocking iodine coupling and hormone secretion — T4 output falls even as TSH rises.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Simulated Patient Experience • Printout reflects thyroid panel + simulated serum lithium plot</span><span>Page 1 of 2</span></div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="sheet">
+  <div class="page-tag">Page 2 of 2</div>
+  <header class="report-head">
+    <h1>CONCISE ANALYSIS, OUTLOOK &amp; ALERT THRESHOLDS</h1>
+    <div class="sub">Clinical Interpretation &amp; Visual Symptom Triage Guide • Lithium Context: 0.6–1.2 mEq/L</div>
+  </header>
+
+  <h2 class="sec-title">Concise Analysis &amp; Predictive Outlook</h2>
+  <div class="two-col">
+    <div class="panel commentary">
+      <h3>Analytical View</h3>
+      <p>Elevated <b>hTSH (5.48 mIU/mL)</b> paired with low <b>FREE T4 (0.49 ng/dL)</b> resembles <b>primary hypothyroidism</b>, which occurs in roughly <b>15–20%</b> of long-term lithium patients as lithium slows thyroid hormone release.</p>
+      <ul>
+        <li><b>Lithium Effect:</b> Concentrates inside thyroid cells, blocking iodine coupling and T4 secretion.</li>
+        <li><b>Other Potential Causes:</b> Autoimmune thyroiditis (Hashimoto's), iodine imbalance, or transient thyroiditis.</li>
+      </ul>
+    </div>
+    <div class="panel commentary">
+      <h3>Predictive Outlook &amp; Care Steps</h3>
+      <p>Without treatment, mild overt hypothyroidism often progresses to worsening fatigue and mood dampening.</p>
+      <ul>
+        <li><b>Preserve Mood Stability:</b> Clinicians typically continue lithium rather than stopping it abruptly.</li>
+        <li><b>Targeted Next Steps:</b> Consider <b>levothyroxine supplementation</b>, retesting thyroid levels and anti-TPO antibodies in <b>6–8 weeks</b>, or monitoring for transient recovery.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec-title">Condensed Side Effects &amp; Visual Alert Thresholds</h2>
+  <div class="caution-grid">
+    <div class="caution-card">
+      <h3>🟡 Caution: Underactive Thyroid (Current Pattern)</h3>
+      <div class="row"><span class="ic">😴</span><span><b>Energy &amp; Temp:</b> Fatigue, sluggishness, and cold intolerance.</span></div>
+      <div class="row"><span class="ic">🧠</span><span><b>Cognitive &amp; Mood:</b> Brain fog, slowed thinking, or low mood.</span></div>
+      <div class="row"><span class="ic">⚖️</span><span><b>Metabolic &amp; Skin:</b> Weight gain, constipation, and dry skin.</span></div>
+    </div>
+    <div class="caution-card">
+      <h3>🟡 Caution: Overactive Thyroid Shift</h3>
+      <div class="row"><span class="ic">💓</span><span><b>Cardiovascular:</b> Heart palpitations or rapid pulse (Low TSH / High Free T4).</span></div>
+      <div class="row"><span class="ic">🌡️</span><span><b>Thermoregulation:</b> Heat intolerance and excessive sweating.</span></div>
+      <div class="row"><span class="ic">⚡</span><span><b>Neuro-Metabolic:</b> Heightened anxiety, insomnia, or unintended weight loss.</span></div>
+    </div>
+  </div>
+
+  <div class="emergency">
+    <div class="e-head">🔴 Emergency: Severe Thyroid Shift or Serum Lithium &gt; 1.5–2.0 mEq/L</div>
+    <div class="e-sub">🚨 <b>Immediate Medical Evaluation Required</b> if any neurotoxic, gastrointestinal, or cardiopulmonary red flags develop:</div>
+    <div class="ladder">
+      <div class="col"><h4>Neurologic Signs</h4><p><b>Confusion</b>, slurred speech, unsteady gait (ataxia), or <b>coarse hand tremors</b>.</p></div>
+      <div class="col"><h4>GI &amp; Fluid Loss</h4><p><b>Persistent vomiting</b> or diarrhea (dehydration rapidly spikes lithium levels).</p></div>
+      <div class="col"><h4>Cardiopulmonary</h4><p><b>Chest pain</b>, severe shortness of breath, or extreme lethargy.</p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Simulated Patient Experience • Educational Clinical Report &amp; Visual Triage Reference</span><span>Page 2 of 2</span></div>
+</section>
+
+</div>
+
+<script>
+  const lithiumInput = document.getElementById('lithiumInput');
+  const lithiumReadout = document.getElementById('lithiumReadout');
+  const lithiumPill = document.getElementById('lithiumPill');
+  const lithiumMarker = document.getElementById('lithiumMarker');
+  const lithiumCard = document.getElementById('lithiumCard');
+  const redactToggle = document.getElementById('redactToggle');
+
+  function updateLithiumUI(rawVal) {
+    let val = parseFloat(rawVal);
+    if (isNaN(val)) val = 0.9;
+    val = Math.max(0, Math.min(2.5, val));
+    lithiumReadout.textContent = val.toFixed(2) + ' mEq/L';
+    // Marker along the 0.0 – 2.5 mEq/L track (matches the range-bar zones)
+    const pct = Math.max(2, Math.min(98, (val / 2.5) * 100));
+    lithiumMarker.style.left = pct + '%';
+    lithiumCard.classList.remove('flag-normal', 'flag-caution', 'flag-critical');
+    lithiumPill.classList.remove('pill-normal', 'pill-caution', 'pill-critical');
+    if (val > 1.5) {
+      lithiumCard.classList.add('flag-critical');
+      lithiumPill.classList.add('pill-critical');
+      lithiumPill.innerHTML = '🔴 Toxic (&gt;1.5)';
+      lithiumReadout.style.color = '#b91c1c';
+    } else if (val > 1.2) {
+      lithiumCard.classList.add('flag-caution');
+      lithiumPill.classList.add('pill-caution');
+      lithiumPill.innerHTML = '🟡 Elevated';
+      lithiumReadout.style.color = '#b45309';
+    } else if (val < 0.6) {
+      lithiumCard.classList.add('flag-caution');
+      lithiumPill.classList.add('pill-caution');
+      lithiumPill.innerHTML = '🟡 Subtherapeutic';
+      lithiumReadout.style.color = '#b45309';
+    } else {
+      lithiumCard.classList.add('flag-normal');
+      lithiumPill.classList.add('pill-normal');
+      lithiumPill.innerHTML = '🟢 Therapeutic';
+      lithiumReadout.style.color = '#047857';
+    }
+  }
+
+  function setLithium(val) {
+    lithiumInput.value = val.toFixed(1);
+    updateLithiumUI(val);
+  }
+
+  lithiumInput.addEventListener('input', (e) => { updateLithiumUI(e.target.value); });
+  redactToggle.addEventListener('change', (e) => {
+    document.body.classList.toggle('redact-mode', e.target.checked);
+  });
+
+  updateLithiumUI(lithiumInput.value);
+</script>
+</body>
+</html>

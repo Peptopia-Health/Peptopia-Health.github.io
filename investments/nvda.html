@@ -102,6 +102,19 @@ html[data-theme="dark"] .chip.tint-mint{background-color:rgba(64,224,208,.14)}
   background:linear-gradient(140deg,#FFE9A8,#FBD38D 55%,#F6AD55)}
 .coach h2{font-size:17px;font-weight:800;margin-bottom:5px}
 .coach p{font-size:15.5px;line-height:1.5;font-weight:500}
+/* ===== POSTER CHART + DECISION STRIP (added Nov 30, 2026 — David's order: advisory at top, wide 1-year chart) ===== */
+.pchart{width:100%;display:block;touch-action:pan-y}
+.trow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 4px}
+.trow button.chip.on{background-color:#DDEBFB;box-shadow:inset 0 0 0 2px var(--pal-cobalt),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="dark"] .trow button.chip.on{background-color:rgba(94,177,255,.25)}
+.pchg{font-size:13.5px;color:var(--ink-soft);font-weight:600}
+.pread{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px;min-height:19px}
+.decide .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:7px 0 6px}
+@media(max-width:640px){.decide .dgrid{grid-template-columns:1fr 1fr}}
+.decide .dstat{background:rgba(255,255,255,.5);border-radius:12px;padding:8px 10px}
+.decide .dv{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;line-height:1.12;color:#241533}
+.decide .dk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B4E1F;margin-top:2px}
+.decide p{margin-top:3px}
 .srcs{font-size:12.5px;line-height:1.7}
 .foot{text-align:center;font-size:11.5px;color:var(--ink-soft)}
 @media print{body{padding:0}.poster{max-width:100%}button.chip{display:none}}
@@ -169,7 +182,159 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
   </header>
 
 
-  <!-- HERO STATEMENTS -->
+  <!-- DECISION STRIP -->
+  <section class="coach decide">
+    <h2>🎯 Decision Strip — The Call</h2>
+    <div class="dgrid">
+      <div class="dstat"><div class="dv">$149.04</div><div class="dk">NVDA now · late-morning Mon · −1.0% vs Fri close</div></div>
+      <div class="dstat"><div class="dv">$9.72 away</div><div class="dk">Above your $139.32 add line · a 6.5% dip reaches it</div></div>
+      <div class="dstat"><div class="dv">$155.38</div><div class="dk">Repair level · a full-session close above starts the repair</div></div>
+      <div class="dstat"><div class="dv">$145</div><div class="dk">Caution level · a close below says keep waiting</div></div>
+    </div>
+    <p><strong>Your position:</strong> 166.281 shares at a $144.85 average — worth $24,783 at this price, up $697 (+2.9%). <strong>The step:</strong> hold your shares and do not chase Monday. Any add stays staged and limit-only near $139.32, and only after the December 1–3 hearings are behind us — Huang&rsquo;s House interview today, the Senate on Thursday. This is Fidelity play money under your aggressive mandate; the TSP stays the safe core. Every trade is your own call and your own tap.</p>
+  </section>
+
+<!-- PCHART:BEGIN NVDA -->
+  <section class="card">
+    <h2>📊 NVDA — The Past Year</h2>
+    <div class="trow" id="pchartTf">
+      <button class="chip" data-tf="3M" type="button">3M</button>
+      <button class="chip" data-tf="6M" type="button">6M</button>
+      <button class="chip on" data-tf="1Y" type="button">1Y</button>
+      <span class="pchg" id="pchartChg">—</span>
+    </div>
+    <svg class="pchart" id="pchart" role="img" aria-label="NVDA one-year price chart"></svg>
+    <div class="pread" id="pchartRead">Tap or slide across the chart to inspect any day.</div>
+  </section>
+<script>
+
+(function(){
+  var DATA = [[1764599400000,179.92,188131000],[1764685800000,181.46,182632200],[1764772200000,179.59,165138000],[1764858600000,183.38,167364900],[1764945000000,182.41,143971100],[1765204200000,185.55,204378100],[1765290600000,184.97,144719700],[1765377000000,183.78,162785400],[1765463400000,180.93,182136600],[1765549800000,175.02,204274900],[1765809000000,176.29,164775600],[1765895400000,177.72,148588100],[1765981800000,170.94,222775500],[1766068200000,174.14,176096000],[1766154600000,180.99,324925900],[1766413800000,183.69,129064400],[1766500200000,189.21,174873600],[1766586600000,188.61,65528500],[1766759400000,190.53,139740300],[1767018600000,188.22,120006100],[1767105000000,187.54,97687300],[1767191400000,186.5,120100500],[1767364200000,188.85,148240500],[1767623400000,188.12,183529700],[1767709800000,187.24,176862600],[1767796200000,189.11,153543200],[1767882600000,185.04,172457000],[1767969000000,184.86,131327500],[1768228200000,184.94,137968500],[1768314600000,185.81,160128900],[1768401000000,183.14,159586100],[1768487400000,187.05,206188600],[1768573800000,186.23,187967200],[1768919400000,178.07,223345300],[1769005800000,183.32,200381000],[1769092200000,184.84,139636600],[1769178600000,187.67,142748100],[1769437800000,186.47,124799600],[1769524200000,188.52,143711600],[1769610600000,191.52,148552700],[1769697000000,192.51,171764400],[1769783400000,191.13,179489500],[1770042600000,185.61,165794100],[1770129000000,180.34,204019600],[1770215400000,174.19,207014100],[1770301800000,171.88,206312900],[1770388200000,185.41,231346200],[1770647400000,190.04,196387400],[1770733800000,188.54,136764800],[1770820200000,190.05,144192700],[1770906600000,186.94,189932500],[1770993000000,182.81,161888000],[1771338600000,184.97,162276900],[1771425000000,187.98,164749100],[1771511400000,187.9,126554500],[1771597800000,189.82,178422300],[1771857000000,191.55,171584800],[1771943400000,192.85,175123600],[1772029800000,195.56,250637100],[1772116200000,184.89,360807900],[1772202600000,177.19,311636500],[1772461800000,182.48,209095300],[1772548200000,180.05,178099400],[1772634600000,183.04,177731200],[1772721000000,183.34,198779700],[1772807400000,177.82,189021900],[1773063000000,182.65,177213600],[1773149400000,184.77,179118500],[1773235800000,186.03,145280400],[1773322200000,183.14,155762700],[1773408600000,180.25,160988400],[1773667800000,183.22,217307400],[1773754200000,181.93,182497800],[1773840600000,180.4,156683100],[1773927000000,178.56,170968500],[1774013400000,172.7,241323500],[1774272600000,175.64,182836300],[1774359000000,175.2,147667800],[1774445400000,178.68,162602100],[1774531800000,171.24,186152200],[1774618200000,167.52,196212700],[1774877400000,165.17,185627000],[1774963800000,174.4,226181300],[1775050200000,175.75,168132000],[1775136600000,177.39,143143200],[1775482200000,177.64,107564300],[1775568600000,178.1,132534900],[1775655000000,182.08,147732700],[1775741400000,183.91,116428500],[1775827800000,188.63,160459500],[1776087000000,189.31,133648200],[1776173400000,196.51,161307000],[1776259800000,198.87,185338400],[1776346200000,198.35,134012900],[1776432600000,201.68,160324400],[1776691800000,202.06,119381400],[1776778200000,199.88,107945300],[1776864600000,202.5,107501000],[1776951000000,199.64,113561800],[1777037400000,208.27,214134400],[1777296600000,216.61,187172400],[1777383000000,213.17,180275400],[1777469400000,209.25,123711800],[1777555800000,199.57,225239200],[1777642200000,198.45,128647000],[1777901400000,198.48,125368100],[1777987800000,196.5,113406600],[1778074200000,207.83,188362800],[1778160600000,211.5,168307900],[1778247000000,215.2,136421400],[1778506200000,219.44,160685800],[1778592600000,220.78,159176600],[1778679000000,225.83,150405400],[1778765400000,235.74,180782900],[1778851800000,225.32,180977600],[1779111000000,222.32,146280900],[1779197400000,220.61,140948200],[1779283800000,223.47,184201600],[1779370200000,219.51,203381800],[1779456600000,215.33,169275700],[1779802200000,214.86,187202600],[1779888600000,212.6,167601200],[1779975000000,214.25,143996000],[1780061400000,211.14,289410600],[1780320600000,224.36,212850700],[1780407000000,222.82,193362900],[1780493400000,214.75,160907000],[1780579800000,218.66,169022200],[1780666200000,205.1,219655500],[1780925400000,208.64,138372800],[1781011800000,208.19,180962500],[1781098200000,200.42,161746600],[1781184600000,204.87,158643200],[1781271000000,205.19,112001800],[1781530200000,212.45,149936700],[1781616600000,207.41,125694100],[1781703000000,204.65,128363500],[1781789400000,210.69,241272000],[1782135000000,208.65,122041400],[1782221400000,200.04,153496200],[1782307800000,199.0,151810700],[1782394200000,195.74,149550000],[1782480600000,192.53,179304100],[1782739800000,194.97,148835700],[1782826200000,200.09,166476700],[1782912600000,197.58,146147600],[1782999000000,194.83,142068700],[1783344600000,195.55,108999000],[1783431000000,196.93,124154600],[1783517400000,204.12,147419100],[1783603800000,202.78,132037400],[1783690200000,210.96,148421000],[1783949400000,203.53,121411000],[1784035800000,211.8,124379600],[1784122200000,212.5,124797200],[1784208600000,207.4,122986100],[1784295000000,202.81,144281900],[1784554200000,203.28,88701500],[1784640600000,207.29,108685600],[1784727000000,212.06,137645600],[1784813400000,208.76,110505300],[1784899800000,206.84,114836800],[1785159000000,196.51,154353700],[1785245400000,197.01,134111500],[1785331800000,190.01,147680800],[1785418200000,195.04,129010200],[1785504600000,200.75,139961200],[1785763800000,206.64,128406900],[1785850200000,211.94,134922000],[1785936600000,219.22,158187400],[1786023000000,218.99,113940600],[1786109400000,223.96,105669400],[1786368600000,217.55,115846600],[1786455000000,217.5,101273100],[1786541400000,224.09,108783600],[1786627800000,225.3,98867200],[1786714200000,225.16,75680900],[1786973400000,225.01,93678700],[1787059800000,219.74,103128200],[1787146200000,217.56,96797300],[1787232600000,216.85,92457000],[1787319000000,214.72,98869300],[1787578200000,208.48,135187300],[1787664600000,213.05,122309000],[1787751000000,209.66,179900000],[1787837400000,227.98,298909800],[1787923800000,217.55,195116400],[1788183000000,220.78,124702700],[1788269400000,217.44,109756200],[1788355800000,224.41,157104700],[1788442200000,228.45,134681600],[1788528600000,230.36,135352400],[1788874200000,225.73,122965600],[1788960600000,223.67,82955500],[1789047000000,218.36,105768000],[1789133400000,218.29,89060100],[1789392600000,210.96,132267200],[1789479000000,212.17,88059700],[1789565400000,213.9,96563600],[1789651800000,219.34,94191300],[1789738200000,222.27,190287400],[1789997400000,227.38,109806100],[1790083800000,228.87,95746700],[1790170200000,225.51,89547300],[1790256600000,224.58,77469900],[1790343000000,225.07,89947700],[1790602200000,228.86,142344300],[1790688600000,227.21,101494900],[1790775000000,228.38,121732200],[1790861400000,230.86,98591400],[1790947800000,233.95,135167800],[1791207000000,238.9,127171500],[1791293400000,239.24,101701900],[1791379800000,237.47,81772400],[1791466200000,230.48,118697400],[1791552600000,229.28,84645600],[1791811800000,226.32,70690300],[1791898200000,228.52,84036900],[1791984600000,221.3,118730100],[1792071000000,217.23,127087900],[1792157400000,214.13,121252500],[1792416600000,217.09,98684700],[1792503000000,216.47,79609100],[1792589400000,221.97,87085700],[1792675800000,212.21,125407600],[1792762200000,210.96,80189800],[1793021400000,216.0,90829300],[1793107800000,217.94,84799700],[1793194200000,215.38,93030200],[1793280600000,213.66,77568100],[1793367000000,204.64,168386400],[1793629800000,202.06,119272200],[1793716200000,206.69,91943400],[1793802600000,200.13,149033300],[1793889000000,181.6,306127800],[1793975400000,186.64,180212300],[1794234600000,178.67,462719300],[1794321000000,168.89,429273200],[1794407400000,173.73,339214800],[1794493800000,166.19,747707600],[1794580200000,162.85,365796600],[1794839400000,156.14,333822100],[1794925800000,155.46,406985100],[1795012200000,150.96,349791400],[1795098600000,145.98,322940100],[1795185000000,125.53,633418400],[1795444200000,165.05,782593300],[1795530600000,155.38,386223600],[1795617000000,149.3,366571900],[1795789800000,150.49,185759600],[1796049000000,149.36,72875029]];
+  var LEVELS = [[139.32,"Add line","#F06000"],[144.85,"Your avg cost","#0070D0"]];
+  var svg = document.getElementById('pchart');
+  if(!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var cur = '1Y';
+  function fmt$(v){ return '$' + v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function fmtD(ms){ return new Date(ms).toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'}); }
+  function rows(){
+    var now = DATA[DATA.length-1][0], start;
+    if(cur==='3M') start = now - 93*864e5; else if(cur==='6M') start = now - 186*864e5; else start = DATA[0][0];
+    return DATA.filter(function(r){ return r[0] >= start; });
+  }
+  function draw(){
+    var R = rows();
+    var W = svg.clientWidth || 900, H = W < 640 ? 300 : 360;
+    var PL = 6, PR = 58, PT = 16, PB = 30, VB = 30;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' || document.documentElement.classList.contains('dark');
+    var gridC = dark ? '#2C3850' : '#DCE4F0', txtC = dark ? '#A9B4C8' : '#4A5468';
+    var cs = R.map(function(r){ return r[1]; });
+    var mn = Math.min.apply(null, cs), mx = Math.max.apply(null, cs);
+    LEVELS.forEach(function(L){ mn = Math.min(mn, L[0]); mx = Math.max(mx, L[0]); });
+    var pad = (mx - mn) * 0.08 || 1; mn -= pad; mx += pad;
+    var iw = W - PL - PR, ih = H - PT - PB - VB;
+    function X(i){ return PL + iw * (R.length === 1 ? 0.5 : i / (R.length - 1)); }
+    function Y(v){ return PT + ih * (1 - (v - mn) / (mx - mn)); }
+    var first = cs[0], last = cs[cs.length - 1], chg = last - first, pct = chg / first * 100;
+    var up = chg >= 0, lineC = up ? '#1D9E4B' : '#D92D20';
+    for(var g = 0; g <= 4; g++){
+      var v = mn + (mx - mn) * g / 4, y = Y(v);
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', PL); ln.setAttribute('x2', PL + iw); ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+      ln.setAttribute('stroke', gridC); ln.setAttribute('stroke-dasharray', '2 4'); svg.appendChild(ln);
+      var tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', PL + iw + 8); tx.setAttribute('y', y + 4); tx.setAttribute('font-size', '12'); tx.setAttribute('fill', txtC);
+      tx.textContent = '$' + Math.round(v); svg.appendChild(tx);
+    }
+    var vmax = 0; R.forEach(function(r){ vmax = Math.max(vmax, r[2] || 0); });
+    if(vmax > 1){
+      var bw = Math.max(1, iw / R.length * 0.7);
+      R.forEach(function(r, i){ if(!r[2]) return;
+        var bh = (r[2] / vmax) * VB, rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('x', X(i) - bw / 2); rc.setAttribute('y', H - PB - bh);
+        rc.setAttribute('width', bw); rc.setAttribute('height', bh);
+        rc.setAttribute('fill', r[1] >= (i ? R[i-1][1] : r[1]) ? '#1D9E4B' : '#D92D20'); rc.setAttribute('opacity', '.45');
+        svg.appendChild(rc);
+      });
+    }
+    var pts = R.map(function(r, i){ return X(i).toFixed(1) + ',' + Y(r[1]).toFixed(1); }).join(' ');
+    var area = document.createElementNS(NS, 'polygon');
+    area.setAttribute('points', PL + ',' + (PT + ih).toFixed(1) + ' ' + pts + ' ' + (PL + iw).toFixed(1) + ',' + (PT + ih).toFixed(1));
+    area.setAttribute('fill', lineC); area.setAttribute('opacity', '.13'); svg.appendChild(area);
+    var pl = document.createElementNS(NS, 'polyline');
+    pl.setAttribute('points', pts); pl.setAttribute('fill', 'none');
+    pl.setAttribute('stroke', lineC); pl.setAttribute('stroke-width', '2.2'); pl.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(pl);
+    var lastTagY = -100;
+    LEVELS.slice().sort(function(a, b){ return b[0] - a[0]; }).forEach(function(L){
+      if(L[0] < mn || L[0] > mx) return;
+      var y = Y(L[0]);
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', PL); ln.setAttribute('x2', PL + iw); ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+      ln.setAttribute('stroke', L[2]); ln.setAttribute('stroke-width', '1.6'); ln.setAttribute('stroke-dasharray', '7 5');
+      svg.appendChild(ln);
+      var tagY = y - 6;
+      if(Math.abs(tagY - lastTagY) < 15) tagY = y + 17;
+      lastTagY = tagY;
+      var tag = document.createElementNS(NS, 'text');
+      tag.setAttribute('x', PL + 4); tag.setAttribute('y', tagY); tag.setAttribute('font-size', '12'); tag.setAttribute('font-weight', '700');
+      tag.setAttribute('fill', L[2]); tag.textContent = L[1] + ' · ' + fmt$(L[0]); svg.appendChild(tag);
+    });
+    [0, Math.floor(R.length / 2), R.length - 1].forEach(function(i){
+      var tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', X(i)); tx.setAttribute('y', H - 8); tx.setAttribute('font-size', '12'); tx.setAttribute('fill', txtC);
+      tx.setAttribute('text-anchor', i === 0 ? 'start' : (i === R.length - 1 ? 'end' : 'middle'));
+      tx.textContent = fmtD(R[i][0]); svg.appendChild(tx);
+    });
+    var lx = X(R.length - 1), ly = Y(last);
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', lx); dot.setAttribute('cy', ly); dot.setAttribute('r', '4.5');
+    dot.setAttribute('fill', lineC); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '2'); svg.appendChild(dot);
+    var hl = document.createElementNS(NS, 'line');
+    hl.setAttribute('y1', PT); hl.setAttribute('y2', PT + ih); hl.setAttribute('stroke', txtC); hl.setAttribute('stroke-width', '1');
+    hl.setAttribute('opacity', '0'); hl.id = 'phl'; svg.appendChild(hl);
+    var hd = document.createElementNS(NS, 'circle');
+    hd.setAttribute('r', '5'); hd.setAttribute('fill', lineC); hd.setAttribute('stroke', '#fff'); hd.setAttribute('stroke-width', '2');
+    hd.setAttribute('opacity', '0'); hd.id = 'phd'; svg.appendChild(hd);
+    var names = {'3M': 'Past 3 months', '6M': 'Past 6 months', '1Y': 'Past year'};
+    document.getElementById('pchartChg').textContent =
+      names[cur] + ': ' + (chg >= 0 ? '+' : '\u2212') + fmt$(Math.abs(chg)) + ' (' + (chg >= 0 ? '+' : '') + pct.toFixed(1) + '%) \u00b7 ' + fmtD(R[0][0]) + ' \u2192 ' + fmtD(R[R.length-1][0]);
+    document.getElementById('pchartRead').textContent = 'Tap or slide across the chart to inspect any day.';
+    svg._g = {X: X, Y: Y, PL: PL, iw: iw, R: R};
+  }
+  function inspect(cx){
+    var g = svg._g; if(!g) return;
+    var rect = svg.getBoundingClientRect();
+    var vb = svg.getAttribute('viewBox').split(' ');
+    var x = (cx - rect.left) * (parseFloat(vb[2]) / rect.width);
+    var i = Math.round((x - g.PL) / g.iw * (g.R.length - 1));
+    i = Math.max(0, Math.min(g.R.length - 1, i));
+    var r = g.R[i], hl = document.getElementById('phl'), hd = document.getElementById('phd');
+    hl.setAttribute('x1', g.X(i)); hl.setAttribute('x2', g.X(i)); hl.setAttribute('opacity', '.6');
+    hd.setAttribute('cx', g.X(i)); hd.setAttribute('cy', g.Y(r[1])); hd.setAttribute('opacity', '1');
+    var base = g.R[0][1], d = r[1] - base;
+    document.getElementById('pchartRead').textContent =
+      fmtD(r[0]) + ' \u00b7 ' + fmt$(r[1]) + ' \u00b7 ' + (d >= 0 ? '+' : '\u2212') + fmt$(Math.abs(d)) + ' from the start of this view' + (r[2] ? ' \u00b7 Volume ' + (r[2] / 1e6).toFixed(1) + 'M' : '');
+  }
+  svg.addEventListener('pointermove', function(e){ inspect(e.clientX); });
+  svg.addEventListener('pointerdown', function(e){ inspect(e.clientX); });
+  svg.addEventListener('pointerleave', function(e){ if(e.pointerType === 'touch') return; draw(); });
+  document.getElementById('pchartTf').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-tf]'); if(!b) return;
+    document.querySelectorAll('#pchartTf .chip').forEach(function(c){ c.classList.remove('on'); });
+    b.classList.add('on'); cur = b.dataset.tf; draw();
+  });
+  new MutationObserver(function(){ draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'class']});
+  var rto; window.addEventListener('resize', function(){ clearTimeout(rto); rto = setTimeout(draw, 150); });
+  draw();
+})();
+
+</script>
+<!-- PCHART:END -->
+
+    <!-- HERO STATEMENTS -->
   <div class="grid2">
     <article class="hero-card hc-pos">
       <span class="tag g">▲ Hero · Positive</span>
@@ -259,11 +424,6 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
   </div>
 
 
-  <!-- COACH -->
-  <section class="coach">
-    <h2>🎯 Today&rsquo;s Move — The Bottom Line</h2>
-    <p>Hold your 166 shares and do not chase Monday&rsquo;s soft open — pre-market is down about 2% to near $147 ahead of Huang&rsquo;s House interview today and the Senate hearing Thursday. Keep any add staged and limit-only near your $139.32 buy line, and only after the December 1–3 hearings are behind us. A full-session close above $155.38 would start repairing the slide; a close below $145 would say to keep waiting.</p>
-  </section>
 
 
   <!-- SOURCES -->

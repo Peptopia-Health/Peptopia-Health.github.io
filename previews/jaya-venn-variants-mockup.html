@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venn Variants — Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#efe9da;font-family:'DM Sans',sans-serif;color:#2e2a24;padding:28px 18px 40px}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:26px;margin:0 0 4px;color:#B45309}
+  .sub{font-size:14.5px;color:#6f675a;margin:0 0 26px}
+  .vlabel{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;margin:30px 0 2px;color:#2e2a24}
+  .vdesc{font-size:14px;color:#6f675a;margin:0 0 10px;max-width:640px}
+  .card{background:#faf7ef;border:1px solid #ddd3bd;border-radius:18px;padding:20px 22px 16px;box-shadow:0 2px 10px rgba(60,50,20,.08)}
+  .shead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #ddd3bd;padding-bottom:8px;margin-bottom:14px}
+  .shead h3{font-family:'Outfit',sans-serif;font-weight:800;font-size:22px;margin:0}
+  .shead span{font-size:13.5px;color:#6f675a;font-weight:600}
+  .vein{margin-left:auto;font-family:'Outfit',sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;color:#7e241a;background:#f7e8e4;border-radius:999px;padding:4px 12px}
+  .gfxrow{display:flex;gap:22px;align-items:flex-start}
+  .gfx-cell{text-align:center}
+  .wheel-disc{width:260px;height:260px;border:3px solid #0090FF;border-radius:50%;overflow:hidden;background:#fff}
+  .gfx-venn svg{width:260px;height:260px;display:block}
+  .gfx-cap{font:700 11.5px 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6f675a;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:260px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font:700 13px 'DM Sans',sans-serif}
+  .chip i{width:11px;height:11px;border-radius:50%;display:block}
+  .foot{font-size:13px;color:#6f675a;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Strain-Card Venn — Three Variants</h1>
+  <p class="sub">Real card: <b>West Borneo Red</b> (Jaya) — Calm 33% · Relief 30% · Mood 26% · Energy 11%. Wheel and Venn are the same size in every variant; each Venn circle's diameter is its share of the graphic. No caption on the Venn.</p>
+
+  <!-- ============ VARIANT A ============ -->
+  <div class="vlabel">Variant A — Labels inside</div>
+  <p class="vdesc">Overlapping translucent circles. Name + % sit inside the three larger circles; the small Energy circle (11%) carries no label — color alone identifies it.</p>
+  <div class="card">
+    <div class="shead"><h3>West Borneo Red</h3><span>Kapuas Hulu · West Borneo</span><span class="vein">RED VEIN</span></div>
+    <div class="gfxrow">
+      <div class="gfx-cell">
+        <div class="wheel-disc"><svg viewBox="0 0 200 200" style="width:100%;height:100%;display:block" aria-hidden="true"><path d="M100.0,100.0 L100.0,4.0 A96.0,96.0 0 0 1 195.8,106.0 Z" fill="#FFE500" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L195.8,106.0 A96.0,96.0 0 0 1 170.0,165.7 Z" fill="#FF6700" stroke="#C25200" stroke-width="1.6"/><path d="M100.0,100.0 L170.0,165.7 A96.0,96.0 0 0 1 8.7,129.7 Z" fill="#00E065" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L8.7,129.7 A96.0,96.0 0 0 1 100.0,4.0 Z" fill="#FF073A" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/></svg></div>
+        <div class="gfx-cap">Color wheel</div>
+      </div>
+      <div class="gfx-cell gfx-venn">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Effect Venn diagram">
+          <circle cx="150" cy="185" r="52.8" fill="#00E065" fill-opacity="0.55" stroke="#007A3D" stroke-width="1.6"/>
+          <circle cx="205" cy="140" r="48" fill="#FF073A" fill-opacity="0.55" stroke="#8F0218" stroke-width="1.6"/>
+          <circle cx="122" cy="124" r="41.6" fill="#FFE500" fill-opacity="0.55" stroke="#8A6D00" stroke-width="1.6"/>
+          <circle cx="168" cy="140" r="17.6" fill="#FF6700" fill-opacity="0.55" stroke="#C25200" stroke-width="1.6"/>
+          <text x="150" y="180" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="19" fill="#007A3D">Calm<tspan x="150" dy="21" font-size="17">33%</tspan></text>
+          <text x="212" y="135" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="19" fill="#8F0218">Relief<tspan x="212" dy="21" font-size="17">30%</tspan></text>
+          <text x="118" y="119" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="18" fill="#8A6D00">Mood<tspan x="118" dy="20" font-size="16">26%</tspan></text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIANT B ============ -->
+  <div class="vlabel">Variant B — Chips beneath</div>
+  <p class="vdesc">Same overlapping circles, no text inside them. Every effect — including the 11% — gets a name + % chip under the Venn, in the effect's own colors.</p>
+  <div class="card">
+    <div class="shead"><h3>West Borneo Red</h3><span>Kapuas Hulu · West Borneo</span><span class="vein">RED VEIN</span></div>
+    <div class="gfxrow">
+      <div class="gfx-cell">
+        <div class="wheel-disc"><svg viewBox="0 0 200 200" style="width:100%;height:100%;display:block" aria-hidden="true"><path d="M100.0,100.0 L100.0,4.0 A96.0,96.0 0 0 1 195.8,106.0 Z" fill="#FFE500" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L195.8,106.0 A96.0,96.0 0 0 1 170.0,165.7 Z" fill="#FF6700" stroke="#C25200" stroke-width="1.6"/><path d="M100.0,100.0 L170.0,165.7 A96.0,96.0 0 0 1 8.7,129.7 Z" fill="#00E065" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L8.7,129.7 A96.0,96.0 0 0 1 100.0,4.0 Z" fill="#FF073A" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/></svg></div>
+        <div class="gfx-cap">Color wheel</div>
+      </div>
+      <div class="gfx-cell gfx-venn">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Effect Venn diagram">
+          <circle cx="150" cy="185" r="52.8" fill="#00E065" fill-opacity="0.55" stroke="#007A3D" stroke-width="1.6"/>
+          <circle cx="205" cy="140" r="48" fill="#FF073A" fill-opacity="0.55" stroke="#8F0218" stroke-width="1.6"/>
+          <circle cx="122" cy="124" r="41.6" fill="#FFE500" fill-opacity="0.55" stroke="#8A6D00" stroke-width="1.6"/>
+          <circle cx="168" cy="140" r="17.6" fill="#FF6700" fill-opacity="0.55" stroke="#C25200" stroke-width="1.6"/>
+        </svg>
+        <div class="chips">
+          <span class="chip" style="background:#B5FFD9;color:#007A3D"><i style="background:#00E065"></i>Calm 33%</span>
+          <span class="chip" style="background:#FFC3CC;color:#8F0218"><i style="background:#FF073A"></i>Relief 30%</span>
+          <span class="chip" style="background:#FFF6A5;color:#8A6D00"><i style="background:#FFE500"></i>Mood 26%</span>
+          <span class="chip" style="background:#FFD8AD;color:#C25200"><i style="background:#FF6700"></i>Energy 11%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIANT C ============ -->
+  <div class="vlabel">Variant C — Bubble cluster</div>
+  <p class="vdesc">Circles sized by share but set side by side without overlapping, so nothing is muddied by overlap. Every circle carries its %; the big three carry their names inside, and the small Energy circle gets a leader-line label.</p>
+  <div class="card">
+    <div class="shead"><h3>West Borneo Red</h3><span>Kapuas Hulu · West Borneo</span><span class="vein">RED VEIN</span></div>
+    <div class="gfxrow">
+      <div class="gfx-cell">
+        <div class="wheel-disc"><svg viewBox="0 0 200 200" style="width:100%;height:100%;display:block" aria-hidden="true"><path d="M100.0,100.0 L100.0,4.0 A96.0,96.0 0 0 1 195.8,106.0 Z" fill="#FFE500" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L195.8,106.0 A96.0,96.0 0 0 1 170.0,165.7 Z" fill="#FF6700" stroke="#C25200" stroke-width="1.6"/><path d="M100.0,100.0 L170.0,165.7 A96.0,96.0 0 0 1 8.7,129.7 Z" fill="#00E065" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/><path d="M100.0,100.0 L8.7,129.7 A96.0,96.0 0 0 1 100.0,4.0 Z" fill="#FF073A" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/></svg></div>
+        <div class="gfx-cap">Color wheel</div>
+      </div>
+      <div class="gfx-cell gfx-venn">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Effect Venn diagram">
+          <circle cx="80" cy="98" r="41.6" fill="#FFE500" fill-opacity="0.85" stroke="#8A6D00" stroke-width="1.6"/>
+          <circle cx="212" cy="128" r="48" fill="#FF073A" fill-opacity="0.85" stroke="#8F0218" stroke-width="1.6"/>
+          <circle cx="116" cy="196" r="52.8" fill="#00E065" fill-opacity="0.85" stroke="#007A3D" stroke-width="1.6"/>
+          <circle cx="142" cy="124" r="17.6" fill="#FF6700" fill-opacity="0.9" stroke="#C25200" stroke-width="1.6"/>
+          <text x="80" y="94" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#8A6D00">Mood<tspan x="80" dy="19" font-size="18">26%</tspan></text>
+          <text x="212" y="124" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#FFFFFF">Relief<tspan x="212" dy="20" font-size="19">30%</tspan></text>
+          <text x="116" y="192" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#007A3D">Calm<tspan x="116" dy="20" font-size="19">33%</tspan></text>
+          <text x="142" y="129" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="12.5" fill="#FFFFFF">11%</text>
+          <line x1="149" y1="97" x2="146" y2="108" stroke="#C25200" stroke-width="1.6"/>
+          <text x="150" y="92" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#C25200">Energy</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">Mockup only — no live page has been changed. Effect colors are the current published palette (Focus #0090FF · Mood #FFE500); the ordered Focus/Mood swap is not yet final and would change the Mood circle's color here if approved.</p>
+</div>
+</body>
+</html>

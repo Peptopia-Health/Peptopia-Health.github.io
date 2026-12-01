@@ -1615,7 +1615,6 @@ function toggleTheme(){
       if(lastSit)parts.push('Rests '+lastSit.n+' (took it '+fmtD(lastSit.d)+')');
       if(lastSit&&rot.v!==lastSit.v)parts.push('different vendor');
       if(lastAny&&colOf(rot)!==lastAny.col)parts.push('different color');
-      if(!lastSit&&!lastAny)parts.push('First logged pick starts the rotation history');
       var lastLine=lastSit?'<div class="qp-runner">Last '+sit+' pick: <b>'+lastSit.n+'</b> — '+lastSit.v+' · '+fmtD(lastSit.d)+'</div>':'';
       res.innerHTML='<div class="qp-dual">'
         +pickCard('★ The Winner','win',win,winNote)

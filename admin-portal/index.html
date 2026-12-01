@@ -674,12 +674,64 @@ document.addEventListener('DOMContentLoaded',function(){
   <a class="jnav-btn btn b-bio" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">Biohacking</a>
   <a class="jnav-btn btn b-bio" href="https://x-peps.com/admin-portal/peptides.html" target="_blank" rel="noopener">Peptides</a>
   <a class="jnav-btn btn b-bio" href="https://x-peps.com/admin-portal/stimulants.html" target="_blank" rel="noopener">Stimulants</a>
-  <a class="jnav-btn btn b-bio" href="https://x-peps.com/admin-portal/news.html" target="_blank" rel="noopener">News</a>
+  <a class="jnav-btn btn b-bio news-pop-btn" href="https://x-peps.com/admin-portal/news.html" target="_blank" rel="noopener" aria-haspopup="true" aria-expanded="false">News</a>
   <a class="jnav-btn btn b-cyan" href="https://x-peps.com/admin-portal/career.html" target="_blank" rel="noopener">Career</a>
   <a class="jnav-btn btn b-cyan" href="https://x-peps.com/admin-portal/rnttp.html" target="_blank" rel="noopener">RNTTP</a>
   <a class="jnav-btn btn b-cyan" href="https://x-peps.com/admin-portal/finance.html" target="_blank" rel="noopener">Finance</a>
   <a class="jnav-btn btn b-cyan" href="https://x-peps.com/admin-portal/download-tracker.html" target="_blank" rel="noopener">Downloads</a>
 </nav>
+<style id="news-pop-css">
+.news-pop{position:fixed;z-index:9999;min-width:212px;max-width:min(280px,92vw)!important;background:var(--card,#fff);color:var(--t1,#241533);border:2px solid #1D6FF2;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.28);padding:6px;display:flex;flex-direction:column;gap:2px;font-family:var(--font-head)}
+.news-pop[hidden]{display:none}
+.news-pop a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--t1,#241533);font-weight:600;font-size:.9rem;line-height:1.25}
+.news-pop a:hover,.news-pop a:focus{background:rgba(29,111,242,.14)}
+.news-pop a.news-pop-head{background:linear-gradient(135deg,#1550B8,#1B6AE0);color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.news-pop a.news-pop-head:hover,.news-pop a.news-pop-head:focus{background:linear-gradient(135deg,#1550B8,#1B6AE0);text-decoration:underline}
+</style>
+<div class="news-pop" id="newsPop" role="menu" aria-label="News destinations" hidden>
+  <a class="news-pop-head" role="menuitem" href="https://x-peps.com/admin-portal/news.html" target="_blank" rel="noopener">Portal</a>
+  <a role="menuitem" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">Biohacking News</a>
+  <a role="menuitem" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html" target="_blank" rel="noopener">Kratom Legality</a>
+  <a role="menuitem" href="https://x-peps.com/X-Peps/glp-news-2026-11-23.html" target="_blank" rel="noopener">GLP News</a>
+  <a role="menuitem" href="https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html" target="_blank" rel="noopener">TikTok Peptide Bans</a>
+</div>
+<script id="news-pop-js">
+(function(){
+  var pop=document.getElementById('newsPop');
+  if(!pop)return;
+  var btns=document.querySelectorAll('a.news-pop-btn');
+  if(!btns.length)return;
+  var current=null;
+  function place(btn){
+    var r=btn.getBoundingClientRect();
+    pop.style.visibility='hidden';
+    pop.hidden=false;
+    var w=pop.offsetWidth;
+    var left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+    pop.style.left=left+'px';
+    pop.style.top=(r.bottom+6)+'px';
+    pop.style.visibility='';
+  }
+  function open(btn){current=btn;place(btn);btn.setAttribute('aria-expanded','true');}
+  function close(){pop.hidden=true;if(current)current.setAttribute('aria-expanded','false');current=null;}
+  Array.prototype.forEach.call(btns,function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      if(current===btn&&!pop.hidden){close();}else{open(btn);}
+    });
+  });
+  pop.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+  document.addEventListener('click',function(e){
+    if(pop.hidden)return;
+    if(pop.contains(e.target))return;
+    if(current&&current.contains(e.target))return;
+    close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(!pop.hidden)close();});
+})();
+</script>
+
 <button id="catReopen" class="cat-reopen" type="button" hidden>&#9776;&nbsp; Categories</button>
 <style id="portal-reorg-css">
 /* ===== Portal reorganization (Nov 23, 2026): content grouped under the matrix's four column categories ===== */

@@ -153,6 +153,57 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
     <a class="poster-link poster-pop" href="apple.html" data-poster="apple.html" data-title="Apple — AAPL Poster"><span class="pl-main">🍎 Apple Poster<span class="pl-sub">$350.68 late-morning Tue · −0.94% · core hold</span></span><span>Pop up →</span></a>
     <a class="poster-link poster-pop" href="lilly.html" data-poster="lilly.html" data-title="Eli Lilly — LLY Poster"><span class="pl-main">💉 Eli Lilly Poster<span class="pl-sub">$1,405.73 late-morning Tue · +0.82% · hold</span></span><span>Pop up →</span></a>
   </div>
+  <a class="poster-link posters-pop-btn" href="nvda.html" aria-haspopup="true" aria-expanded="false"><span class="pl-main">🗂️ Posters<span class="pl-sub">Six daily posters — NVIDIA · SpaceX · Novo Nordisk · Chevron · Apple · Eli Lilly</span></span><span>Choose →</span></a>
+<style id="posters-pop-css">
+.posters-pop{position:fixed;z-index:9999;min-width:212px;max-width:min(280px,92vw)!important;background:var(--card,#fff);color:var(--ink,#1E2A1C);border:2px solid #1D6FF2;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.28);padding:6px;display:flex;flex-direction:column;gap:2px;font-family:'Outfit',sans-serif}
+.posters-pop[hidden]{display:none}
+.posters-pop a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink,#1E2A1C);font-weight:600;font-size:.9rem;line-height:1.25}
+.posters-pop a:hover,.posters-pop a:focus{background:rgba(29,111,242,.14)}
+</style>
+<div class="posters-pop" id="postersPop" role="menu" aria-label="Poster destinations" hidden>
+  <a role="menuitem" href="nvda.html" target="_blank" rel="noopener">📈 NVIDIA — Daily Poster</a>
+  <a role="menuitem" href="spacex.html" target="_blank" rel="noopener">🚀 SpaceX — SPCX Poster</a>
+  <a role="menuitem" href="novo.html" target="_blank" rel="noopener">💊 Novo Nordisk — NVO Poster</a>
+  <a role="menuitem" href="chevron.html" target="_blank" rel="noopener">🛢️ Chevron — CVX Poster</a>
+  <a role="menuitem" href="apple.html" target="_blank" rel="noopener">🍎 Apple — AAPL Poster</a>
+  <a role="menuitem" href="lilly.html" target="_blank" rel="noopener">💉 Eli Lilly — LLY Poster</a>
+</div>
+<script id="posters-pop-js">
+(function(){
+  var pop=document.getElementById('postersPop');
+  if(!pop)return;
+  var btns=document.querySelectorAll('a.posters-pop-btn');
+  if(!btns.length)return;
+  var current=null;
+  function place(btn){
+    var r=btn.getBoundingClientRect();
+    pop.style.visibility='hidden';
+    pop.hidden=false;
+    var w=pop.offsetWidth;
+    var left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+    pop.style.left=left+'px';
+    pop.style.top=(r.bottom+6)+'px';
+    pop.style.visibility='';
+  }
+  function open(btn){current=btn;place(btn);btn.setAttribute('aria-expanded','true');}
+  function close(){pop.hidden=true;if(current)current.setAttribute('aria-expanded','false');current=null;}
+  Array.prototype.forEach.call(btns,function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      if(current===btn&&!pop.hidden){close();}else{open(btn);}
+    });
+  });
+  pop.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+  document.addEventListener('click',function(e){
+    if(pop.hidden)return;
+    if(pop.contains(e.target))return;
+    if(current&&current.contains(e.target))return;
+    close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('resize',function(){if(!pop.hidden)close();});
+})();
+</script>
   <p class="foot" style="text-align:left">Posters open right here on the portal — read, close, and you're back. SPCX poster · Nov 30, 2026 · the NVIDIA figure fills in from today's chart data.</p>
 
   <h2 class="sec-h">Accounts &amp; Balances</h2>

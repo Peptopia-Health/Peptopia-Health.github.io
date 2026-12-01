@@ -10,10 +10,11 @@ STANDING RULE — ADVISORY AT TOP + 1-YEAR CHART (David, Nov 30, 2026): the deci
 strip sits directly under the hero, followed by the wide interactive 1-year chart
 (poster_chart.py, fresh Yahoo data). There is NO coach/advisory cell at the bottom.
 
-NVO stance (rotation plan, Nov 26, 2026): DECIDED FULL EXIT in the Rollover IRA —
-500 shares, cost $53,795. The exit feeds the ≈$48,100 rotation pool (Novo + FXAIX
-exit + cash on hand) that funds the $30,000 SPCX reserve, Rocket Lab, and a third leg.
-There is no buy line on this poster — the strip states the exit plan."""
+NVO stance (rotation plan, Nov 26, 2026): FULL EXIT in the Rollover IRA — EXECUTED
+Tue Dec 1, 2026: all 500 shares sold, filled at $40.84 = $20,420 into the rotation
+pool (cost was $53,795). The FXAIX exit is the remaining pool-building leg; the pool
+funds the $30,000 SPCX reserve, Rocket Lab, and a third leg. There is no buy line on
+this poster — the strip states the completed exit and the next leg."""
 import re, pathlib, sys
 sys.path.insert(0, '/home/hatch/workspace/investments')
 import poster_chart
@@ -45,11 +46,11 @@ decide_html = f'''
     <h2>🎯 Decision Strip — The Call</h2>
     <div class="dgrid">
       <div class="dstat"><div class="dv">${_px:,.2f}</div><div class="dk">NVO latest check · Tue Dec 1</div></div>
-      <div class="dstat"><div class="dv">EXIT · decided</div><div class="dk">Full exit in the Rollover IRA · no buy line on this name</div></div>
-      <div class="dstat"><div class="dv">≈ ${_val:,.0f}</div><div class="dk">What the exit yields today · 500 shares</div></div>
-      <div class="dstat"><div class="dv">≈ $48,100 pool</div><div class="dk">Novo + FXAIX exit + cash on hand · funds the SPCX reserve, Rocket Lab, third leg</div></div>
+      <div class="dstat"><div class="dv">EXIT · complete</div><div class="dk">All 500 shares sold Tue Dec 1, 2026 · filled at $40.84 · Rollover IRA</div></div>
+      <div class="dstat"><div class="dv">$20,420</div><div class="dk">Actual proceeds · now sitting in the rotation pool as cash</div></div>
+      <div class="dstat"><div class="dv">Next leg: FXAIX exit</div><div class="dk">FXAIX exit + cash on hand complete the ≈ $48,100 pool · funds the SPCX reserve, Rocket Lab, third leg</div></div>
     </div>
-    <p><strong>The plan:</strong> Novo is out — the whole 500-share position, sold in the Rollover IRA where the swap costs no tax. At today's price the exit puts ≈ ${_val:,.0f} into the rotation pool; the FXAIX exit and cash on hand bring the pool to ≈ $48,100, and $30,000 of it is already spoken for as the SPCX reserve (buy only at the $110 line). There is no price at which this plan buys Novo back and no recovery target to wait for — Bank of America's downgrade to Underperform this morning, with its target cut to $41.85, is one more reason the plan does not wait. The loss against the $53,795 cost is real but sunk; the money has better work to do. Every trade is your own call and your own tap.</p>
+    <p><strong>Done:</strong> Novo is out — the whole 500-share position sold in the Rollover IRA on Tuesday, December 1, 2026, filled at $40.84 a share (3:44 PM ET), where the swap costs no tax. The $20,420 proceeds are in the rotation pool as cash. Next leg: the FXAIX exit — with cash on hand it brings the pool to ≈ $48,100, and $30,000 of it is already spoken for as the SPCX reserve (buy only at the $110 line). There is no price at which this plan buys Novo back and no recovery target to wait for — Bank of America's downgrade to Underperform this morning, with its target cut to $41.85, landed the same day and changes nothing. The loss against the $53,795 cost is real but sunk; the money has better work to do. Every trade is your own call and your own tap.</p>
   </section>
 '''
 chart_html = poster_chart.chart_block(

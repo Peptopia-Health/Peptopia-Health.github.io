@@ -168,7 +168,7 @@ h1.title .thin{color:var(--lime);font-style:italic;font-weight:700}
 /* ---------- scene ---------- */
 .scene{position:relative;z-index:2;max-width:none;margin:0;height:min(96cqw,80vh);min-height:0;overflow:hidden;background:transparent}
 #davidWrap{position:absolute;left:50%;top:-1%;height:118%;transform:translateX(-50%);z-index:6;animation:idleSway 6s ease-in-out infinite;transform-origin:50% 92%;cursor:pointer}
-#davidWrap img{height:100%;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45)) saturate(1.18) contrast(1.06);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 47%,rgba(0,0,0,.45) 62%,transparent 78%);mask-image:linear-gradient(180deg,#000 0,#000 47%,rgba(0,0,0,.45) 62%,transparent 78%)}
+#davidWrap img{height:100%;display:block;filter:saturate(1.18) contrast(1.06);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 47%,rgba(0,0,0,.45) 62%,transparent 78%);mask-image:linear-gradient(180deg,#000 0,#000 47%,rgba(0,0,0,.45) 62%,transparent 78%)}
 @keyframes idleSway{0%,100%{transform:translateX(-50%) rotate(-.6deg)}50%{transform:translateX(-50%) rotate(.6deg) translateY(-4px)}}
 #davidWrap.casting{animation:castLean 1.15s ease-in-out}
 @keyframes castLean{0%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-56%) rotate(-3deg) scale(1.03)}55%{transform:translateX(-45%) rotate(2.4deg) scale(1.03)}100%{transform:translateX(-50%) rotate(0)}}
@@ -185,7 +185,7 @@ h1.title .thin{color:var(--lime);font-style:italic;font-weight:700}
 .potions{position:relative;z-index:20;max-width:none;margin:-28cqw auto 0;padding:0 3cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
 .potion{background:transparent;border:none;padding:10px 8px 11px;text-align:center;cursor:pointer;transition:transform .18s;position:relative}
 .potion:hover{transform:translateY(-5px) scale(1.04)}
-.potion:hover .flaskimg{filter:drop-shadow(0 0 26px rgba(255,255,255,.35))}
+.potion:hover .flaskimg{}
 .potion{z-index:0}
 .potion::before{content:"";position:absolute;inset:-16px -20px;background:radial-gradient(ellipse 60% 56% at 50% 44%,rgba(5,2,12,.86) 0%,rgba(5,2,12,.62) 52%,rgba(5,2,12,0) 76%);z-index:-1;pointer-events:none}
 .fillglow{position:absolute;pointer-events:none;mix-blend-mode:screen;z-index:2;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -194,13 +194,13 @@ h1.title .thin{color:var(--lime);font-style:italic;font-weight:700}
 @keyframes bubrise{0%{transform:translateY(0) scale(.55);opacity:0}16%{opacity:.9}100%{transform:translateY(-110px) scale(1);opacity:0}}
 .wisp{position:absolute;border-radius:50%;filter:blur(3px);opacity:0;pointer-events:none;animation:wispup ease-in-out infinite;z-index:3}
 @keyframes wispup{0%{transform:translateY(0) scale(.55);opacity:0}30%{opacity:.8}100%{transform:translateY(-84px) scale(1.7);opacity:0}}
-.potion .flaskimg{height:26cqw;width:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
-.potion[data-fn="guide"] .flaskimg{filter:drop-shadow(0 0 19px rgba(124,252,0,.45)) brightness(1.22) saturate(1.12)}
-.potion[data-fn="vendor"] .flaskimg{filter:drop-shadow(0 0 19px rgba(155,77,255,.5)) brightness(1.22) saturate(1.12)}
-.potion[data-fn="news"] .flaskimg{filter:drop-shadow(0 0 19px rgba(77,232,255,.5)) brightness(1.22) saturate(1.12)}
-.potion[data-fn="audio"] .flaskimg{filter:drop-shadow(0 0 19px rgba(255,157,46,.5)) brightness(1.22) saturate(1.12)}
-.potion[data-fn="publish"] .flaskimg{filter:drop-shadow(0 0 19px rgba(255,77,216,.5)) brightness(1.22) saturate(1.12)}
-.potion[data-fn="inventory"] .flaskimg{filter:drop-shadow(0 0 19px rgba(255,106,46,.55)) brightness(1.22) saturate(1.12)}
+.potion .flaskimg{height:26cqw;width:100%;object-fit:contain;}
+.potion[data-fn="guide"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
+.potion[data-fn="vendor"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
+.potion[data-fn="news"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
+.potion[data-fn="audio"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
+.potion[data-fn="publish"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
+.potion[data-fn="inventory"] .flaskimg{filter:brightness(1.22) saturate(1.12)}
 .potion .pname{font-family:var(--disp);font-weight:700;font-size:4.6cqw;line-height:1.18;margin-top:8px;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.6)}
 .potion .pdesc{font-size:11.5px;color:var(--dim);font-style:italic;margin-top:3px;line-height:1.4}
 .potion.casting .pname{text-shadow:0 0 16px #fff,0 2px 10px rgba(0,0,0,.9)}
@@ -227,7 +227,7 @@ h1.title .thin{color:var(--lime);font-style:italic;font-weight:700}
   filter:blur(16px);animation:blobmorph 9s ease-in-out infinite,clouddrift 13s ease-in-out infinite}
 .cloud-inner{position:relative;z-index:2;max-height:calc(92vh - 78px);overflow-y:auto}
 @keyframes clouddrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(7px,-6px) scale(1.025)}}
-.cloud h2 .mini-flask{height:1.35em;width:auto;vertical-align:-.28em;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.cloud h2 .mini-flask{height:1.35em;width:auto;vertical-align:-.28em;}
 @keyframes blobmorph{0%,100%{border-radius:48% 52% 55% 45%/52% 46% 54% 48%}33%{border-radius:56% 44% 46% 54%/44% 58% 42% 56%}66%{border-radius:44% 56% 58% 42%/58% 44% 56% 42%}}
 @keyframes cloudin{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
 .cloud.out{animation:cloudout .5s ease-in forwards}
@@ -254,7 +254,7 @@ h1.title .thin{color:var(--lime);font-style:italic;font-weight:700}
 /* ---------- spell scroll ---------- */
 #davidFull{display:none}
 #davidFull.open{display:flex;position:fixed;inset:0;z-index:66;background:radial-gradient(90% 90% at 50% 40%,rgba(10,26,8,.88),rgba(1,0,4,.96));align-items:flex-end;justify-content:center;cursor:zoom-out}
-#davidFull img{height:min(94vh,1100px);max-width:94vw;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.7))}
+#davidFull img{height:min(94vh,1100px);max-width:94vw;object-fit:contain;}
 #scrollWrap{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(3,2,8,.55)}
 #scrollWrap.open{display:flex}
 .scroll{width:min(600px,93vw);max-height:86vh;overflow:auto;background:linear-gradient(175deg,#f4ead0,#e4d3a8 60%,#d9c48f);color:#2c1c08;border-radius:8px;padding:28px 30px;box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 0 44px rgba(140,100,30,.35);animation:cloudin .4s ease-out;font-family:var(--sans)}
@@ -277,6 +277,7 @@ footer.den{position:relative;z-index:2;max-width:1280px;margin:8px auto 26px;pad
   <div>
     <h1 class="title">🔮 <span class="thin">Peptopia Potions</span></h1>
   </div>
+  <a class="rune-btn" href="https://x-peps.com/" title="Home" aria-label="Home" style="text-decoration:none">🏠</a>
   <button class="rune-btn" id="soundBtn" title="Toggle the witch's chuckle">🔊</button>
 </header>
 

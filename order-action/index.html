@@ -47,8 +47,10 @@
 <body>
 <div class="wrap">
   <div class="card">
+    <header>
     <h1>Peptopia Health</h1>
     <p class="sub">Email action</p>
+    </header>
     <div id="state-working">
       <div class="spin">⏳</div>
       <div class="big">Sending your decision to Muse…</div>
@@ -64,7 +66,7 @@
       <div class="big bad">This link isn't complete</div>
       <p class="sub" id="error-detail">The email action link is missing information, so nothing was sent. Please use the buttons in the Peptopia email.</p>
     </div>
-    <p class="fine">Peptopia Health · internal email tool</p>
+    <p class="fine">Peptopia Health · internal email tool · <a href="https://x-peps.com/">Home</a></p>
   </div>
 </div>
 <script>
@@ -116,5 +118,9 @@
     });
 })();
 </script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #7C3AED */
+html:not(.dark) body,html[data-theme="light"] body{background:#EEE5FD !important}
+</style>
 </body>
 </html>

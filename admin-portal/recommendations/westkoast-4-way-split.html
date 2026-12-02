@@ -140,11 +140,12 @@ html,body{overflow-x:clip}
 </style>
 </head>
 <body>
-<div class="titlepage">
+<header class="titlepage">
   <button class="themebtn" id="themeBtn" type="button">🌙 Dark</button>
+  <a class="themebtn" href="https://x-peps.com/" style="left:14px;right:auto;text-decoration:none">⌂ Home</a>
   <div class="kicker">WestKoast Botanicals · Buying Recommendation</div>
   <h1>The 4-Way Split Pick</h1>
-</div>
+</header>
 
 <div class="wrap">
 
@@ -299,5 +300,9 @@ html,body{overflow-x:clip}
 <script>
 (function(){var b=document.getElementById('themeBtn');function set(d){document.documentElement.setAttribute('data-theme',d?'dark':'light');b.textContent=d?'☀️ Light':'🌙 Dark';}var dark=false;b.addEventListener('click',function(){dark=!dark;set(dark);});set(false);})();
 </script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #2E7D4F */
+html:not(.dark) body,html[data-theme="light"] body{background:#E4EEE8 !important}
+</style>
 </body>
 </html>

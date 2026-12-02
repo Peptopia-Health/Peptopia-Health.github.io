@@ -207,14 +207,15 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="headrow">
+      <header class="headrow">
         <h1>💊 Med ID</h1>
         <div class="iconrow">
           <button class="iconbtn" id="logBtn" type="button" aria-label="Show the Med ID log" title="Med ID log"><span>📋</span></button>
           <button class="iconbtn" id="printBtn" type="button" aria-label="Print" title="Print"><span>🖨️</span><img src="https://x-peps.com/btn-print-holo.png" alt="" onerror="this.remove()"></button>
+          <a class="iconbtn" href="https://x-peps.com/" type="button" aria-label="Home" title="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="" style="width:100%;height:100%;border-radius:50%"></a>
           <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark theme" title="Theme"><span>🌙</span><img id="themeImg" src="https://x-peps.com/X-Peps/btn-moon.png" alt="" onerror="this.remove()"></button>
         </div>
-      </div>
+      </header>
 
       <p class="intro">Locate the box, packet, bottle or other packaging and select the "Packaging" label below. If only the med is available, and no packaging, then select the "Medication" tab below.</p>
 
@@ -907,5 +908,9 @@
     function stripHtml(h){ var dv = document.createElement('div'); dv.innerHTML = h || ''; return (dv.textContent || '').trim(); }
     function stopSpeech(){ if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} } }
   </script>
+
+<style id="sweep-tint">/* pastel page tint (light theme only) — theme #4C1D95 */
+html:not(.dark) body,html[data-theme="light"] body{background:#E8E2F1 !important}
+</style>
 </body>
 </html>

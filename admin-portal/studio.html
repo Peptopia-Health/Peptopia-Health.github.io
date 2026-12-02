@@ -484,7 +484,7 @@ html.dark .kb-archive{color:#CBD5E1}
 :root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
-main>*{width:var(--uw)}
+main>*{width:min(var(--uw,100%),100%)}
 /* WIDTH-FIX: no section may exceed the main content box */
 main>*{max-width:100%!important}
 main>table{display:block;overflow-x:auto;max-width:100%}
@@ -505,7 +505,10 @@ html.dark{--acc:#C084FC;--accsoft:rgba(192,132,252,.16);--mut:#B4ABD2}
 .b-red{background:linear-gradient(135deg,#B91C1C,#DC2626);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 .b-pink{background:linear-gradient(135deg,#EC4899,#F472B6);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
 </style>
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"></head>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"><style>
+@media screen{html.fit-clip *{max-width:100%!important}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="peptopia-hdr">
@@ -995,5 +998,19 @@ function gbSubmit(){
 </script>
 <footer><a href="https://x-peps.com/admin-portal/">← Back to Rome — the Admin Portal</a></footer>
 </div>
+<script>
+/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) */
+(function(){
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'))||de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
+})();
+</script>
 </body>
 </html>

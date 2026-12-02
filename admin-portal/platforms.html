@@ -35,7 +35,7 @@
   h1{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(26px,5vw,38px);color:var(--head);line-height:1.12;margin:14px 0 2px}
   .sub{color:var(--muted);margin:0 0 14px}
   h2.sec{font-family:Outfit,sans-serif;font-weight:800;font-size:1.3rem;color:var(--head);margin:22px 0 10px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
   .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
   .ptitle{font-family:Outfit,sans-serif;font-weight:800;font-size:1.08rem;color:var(--head);text-decoration:none}
   .ptitle:hover{text-decoration:underline}
@@ -55,7 +55,7 @@
 
   html,body{overflow-x:clip}
   /* WIDTH-FIX */ .wrap,.peptopia-hdr,.grid,.pcard{max-width:100%}
-  .wrap{width:var(--uw)}
+  .wrap{width:min(var(--uw,100%),100%)}
   .pdesc{color:var(--muted);margin:6px 0 0}
 </style>
 <script>
@@ -64,7 +64,16 @@
   function setUW(){var w=document.querySelector('.wrap');if(!w)return;var cs=getComputedStyle(w);var cw=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(cw>0)document.documentElement.style.setProperty('--uw',cw+'px');}
   window.addEventListener('load',setUW);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setUW);var uwT;window.addEventListener('resize',function(){clearTimeout(uwT);uwT=setTimeout(setUW,150);});
 </script>
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"></head>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"><style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
+@media screen{html,body{overflow-x:hidden;overflow-x:clip}}
+img,svg{max-width:100%}
+</style>
+<style>
+@media screen{html.fit-clip *{max-width:100%!important}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <header class="peptopia-hdr">
@@ -99,5 +108,19 @@
 
   <footer><a href="https://x-peps.com/admin-portal/">← Back to Rome — the Admin Portal</a></footer>
 </div>
+<script>
+/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) */
+(function(){
+  var de=document.documentElement;
+  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
+  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
+  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
+  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'))||de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
+  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
+})();
+</script>
 </body>
 </html>

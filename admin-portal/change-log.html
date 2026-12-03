@@ -85,16 +85,25 @@ footer{max-width:1200px;margin:0 auto;padding:14px 24px 26px;color:var(--t2);fon
 footer .co{font-family:"Outfit",sans-serif;font-weight:700;color:var(--t1);white-space:nowrap}
 @media (max-width:640px){
  .brand img.logo{width:38px;height:38px}
- .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
- .icons{gap:5px}
+ .peptopia-iconbtn,.peptopia-iconbtn img{width:40px;height:40px}
+ .icons{gap:6px;margin-left:0;width:100%;justify-content:space-between}
+ .hdr-in{padding:10px 16px;row-gap:8px}
  h1{font-size:1.5rem}
- td.chg{width:104px}
- td.num{width:40px}
- td,th{padding:8px 8px}
+ main{padding:0 14px}
+ .tblwrap{overflow-x:visible}
+ table{min-width:0;width:100%;table-layout:fixed}
+ th:nth-child(1),td.num{width:46px}
+ th:nth-child(2),td.chg{width:28%}
+ th:nth-child(4),td.st{width:58px}
+ th:nth-child(4){font-size:.78rem}
+ td,th{padding:10px 8px}
+ td.stmt{line-height:1.5}
 }
 @media (max-width:400px){
  .brand img.logo{width:34px;height:34px}
- .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+ .peptopia-iconbtn,.peptopia-iconbtn img{width:40px;height:40px}
+ .icons{gap:5px}
+ td,th{padding:10px 7px}
 }
 @media print{ .icons{display:none} }
 </style>
@@ -138,6 +147,7 @@ footer .co{font-family:"Outfit",sans-serif;font-weight:700;color:var(--t1);white
   <table>
     <thead><tr><th style="text-align:right">#</th><th>Change</th><th>Request — exact words</th><th style="text-align:center">Status</th></tr></thead>
     <tbody>
+<tr><td class="num n-ok">391</td><td class="chg src-chat"><span class="cname">Change Log phone layout fix</span><span class="cdate">2026-12-03</span></td><td class="stmt">Nicely done. Doesn’t look great on a phone screen. But I’m not sure how to help that.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
 <tr><td class="num n-ok">386</td><td class="chg src-chat"><span class="cname">Change Log header filter icons, sorting, soft corners</span><span class="cdate">2026-12-03</span></td><td class="stmt">Reconfigure the boxes in the screenshot to icons representing the function the box is representing, and then place these new icons in the header as page-specific icons to the left of the default icons currently showing. Never remove page-specific icons when updating pages; never overwrite them. Remove the boxes from the main content area. Remove the text — with a completion mark checked against the live state. Newest first in each section — and end the remaining sentence with a period. By default, sort all changes by showing the most recent first; a click on the # column reverses order, and clicks on the other column headers do the same. Soften the header bar’s sharp corners to small rounded curves showing the mint green.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
 
 <tr><td class="num n-ok">385</td><td class="chg src-email"><span class="cname">Portal buttons moved to top + retro TV app window</span><span class="cdate">2026-12-03</span></td><td class="stmt">For some reason, all of these 3 button options showed up under DESK TWO just above the Sales button. But the request was to position these 3 buttons to display at the top of the index page — just under the title. Build a new container that pops up only when a user clicks a choice; it will simulate a retro TV screen and populate with the selected content. Please build and implement this without my express approval.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>

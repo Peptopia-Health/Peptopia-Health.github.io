@@ -644,17 +644,8 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <main>
 <h1 class="ptitle">Rome</h1>
+
 <div class="bd-wrap">
-<label class="bd-label" for="bdPick">📋 Boards — quick select</label>
-<select class="bd-select" id="bdPick">
-<option value="">Choose a board to display…</option>
-<option value="bd-action">✅ Action Board</option>
-<option value="bd-decisions">🧭 My Open Decisions</option>
-<option value="bd-retire">💰 Retirement Board</option>
-<option value="bd-plants">🌿 Plant Collection Board</option>
-<option value="bd-jobs">💼 Job Board</option>
-<option value="bd-deals">🛍️ Black Friday Deals Board</option>
-</select>
 <section class="bd-panel" id="bd-action"><h2>✅ Action Board</h2><p>Portal's standing action board — today: all caught up, no open items (as on the live portal). <a href="#cat-adminarchive">Open the board ↓</a></p></section>
 <section class="bd-panel" id="bd-decisions"><h2>🧭 My Open Decisions</h2><p>Every open decision in one place, each with clickable choice links. <a href="#cat-adminarchive">Open the boards desk ↓</a></p></section>
 <section class="bd-panel" id="bd-retire"><h2>💰 Retirement Board</h2><p>Retirement planning board — balances, ladder, and next steps. <a href="#cat-finance">Open the board ↓</a></p></section>
@@ -941,6 +932,85 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
 <h2 class="catgroup-hdr cg-emerald" id="catgroup-store"><span class="cg-kicker">Desk Two — Store &amp; Customers</span><span class="cg-chev">▾</span></h2>
 <section class="catsec" id="cat-store">
   <h2 class="cat-title">🛒 Store &amp; Customers</h2>
+<!-- ===== CS3 PREVIEW (Dec 3, 2026): three-button admin menu + TV display — mockup only, not live ===== -->
+<div class="cs3" id="cs3">
+  <div class="cs3-row" role="group" aria-label="Admin menu">
+    <button class="cs3-btn cs3-boards" type="button" id="cs3BoardsBtn" aria-expanded="false" aria-controls="cs3BoardsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-boards-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Boards</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+    <button class="cs3-btn cs3-desks" type="button" id="cs3DesksBtn" aria-expanded="false" aria-controls="cs3DesksDrop"><img class="cs3-ico" src="https://x-peps.com/btn-desks-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Desks</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+    <button class="cs3-btn cs3-cats" type="button" id="cs3CatsBtn" aria-expanded="false" aria-controls="cs3CatsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-categories-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Categories</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+  </div>
+  <div class="cs3-drop" id="cs3BoardsDrop" hidden>
+    <p class="cs3-drop-title">Boards — quick select</p>
+    <div class="cs3-opts">
+      <button class="cs3-opt" type="button" data-board="bd-action">✅ Action Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-decisions">🧭 My Open Decisions</button>
+      <button class="cs3-opt" type="button" data-board="bd-retire">💰 Retirement Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-plants">🌿 Plant Collection Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-jobs">💼 Job Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-deals">🛍️ Black Friday Deals Board</button>
+    </div>
+  </div>
+  <div class="cs3-drop" id="cs3DesksDrop" hidden>
+    <p class="cs3-drop-title">Choose a Desk</p>
+    <div class="cs3-opts cs3-desk-list" id="cs3DeskList">
+      <button class="cs3-desk cs3-d-cyan" type="button" data-desk="catgroup-today">Desk One — Today</button>
+      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-store">Desk Two — Store &amp; Customers</button>
+      <button class="cs3-desk cs3-d-tusc" type="button" data-desk="catgroup-kratom">Desk Three — Kratom</button>
+      <button class="cs3-desk cs3-d-bio" type="button" data-desk="cat-work">Desk Four — Career</button>
+      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-finance">Desk Five — Finance</button>
+      <button class="cs3-desk cs3-d-purple" type="button" data-desk="cat-studio">Desk Six — Studio</button>
+      <button class="cs3-desk cs3-d-slate" type="button" data-desk="catgroup-adminarchive">Desk Seven — Admin &amp; Archive</button>
+    </div>
+  </div>
+  <div class="cs3-drop" id="cs3CatsDrop" hidden>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-purple"><img src="https://x-peps.com/btn-cat-admin-holo.png" alt="" width="30" height="30">Site Admin</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="#cat-adminarchive" data-ch="C1">Admin</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/studio.html" data-ch="C2">Studio</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/platforms.html" data-ch="C3">Platforms</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/change-log.html" data-ch="C4">Change Log</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-amber"><img src="https://x-peps.com/btn-cat-botanicals-holo.png" alt="" width="30" height="30">Botanicals &amp; Collection</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" data-ch="C5">Botanicals</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/Tuscarora_Arboretum/index.html" data-ch="C6">Tuscarora</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/admin-portal/favorites.html" data-ch="C7">Favorites</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/bewitched_pics.html" data-ch="C8">Collection</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-blue"><img src="https://x-peps.com/btn-cat-biohacking-holo.png" alt="" width="30" height="30">Biohacking &amp; News</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/X-Peps/biohacking-news.html" data-ch="C9">Biohacking</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/peptides.html" data-ch="C10">Peptides</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/stimulants.html" data-ch="C11">Stimulants</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/news.html" data-ch="C12">News</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-cyan"><img src="https://x-peps.com/btn-cat-career-holo.png" alt="" width="30" height="30">Career &amp; Finance</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/career.html" data-ch="C13">Career</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/rnttp.html" data-ch="C14">RNTTP</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/finance.html" data-ch="C15">Finance</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/download-tracker.html" data-ch="C16">Downloads</button>
+      </div>
+    </div>
+  </div>
+  <div class="cs3-tv" id="cs3Tv" hidden>
+    <div class="cs3-tv-bar">
+      <span class="cs3-tv-ch" id="cs3TvCh">CH —</span>
+      <span class="cs3-tv-name" id="cs3TvName"></span>
+      <button class="cs3-tv-x" id="cs3TvX" type="button" aria-label="Close display"><img src="https://x-peps.com/btn-close-holo.png" alt="Close" width="34" height="34"></button>
+    </div>
+    <div class="cs3-tv-screen" id="cs3TvScreen" tabindex="0"></div>
+    <div class="cs3-tv-stand" aria-hidden="true"></div>
+  </div>
+</div>
+
   <a class="sales-btn-wrap" id="salesBtn" href="https://x-peps.com/X-Peps/aftership-shipments-report.html"><span class="btn b-emerald">Sales</span></a>
   <div class="venn-wrap venn-store"><svg viewBox="0 0 360 220" role="img" aria-label="Store doors — Pharma opens the send request page, Tracking opens the tracking portal, Vetting in the overlap jumps to the Customer Vetting section">
 <a href="https://x-peps.com/email/" target="_blank" rel="noopener"><circle cx="128" cy="112" r="96" fill="rgba(245,158,11,.38)"/><text x="98" y="118" text-anchor="middle" font-size="16">Pharma</text></a>
@@ -2440,10 +2510,11 @@ main>table{display:block;overflow-x:auto;max-width:100%}
 })();
 </script>
 <script>
-document.getElementById('bdPick').addEventListener('change',function(){
+var _bdPick=document.getElementById('bdPick');
+if(_bdPick){_bdPick.addEventListener('change',function(){
   document.querySelectorAll('.bd-panel').forEach(function(b){b.classList.remove('open')});
   if(this.value){document.getElementById(this.value).classList.add('open');}
-});
+});}
 </script>
 
 <style id="portal-rework-css">
@@ -2474,7 +2545,7 @@ main>*{width:min(var(--uw,100%),100%)!important}
   function vis(e){return !!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)}
   function fit(){
     document.querySelectorAll('.catsec').forEach(function(sec){
-      var els=[].slice.call(sec.querySelectorAll('.btn,.pushbtn')).filter(vis);
+      var els=[].slice.call(sec.querySelectorAll('.btn,.pushbtn')).filter(function(e){return vis(e)&&!e.closest('.cs3-tv');});
       if(!els.length)return;
       els.forEach(function(e){e.style.minWidth='';});
       var m=0; els.forEach(function(e){var w=e.getBoundingClientRect().width;if(w>m)m=w;});
@@ -2492,5 +2563,247 @@ main>*{width:min(var(--uw,100%),100%)!important}
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(later);}
 })();
 </script>
+<style id="cs3-css">
+/* ===== CS3 PREVIEW — #cat-store three-button menu + TV display (Dec 3, 2026, mockup only) ===== */
+.cs3{margin:6px 0 4px}
+.cs3-row{display:flex;gap:8px}
+.cs3-btn{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 0;border-radius:999px;background:var(--card);font-family:var(--font-head);font-weight:700;font-size:.95rem;color:var(--t1);cursor:pointer;white-space:nowrap;transition:transform .05s ease,box-shadow .05s ease}
+.cs3-btn .cs3-ico{width:38px;height:38px;flex:0 0 auto;display:block;border-radius:50%}
+.cs3-btn .cs3-lbl{text-align:left;overflow:hidden;text-overflow:ellipsis}
+.cs3-btn .cs3-chev{margin-left:auto;font-size:.8rem;line-height:1;transition:transform .2s}
+.cs3-btn.cs3-boards{border:1.5px solid #9333EA;box-shadow:0 3px 0 #7E22CE,0 6px 12px rgba(36,21,51,.16)}
+.cs3-btn.cs3-desks{border:1.5px solid #2563EB;box-shadow:0 3px 0 #1D4ED8,0 6px 12px rgba(15,23,42,.16)}
+.cs3-btn.cs3-cats{border:1.5px solid #059669;box-shadow:0 3px 0 #047857,0 6px 12px rgba(15,23,42,.16)}
+.cs3-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,21,51,.35),0 3px 6px rgba(15,23,42,.14)}
+.cs3-btn.open .cs3-chev{transform:rotate(180deg)}
+.cs3-drop{margin-top:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh-h);padding:12px 14px}
+.cs3-drop[hidden]{display:none}
+.cs3-drop-title{font-family:var(--font-head);font-weight:800;font-size:.95rem;color:var(--t1);margin:0 0 8px}
+.cs3-opts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cs3-opt{display:inline-flex;align-items:center;min-height:38px;padding:6px 16px;border-radius:999px;border:1.5px solid #9333EA;background:var(--card);color:var(--t1);font-family:var(--font-head);font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #7E22CE,0 4px 8px rgba(36,21,51,.12)}
+.cs3-opt:active{transform:translateY(2px);box-shadow:0 1px 0 #7E22CE,0 2px 4px rgba(36,21,51,.12)}
+.cs3-opt.active,.cs3-desk.active,.cs3-cat.active{outline:3px solid #F06000;outline-offset:1px}
+.cs3-desk{display:inline-flex;align-items:center;justify-content:flex-start;min-height:38px;padding:6px 16px;border-radius:999px;border:0;font-family:var(--font-head);font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap;text-align:left;box-shadow:0 3px 0 rgba(36,21,51,.35),0 6px 12px rgba(36,21,51,.16)}
+.cs3-desk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,21,51,.35),0 3px 6px rgba(36,21,51,.14)}
+.cs3-d-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.cs3-d-emerald{background:linear-gradient(135deg,#059669,#10B981);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-d-tusc{background:linear-gradient(135deg,#D97706,#F59E0B);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.cs3-d-bio{background:linear-gradient(135deg,#1D6FF2,#4D94FF);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-d-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-d-slate{background:linear-gradient(135deg,#475569,#64748B);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-catgroup{margin:0 0 12px}
+.cs3-catgroup:last-child{margin-bottom:0}
+.cs3-cat-title{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:800;font-size:.95rem;margin:0 0 6px}
+.cs3-cat-title img{width:30px;height:30px;display:block;border-radius:50%}
+.cs3-ct-purple{color:#7E22CE}
+.cs3-ct-amber{color:#B45309}
+.cs3-ct-blue{color:#1D6FF2}
+.cs3-ct-cyan{color:#0E7490}
+html.dark .cs3-ct-purple{color:#C084FC}
+html.dark .cs3-ct-amber{color:#FBBF24}
+html.dark .cs3-ct-blue{color:#60A5FA}
+html.dark .cs3-ct-cyan{color:#22D3EE}
+.cs3-cat-opts{flex-direction:row;flex-wrap:wrap;gap:6px}
+.cs3-cat{display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;border-radius:999px;border:0;font-family:var(--font-head);font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 rgba(36,21,51,.35),0 4px 8px rgba(36,21,51,.14)}
+.cs3-cat:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(36,21,51,.35),0 2px 4px rgba(36,21,51,.12)}
+.cs3-c-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-c-tusc{background:linear-gradient(135deg,#D97706,#F59E0B);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.cs3-c-bio{background:linear-gradient(135deg,#1D6FF2,#4D94FF);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cs3-c-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+/* TV display window */
+.cs3-tv{margin-top:10px;background:#0B0618;border-radius:20px;padding:12px 12px 8px;box-shadow:0 18px 40px rgba(2,6,23,.45),0 4px 10px rgba(2,6,23,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.cs3-tv[hidden]{display:none}
+.cs3-tv-bar{display:flex;align-items:center;gap:10px;padding:0 4px 10px;min-height:34px}
+.cs3-tv-ch{flex:0 0 auto;font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:#F5D0FE;border:1.5px solid #EE55FD;border-radius:999px;padding:4px 10px}
+.cs3-tv-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;color:#F8FAFC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs3-tv-x{flex:0 0 auto;margin-left:auto;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.cs3-tv-x img{width:34px;height:34px;display:block;border-radius:50%}
+.cs3-tv-screen{background:var(--card);color:var(--t1);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:14px 16px;max-height:66vh;overflow:auto}
+.cs3-tv-screen .catsec{padding-top:0}
+.cs3-tv-stand{width:140px;height:12px;margin:4px auto 0;background:linear-gradient(180deg,#334155,#0F172A);border-radius:0 0 10px 10px;box-shadow:0 3px 6px rgba(2,6,23,.35)}
+/* TV clones keep their home section's button colors (the #cat-store emerald rule would otherwise recolor them) */
+#cat-store .cs3-tv [data-srcsec="cat-today"] .btn,#cat-store .cs3-tv [data-srcsec="cat-today"] .pushbtn{background:linear-gradient(135deg,#0891B2,#06B6D4)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+#cat-store .cs3-tv [data-srcsec="cat-store"] .btn,#cat-store .cs3-tv [data-srcsec="cat-store"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+#cat-store .cs3-tv [data-srcsec="cat-kratom"] .btn,#cat-store .cs3-tv [data-srcsec="cat-kratom"] .pushbtn{background:linear-gradient(135deg,#E05A00,#F06000)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+#cat-store .cs3-tv [data-srcsec="cat-va"] .btn,#cat-store .cs3-tv [data-srcsec="cat-va"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-career"] .btn,#cat-store .cs3-tv [data-srcsec="cat-career"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-capstone"] .btn,#cat-store .cs3-tv [data-srcsec="cat-capstone"] .pushbtn{background:linear-gradient(135deg,#1D6FF2,#4D94FF)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+#cat-store .cs3-tv [data-srcsec="cat-finance"] .btn,#cat-store .cs3-tv [data-srcsec="cat-finance"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+#cat-store .cs3-tv [data-srcsec="cat-build"] .btn,#cat-store .cs3-tv [data-srcsec="cat-build"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-palette"] .btn,#cat-store .cs3-tv [data-srcsec="cat-palette"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-styles"] .btn,#cat-store .cs3-tv [data-srcsec="cat-styles"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-specbuddy"] .btn,#cat-store .cs3-tv [data-srcsec="cat-specbuddy"] .pushbtn{background:linear-gradient(135deg,#7E22CE,#9333EA)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+#cat-store .cs3-tv [data-srcsec="cat-adminarchive"] .btn,#cat-store .cs3-tv [data-srcsec="cat-adminarchive"] .pushbtn{background:linear-gradient(135deg,#475569,#64748B)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+/* channel card (external destinations — the portal itself never navigates) */
+.cs3-chan{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.cs3-chan-top{display:flex;align-items:center;gap:12px}
+.cs3-chan-top img{width:56px;height:56px;border-radius:50%}
+.cs3-chan-top h3{font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:var(--t1);margin:0}
+.cs3-chan p{margin:0;color:var(--t2);font-size:var(--fs-body)}
+.cs3-open{display:inline-flex;align-items:center;min-height:38px;padding:6px 18px;border-radius:999px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 3px 0 #047857,0 4px 8px rgba(5,150,105,.3)}
+.cs3-chan-list{display:flex;flex-direction:column;gap:6px;width:100%}
+.cs3-chan-list a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card-sub);color:var(--t1);text-decoration:none;font-family:var(--font-head);font-weight:700;font-size:.92rem}
+.cs3-chan-list a:hover{border-color:var(--theme)}
+@media (max-width:640px){
+  .cs3-row{flex-direction:column}
+  .cs3-btn{width:100%}
+  .cs3-tv-screen{max-height:60vh;padding:12px}
+  .cs3-opt,.cs3-desk{white-space:normal;text-align:left}
+}
+</style>
+
+<script id="cs3-js">
+/* ===== CS3 PREVIEW — menu + TV display behavior (Dec 3, 2026, mockup only) ===== */
+(function(){
+  var root=document.getElementById('cs3'); if(!root) return;
+  var tv=document.getElementById('cs3Tv'), screen=document.getElementById('cs3TvScreen'),
+      chEl=document.getElementById('cs3TvCh'), nameEl=document.getElementById('cs3TvName'),
+      closeX=document.getElementById('cs3TvX');
+  var currentKey=null;
+  var parents=[
+    {btn:document.getElementById('cs3BoardsBtn'), drop:document.getElementById('cs3BoardsDrop')},
+    {btn:document.getElementById('cs3DesksBtn'), drop:document.getElementById('cs3DesksDrop')},
+    {btn:document.getElementById('cs3CatsBtn'), drop:document.getElementById('cs3CatsDrop')}
+  ];
+  function closeDrops(except){ parents.forEach(function(p){ if(p.drop!==except){ p.drop.hidden=true; p.btn.classList.remove('open'); p.btn.setAttribute('aria-expanded','false'); } }); }
+  function toggleDrop(p){
+    var willOpen=p.drop.hidden;
+    closeDrops();
+    if(willOpen){ p.drop.hidden=false; p.btn.classList.add('open'); p.btn.setAttribute('aria-expanded','true');
+      if(p.btn.id==='cs3DesksBtn'){ setTimeout(fitDesks,30); } }
+  }
+  parents.forEach(function(p){ p.btn.addEventListener('click',function(e){ e.stopPropagation(); toggleDrop(p); }); });
+  document.addEventListener('click',function(e){ if(!root.contains(e.target)){ closeDrops(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeDrops(); closeTv(); } });
+  if(closeX){ closeX.addEventListener('click',function(e){ e.stopPropagation(); closeTv(); }); }
+
+  function clearActive(){ root.querySelectorAll('.cs3-opt.active,.cs3-desk.active,.cs3-cat.active').forEach(function(b){ b.classList.remove('active'); }); }
+  function showTv(key, btn, ch, name, node){
+    if(currentKey===key){ closeTv(); return; }
+    clearActive();
+    currentKey=key;
+    if(btn){ btn.classList.add('active'); }
+    chEl.textContent='CH '+ch;
+    nameEl.textContent=name;
+    screen.innerHTML='';
+    screen.appendChild(node);
+    tv.hidden=false;
+    screen.scrollTop=0;
+    try{ tv.scrollIntoView({block:'nearest'}); }catch(e){}
+  }
+  function closeTv(){ tv.hidden=true; screen.innerHTML=''; currentKey=null; clearActive(); }
+
+  /* Clone a page section for the TV: strip ids (no duplicates), scripts and
+     inline handlers so the copy is inert, reveal collapsed sections, drop
+     the menu itself out of a Store-desk clone (no TV inside the TV). */
+  function cleanClone(node){
+    var c=node.cloneNode(true);
+    c.querySelectorAll('script').forEach(function(s){ s.remove(); });
+    c.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); });
+    c.removeAttribute('id');
+    c.querySelectorAll('*').forEach(function(el){
+      for(var i=el.attributes.length-1;i>=0;i--){ var a=el.attributes[i]; if(a.name.indexOf('on')===0){ el.removeAttribute(a.name); } }
+      if(el.style && el.style.display==='none'){ el.style.display=''; }
+    });
+    c.querySelectorAll('.cs3').forEach(function(el){ el.remove(); });
+    c.querySelectorAll('.bd-panel').forEach(function(el){ el.classList.add('open'); });
+    return c;
+  }
+  function wrapSections(secs){
+    var wrap=document.createElement('div');
+    secs.forEach(function(s){ var c=cleanClone(s); c.setAttribute('data-srcsec', s.id||''); wrap.appendChild(c); });
+    return wrap;
+  }
+
+  var NEWS=[
+    ['Portal','https://x-peps.com/admin-portal/news.html'],
+    ['Biohacking News','https://x-peps.com/X-Peps/biohacking-news.html'],
+    ['Kratom Legality','https://x-peps.com/X-Peps/kratom-legality-by-state.html'],
+    ['GLP News','https://x-peps.com/X-Peps/glp-news-2026-11-23.html'],
+    ['TikTok Peptide Bans','https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html']
+  ];
+  function groupIcon(btn){
+    var g=btn.closest('.cs3-catgroup');
+    return g ? g.querySelector('.cs3-cat-title img') : null;
+  }
+  function extCard(btn){
+    var href=btn.getAttribute('data-href'), label=btn.textContent.trim();
+    var img=groupIcon(btn);
+    var d=document.createElement('div'); d.className='cs3-chan';
+    var top=document.createElement('div'); top.className='cs3-chan-top';
+    if(img){ var im=document.createElement('img'); im.src=img.getAttribute('src'); im.alt=''; im.width=56; im.height=56; top.appendChild(im); }
+    var h=document.createElement('h3'); h.textContent=label; top.appendChild(h);
+    d.appendChild(top);
+    var p=document.createElement('p');
+    p.textContent='The portal page itself stays on this screen — nothing redirects. Open the destination in a new tab when you are ready.';
+    d.appendChild(p);
+    var a=document.createElement('a'); a.className='cs3-open'; a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent='Open '+label+' ↗';
+    d.appendChild(a);
+    return d;
+  }
+  function newsCard(btn){
+    var d=document.createElement('div'); d.className='cs3-chan';
+    var top=document.createElement('div'); top.className='cs3-chan-top';
+    var img=groupIcon(btn);
+    if(img){ var im=document.createElement('img'); im.src=img.getAttribute('src'); im.alt=''; im.width=56; im.height=56; top.appendChild(im); }
+    var h=document.createElement('h3'); h.textContent='News — choose a destination'; top.appendChild(h);
+    d.appendChild(top);
+    var list=document.createElement('div'); list.className='cs3-chan-list';
+    NEWS.forEach(function(n){
+      var a=document.createElement('a'); a.href=n[1]; a.target='_blank'; a.rel='noopener'; a.textContent=n[0]+' ↗'; list.appendChild(a);
+    });
+    d.appendChild(list);
+    return d;
+  }
+
+  var deskBtns=Array.prototype.slice.call(root.querySelectorAll('.cs3-desk'));
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('[data-board]');
+    if(b){
+      var id=b.getAttribute('data-board');
+      var src=document.getElementById(id);
+      if(!src) return;
+      var wrap=document.createElement('div');
+      var c=cleanClone(src); c.setAttribute('data-srcsec','boards'); wrap.appendChild(c);
+      var bi=['bd-action','bd-decisions','bd-retire','bd-plants','bd-jobs','bd-deals'].indexOf(id)+1;
+      showTv('board:'+id, b, 'B'+bi, b.textContent.trim(), wrap);
+      return;
+    }
+    var d=e.target.closest('[data-desk]');
+    if(d){
+      var hid=d.getAttribute('data-desk');
+      var hdr=document.getElementById(hid);
+      if(!hdr) return;
+      var secs=[]; var n=hdr.nextElementSibling;
+      while(n && !n.classList.contains('catgroup-hdr')){ if(n.classList.contains('catsec')) secs.push(n); n=n.nextElementSibling; }
+      showTv('desk:'+hid, d, 'D'+(deskBtns.indexOf(d)+1), d.textContent.trim(), wrapSections(secs));
+      return;
+    }
+    var cat=e.target.closest('[data-href]');
+    if(cat){
+      var href=cat.getAttribute('data-href'), label=cat.textContent.trim(), chn=cat.getAttribute('data-ch');
+      if(href.charAt(0)==='#'){
+        var t=document.getElementById(href.slice(1));
+        if(!t) return;
+        showTv('cat:'+href, cat, chn, label, wrapSections([t]));
+      } else if(label==='News'){
+        showTv('cat:news', cat, chn, 'News — choose a destination', newsCard(cat));
+      } else {
+        showTv('cat:'+href, cat, chn, label, extCard(cat));
+      }
+      return;
+    }
+  });
+
+  /* Desks: one uniform width for every desk, set by the longest label. */
+  function fitDesks(){
+    var list=document.getElementById('cs3DeskList'); if(!list) return;
+    var pills=list.querySelectorAll('.cs3-desk');
+    if(!pills.length) return;
+    pills.forEach(function(p){ p.style.width='auto'; });
+    var m=0; pills.forEach(function(p){ var w=p.getBoundingClientRect().width; if(w>m) m=w; });
+    if(m<10) return;
+    pills.forEach(function(p){ p.style.width=Math.ceil(m)+'px'; });
+  }
+  window.addEventListener('resize',function(){ var dd=document.getElementById('cs3DesksDrop'); if(dd && !dd.hidden){ fitDesks(); } });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ var dd=document.getElementById('cs3DesksDrop'); if(dd && !dd.hidden){ fitDesks(); } }); }
+})();
+</script>
+
 </body>
 </html>

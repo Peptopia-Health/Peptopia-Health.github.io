@@ -645,6 +645,98 @@ document.addEventListener('DOMContentLoaded',function(){
 <main>
 <h1 class="ptitle">Rome</h1>
 
+<!-- ===== CS3 (Dec 3, 2026): top admin menu — Boards / Desks / Categories — + retro TV app window ===== -->
+<div class="cs3" id="cs3">
+  <div class="cs3-row" role="group" aria-label="Admin menu">
+    <button class="cs3-btn cs3-boards" type="button" id="cs3BoardsBtn" aria-expanded="false" aria-controls="cs3BoardsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-boards-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Boards</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+    <button class="cs3-btn cs3-desks" type="button" id="cs3DesksBtn" aria-expanded="false" aria-controls="cs3DesksDrop"><img class="cs3-ico" src="https://x-peps.com/btn-desks-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Desks</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+    <button class="cs3-btn cs3-cats" type="button" id="cs3CatsBtn" aria-expanded="false" aria-controls="cs3CatsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-categories-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Categories</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
+  </div>
+  <div class="cs3-drop" id="cs3BoardsDrop" hidden>
+    <p class="cs3-drop-title">Boards — quick select</p>
+    <div class="cs3-opts">
+      <button class="cs3-opt" type="button" data-board="bd-action">✅ Action Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-decisions">🧭 My Open Decisions</button>
+      <button class="cs3-opt" type="button" data-board="bd-retire">💰 Retirement Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-plants">🌿 Plant Collection Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-jobs">💼 Job Board</button>
+      <button class="cs3-opt" type="button" data-board="bd-deals">🛍️ Black Friday Deals Board</button>
+    </div>
+  </div>
+  <div class="cs3-drop" id="cs3DesksDrop" hidden>
+    <p class="cs3-drop-title">Choose a Desk</p>
+    <div class="cs3-opts cs3-desk-list" id="cs3DeskList">
+      <button class="cs3-desk cs3-d-cyan" type="button" data-desk="catgroup-today">Desk One — Today</button>
+      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-store">Desk Two — Store &amp; Customers</button>
+      <button class="cs3-desk cs3-d-tusc" type="button" data-desk="catgroup-kratom">Desk Three — Kratom</button>
+      <button class="cs3-desk cs3-d-bio" type="button" data-desk="cat-work">Desk Four — Career</button>
+      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-finance">Desk Five — Finance</button>
+      <button class="cs3-desk cs3-d-purple" type="button" data-desk="cat-studio">Desk Six — Studio</button>
+      <button class="cs3-desk cs3-d-slate" type="button" data-desk="catgroup-adminarchive">Desk Seven — Admin &amp; Archive</button>
+    </div>
+  </div>
+  <div class="cs3-drop" id="cs3CatsDrop" hidden>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-purple"><img src="https://x-peps.com/btn-cat-admin-holo.png" alt="" width="30" height="30">Site Admin</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="#cat-adminarchive" data-ch="C1">Admin</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/studio.html" data-ch="C2">Studio</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/platforms.html" data-ch="C3">Platforms</button>
+        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/change-log.html" data-ch="C4">Change Log</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-amber"><img src="https://x-peps.com/btn-cat-botanicals-holo.png" alt="" width="30" height="30">Botanicals &amp; Collection</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" data-ch="C5">Botanicals</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/Tuscarora_Arboretum/index.html" data-ch="C6">Tuscarora</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/admin-portal/favorites.html" data-ch="C7">Favorites</button>
+        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/bewitched_pics.html" data-ch="C8">Collection</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-blue"><img src="https://x-peps.com/btn-cat-biohacking-holo.png" alt="" width="30" height="30">Biohacking &amp; News</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/X-Peps/biohacking-news.html" data-ch="C9">Biohacking</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/peptides.html" data-ch="C10">Peptides</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/stimulants.html" data-ch="C11">Stimulants</button>
+        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/news.html" data-ch="C12">News</button>
+      </div>
+    </div>
+    <div class="cs3-catgroup">
+      <p class="cs3-cat-title cs3-ct-cyan"><img src="https://x-peps.com/btn-cat-career-holo.png" alt="" width="30" height="30">Career &amp; Finance</p>
+      <div class="cs3-opts cs3-cat-opts">
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/career.html" data-ch="C13">Career</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/rnttp.html" data-ch="C14">RNTTP</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/finance.html" data-ch="C15">Finance</button>
+        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/download-tracker.html" data-ch="C16">Downloads</button>
+      </div>
+    </div>
+  </div>
+  <div class="rtv" id="cs3Tv" hidden>
+    <div class="rtv-top">
+      <button class="rtv-tbtn" type="button" data-tvmenu="boards" aria-label="Boards"><img src="https://x-peps.com/btn-boards-holo.png" alt="" width="44" height="44"></button>
+      <button class="rtv-tbtn" type="button" data-tvmenu="desks" aria-label="Desks"><img src="https://x-peps.com/btn-desks-holo.png" alt="" width="44" height="44"></button>
+      <button class="rtv-tbtn" type="button" data-tvmenu="cats" aria-label="Categories"><img src="https://x-peps.com/btn-categories-holo.png" alt="" width="44" height="44"></button>
+      <button class="rtv-dial" type="button" id="cs3TvDial" aria-label="Channel dial — turn for the next menu"><span class="rtv-dial-cap" aria-hidden="true"></span></button>
+    </div>
+    <div class="rtv-mid">
+      <div class="rtv-side" aria-hidden="true"></div>
+      <div class="rtv-screen">
+        <div class="rtv-head">
+          <span class="rtv-ch" id="cs3TvCh">CH —</span>
+          <span class="rtv-name" id="cs3TvName"></span>
+          <button class="rtv-x" id="cs3TvX" type="button" aria-label="Close display"><img src="https://x-peps.com/btn-close-holo.png" alt="Close" width="34" height="34"></button>
+        </div>
+        <div class="rtv-view" id="cs3TvScreen" tabindex="0"></div>
+        <div class="rtv-scan" aria-hidden="true"></div>
+      </div>
+      <div class="rtv-side" aria-hidden="true"></div>
+    </div>
+    <div class="rtv-bottom" aria-hidden="true"></div>
+  </div>
+</div>
+
 <div class="bd-wrap">
 <section class="bd-panel" id="bd-action"><h2>✅ Action Board</h2><p>Portal's standing action board — today: all caught up, no open items (as on the live portal). <a href="#cat-adminarchive">Open the board ↓</a></p></section>
 <section class="bd-panel" id="bd-decisions"><h2>🧭 My Open Decisions</h2><p>Every open decision in one place, each with clickable choice links. <a href="#cat-adminarchive">Open the boards desk ↓</a></p></section>
@@ -932,84 +1024,7 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
 <h2 class="catgroup-hdr cg-emerald" id="catgroup-store"><span class="cg-kicker">Desk Two — Store &amp; Customers</span><span class="cg-chev">▾</span></h2>
 <section class="catsec" id="cat-store">
   <h2 class="cat-title">🛒 Store &amp; Customers</h2>
-<!-- ===== CS3 PREVIEW (Dec 3, 2026): three-button admin menu + TV display — mockup only, not live ===== -->
-<div class="cs3" id="cs3">
-  <div class="cs3-row" role="group" aria-label="Admin menu">
-    <button class="cs3-btn cs3-boards" type="button" id="cs3BoardsBtn" aria-expanded="false" aria-controls="cs3BoardsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-boards-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Boards</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
-    <button class="cs3-btn cs3-desks" type="button" id="cs3DesksBtn" aria-expanded="false" aria-controls="cs3DesksDrop"><img class="cs3-ico" src="https://x-peps.com/btn-desks-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Desks</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
-    <button class="cs3-btn cs3-cats" type="button" id="cs3CatsBtn" aria-expanded="false" aria-controls="cs3CatsDrop"><img class="cs3-ico" src="https://x-peps.com/btn-categories-holo.png" alt="" width="38" height="38"><span class="cs3-lbl">Categories</span><span class="cs3-chev" aria-hidden="true">▾</span></button>
-  </div>
-  <div class="cs3-drop" id="cs3BoardsDrop" hidden>
-    <p class="cs3-drop-title">Boards — quick select</p>
-    <div class="cs3-opts">
-      <button class="cs3-opt" type="button" data-board="bd-action">✅ Action Board</button>
-      <button class="cs3-opt" type="button" data-board="bd-decisions">🧭 My Open Decisions</button>
-      <button class="cs3-opt" type="button" data-board="bd-retire">💰 Retirement Board</button>
-      <button class="cs3-opt" type="button" data-board="bd-plants">🌿 Plant Collection Board</button>
-      <button class="cs3-opt" type="button" data-board="bd-jobs">💼 Job Board</button>
-      <button class="cs3-opt" type="button" data-board="bd-deals">🛍️ Black Friday Deals Board</button>
-    </div>
-  </div>
-  <div class="cs3-drop" id="cs3DesksDrop" hidden>
-    <p class="cs3-drop-title">Choose a Desk</p>
-    <div class="cs3-opts cs3-desk-list" id="cs3DeskList">
-      <button class="cs3-desk cs3-d-cyan" type="button" data-desk="catgroup-today">Desk One — Today</button>
-      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-store">Desk Two — Store &amp; Customers</button>
-      <button class="cs3-desk cs3-d-tusc" type="button" data-desk="catgroup-kratom">Desk Three — Kratom</button>
-      <button class="cs3-desk cs3-d-bio" type="button" data-desk="cat-work">Desk Four — Career</button>
-      <button class="cs3-desk cs3-d-emerald" type="button" data-desk="catgroup-finance">Desk Five — Finance</button>
-      <button class="cs3-desk cs3-d-purple" type="button" data-desk="cat-studio">Desk Six — Studio</button>
-      <button class="cs3-desk cs3-d-slate" type="button" data-desk="catgroup-adminarchive">Desk Seven — Admin &amp; Archive</button>
-    </div>
-  </div>
-  <div class="cs3-drop" id="cs3CatsDrop" hidden>
-    <div class="cs3-catgroup">
-      <p class="cs3-cat-title cs3-ct-purple"><img src="https://x-peps.com/btn-cat-admin-holo.png" alt="" width="30" height="30">Site Admin</p>
-      <div class="cs3-opts cs3-cat-opts">
-        <button class="cs3-cat cs3-c-purple" type="button" data-href="#cat-adminarchive" data-ch="C1">Admin</button>
-        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/studio.html" data-ch="C2">Studio</button>
-        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/platforms.html" data-ch="C3">Platforms</button>
-        <button class="cs3-cat cs3-c-purple" type="button" data-href="https://x-peps.com/admin-portal/change-log.html" data-ch="C4">Change Log</button>
-      </div>
-    </div>
-    <div class="cs3-catgroup">
-      <p class="cs3-cat-title cs3-ct-amber"><img src="https://x-peps.com/btn-cat-botanicals-holo.png" alt="" width="30" height="30">Botanicals &amp; Collection</p>
-      <div class="cs3-opts cs3-cat-opts">
-        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" data-ch="C5">Botanicals</button>
-        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/Tuscarora_Arboretum/index.html" data-ch="C6">Tuscarora</button>
-        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/admin-portal/favorites.html" data-ch="C7">Favorites</button>
-        <button class="cs3-cat cs3-c-tusc" type="button" data-href="https://x-peps.com/bewitched_pics.html" data-ch="C8">Collection</button>
-      </div>
-    </div>
-    <div class="cs3-catgroup">
-      <p class="cs3-cat-title cs3-ct-blue"><img src="https://x-peps.com/btn-cat-biohacking-holo.png" alt="" width="30" height="30">Biohacking &amp; News</p>
-      <div class="cs3-opts cs3-cat-opts">
-        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/X-Peps/biohacking-news.html" data-ch="C9">Biohacking</button>
-        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/peptides.html" data-ch="C10">Peptides</button>
-        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/stimulants.html" data-ch="C11">Stimulants</button>
-        <button class="cs3-cat cs3-c-bio" type="button" data-href="https://x-peps.com/admin-portal/news.html" data-ch="C12">News</button>
-      </div>
-    </div>
-    <div class="cs3-catgroup">
-      <p class="cs3-cat-title cs3-ct-cyan"><img src="https://x-peps.com/btn-cat-career-holo.png" alt="" width="30" height="30">Career &amp; Finance</p>
-      <div class="cs3-opts cs3-cat-opts">
-        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/career.html" data-ch="C13">Career</button>
-        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/rnttp.html" data-ch="C14">RNTTP</button>
-        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/finance.html" data-ch="C15">Finance</button>
-        <button class="cs3-cat cs3-c-cyan" type="button" data-href="https://x-peps.com/admin-portal/download-tracker.html" data-ch="C16">Downloads</button>
-      </div>
-    </div>
-  </div>
-  <div class="cs3-tv" id="cs3Tv" hidden>
-    <div class="cs3-tv-bar">
-      <span class="cs3-tv-ch" id="cs3TvCh">CH —</span>
-      <span class="cs3-tv-name" id="cs3TvName"></span>
-      <button class="cs3-tv-x" id="cs3TvX" type="button" aria-label="Close display"><img src="https://x-peps.com/btn-close-holo.png" alt="Close" width="34" height="34"></button>
-    </div>
-    <div class="cs3-tv-screen" id="cs3TvScreen" tabindex="0"></div>
-    <div class="cs3-tv-stand" aria-hidden="true"></div>
-  </div>
-</div>
+
 
   <a class="sales-btn-wrap" id="salesBtn" href="https://x-peps.com/X-Peps/aftership-shipments-report.html"><span class="btn b-emerald">Sales</span></a>
   <div class="venn-wrap venn-store"><svg viewBox="0 0 360 220" role="img" aria-label="Store doors — Pharma opens the send request page, Tracking opens the tracking portal, Vetting in the overlap jumps to the Customer Vetting section">
@@ -2545,7 +2560,7 @@ main>*{width:min(var(--uw,100%),100%)!important}
   function vis(e){return !!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)}
   function fit(){
     document.querySelectorAll('.catsec').forEach(function(sec){
-      var els=[].slice.call(sec.querySelectorAll('.btn,.pushbtn')).filter(function(e){return vis(e)&&!e.closest('.cs3-tv');});
+      var els=[].slice.call(sec.querySelectorAll('.btn,.pushbtn')).filter(function(e){return vis(e)&&!e.closest('.rtv');});
       if(!els.length)return;
       els.forEach(function(e){e.style.minWidth='';});
       var m=0; els.forEach(function(e){var w=e.getBoundingClientRect().width;if(w>m)m=w;});
@@ -2564,7 +2579,7 @@ main>*{width:min(var(--uw,100%),100%)!important}
 })();
 </script>
 <style id="cs3-css">
-/* ===== CS3 PREVIEW — #cat-store three-button menu + TV display (Dec 3, 2026, mockup only) ===== */
+/* ===== CS3 — top three-button admin menu + retro TV app window (Dec 3, 2026) ===== */
 .cs3{margin:6px 0 4px}
 .cs3-row{display:flex;gap:8px}
 .cs3-btn{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 0;border-radius:999px;background:var(--card);font-family:var(--font-head);font-weight:700;font-size:.95rem;color:var(--t1);cursor:pointer;white-space:nowrap;transition:transform .05s ease,box-shadow .05s ease}
@@ -2610,25 +2625,84 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
 .cs3-c-tusc{background:linear-gradient(135deg,#D97706,#F59E0B);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .cs3-c-bio{background:linear-gradient(135deg,#1D6FF2,#4D94FF);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .cs3-c-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-/* TV display window */
-.cs3-tv{margin-top:10px;background:#0B0618;border-radius:20px;padding:12px 12px 8px;box-shadow:0 18px 40px rgba(2,6,23,.45),0 4px 10px rgba(2,6,23,.3),inset 0 1px 0 rgba(255,255,255,.14)}
-.cs3-tv[hidden]{display:none}
-.cs3-tv-bar{display:flex;align-items:center;gap:10px;padding:0 4px 10px;min-height:34px}
-.cs3-tv-ch{flex:0 0 auto;font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:#F5D0FE;border:1.5px solid #EE55FD;border-radius:999px;padding:4px 10px}
-.cs3-tv-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;color:#F8FAFC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs3-tv-x{flex:0 0 auto;margin-left:auto;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
-.cs3-tv-x img{width:34px;height:34px;display:block;border-radius:50%}
-.cs3-tv-screen{background:var(--card);color:var(--t1);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:14px 16px;max-height:66vh;overflow:auto}
-.cs3-tv-screen .catsec{padding-top:0}
-.cs3-tv-stand{width:140px;height:12px;margin:4px auto 0;background:linear-gradient(180deg,#334155,#0F172A);border-radius:0 0 10px 10px;box-shadow:0 3px 6px rgba(2,6,23,.35)}
-/* TV clones keep their home section's button colors (the #cat-store emerald rule would otherwise recolor them) */
-#cat-store .cs3-tv [data-srcsec="cat-today"] .btn,#cat-store .cs3-tv [data-srcsec="cat-today"] .pushbtn{background:linear-gradient(135deg,#0891B2,#06B6D4)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
-#cat-store .cs3-tv [data-srcsec="cat-store"] .btn,#cat-store .cs3-tv [data-srcsec="cat-store"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
-#cat-store .cs3-tv [data-srcsec="cat-kratom"] .btn,#cat-store .cs3-tv [data-srcsec="cat-kratom"] .pushbtn{background:linear-gradient(135deg,#E05A00,#F06000)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
-#cat-store .cs3-tv [data-srcsec="cat-va"] .btn,#cat-store .cs3-tv [data-srcsec="cat-va"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-career"] .btn,#cat-store .cs3-tv [data-srcsec="cat-career"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-capstone"] .btn,#cat-store .cs3-tv [data-srcsec="cat-capstone"] .pushbtn{background:linear-gradient(135deg,#1D6FF2,#4D94FF)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
-#cat-store .cs3-tv [data-srcsec="cat-finance"] .btn,#cat-store .cs3-tv [data-srcsec="cat-finance"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
-#cat-store .cs3-tv [data-srcsec="cat-build"] .btn,#cat-store .cs3-tv [data-srcsec="cat-build"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-palette"] .btn,#cat-store .cs3-tv [data-srcsec="cat-palette"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-styles"] .btn,#cat-store .cs3-tv [data-srcsec="cat-styles"] .pushbtn,#cat-store .cs3-tv [data-srcsec="cat-specbuddy"] .btn,#cat-store .cs3-tv [data-srcsec="cat-specbuddy"] .pushbtn{background:linear-gradient(135deg,#7E22CE,#9333EA)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
-#cat-store .cs3-tv [data-srcsec="cat-adminarchive"] .btn,#cat-store .cs3-tv [data-srcsec="cat-adminarchive"] .pushbtn{background:linear-gradient(135deg,#475569,#64748B)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+/* Retro TV app window (Dec 3, 2026) — 1950s set: 5-line top bar with channel
+   push buttons + dial, skinny sides, 1-line bottom bar, curved sepia screen.
+   All frame dimensions derive from --rl (one "line"), itself a fraction of the
+   TV's own width via container units, so proportions hold at every size. */
+.rtv{container-type:inline-size;--rl:max(10px,2.4cqw);margin-top:12px;overflow:hidden;
+  background:linear-gradient(180deg,#82653F,#5F4630 55%,#4A3520);
+  border:1.5px solid #382818;border-radius:calc(var(--rl)*1);
+  box-shadow:0 18px 40px rgba(2,6,23,.40),0 4px 10px rgba(2,6,23,.28),inset 0 2px 0 rgba(255,238,205,.35),inset 0 -3px 0 rgba(0,0,0,.35)}
+.rtv[hidden]{display:none}
+html.dark .rtv{background:linear-gradient(180deg,#534026,#3C2C1B 55%,#2C1F12);border-color:#1C130A}
+.rtv-top{height:calc(var(--rl)*5);display:flex;align-items:center;gap:calc(var(--rl)*0.9);
+  padding:0 calc(var(--rl)*1.1);
+  background:linear-gradient(180deg,rgba(255,240,210,.17),rgba(0,0,0,.15));
+  border-bottom:2px solid rgba(0,0,0,.38);box-shadow:inset 0 1px 0 rgba(255,240,210,.35)}
+.rtv-tbtn{width:calc(var(--rl)*2.3);height:calc(var(--rl)*2.3);flex:0 0 auto;padding:calc(var(--rl)*0.16);
+  border-radius:50%;border:2px solid rgba(43,30,16,.85);cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#EBDCB8,#93764C 72%,#6B5433);
+  box-shadow:0 3px 6px rgba(0,0,0,.40),inset 0 1px 2px rgba(255,246,220,.65),inset 0 -2px 3px rgba(0,0,0,.35);
+  transition:transform .05s ease,box-shadow .05s ease}
+.rtv-tbtn img{width:100%;height:100%;display:block;border-radius:50%}
+.rtv-tbtn:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(0,0,0,.40),inset 0 1px 2px rgba(255,246,220,.5)}
+.rtv-tbtn.active{outline:3px solid #F06000;outline-offset:1px}
+.rtv-dial{width:calc(var(--rl)*4.6);height:calc(var(--rl)*4.6);flex:0 0 auto;margin-left:auto;margin-right:calc(var(--rl)*0.8);
+  border-radius:50%;border:2px solid rgba(30,20,10,.9);cursor:pointer;position:relative;
+  background:
+   repeating-conic-gradient(from -90deg, rgba(255,240,210,.80) 0deg 2deg, transparent 2deg 30deg),
+   radial-gradient(circle at 35% 30%, #A5824F, #6D5233 72%, #4C3823);
+  box-shadow:0 4px 8px rgba(0,0,0,.42),inset 0 2px 3px rgba(255,240,210,.5),inset 0 -3px 5px rgba(0,0,0,.45);
+  transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.rtv-dial::after{content:"";position:absolute;left:50%;top:5%;width:calc(var(--rl)*0.30);height:27%;
+  margin-left:calc(var(--rl)*-0.15);border-radius:99px;background:#F5D90A;box-shadow:0 0 4px rgba(0,0,0,.55)}
+.rtv-dial-cap{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle at 38% 32%,#C8A96A,#7A5F36 75%,#5A4527);
+  box-shadow:inset 0 1px 2px rgba(255,240,210,.6),0 1px 3px rgba(0,0,0,.4)}
+.rtv-mid{display:flex;align-items:stretch}
+.rtv-side{flex:0 0 calc(var(--rl)*0.95);
+  background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(255,240,210,.10) 55%,rgba(0,0,0,.30))}
+.rtv-screen{flex:1 1 auto;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  margin:calc(var(--rl)*0.55) 0;height:calc(var(--rl)*20.5);
+  background:linear-gradient(180deg,#F3ECDA,#E8DCC0);border-radius:calc(var(--rl)*1.15);
+  box-shadow:inset 0 0 0 2px rgba(74,56,32,.55),inset 0 0 calc(var(--rl)*2.2) rgba(101,78,40,.35)}
+html.dark .rtv-screen{background:linear-gradient(180deg,#3B372E,#2D2A23);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.62),inset 0 0 calc(var(--rl)*2.2) rgba(0,0,0,.5)}
+.rtv-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;
+  border-bottom:1.5px solid rgba(101,78,40,.35)}
+html.dark .rtv-head{border-bottom-color:rgba(0,0,0,.5)}
+.rtv-ch{flex:0 0 auto;font-family:var(--font-head);font-weight:800;font-size:.78rem;letter-spacing:.08em;
+  color:#7C2D12;border:1.5px solid #B45309;border-radius:999px;padding:3px 10px;background:rgba(255,251,235,.55)}
+html.dark .rtv-ch{color:#FCD34D;border-color:#B45309;background:rgba(0,0,0,.25)}
+.rtv-name{font-family:var(--font-head);font-weight:800;font-size:.95rem;color:var(--t1);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtv-x{flex:0 0 auto;margin-left:auto;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.rtv-x img{width:34px;height:34px;display:block;border-radius:50%}
+.rtv-view{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px;
+  display:flex;flex-direction:column}
+.rtv-view .catsec{padding-top:0}
+.rtv-fill{margin:auto;width:100%}
+.rtv-list{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.rtv-list .cs3-opt{justify-content:center}
+.rtv-list .cs3-desk{width:min(100%,380px)}
+.rtv-list-wide{margin:auto;width:100%}
+/* subtle scanlines + tube vignette over the screen (light touch, no clicks blocked) */
+.rtv-scan{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(0deg, rgba(43,32,16,.055) 0 1px, transparent 1px 3px);
+  box-shadow:inset 0 0 calc(var(--rl)*2.6) rgba(80,60,25,.22)}
+html.dark .rtv-scan{background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+  box-shadow:inset 0 0 calc(var(--rl)*2.6) rgba(0,0,0,.45)}
+.rtv-bottom{height:calc(var(--rl)*1);
+  background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(255,240,210,.10));
+  border-top:2px solid rgba(0,0,0,.38)}
+/* TV clones keep their home section's button colors */
+.rtv [data-srcsec="cat-today"] .btn,.rtv [data-srcsec="cat-today"] .pushbtn{background:linear-gradient(135deg,#0891B2,#06B6D4)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+.rtv [data-srcsec="cat-store"] .btn,.rtv [data-srcsec="cat-store"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.rtv [data-srcsec="cat-kratom"] .btn,.rtv [data-srcsec="cat-kratom"] .pushbtn{background:linear-gradient(135deg,#E05A00,#F06000)!important;color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+.rtv [data-srcsec="cat-va"] .btn,.rtv [data-srcsec="cat-va"] .pushbtn,.rtv [data-srcsec="cat-career"] .btn,.rtv [data-srcsec="cat-career"] .pushbtn,.rtv [data-srcsec="cat-capstone"] .btn,.rtv [data-srcsec="cat-capstone"] .pushbtn{background:linear-gradient(135deg,#1D6FF2,#4D94FF)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.rtv [data-srcsec="cat-finance"] .btn,.rtv [data-srcsec="cat-finance"] .pushbtn{background:linear-gradient(135deg,#059669,#10B981)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.rtv [data-srcsec="cat-build"] .btn,.rtv [data-srcsec="cat-build"] .pushbtn,.rtv [data-srcsec="cat-palette"] .btn,.rtv [data-srcsec="cat-palette"] .pushbtn,.rtv [data-srcsec="cat-styles"] .btn,.rtv [data-srcsec="cat-styles"] .pushbtn,.rtv [data-srcsec="cat-specbuddy"] .btn,.rtv [data-srcsec="cat-specbuddy"] .pushbtn{background:linear-gradient(135deg,#7E22CE,#9333EA)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.rtv [data-srcsec="cat-adminarchive"] .btn,.rtv [data-srcsec="cat-adminarchive"] .pushbtn{background:linear-gradient(135deg,#475569,#64748B)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 /* channel card (external destinations — the portal itself never navigates) */
 .cs3-chan{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .cs3-chan-top{display:flex;align-items:center;gap:12px}
@@ -2642,18 +2716,18 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
 @media (max-width:640px){
   .cs3-row{flex-direction:column}
   .cs3-btn{width:100%}
-  .cs3-tv-screen{max-height:60vh;padding:12px}
+  .rtv-view{padding:12px}
   .cs3-opt,.cs3-desk{white-space:normal;text-align:left}
 }
 </style>
 
 <script id="cs3-js">
-/* ===== CS3 PREVIEW — menu + TV display behavior (Dec 3, 2026, mockup only) ===== */
+/* ===== CS3 — top admin menu + retro TV app window (Dec 3, 2026) ===== */
 (function(){
   var root=document.getElementById('cs3'); if(!root) return;
   var tv=document.getElementById('cs3Tv'), screen=document.getElementById('cs3TvScreen'),
       chEl=document.getElementById('cs3TvCh'), nameEl=document.getElementById('cs3TvName'),
-      closeX=document.getElementById('cs3TvX');
+      closeX=document.getElementById('cs3TvX'), dial=document.getElementById('cs3TvDial');
   var currentKey=null;
   var parents=[
     {btn:document.getElementById('cs3BoardsBtn'), drop:document.getElementById('cs3BoardsDrop')},
@@ -2672,7 +2746,7 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeDrops(); closeTv(); } });
   if(closeX){ closeX.addEventListener('click',function(e){ e.stopPropagation(); closeTv(); }); }
 
-  function clearActive(){ root.querySelectorAll('.cs3-opt.active,.cs3-desk.active,.cs3-cat.active').forEach(function(b){ b.classList.remove('active'); }); }
+  function clearActive(){ root.querySelectorAll('.cs3-opt.active,.cs3-desk.active,.cs3-cat.active,.rtv-tbtn.active').forEach(function(b){ b.classList.remove('active'); }); }
   function showTv(key, btn, ch, name, node){
     if(currentKey===key){ closeTv(); return; }
     clearActive();
@@ -2687,10 +2761,13 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
     try{ tv.scrollIntoView({block:'nearest'}); }catch(e){}
   }
   function closeTv(){ tv.hidden=true; screen.innerHTML=''; currentKey=null; clearActive(); }
+  function fill(node){ var w=document.createElement('div'); w.className='rtv-fill'; w.appendChild(node); return w; }
 
   /* Clone a page section for the TV: strip ids (no duplicates), scripts and
      inline handlers so the copy is inert, reveal collapsed sections, drop
-     the menu itself out of a Store-desk clone (no TV inside the TV). */
+     the menu itself out of a clone (no TV inside the TV). The clone ROOT is
+     revealed too — board panels are display:none until .open, root included
+     (Dec 3 fix: board clicks previously showed an empty window). */
   function cleanClone(node){
     var c=node.cloneNode(true);
     c.querySelectorAll('script').forEach(function(s){ s.remove(); });
@@ -2701,6 +2778,7 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
       if(el.style && el.style.display==='none'){ el.style.display=''; }
     });
     c.querySelectorAll('.cs3').forEach(function(el){ el.remove(); });
+    if(c.classList && c.classList.contains('bd-panel')){ c.classList.add('open'); }
     c.querySelectorAll('.bd-panel').forEach(function(el){ el.classList.add('open'); });
     return c;
   }
@@ -2751,6 +2829,37 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
     return d;
   }
 
+  /* TV top-bar buttons: show that menu's choices inside the screen. */
+  var MENUS={
+    boards:{name:'Boards — quick select', build:function(){
+      var src=document.querySelector('#cs3BoardsDrop .cs3-opts'); if(!src) return null;
+      var w=document.createElement('div'); w.className='rtv-list'; w.appendChild(cleanClone(src)); return w; }},
+    desks:{name:'Choose a Desk', build:function(){
+      var src=document.getElementById('cs3DeskList'); if(!src) return null;
+      var w=document.createElement('div'); w.className='rtv-list'; w.appendChild(cleanClone(src)); return w; }},
+    cats:{name:'Categories', build:function(){
+      var groups=document.querySelectorAll('#cs3CatsDrop .cs3-catgroup'); if(!groups.length) return null;
+      var w=document.createElement('div'); w.className='rtv-list-wide';
+      groups.forEach(function(g){ w.appendChild(cleanClone(g)); }); return w; }}
+  };
+  var menuOrder=['boards','desks','cats'], lastMenu=-1, dialDeg=0;
+  function showMenu(kind){
+    var m=MENUS[kind]; if(!m) return;
+    var node=m.build(); if(!node) return;
+    var btn=tv.querySelector('[data-tvmenu="'+kind+'"]');
+    showTv('menu:'+kind, btn, 'MENU', m.name, node);
+    lastMenu=menuOrder.indexOf(kind);
+  }
+  tv.querySelectorAll('[data-tvmenu]').forEach(function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); showMenu(b.getAttribute('data-tvmenu')); });
+  });
+  if(dial){ dial.addEventListener('click',function(e){
+    e.stopPropagation();
+    dialDeg+=120; dial.style.transform='rotate('+dialDeg+'deg)';
+    var next=(lastMenu+1)%menuOrder.length;
+    showMenu(menuOrder[next]);
+  }); }
+
   var deskBtns=Array.prototype.slice.call(root.querySelectorAll('.cs3-desk'));
   root.addEventListener('click',function(e){
     var b=e.target.closest('[data-board]');
@@ -2758,10 +2867,9 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
       var id=b.getAttribute('data-board');
       var src=document.getElementById(id);
       if(!src) return;
-      var wrap=document.createElement('div');
-      var c=cleanClone(src); c.setAttribute('data-srcsec','boards'); wrap.appendChild(c);
+      var c=cleanClone(src); c.setAttribute('data-srcsec','boards');
       var bi=['bd-action','bd-decisions','bd-retire','bd-plants','bd-jobs','bd-deals'].indexOf(id)+1;
-      showTv('board:'+id, b, 'B'+bi, b.textContent.trim(), wrap);
+      showTv('board:'+id, b, 'B'+bi, b.textContent.trim(), fill(c));
       return;
     }
     var d=e.target.closest('[data-desk]');
@@ -2771,7 +2879,7 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
       if(!hdr) return;
       var secs=[]; var n=hdr.nextElementSibling;
       while(n && !n.classList.contains('catgroup-hdr')){ if(n.classList.contains('catsec')) secs.push(n); n=n.nextElementSibling; }
-      showTv('desk:'+hid, d, 'D'+(deskBtns.indexOf(d)+1), d.textContent.trim(), wrapSections(secs));
+      showTv('desk:'+hid, d, 'D'+(deskBtns.indexOf(d)+1), d.textContent.trim(), fill(wrapSections(secs)));
       return;
     }
     var cat=e.target.closest('[data-href]');
@@ -2780,11 +2888,11 @@ html.dark .cs3-ct-cyan{color:#22D3EE}
       if(href.charAt(0)==='#'){
         var t=document.getElementById(href.slice(1));
         if(!t) return;
-        showTv('cat:'+href, cat, chn, label, wrapSections([t]));
+        showTv('cat:'+href, cat, chn, label, fill(wrapSections([t])));
       } else if(label==='News'){
-        showTv('cat:news', cat, chn, 'News — choose a destination', newsCard(cat));
+        showTv('cat:news', cat, chn, 'News — choose a destination', fill(newsCard(cat)));
       } else {
-        showTv('cat:'+href, cat, chn, label, extCard(cat));
+        showTv('cat:'+href, cat, chn, label, fill(extCard(cat)));
       }
       return;
     }

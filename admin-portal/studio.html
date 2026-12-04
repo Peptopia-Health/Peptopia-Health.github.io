@@ -6,23 +6,23 @@
 <title>Studio — Peptopia Admin</title>
 <link rel="icon" type="image/png" href="/admin-portal/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/admin-portal/apple-touch-icon.png">
-<meta property="og:image" content="https://x-peps.com/og-rome-banner.png">
+<meta property="og:image" content="https://x-peps.com/X-Peps/IMG_3345.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --fs-body:1rem; --fs-small:.8125rem;
-    --bg:#F4F5FA; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
+    --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
     --line:#E7E3F2; --head:#BE4B00; --shadow:0 2px 10px rgba(36,21,51,.07);
   }
   html.dark{
-    --bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
+    --hdr:#1E1830;--bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
     --line:#3A2F5C; --head:#FF8A3D; --shadow:0 2px 12px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:var(--fs-body)}
   .wrap{max-width:1200px;width:100%;margin:0 auto;padding:16px 18px 34px}
-  .peptopia-hdr{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
+  .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
   .peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
   .peptopia-logo{width:44px;height:44px;border-radius:50%;display:block}
   .peptopia-wordmark{font-family:Outfit,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:var(--head)}
@@ -76,7 +76,7 @@
   --pal-energy:#FFFFFF; --pal-focus:#F06000; --pal-mood:#10C000; --pal-calm:#F0F000; --pal-pain:#E01020; --pal-sleep:#0A0A0A; --pal-cobalt:#0070D0; --pal-purple:#6C4FE0; --pal-purple-lt:#7759ED; --pal-biohacking:#2563EB; --pal-biohacking-lt:#5987ED; --pal-tuscarora:#D97706; --pal-tuscarora-lt:#F59E0B;
 }
 html.dark{
-  --bg:#020617; --card:#0F172A; --card-sub:#1E293B; --border:rgba(148,163,184,.18);
+  --hdr:#0F172A;--bg:#020617; --card:#0F172A; --card-sub:#1E293B; --border:rgba(148,163,184,.18);
   --t1:#F8FAFC; --t2:#CBD5E1; --t3:#94A3B8;
 }
 *{box-sizing:border-box}
@@ -484,7 +484,7 @@ html.dark .kb-archive{color:#CBD5E1}
 :root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem}
 html,body{overflow-x:clip}
 img,svg{max-width:100%}
-main>*{width:min(var(--uw,100%),100%)}
+main>*{width:var(--uw)}
 /* WIDTH-FIX: no section may exceed the main content box */
 main>*{max-width:100%!important}
 main>table{display:block;overflow-x:auto;max-width:100%}
@@ -492,7 +492,7 @@ main>table{display:block;overflow-x:auto;max-width:100%}
 </style>
 <style id="studio-repair-css">
 /* ===== Studio repair (Nov 28, 2026): the portal push-button base + category backgrounds were never transplanted to this page (buttons had white text and no background), and the command-card accent vars were undefined. Values copied from the portal standard. ===== */
-:root{--acc:#7E22CE;--accsoft:rgba(126,34,206,.10);--mut:#5A5470}
+:root{--acc:#7E22CE;--accsoft:rgba(126,34,206,.10);--hdr:#0f172a;--mut:#5A5470}
 html.dark{--acc:#C084FC;--accsoft:rgba(192,132,252,.16);--mut:#B4ABD2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 22px;border-radius:999px;border:1.5px solid rgba(15,23,42,.28);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,0,0,.34),0 9px 18px rgba(15,23,42,.38),0 2px 4px rgba(15,23,42,.35);text-shadow:0 1px 2px rgba(0,0,0,.35);font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;transition:filter .3s}
 .btn:hover{filter:brightness(1.1)}
@@ -504,9 +504,6 @@ html.dark{--acc:#C084FC;--accsoft:rgba(192,132,252,.16);--mut:#B4ABD2}
 .b-bio{background:linear-gradient(135deg,#1D6FF2,#4D94FF);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 .b-red{background:linear-gradient(135deg,#B91C1C,#DC2626);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 .b-pink{background:linear-gradient(135deg,#EC4899,#F472B6);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
-</style>
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"><style>
-@media screen{html.fit-clip *{max-width:100%!important}}
 </style>
 </head>
 <body>
@@ -998,19 +995,5 @@ function gbSubmit(){
 </script>
 <footer><a href="https://x-peps.com/admin-portal/">← Back to Rome — the Admin Portal</a></footer>
 </div>
-<script>
-/* AUTO-FIT: unified width — --uw set from the .wrap CONTENT box; self-check: if anything still sticks out past the viewport, step --uw down until it fits, then cap as a last resort (screen-only net, print untouched) */
-(function(){
-  var de=document.documentElement;
-  function measure(){var wrap=document.querySelector('.wrap');if(!wrap)return;var cs=getComputedStyle(wrap);de.style.setProperty('--uw',(wrap.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))+'px');}
-  function contained(el){var p=el.parentElement;while(p&&p!==document.body){var ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='hidden'||ox==='clip'||ox==='scroll')return true;p=p.parentElement;}return false;}
-  function stickingOut(){var limit=de.clientWidth+1,els=document.querySelectorAll('body *'),i,r;for(i=0;i<els.length;i++){r=els[i].getBoundingClientRect();if(r.width&&r.right>limit&&!contained(els[i]))return true;}return false;}
-  function fitGuard(){var n=0;while(stickingOut()&&n<80){var cur=parseFloat(getComputedStyle(de).getPropertyValue('--uw'))||de.clientWidth;if(cur<=160)break;de.style.setProperty('--uw',(cur-8)+'px');n++;}if(stickingOut())de.classList.add('fit-clip');}
-  function go(){requestAnimationFrame(function(){measure();fitGuard();});}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){measure();fitGuard();},30);});
-  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){de.classList.remove('fit-clip');measure();fitGuard();},180);});
-})();
-</script>
 </body>
 </html>

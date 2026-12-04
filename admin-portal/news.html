@@ -15,13 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F7F5FC; --panel:#FFFFFF; --ink:#1D1730; --soft:#3E3757; --muted:#6A6285;
+  --hdr:#c9d4f6;--paper:#e9edfb; --panel:#FFFFFF; --ink:#1D1730; --soft:#3E3757; --muted:#6A6285;
   --rule:#D9D2EC; --rule-dark:#1D1730;
   --violet:#7C3AED; --magenta:#C2189B; --cyan:#0E8CA8; --teal:#0B8577; --rose:#B3123F;
   --tick-bg:#1D1730; --tick-ink:#F4F1FA;
 }
 html.dark{
-  --paper:#120E1F; --panel:#1B1530; --ink:#F4F1FA; --soft:#D8D2EE; --muted:#A79CC9;
+  --hdr:#120E1F;--paper:#120E1F; --panel:#1B1530; --ink:#F4F1FA; --soft:#D8D2EE; --muted:#A79CC9;
   --rule:#372C58; --rule-dark:#F4F1FA;
   --violet:#A678FF; --magenta:#F06BD0; --cyan:#3FC6DE; --teal:#2ED3B7; --rose:#FF7A9E;
   --tick-bg:#241A45; --tick-ink:#F4F1FA;
@@ -35,7 +35,7 @@ a{color:inherit}
 
 /* ---------- utility strip ---------- */
 /* ---------- default Peptopia header (site standard) ---------- */
-.peptopia-hdr{display:flex;align-items:center;gap:12px;padding:12px 0 10px}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;gap:12px;padding:5px 0 5px}
 .peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .peptopia-logo{width:44px;height:44px;border-radius:50%;display:block;flex:none}
 /* one visible logo: dark disc on light theme, light disc on dark theme */
@@ -275,7 +275,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitHeadlines)
 fitHeadlines();
 </script>
 <style id="sweep-tint">/* pastel page tint (light theme only) — theme #7C3AED */
-html:not(.dark) body,html[data-theme="light"] body{background:#ECE3FC !important}
+html:not(.dark) body,html[data-theme="light"] body{background:#e9edfb !important}
 </style>
 </body>
 </html>

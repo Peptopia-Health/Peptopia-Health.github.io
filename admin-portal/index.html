@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4F6FA; --card:#FFFFFF; --card-sub:#F8FAFC; --border:rgba(15,23,42,.09);
+  --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card-sub:#F8FAFC; --border:rgba(15,23,42,.09);
   --sh:0 1px 3px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);
   --sh-h:0 12px 28px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.04);
   --t1:#0F172A; --t2:#475569; --t3:#5B6B82;
@@ -25,13 +25,13 @@
   --pal-energy:#FFFFFF; --pal-focus:#F06000; --pal-mood:#10C000; --pal-calm:#F0F000; --pal-pain:#E01020; --pal-sleep:#0A0A0A; --pal-cobalt:#0070D0; --pal-purple:#6C4FE0; --pal-purple-lt:#7759ED; --pal-biohacking:#2563EB; --pal-biohacking-lt:#5987ED; --pal-tuscarora:#D97706; --pal-tuscarora-lt:#F59E0B;
 }
 html.dark{
-  --bg:#020617; --card:#0F172A; --card-sub:#1E293B; --border:rgba(148,163,184,.18);
+  --hdr:#0F172A;--bg:#020617; --card:#0F172A; --card-sub:#1E293B; --border:rgba(148,163,184,.18);
   --t1:#F8FAFC; --t2:#CBD5E1; --t3:#94A3B8;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--font-body);line-height:1.5}
 /* ===== Peptopia site chrome (from x-peps.com; logo recolored to portal theme steel blue) ===== */
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:860px;margin:0 auto;padding:14px 24px 8px;position:relative;z-index:50}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:860px;margin:0 auto;padding:5px 24px 5px;position:relative;z-index:50}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:none}
 .peptopia-logo.logo-light,.ftr-logo .logo-light{display:none}
@@ -68,7 +68,7 @@ html.dark .peptopia-ftr .peptopia-ftr-icons a{color:#94a3b8}
 .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
 html.dark .peptopia-ftr .ftr-logo img{filter:grayscale(1) invert(1);opacity:.75}
 html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
-@media (max-width:640px){.peptopia-hdr{padding:10px 12px;gap:8px}.peptopia-brand{gap:8px}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.85rem}.peptopia-nav{gap:.6rem}.peptopia-nav>a{font-size:.7rem;letter-spacing:.08em}.peptopia-iconbtn{width:44px;height:44px}}
+@media (max-width:640px){.peptopia-hdr{padding:5px 12px;gap:8px}.peptopia-brand{gap:8px}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.85rem}.peptopia-nav{gap:.6rem}.peptopia-nav>a{font-size:.7rem;letter-spacing:.08em}.peptopia-iconbtn{width:44px;height:44px}}
 /* ===== Gate (author number, same pattern as Tuscarora) ===== */
 #gate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
 #gate .box{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--sh-h);max-width:360px;width:100%;padding:28px 24px;text-align:center}
@@ -406,8 +406,8 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 @media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
 </style>
 <style id="hdr-fit-css">
-@media(max-width:640px){.peptopia-hdr{padding:10px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
-@media(max-width:400px){.peptopia-hdr{padding:10px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
+@media(max-width:640px){.peptopia-hdr{padding:5px 10px;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}}
+@media(max-width:400px){.peptopia-hdr{padding:5px 8px;gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-nav{gap:5px}.peptopia-nav>a.hdrbtn{width:74px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}}
 </style>
 <style id="audio-lib-css">
 /* ===== AUDIO LIBRARY (installed Nov 20, 2026): header icon + expanding dropdown of every audio file saved in Drive > Muse Audio. The list data lives in the marked AUDIO-LIBRARY data block after the header and is regenerated weekly by ~/workspace/audio-library/refresh_audio_library.py. The render script moves the panel to <body> and fixed-positions it under the icon, so it paints above the sticky category nav (z 90) without touching the header's own z-index. ===== */
@@ -532,7 +532,7 @@ html.dark #cat-kratom .cmd-card.rtile{box-shadow:0 3px 12px rgba(0,0,0,.4)}
 html.dark #cat-kratom .cmd-card.rtile:hover{box-shadow:0 8px 20px rgba(0,0,0,.55)}
 #cat-kratom .rtile.acc-cyan{--rt-acc:#0891B2;--rt-acct:#0E7490}
 #cat-kratom .rtile.acc-emerald{--rt-acc:#059669;--rt-acct:#047857}
-html.dark #cat-kratom .rtile.acc-cyan{--rt-acc:#22D3EE;--rt-acct:#67E8F9}
+html.dark #cat-kratom .rtile.acc-cyan{--hdr:#0f172a;--rt-acc:#22D3EE;--rt-acct:#67E8F9}
 html.dark #cat-kratom .rtile.acc-emerald{--rt-acc:#34D399;--rt-acct:#6EE7B7}
 #cat-kratom .rt-top{display:flex;align-items:center;gap:10px;padding-right:52px}
 #cat-kratom .rt-disc{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;

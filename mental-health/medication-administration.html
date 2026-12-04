@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medication Administration</title>
-<meta property="og:image" content="https://x-peps.com/og-peptopia-banner.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://x-peps.com/X-Peps/IMG_3345.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://x-peps.com/og-peptopia-banner.png">
+<meta name="twitter:image" content="https://x-peps.com/X-Peps/IMG_3345.png">
 
 <link rel="icon" type="image/png" href="/btn-pills-purple.png">
 <link rel="apple-touch-icon" href="/btn-pills-purple.png">
 <style>
 :root{
---pal-bg:#FAF8FF;--pal-sec:#EFEAFB;--pal-card:#FFFFFF;--pal-ink:#2B2440;--pal-muted:#5E5486;
+--hdr:#c9d4f6;--pal-bg:#e9edfb;--pal-sec:#EFEAFB;--pal-card:#FFFFFF;--pal-ink:#2B2440;--pal-muted:#5E5486;
 --pal-purp:#5B21B6;--pal-purpdk:#4C1D95;--pal-deep:#3B1470;--pal-tag:#312E81;--pal-tagink:#EDE9FE;
 --pal-line:#D8CCF5;--pal-med:#4C1D95;--pal-red:#B91C1C;--pal-redbg:#FDECEC;--pal-green:#BBF7D0;
 --pal-mark:#FEF08A;--pal-amber:#F59E0B;--pal-link:#5B21B6;
@@ -22,7 +22,7 @@
 --fontb:'DM Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 html.dark{
---pal-bg:#171126;--pal-sec:#2A2140;--pal-card:#241A3E;--pal-ink:#EDE9FE;--pal-muted:#B9AEDD;
+--hdr:#171126;--pal-bg:#171126;--pal-sec:#2A2140;--pal-card:#241A3E;--pal-ink:#EDE9FE;--pal-muted:#B9AEDD;
 --pal-purp:#8B6FE0;--pal-purpdk:#A78BFA;--pal-deep:#1E1240;--pal-tag:#171233;--pal-tagink:#DCD0FA;
 --pal-line:#4A3A75;--pal-med:#D8CCF5;--pal-red:#FCA5A5;--pal-redbg:#3A1B18;--pal-green:#14532D;
 --pal-mark:#854D0E;--pal-link:#C4B0FA;
@@ -265,7 +265,7 @@ table.vals{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @page{size:Letter;margin:.6in}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 body{background:#fff!important;color:#2B2440!important;font-size:10.5pt;line-height:1.5}
-html.dark{--pal-bg:#FAF8FF;--pal-sec:#EFEAFB;--pal-card:#FFFFFF;--pal-ink:#2B2440;--pal-muted:#5E5486;--pal-purp:#5B21B6;--pal-purpdk:#4C1D95;--pal-deep:#3B1470;--pal-tag:#312E81;--pal-tagink:#EDE9FE;--pal-line:#D8CCF5;--pal-med:#4C1D95;--pal-red:#B91C1C;--pal-redbg:#FDECEC;--pal-green:#BBF7D0;--pal-mark:#FEF08A;--pal-link:#5B21B6}
+html.dark{--hdr:#FAF8FF;--pal-bg:#FAF8FF;--pal-sec:#EFEAFB;--pal-card:#FFFFFF;--pal-ink:#2B2440;--pal-muted:#5E5486;--pal-purp:#5B21B6;--pal-purpdk:#4C1D95;--pal-deep:#3B1470;--pal-tag:#312E81;--pal-tagink:#EDE9FE;--pal-line:#D8CCF5;--pal-med:#4C1D95;--pal-red:#B91C1C;--pal-redbg:#FDECEC;--pal-green:#BBF7D0;--pal-mark:#FEF08A;--pal-link:#5B21B6}
 html.dark .sub{color:#4C1D95}html.dark .mark{color:#2B2440}
 html.dark .flip-b{background:linear-gradient(160deg,#EDE9FE,#DCD0FA);color:#3B1470}
 html.dark .card h3,html.dark .card h4,html.dark .notebox h3,html.dark .notebox h4,html.dark .stepcard h4,html.dark .stepper .itemname,html.dark .stat b{color:#4C1D95}
@@ -476,7 +476,7 @@ table{max-width:100%}
 </style>
 <style id="peptopia-banner-css">
 /* ===== STANDARD HEADER / BANNER (GUIDE_BUILD_SCRIPT S53 + HEADER_STANDARD.md; approved by David Nov 20, 2026) ===== */
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:980px;margin:0 auto;padding:14px 14px 6px}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:50;max-width:980px;margin:0 auto;padding:5px 14px 5px}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
 .peptopia-wordmark{display:flex;flex-direction:column;font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b}
@@ -492,7 +492,7 @@ html.dark .peptopia-tagline,html[data-theme="dark"] .peptopia-tagline{color:#94a
 html.dark .peptopia-theme-toggle .pp-sun,html[data-theme="dark"] .peptopia-theme-toggle .pp-sun{display:block}
 html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-theme-toggle .pp-moon{display:none}
 @media print{.peptopia-nav .peptopia-iconbtn{display:none!important}}
-@media(max-width:640px){.peptopia-hdr{padding:10px 0;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}#themeBtn.peptopia-iconbtn{width:34px;height:34px}}
+@media(max-width:640px){.peptopia-hdr{padding:5px 0;gap:8px}.peptopia-brand{gap:8px;min-width:0}.peptopia-logo{width:38px;height:38px}.peptopia-wordmark{font-size:.68rem;min-width:0}.peptopia-nav{gap:5px;flex:none}.peptopia-iconbtn{width:34px;height:34px}.peptopia-iconbtn img{width:34px;height:34px}#themeBtn.peptopia-iconbtn{width:34px;height:34px}}
 @media(max-width:400px){.peptopia-hdr{gap:6px}.peptopia-brand{gap:6px}.peptopia-logo{width:34px;height:34px}.peptopia-iconbtn{width:32px;height:32px}.peptopia-iconbtn img{width:32px;height:32px}#themeBtn.peptopia-iconbtn{width:32px;height:32px}}
 </style>
 <style id="mdchg-css">

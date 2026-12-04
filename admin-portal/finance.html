@@ -12,17 +12,17 @@
 <style>
   :root{
     --fs-body:1rem; --fs-small:.8125rem;
-    --bg:#F4F5FA; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
+    --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
     --line:#E7E3F2; --head:#BE4B00; --shadow:0 2px 10px rgba(36,21,51,.07);
   }
   html.dark{
-    --bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
+    --hdr:#1E1830;--bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
     --line:#3A2F5C; --head:#FF8A3D; --shadow:0 2px 12px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:var(--fs-body)}
   .wrap{max-width:1200px;width:100%;margin:0 auto;padding:16px 18px 34px}
-  .peptopia-hdr{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
+  .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
   .peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
   .peptopia-logo{width:44px;height:44px;border-radius:50%;display:block}
   .peptopia-wordmark{font-family:Outfit,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:var(--head)}

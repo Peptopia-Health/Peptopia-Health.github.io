@@ -14,11 +14,11 @@
     --pal-pain:#E01020; --pal-sleep:#0A0A0A; --pal-cobalt:#0070D0; --pal-purple:#6C4FE0;
     --leaf:#2BFF5C;
     --fs-body:1rem; --fs-small:.8125rem; --uw:100%;
-    --bg:#F4F5FA; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
+    --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
     --line:#E7E3F2; --head:#BE4B00; --shadow:0 2px 10px rgba(36,21,51,.07);
   }
   html.dark{
-    --bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
+    --hdr:#1E1830;--bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
     --line:#3A2F5C; --head:#FF8A3D; --shadow:0 2px 12px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -29,7 +29,7 @@
   .secsub{color:var(--muted);font-size:var(--fs-body);margin-bottom:13px;max-width:78ch}
   h3.sub{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:var(--fs-body);text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:16px 0 9px}
   /* ===== Standard header (HEADER_STANDARD.md, Nov 20 2026): brand + one-line icon cluster ===== */
-  .peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
   .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
   .peptopia-wordmark{display:flex;flex-direction:column;font-family:Outfit,sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b}

@@ -380,7 +380,7 @@ a.hdrbtn.b-purple{background:linear-gradient(135deg,#7E22CE,#9333EA);color:#fff!
 a.hdrbtn.b-emerald{background:linear-gradient(135deg,#059669,#10B981);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 a.hdrbtn.b-cyan{background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.peptopia-iconbtn img{width:38px;height:38px;display:block;filter:drop-shadow(0 10px 16px rgba(15,23,42,.5)) drop-shadow(0 3px 5px rgba(15,23,42,.4))}
+.peptopia-iconbtn img{width:38px;height:38px;display:block}
 .peptopia-iconbtn:active{transform:translateY(2px)}
 .peptopia-theme-toggle .pp-sun{display:none}
 html.dark .peptopia-theme-toggle .pp-sun{display:block}
@@ -515,7 +515,29 @@ html.dark #bcThemeBtn .ic-moon{display:none}
 .bc-card .bc-intro{margin:0;line-height:1.35}
 .bc-grid{grid-auto-rows:auto!important}
 </style>
-<meta property="og:image" content="https://x-peps.com/og-rome-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"></head>
+<meta property="og:image" content="https://x-peps.com/og-rome-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"><style>
+/* ===== Command lists (APP COMMANDS / CHAT COMMANDS) — added in the Dec 4, 2026 rework ===== */
+.cmdlist-sec{margin-top:22px}
+.cmdlist-h{font-family:var(--font-head);font-weight:800;color:var(--orange,#F06000);font-size:1.35rem;margin:0 0 4px;letter-spacing:.01em}
+.cmdlist-sub{color:var(--t2);margin:0 0 10px;line-height:1.5}
+.cmdlist{list-style:none;margin:0;padding:0;counter-reset:cmd}
+.cmdrow{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px}
+.cmdnum{font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:var(--orange,#F06000);min-width:2ch;text-align:right}
+.morebtn{flex:0 0 auto;width:38px;height:38px;border:none;background:none;padding:0;cursor:pointer;line-height:0}
+.morebtn svg{width:38px;height:38px;display:block}
+.cmdname{font-family:var(--font-head);font-weight:800;font-size:1.02rem;color:var(--t1);background:none;border:none;padding:0;cursor:pointer;text-align:left;white-space:nowrap}
+.cmdname:hover{text-decoration:underline}
+.cmddesc{color:var(--t2);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cmdbroken{flex:0 0 auto;width:34px;height:34px}
+.cmdbroken img{width:34px;height:34px;display:block}
+.cmdnote{background:var(--accsoft);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--t1);line-height:1.55;margin:12px 0 4px}
+.cmdnote strong{font-family:var(--font-head)}
+@media (max-width:700px){
+  .cmdrow{flex-wrap:wrap}
+  .cmddesc{white-space:normal;overflow:visible;flex-basis:100%;padding-left:calc(2ch + 58px)}
+}
+</style>
+</head>
 <body>
 <header class="peptopia-hdr">
 <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
@@ -623,6 +645,7 @@ html.dark #bcThemeBtn .ic-moon{display:none}
     <div class="cmd-card"><span class="cmd-phrase">Author &rarr; 57 &rarr; Arboretum / Bottles</span><p>Submit a bottle find with photos. It is researched, built and published automatically — a confirmation email lands when it is done.</p></div>
     <div class="cmd-card"><span class="cmd-phrase">Author &rarr; 57 &rarr; Arboretum / Plants</span><p>Submit a plant with up to 4 photos. Its one-page guide is researched, built and published automatically in the Plants section, with its card on the Plants page — a confirmation email lands when it is done.</p></div>
     <div class="cmd-card"><span class="cmd-phrase">Author &rarr; 57 &rarr; Peptopia</span><p>The same six builds as the Potions spells — Guides, Reviews, Articles, Podcasts, Updates, Inventory — launched from the Arboretum site.</p></div>
+<div class="cmd-card"><div class="pc-top"><a class="btn cardbtn b-amber" href="https://x-peps.com/Tuscarora_Arboretum" target="_blank" rel="noopener">🏺 Arboretum</a></div><p>The artifact portal — Bottles, Marbles, China — with the ✒️ Author button (57) for new finds.</p></div>
   </div>
 </div>
 <div class="bc-sec" id="bc-sec-buttons">
@@ -643,59 +666,80 @@ html.dark #bcThemeBtn .ic-moon{display:none}
 <a class="flask" href="https://x-peps.com/bewitched/#fn-inventory" target="_blank" rel="noopener"><img src="https://x-peps.com/flask-inventory.webp" alt="Inventory"><span style="color:#D14D1F">Inventory</span></a>
 </div>
 </div>
+</section>
+<section class="cmdref" aria-label="App commands and chat commands">
+<section class="cmdlist-sec" id="app-commands" aria-label="App commands">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bcArrowGlass" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#4a3572"/><stop offset="55%" stop-color="#241335"/><stop offset="100%" stop-color="#12081f"/></radialGradient></defs></svg>
 
-  <div class="cmd-grid">
-<div class="cmd-card"><div class="pc-top"><a class="btn cardbtn b-amber" href="https://x-peps.com/Tuscarora_Arboretum" target="_blank" rel="noopener">🏺 Arboretum</a></div><p>The artifact portal — Bottles, Marbles, China — with the ✒️ Author button (57) for new finds.</p></div>
-  </div></section>
-<section class="cmdref" aria-label="Command list — full reference">
-<h3 class="cmdref-h">COMMAND LIST — The owner&#x27;s named build commands (Oct 25, 2026; guide sections updated Nov 2, 2026)</h3>
-<p class="cmdref-p">Say (or cast) the command; get the finished product.</p>
-<p class="cmdref-p"><strong>Where to find these commands:</strong> this file (<code>~/workspace/COMMANDS.md</code>), the <strong>Admin Portal › Command Phrases</strong> section, and — for launching a build from your phone without opening chat — the <strong>Bewitched page</strong> (<a href="https://x-peps.com/bewitched," target="_blank" rel="noopener">https://x-peps.com/bewitched,</a> on your phone&#x27;s home screen; see &quot;The Bewitched launch path&quot; below).</p>
-<p class="cmdref-p"><strong>The bible behind every guide command:</strong> <code>~/workspace/guide-build/GUIDE_BUILD_SCRIPT.md</code> — the exhaustive build script (rebuilt Nov 2, 2026). Every guide build or update runs it end-to-end without being asked, and <code>python3 ~/workspace/guide-build/check_guide.py &lt;file&gt;</code> must PASS before anything publishes. The WildCraft guide is the frozen prototype the script describes — it is never changed except for small edits the owner specifically requests.</p>
-<h3 class="cmdref-h">Chat commands</h3>
-<ol class="cmdref-list">
-<li><strong>Guide: [topic]</strong> — a full Peptopia guide in the house standard (research → build → findings + audio in chat → publish on approval → verified live). Used for kratom strain guides, vendor guides, product/study guides. EVERY guide build/update runs the standing GUIDE BUILD SCRIPT (<code>~/workspace/guide-build/GUIDE_BUILD_SCRIPT.md</code>, the exhaustive bible rebuilt Nov 2, 2026 — structure, effect colors, push buttons, picker, responsive + print standards, the §28 verification gauntlet) and <code>check_guide.py</code> must PASS, without being asked (the owner, Oct 31, 2026). Kratom strain guides are built to the frozen WildCraft prototype. Before ANY update to an existing guide, the current guide is backed up to Drive first, and no existing content is ever omitted, deleted, or damaged — reformat and add only.</li>
-<li><strong>Simple Guide: [topic]</strong> — RETIRED Nov 24, 2026: merged into <strong>Mini Guide</strong> (item 4 below / GUIDE BUILD SCRIPT §30D). The phrase now routes to Mini Guide steps mode.</li>
+<h3 class="cmdlist-h">APP COMMANDS</h3>
+<p class="cmdlist-sub">Features on the site&rsquo;s own pages that do something when tapped. Tap the arrow or the name for the full description. A red X marks a command that is broken or produces nothing — guidance welcome on those.</p>
+<ol class="cmdlist">
+<li class="cmdrow"><span class="cmdnum">1</span><button type="button" class="morebtn" data-modal="a-medid" aria-label="More about MedID Identify Med" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-medid">MedID — Identify Med</button><span class="cmddesc">Identifies a medication from a photo.</span></li>
+<li class="cmdrow"><span class="cmdnum">2</span><button type="button" class="morebtn" data-modal="a-ndc" aria-label="More about MedID NDC Lookup" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-ndc">MedID — NDC Lookup</button><span class="cmddesc">Looks up a drug label by NDC number.</span></li>
+<li class="cmdrow"><span class="cmdnum">3</span><button type="button" class="morebtn" data-modal="a-scan" aria-label="More about MedID Barcode Scan" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-scan">MedID — Barcode Scan</button><span class="cmddesc">Scans a medication barcode with the camera.</span></li>
+<li class="cmdrow"><span class="cmdnum">4</span><button type="button" class="morebtn" data-modal="a-offline" aria-label="More about MedID Offline Search" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-offline">MedID — Offline Search</button><span class="cmddesc">Searches the built-in drug list, no signal needed.</span></li>
+<li class="cmdrow"><span class="cmdnum">5</span><button type="button" class="morebtn" data-modal="a-medbuddy" aria-label="More about MedBuddy Eight Rights Check" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-medbuddy">MedBuddy — Eight Rights Check</button><span class="cmddesc">Tap through the eight rights for a med pass.</span></li>
+<li class="cmdrow"><span class="cmdnum">6</span><button type="button" class="morebtn" data-modal="a-painlog" aria-label="More about MedBuddy Pain Points Log" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-painlog">MedBuddy — Pain Points Log</button><span class="cmddesc">Logs pain points; exports them as a file.</span></li>
+<li class="cmdrow"><span class="cmdnum">7</span><button type="button" class="morebtn" data-modal="a-recon" aria-label="More about Reconstitution Calculator" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-recon">Reconstitution Calculator</button><span class="cmddesc">Calculates draw volume and syringe units.</span></li>
+<li class="cmdrow"><span class="cmdnum">8</span><button type="button" class="morebtn" data-modal="a-specbuddy" aria-label="More about SpecBuddy Quick Pick" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-specbuddy">SpecBuddy — Quick Pick</button><span class="cmddesc">Ranks strains for the effect you tap.</span></li>
+<li class="cmdrow"><span class="cmdnum">9</span><button type="button" class="morebtn" data-modal="a-gsearch" aria-label="More about Guide Search" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-gsearch">Guide Search</button><span class="cmddesc">Searches a guide&rsquo;s strains and sections.</span></li>
+<li class="cmdrow"><span class="cmdnum">10</span><button type="button" class="morebtn" data-modal="a-wheel" aria-label="More about Guide Effect Wheel" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-wheel">Guide Effect Wheel</button><span class="cmddesc">Opens a strain&rsquo;s effect wheel in detail.</span></li>
+<li class="cmdrow"><span class="cmdnum">11</span><button type="button" class="morebtn" data-modal="a-sort" aria-label="More about Guide Comparison Sort" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-sort">Guide Comparison Sort</button><span class="cmddesc">Sorts the strain table by any column.</span></li>
+<li class="cmdrow"><span class="cmdnum">12</span><button type="button" class="morebtn" data-modal="a-glog" aria-label="More about Guide Personal Log" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-glog">Guide Personal Log</button><span class="cmddesc">Keeps your own strain log on the device.</span></li>
+<li class="cmdrow"><span class="cmdnum">13</span><button type="button" class="morebtn" data-modal="a-coa" aria-label="More about Guide COA Viewer" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-coa">Guide COA / Lab Viewer</button><span class="cmddesc">Opens a strain&rsquo;s lab report in a popup.</span></li>
+<li class="cmdrow"><span class="cmdnum">14</span><button type="button" class="morebtn" data-modal="a-map" aria-label="More about Guide Shipping Map" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-map">Guide Shipping Map</button><span class="cmddesc">Enlarges the state shipping map, with zoom.</span><span class="cmdbroken"><img src="https://x-peps.com/btn-close-holo.png" alt="Broken"></span></li>
+<li class="cmdrow"><span class="cmdnum">15</span><button type="button" class="morebtn" data-modal="a-back" aria-label="More about Guide Return Arrow" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-back">Guide Return Arrow</button><span class="cmddesc">Returns you to where you left reading.</span><span class="cmdbroken"><img src="https://x-peps.com/btn-close-holo.png" alt="Broken"></span></li>
+<li class="cmdrow"><span class="cmdnum">16</span><button type="button" class="morebtn" data-modal="a-xconvert" aria-label="More about Guide Extract Converter" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-xconvert">Guide Extract Converter</button><span class="cmddesc">Converts leaf and extract doses in-guide.</span></li>
+<li class="cmdrow"><span class="cmdnum">17</span><button type="button" class="morebtn" data-modal="a-legality" aria-label="More about Kratom Legality State Lookup" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-legality">Kratom Legality — State Lookup</button><span class="cmddesc">Tap a state for its kratom status.</span></li>
+<li class="cmdrow"><span class="cmdnum">18</span><button type="button" class="morebtn" data-modal="a-batch" aria-label="More about Master Batch Database" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-batch">Master Batch Database</button><span class="cmddesc">Searches and filters WestKoast batches live.</span></li>
+<li class="cmdrow"><span class="cmdnum">19</span><button type="button" class="morebtn" data-modal="a-vendor" aria-label="More about Kratom Desk Vendor Viewer" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-vendor">Kratom Desk — Vendor Viewer</button><span class="cmddesc">Opens a vendor&rsquo;s site inside the hub.</span></li>
+<li class="cmdrow"><span class="cmdnum">20</span><button type="button" class="morebtn" data-modal="a-ship" aria-label="More about Shipments Report Package Status" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-ship">Shipments Report — Package Status</button><span class="cmddesc">Marks a package shipped or delivered.</span></li>
+<li class="cmdrow"><span class="cmdnum">21</span><button type="button" class="morebtn" data-modal="a-potions" aria-label="More about Potions Cast a Build" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-potions">Potions — Cast a Build</button><span class="cmddesc">Launches a build from the Potions portal.</span></li>
+<li class="cmdrow"><span class="cmdnum">22</span><button type="button" class="morebtn" data-modal="a-author" aria-label="More about Author Button" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-author">Author Button — Start a Build</button><span class="cmddesc">Submits a find or a build from Tuscarora.</span></li>
+<li class="cmdrow"><span class="cmdnum">23</span><button type="button" class="morebtn" data-modal="a-gbuilder" aria-label="More about Guide Builder" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-gbuilder">Guide Builder</button><span class="cmddesc">Requests a Mini or Full Guide build.</span></li>
+<li class="cmdrow"><span class="cmdnum">24</span><button type="button" class="morebtn" data-modal="a-tasks" aria-label="More about Task Tracker" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-tasks">Task Tracker — Submit Updates</button><span class="cmddesc">Sends your checked tasks to Muse.</span></li>
+<li class="cmdrow"><span class="cmdnum">25</span><button type="button" class="morebtn" data-modal="a-vet" aria-label="More about Customer Vetting" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-vet">Customer Vetting</button><span class="cmddesc">Checks a name: banned, caution, or clear.</span></li>
+<li class="cmdrow"><span class="cmdnum">26</span><button type="button" class="morebtn" data-modal="a-romelogs" aria-label="More about Rome Logs" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-romelogs">Rome — Pain Points &amp; Change Requests</button><span class="cmddesc">Adds log entries; sends change requests.</span></li>
+<li class="cmdrow"><span class="cmdnum">27</span><button type="button" class="morebtn" data-modal="a-audiolib" aria-label="More about Audio Library" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-audiolib">Audio Library</button><span class="cmddesc">Lists every saved briefing and audio file.</span></li>
+<li class="cmdrow"><span class="cmdnum">28</span><button type="button" class="morebtn" data-modal="a-changelog" aria-label="More about Change Log Filter and Sort" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-changelog">Change Log — Filter &amp; Sort</button><span class="cmddesc">Filters and sorts the change log table.</span></li>
+<li class="cmdrow"><span class="cmdnum">29</span><button type="button" class="morebtn" data-modal="a-scripts" aria-label="More about Build Scripts Viewer" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-scripts">Build Scripts Viewer</button><span class="cmddesc">Reads any build script in a popup.</span><span class="cmdbroken"><img src="https://x-peps.com/btn-close-holo.png" alt="Broken"></span></li>
+<li class="cmdrow"><span class="cmdnum">30</span><button type="button" class="morebtn" data-modal="a-briefing" aria-label="More about Briefing Player" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-briefing">Briefing Player</button><span class="cmddesc">Plays a briefing; tap a dot to jump sections.</span></li>
+<li class="cmdrow"><span class="cmdnum">31</span><button type="button" class="morebtn" data-modal="a-medpass" aria-label="More about MedPass Audio" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-medpass">MedPass Audio</button><span class="cmddesc">Plays the med-pass audio on one page.</span></li>
+<li class="cmdrow"><span class="cmdnum">32</span><button type="button" class="morebtn" data-modal="a-quiz" aria-label="More about Corrections Quizzes" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-quiz">Corrections Quizzes</button><span class="cmddesc">Runs the study quizzes and scores them.</span></li>
+<li class="cmdrow"><span class="cmdnum">33</span><button type="button" class="morebtn" data-modal="a-dnc" aria-label="More about Do Not Crush Assessor" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-dnc">Do Not Crush Assessor</button><span class="cmddesc">Flags do-not-crush meds from a MedPass file.</span></li>
+<li class="cmdrow"><span class="cmdnum">34</span><button type="button" class="morebtn" data-modal="a-insulin" aria-label="More about Insulin Calculator" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-insulin">Insulin Calculator</button><span class="cmddesc">Gives the dose for a glucose reading.</span></li>
+<li class="cmdrow"><span class="cmdnum">35</span><button type="button" class="morebtn" data-modal="a-erj" aria-label="More about Intake Screening" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-erj">Intake Screening — ERJ</button><span class="cmddesc">Scores the intake form as you fill it.</span></li>
+<li class="cmdrow"><span class="cmdnum">36</span><button type="button" class="morebtn" data-modal="a-vault" aria-label="More about Vault Libraries" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-vault">Vault Libraries &amp; Quizzes</button><span class="cmddesc">Reads vault PDFs; runs NCLEX and HESI quizzes.</span></li>
+<li class="cmdrow"><span class="cmdnum">37</span><button type="button" class="morebtn" data-modal="a-journal" aria-label="More about Wildcraft Testing Journal" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-journal">Wildcraft Testing Journal</button><span class="cmddesc">Records strain testing; copies a summary.</span></li>
+<li class="cmdrow"><span class="cmdnum">38</span><button type="button" class="morebtn" data-modal="a-style" aria-label="More about Arboretum Style Selector" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-style">Arboretum Style Selector</button><span class="cmddesc">Restyles the Arboretum for your visit.</span></li>
+<li class="cmdrow"><span class="cmdnum">39</span><button type="button" class="morebtn" data-modal="a-patent" aria-label="More about Artifact Patent Popup" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-patent">Artifact Patent Popup</button><span class="cmddesc">Opens the patent behind a bottled find.</span></li>
+<li class="cmdrow"><span class="cmdnum">40</span><button type="button" class="morebtn" data-modal="a-ginkgo" aria-label="More about Ginkgo Photo Show" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-ginkgo">Ginkgo Photo Show</button><span class="cmddesc">Plays the photo show with narration.</span></li>
+<li class="cmdrow"><span class="cmdnum">41</span><button type="button" class="morebtn" data-modal="a-podcasts" aria-label="More about Arboretum Audio Briefs" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-podcasts">Arboretum Audio Briefs</button><span class="cmddesc">Plays artifact, plant, and story briefs.</span></li>
+<li class="cmdrow"><span class="cmdnum">42</span><button type="button" class="morebtn" data-modal="a-charts" aria-label="More about Investment Charts" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-charts">Investment Charts</button><span class="cmddesc">Switches chart ranges; tap to inspect values.</span></li>
+<li class="cmdrow"><span class="cmdnum">43</span><button type="button" class="morebtn" data-modal="a-email" aria-label="More about Email Request Form" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-email">Email Request Form</button><span class="cmddesc">Sends a request from the email page.</span></li>
+<li class="cmdrow"><span class="cmdnum">44</span><button type="button" class="morebtn" data-modal="a-extract" aria-label="More about Extract Leaf Converter" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-extract">Extract Leaf Converter</button><span class="cmddesc">Shows extract-to-leaf dose equivalents.</span><span class="cmdbroken"><img src="https://x-peps.com/btn-close-holo.png" alt="Broken"></span></li>
+<li class="cmdrow"><span class="cmdnum">45</span><button type="button" class="morebtn" data-modal="a-dosechart" aria-label="More about the X-Peps dose button" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-dosechart">&ldquo;Open Calculator&rdquo; — X-Peps Home</button><span class="cmddesc">Opens the kratom dose conversion chart.</span><span class="cmdbroken"><img src="https://x-peps.com/btn-close-holo.png" alt="Broken"></span></li>
+<li class="cmdrow"><span class="cmdnum">46</span><button type="button" class="morebtn" data-modal="a-header" aria-label="More about the header cluster" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="a-header">Header Cluster — Home / Print / Theme</button><span class="cmddesc">Prints the page; switches light and dark.</span></li>
 </ol>
-<p class="cmdref-p"><strong>Plant Guide: [name]</strong> — the full plant pipeline (added Nov 2, 2026): research the plant properly (accepted botanical name + synonym, family, origin, measured care numbers, propagation, pests, toxicity/pet safety) → build the one-page visual guide in the Snow White / Aglaonema format (hero = The owner&#x27;s photo when supplied; leaf-anatomy visuals; care meters with numbers; care card; numbered propagation steps; troubleshooting table; relatives strip; sources credited) → publish in the Tuscarora Plants wing (guide at /Tuscarora_Arboretum/plants/&lt;slug&gt;.html with the Arboretum banner bar + entry card added to the Plants page) → file in Drive Tuscarora Arboretum › Plants → deliver file + bare live link in chat. Also launchable from the Tuscarora Author form (Author → 57 → Arboretum / Plants, with up to 4 photos); web submissions run through the arboretum-submission-processor on this same pipeline.</p>
-<ol class="cmdref-list">
-<li><strong>Artifact: [brief]</strong> — the full Tuscarora Arboretum artifact package: researched storytelling guide (artifact build script rules: no owner name, general findspot, no editions/process narrative, timeline graphic, hyperlinked sources), best photographs, ≤2-minute Smooth audio brief, patent popup + card patent link when a patent is located, artifact card + dedicated page on <a href="https://x-peps.com/Tuscarora_Arboretum." target="_blank" rel="noopener">https://x-peps.com/Tuscarora_Arboretum.</a></li>
-<li><strong>Mini Guide: [topic]</strong> — a short, single-page guide with two modes (added Oct 31, 2026; absorbed Simple Guide Nov 24, 2026). NOT the full guide pipeline. SUBJECT MODE: Muse researches the subject, then builds ONE compact page per the GUIDE BUILD SCRIPT (checker must PASS): titled by the subject&#x27;s own name; a hero image of the subject (The owner&#x27;s photo when he supplies one, cropped to the subject only); comparable images of others like it, embedded; facts as facts, inferences labeled; linked references; Outfit/DM Sans, orange headline, light theme default, date/theme/print cluster. STEPS MODE (the former Simple Guide): the owner supplies the steps (or names a simple task to distill) — no research phase, no popups, charts, tables, or sources; steps cleaned into numbered step cards, at most one &quot;before you start&quot; note and one &quot;what you get&quot; note; when the steps switch apps or programs mid-task, the step heading must SAY so (students missed that printing happens in Word, not PowerPoint; founding example: the PowerPoint notes-printing guide, ~/workspace/your_files/PowerPoint_Notes_Printing_10-29-26.html). Delivered as ONE self-contained downloadable file (all images embedded) in chat AND saved to the matching Drive folder (Plants for plant subjects; POTTERY IS NOT PLANTS — pottery guides go to Drive Tuscarora Arboretum › Pottery, per the owner Oct 31, 2026). Companion guides on request (&quot;a second guide to complement this one&quot;). Founding examples: <code>McCoy_Floraline_Planter_10-31-26.html</code> and <code>McCoy_Floraline_Strategy_10-31-26.html</code> (Drive Tuscarora Arboretum › Pottery; also published in the site&#x27;s Arboretum Pottery section).</li>
-<li><strong>MEDS</strong> — the med-pass keyword (added Nov 25, 2026). The owner sends a photo of medications with the word <strong>MEDS</strong> (in chat, or emailed to Muse&#x27;s mailbox with subject MEDS) and gets back ONE short line per medication — &quot;Name — what it does.&quot; Nothing extra. Built for med pass at the VA.</li>
-<li><strong>Icon: [subject]</strong> — the icon command (added Nov 27, 2026). The owner types <strong>Icon:</strong> followed by any subject — that is the whole brief; the style never needs explaining again. Muse draws the subject as a neon-line picture in the middle of a see-through glass round disc, in the exact style of the approved toolbox icon: a glowing neon border at the very edge of the picture, clear glass inside, and the subject drawn large to fill the inside. Muse shows the picture to the owner (on black and on white); on approval, the picture file is saved into the Icon Masters store and used wherever that subject appears on the site.</li>
-<li><strong>Clinical Guide: [topic]</strong> — the clinical lab-guide command (added Nov 28, 2026). A self-contained, single-file, two-page print-optimized clinical guide: page 1 = visual lab snapshot (Peptopia header with Home to the clinical home, editable symptoms + chart-notes boxes, one range-bar container per biomarker with a glassy holo icon, bold readout, status pill, clean multi-zone range bar, SVG physiology diagram); page 2 = concise analysis + predictive outlook, symptom-pattern caution cards, 3-column emergency red-flag escalation ladder. One biomarker is interactive (header value input + therapeutic/toxic presets). Built per the CLINICAL GUIDE BUILD SCRIPT; published to a /previews/ URL for proofread before finalizing. Founding build: ENDOCRINE &amp; LITHIUM MONITORING.</li>
+</section>
+
+<section class="cmdlist-sec" id="chat-commands" aria-label="Chat commands">
+<h3 class="cmdlist-h">CHAT COMMANDS</h3>
+<p class="cmdlist-sub">Commands you type in chat (or, for the VA bridge, in an email subject). Tap the arrow or the command name for the full description.</p>
+<ol class="cmdlist">
+<li class="cmdrow"><span class="cmdnum">1</span><button type="button" class="morebtn" data-modal="m-guide" aria-label="More about Guide" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-guide">Guide: [topic]</button><span class="cmddesc">Builds a full guide on any topic.</span></li>
+<li class="cmdrow"><span class="cmdnum">2</span><button type="button" class="morebtn" data-modal="m-mini" aria-label="More about Mini Guide" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-mini">Mini Guide: [topic]</button><span class="cmddesc">One subject on one compact page.</span></li>
+<li class="cmdrow"><span class="cmdnum">3</span><button type="button" class="morebtn" data-modal="m-plant" aria-label="More about Plant Guide" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-plant">Plant Guide: [name]</button><span class="cmddesc">One-page plant guide in Tuscarora Plants.</span></li>
+<li class="cmdrow"><span class="cmdnum">4</span><button type="button" class="morebtn" data-modal="m-artifact" aria-label="More about Artifact" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-artifact">Artifact: [brief]</button><span class="cmddesc">Full artifact package for a Tuscarora find.</span></li>
+<li class="cmdrow"><span class="cmdnum">5</span><button type="button" class="morebtn" data-modal="m-clinical" aria-label="More about Clinical Guide" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-clinical">Clinical Guide: [topic]</button><span class="cmddesc">Two-page print clinical lab guide.</span></li>
+<li class="cmdrow"><span class="cmdnum">6</span><button type="button" class="morebtn" data-modal="m-icon" aria-label="More about Icon" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-icon">Icon: [subject]</button><span class="cmddesc">Draws any subject as a house-style icon.</span></li>
+<li class="cmdrow"><span class="cmdnum">7</span><button type="button" class="morebtn" data-modal="m-meds" aria-label="More about MEDS" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-meds">MEDS</button><span class="cmddesc">One line per medication from a photo.</span></li>
+<li class="cmdrow"><span class="cmdnum">8</span><button type="button" class="morebtn" data-modal="m-va" aria-label="More about the VA email bridge" title="More information"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="url(#bcArrowGlass)" stroke="#EE55FD" stroke-width="3"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="#EE55FD" stroke-width="1" opacity=".45"/><path d="M17 31 L31 17" stroke="#22E6FF" stroke-width="6" opacity=".35" stroke-linecap="round"/><path d="M17 31 L31 17 M22.5 17 H31 V25.5" stroke="#22E6FF" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.5" cy="13.5" rx="7.5" ry="4.2" fill="#FFFFFF" opacity=".5" transform="rotate(-24 17.5 13.5)"/></svg></button><button type="button" class="cmdname" data-modal="m-va">VA: Guide: / VA: Simple Guide:</button><span class="cmddesc">Email subjects that build VA guides.</span></li>
 </ol>
-<h3 class="cmdref-h">Guide upgrades to the WildCraft standard (standing queue, the owner, Nov 1, 2026)</h3>
-<p class="cmdref-p">Existing kratom guides are upgraded one at a time, most-used → least-used: <strong>TreeLeaf → DTE → WestKoast → Bewitched → Hudson Valley → Sakti → Phantom → Rando</strong>, per the upgrade workflow in GUIDE BUILD SCRIPT §31 (Drive backup → full content inventory → feature audit → reformat only → verify → publish → audio delivery). Any feature found in an older guide that WildCraft lacks is <strong>pitched to the owner with approve/reject boxes</strong> before it is adopted or dropped (Feature-Pitch Protocol) — the WildCraft prototype itself is never changed by an upgrade. Audio from any build follows the lifecycle: deleted after the owner has fully listened unless he says save it (saved audio → Muse Audio Drive archive), with a yes-delete / no-keep choice shown in chat.</p>
-<h3 class="cmdref-h">VA Simple Guides — email workflow (the owner, Oct 29, 2026)</h3>
-<p class="cmdref-p">the owner emails source files from his VA mailbox to the completion mailbox (VA bridge). Subjects: <strong>&quot;VA: Simple Guide: Intake&quot;</strong> and <strong>&quot;VA: Simple Guide: Discharge&quot;</strong> for short guides; <strong>&quot;VA: Guide: Discharge&quot;</strong> for a FULL guide (complete build + findings/audio, same approval gates) — The owner&#x27;s stated order for Discharge is full guide first, then the short one (Oct 29, 2026). One email per process; the VA: prefix is the bridge trigger — changed from M: at The owner&#x27;s direction Oct 29, 2026. Muse downloads the attachments and rebuilds each as a Simple Guide in the PowerPoint example&#x27;s style (orange gradient circle number buttons, step cards, Outfit/DM Sans), as print-first HTML under the strictest print-to-PDF rules (print-color-adjust:exact, break-inside:avoid on cards, @page margins, headings kept with content, large readable type — staff read paper printouts). TWO approval gates, in order: (1) the owner approves the built guide in chat → only then save the copy to Drive folder <strong>🏥 VA Guides</strong> (id 1RiyADt03IrdES3kXbhcINtHkjr5XOC7L); (2) the owner approves again → email the file to his VA mailbox with subject exactly <strong>&quot;Guide&quot;</strong>, empty body, attachment named per the Drive standard (e.g. VA_Intake_Instructions_MM-DD-YY.html, VA_Discharge_Instructions_MM-DD-YY.html). About 5–6 more VA unit processes are expected to follow the same pipeline.</p>
-<h3 class="cmdref-h">The Bewitched launch path — build from your phone (the owner, Nov 1, 2026)</h3>
-<p class="cmdref-p">The <strong>Bewitched page (<a href="https://x-peps.com/bewitched" target="_blank" rel="noopener">https://x-peps.com/bewitched</a>)</strong> is The owner&#x27;s phone launchpad for builds — easier than returning to chat when he&#x27;s at work or away from a computer. It has a <strong>topic input field + a file-attach option</strong>: open the page, state the topic, attach any supporting material (photos, documents), submit — and the build runs <strong>autonomously, end to end, with minimal interaction from the owner</strong>: create/update the guide per the GUIDE BUILD SCRIPT → push to GitHub → update the access pages (including adding/updating the vendor&#x27;s card on the Kratom Reviews page) → save the Drive version-control/backup copy → deliver the <strong>detailed audio story in chat</strong>. The submission itself is the approval for that build (guide-build script §32.2). Attached files are treated as build source material.</p>
-<h3 class="cmdref-h">The six Potions spells (Bewitched portal — <a href="https://x-peps.com/bewitched;" target="_blank" rel="noopener">https://x-peps.com/bewitched;</a> equally requestable in chat)</h3>
-<ol class="cmdref-list">
-<li><strong>Guides</strong> — build a new guide; saved as master file + synced to Drive Guides.</li>
-<li><strong>Reviews</strong> — build a vendor review guide.</li>
-<li><strong>Articles</strong> — write a Peptopia news article; topic selector is exactly GLP News or Kratom News; saved to the matching Drive news folder + site news card.</li>
-<li><strong>Podcasts</strong> — produce an audio brief/podcast; delivered in chat + archived to Muse Audio (Arboretum audio to Arboretum › Audio).</li>
-<li><strong>Updates</strong> — make a website update; pushed to GitHub with live verification.</li>
-<li><strong>Inventory</strong> — rebuild the kratom inventory report from the canonical purchase record (shop-order-history.csv).</li>
-</ol>
-<h3 class="cmdref-h">Standing products (scheduled; no command needed)</h3>
-<ol class="cmdref-list">
-<li><strong>Morning audio briefing</strong> (~6 AM) and <strong>Evening audio briefing</strong> (~7:30 PM), Smooth voice, in chat.</li>
-<li><strong>Weekly GLP-1 research update</strong> (Mondays) — digest into the Longevity Report.</li>
-<li><strong>Shipment tracking report</strong> — <a href="https://x-peps.com/X-Peps/aftership-shipments-report.html," target="_blank" rel="noopener">https://x-peps.com/X-Peps/aftership-shipments-report.html,</a> swept morning + evening.</li>
-<li><strong>Guides Drive sync</strong> — every 6 hours, new/updated guides backed up to Drive.</li>
-<li><strong>Action Board weekly review</strong> (Mondays ~5:40 PM) — refreshes the Admin Portal Action Board (completions marked, open items in priority order), republishes the page, and writes the status summary the briefings carry (Monday evening briefing; Tuesday morning as fallback). Added Oct 27, 2026.</li>
-</ol>
-<h3 class="cmdref-h">The Author button — web submissions (Tuscarora portal; v2, the owner, Oct 26, 2026)</h3>
-<p class="cmdref-p">The ✒️ Author button on <a href="https://x-peps.com/Tuscarora_Arboretum" target="_blank" rel="noopener">https://x-peps.com/Tuscarora_Arboretum</a> (portal header, Bottles page, guide page) opens the &quot;Start a build&quot; modal. It is <strong>passcode-gated</strong>: enter the author number <strong>57</strong> to reveal the form. No name or email fields; a single <strong>Submit</strong> button; up to 4 photos.</p>
-<p class="cmdref-p">Two top-level categories, each with an indented subcategory list — selecting one launches its build:</p>
-<ul class="cmdref-list">
-<li><strong>Arboretum</strong> → <strong>Plants</strong> (live — the Plant Guide pipeline above) · <strong>Bottles</strong> (live — the artifact build of <code>ARTIFACT_BUILD_SCRIPT.md</code>: tile on the Bottles page → dedicated bottle page → full Bottle Guide + ≤2-min audio; patent integrated when one exists) · <strong>Marbles</strong> (Coming soon — not selectable) · <strong>China</strong> (Coming soon — not selectable)</li>
-<li><strong>Peptopia</strong> → <strong>Guides · Reviews · Articles · Podcasts · Updates · Inventory</strong> — the same six Potions builds above (Articles keeps the GLP News / Kratom News selector).</li>
-</ul>
-<p class="cmdref-p">Submissions are <strong>built and published automatically</strong>: they land in the store Outlook mailbox via FormSubmit (subject &quot;&lt;Category&gt; / &lt;Subcategory&gt;: &lt;Topic&gt;&quot;), and the <code>arboretum-submission-processor</code> cron (every 30 minutes) works the queue in ~/workspace/tuscarora-arboretum/submissions/processed.json — <strong>one build at a time</strong>, the rest waiting silently in order. A completion (or failure) summary email goes to <strong>the completion mailbox</strong> and <strong>the second completion mailbox</strong>. No approval step for web submissions (the Oct 25 approval-gated model is superseded); The owner&#x27;s in-chat commands above are unchanged.</p>
+<div class="cmdnote"><strong>How should commands be typed?</strong> Our recommendation: no case rule. Chat commands are read by Muse, not matched letter-by-letter by a machine — <strong>Icon:</strong>, <strong>icon:</strong> and <strong>ICON:</strong> all start the same build. The part that carries the command is the keyword and its colon, so keep the colon and type the words in whatever case is comfortable. The one place form matters is the VA email bridge, where the subject line itself is the trigger — keep the <strong>VA:</strong> prefix exactly there. Standard going forward: natural case, colon required, case free.</div>
+<p class="cmdlist-sub" style="margin-top:10px">Every guide command runs the standing Guide Build Script end to end, and the build checker must pass before anything publishes. Kratom strain guides are built to the frozen WildCraft prototype, which changes only on the owner&rsquo;s specific request.</p>
+</section>
+
 </section>
 </main>
 <div class="modal-ovl" id="cmdModal" role="dialog" aria-modal="true" aria-label="How it works">
@@ -705,14 +749,20 @@ html.dark #bcThemeBtn .ic-moon{display:none}
   </div>
 </div>
 <div class="modal-src" id="m-guide" hidden>
-    <h3 class="modal-title">Full Guide: [topic]</h3>
-    <p class="modal-what">Builds a complete Peptopia guide in the house standard — research, build, audio summary in chat, published on your approval.</p>
+    <h3 class="modal-title">Guide: [topic]</h3>
+    <p class="modal-what">Builds a complete Peptopia guide in the house standard — research, build, audio summary in chat, published on your approval. <strong>Full Guide:</strong> is the same command — both phrasings start this build.</p>
     <ol class="modal-steps">
       <li>Say the phrase in chat, with your topic after the colon.</li>
       <li>Researched thoroughly — primary sources, community experience, real numbers.</li>
       <li>Built to the full house standard — every section, graphic, and table; must pass the build checker.</li>
       <li>Findings plus an audio summary in chat — short, medium, or extended, your pick.</li>
-      <li>Publishes live on your approval; the page is verified.</li>
+      <li>Publishes live on your approval; the page is verified. Before any update, the current guide is backed up to Drive first — reformat and add only, nothing dropped.</li>
+    </ol>
+    <p class="modal-what"><strong>Upgrade Sequence</strong> — existing kratom guides are upgraded to the WildCraft standard one at a time, most-used first:</p>
+    <ol class="modal-steps">
+      <li>TreeLeaf &rarr; DTE &rarr; WestKoast &rarr; Bewitched &rarr; Hudson Valley &rarr; Sakti &rarr; Phantom &rarr; Rando &rarr; Jaya &rarr; Soap Korner &rarr; First Coast</li>
+      <li>DTE is on hold — updates to the DTE guide are suspended by the owner until he lifts it.</li>
+      <li>Any feature an older guide has that WildCraft lacks is pitched for approval before it is adopted or dropped. The WildCraft prototype itself never changes in an upgrade.</li>
     </ol>
     <div class="exrow"><code>Guide: Cagrilintide</code><button type="button" class="copybtn iconbtn" aria-label="Copy" title="Copy"><img src="https://x-peps.com/btn-copy-holo.png" alt="Copy"></button></div>
     <p class="modal-note">Type it exactly like that — the build starts with no follow-up questions.</p>
@@ -722,6 +772,7 @@ html.dark #bcThemeBtn .ic-moon{display:none}
     <p class="modal-what">One subject on one compact page — Short-n-Sweet, ready to print.</p>
     <ol class="modal-steps">
       <li>Say the phrase with one subject — or hand over your own steps for a how-to.</li>
+      <li><strong>Simple Guide: [topic]</strong> is the same command — that phrase runs this build&rsquo;s steps mode.</li>
       <li>Subject mode: the subject researched, nothing padded. Steps mode: your steps cleaned and distilled, nothing added.</li>
       <li>Photo up top; facts as facts, inferences labeled, references linked — or numbered step cards naming each app switch.</li>
       <li>Must pass the build checker, like every guide.</li>
@@ -861,6 +912,426 @@ html.dark #bcThemeBtn .ic-moon{display:none}
     </ol>
     <div class="exrow"><code>Inventory</code><button type="button" class="copybtn iconbtn" aria-label="Copy" title="Copy"><img src="https://x-peps.com/btn-copy-holo.png" alt="Copy"></button></div>
     <p class="modal-note">The Potions door to the inventory rebuild.</p>
+  </div>
+<div class="modal-src" id="m-va" hidden>
+    <h3 class="modal-title">VA: Guide: / VA: Simple Guide:</h3>
+    <p class="modal-what">Email bridge commands — VA unit guides built from files emailed from the VA mailbox. The subject line is the command.</p>
+    <ol class="modal-steps">
+      <li>Email the source files from the VA mailbox to the completion mailbox — one email per process.</li>
+      <li>Subject <strong>VA: Simple Guide: Intake</strong> or <strong>VA: Simple Guide: Discharge</strong> builds the short guide. Subject <strong>VA: Guide: Discharge</strong> builds the full guide first, then the short one.</li>
+      <li>The <strong>VA:</strong> prefix is the trigger — keep it exact in the subject line.</li>
+      <li>Two approvals, in order: approve the built guide in chat and the copy is saved to Drive (VA Guides); approve again and it is emailed to the VA mailbox with the subject &ldquo;Guide&rdquo;.</li>
+      <li>Print-first build — step cards, large readable type, made for paper handouts on the unit.</li>
+    </ol>
+    <div class="exrow"><code>VA: Simple Guide: Intake</code><button type="button" class="copybtn iconbtn" aria-label="Copy" title="Copy"><img src="https://x-peps.com/btn-copy-holo.png" alt="Copy"></button></div>
+    <p class="modal-note">The subject line is the whole command — it goes in an email, not in chat.</p>
+  </div>
+<div class="modal-src" id="a-medid" hidden>
+    <h3 class="modal-title">MedID — Identify Med</h3>
+    <p class="modal-what">The pill identifier, on the MedID page (Career portal). Photograph a medication and identify it.</p>
+    <ol class="modal-steps">
+      <li>Pick the mode: Packaging or Medication. Snap a photo with the camera button, or upload one.</li>
+      <li>Add notes (up to 50 words) and run Submit — the photo and notes go to Muse for identification.</li>
+      <li>The answer comes back outside the page, formatted like the Essential Drugs pocket cards, ready to check against the MAR.</li>
+      <li>Every identification is kept in the on-device Med ID Log; Listen reads a result aloud; Reset clears the session.</li>
+    </ol>
+    <p class="modal-note">MedID also answers by email: send the photo with the subject MEDS.</p>
+  </div>
+<div class="modal-src" id="a-ndc" hidden>
+    <h3 class="modal-title">MedID — NDC Lookup</h3>
+    <p class="modal-what">Type a medication&rsquo;s NDC number and get its official label, on the MedID page.</p>
+    <ol class="modal-steps">
+      <li>Enter the NDC digits and tap the lookup button.</li>
+      <li>The page queries openFDA and DailyMed directly and renders the matched label in place.</li>
+      <li>No photo and no submission needed — the result appears on the page.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-scan" hidden>
+    <h3 class="modal-title">MedID — Barcode Scan</h3>
+    <p class="modal-what">Point the camera at a medication barcode and let MedID read it.</p>
+    <ol class="modal-steps">
+      <li>Tap Scan and allow the camera; hold the barcode in frame.</li>
+      <li>The page reads the code live and looks the product up.</li>
+      <li>If the camera can&rsquo;t be used, the page falls back to typing the NDC digits instead.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-offline" hidden>
+    <h3 class="modal-title">MedID — Offline Search (Portable)</h3>
+    <p class="modal-what">The portable MedID page carries a built-in drug list that works with no signal.</p>
+    <ol class="modal-steps">
+      <li>Search by name, brand, or imprint; or narrow by color and shape.</li>
+      <li>Hits render in place, each with its own Listen button for read-aloud.</li>
+      <li>A photo can also be shared out to another app for identification, and the photo upload warns when a shot is too blurry to read.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-medbuddy" hidden>
+    <h3 class="modal-title">MedBuddy — Eight Rights Check</h3>
+    <p class="modal-what">A tap-through check of the eight rights before a med pass, on the MedBuddy page.</p>
+    <ol class="modal-steps">
+      <li>Type the medication name, then tap each right: unchecked &rarr; Confirmed &rarr; Problem.</li>
+      <li>The summary counts live — &ldquo;X of 8 rights confirmed&rdquo;, ALL CLEAR, or NEEDS ATTENTION.</li>
+      <li>Reset clears the check for the next medication.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-painlog" hidden>
+    <h3 class="modal-title">MedBuddy — Pain Points Log</h3>
+    <p class="modal-what">The RNTTP pain-points log on the MedBuddy page.</p>
+    <ol class="modal-steps">
+      <li>Pick a category, write the note, add the entry; entries can be deleted individually.</li>
+      <li>A weekly bar tracks progress toward the target of three entries.</li>
+      <li>Export downloads the whole log as a text file. Entries live on the device only.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-recon" hidden>
+    <h3 class="modal-title">Reconstitution Calculator</h3>
+    <p class="modal-what">The peptide reconstitution calculator — vial size and diluent in, draw volume out.</p>
+    <ol class="modal-steps">
+      <li>Enter the vial amount (mg) and the diluent volume (ml); the page converts the vial to mcg and works out the concentration.</li>
+      <li>Enter the dose you want: it returns the draw volume in ml and in U-100 syringe units, with a syringe picture marked at your draw.</li>
+      <li>A protocol cheat sheet is generated from your numbers — quick-reference draw amounts for common doses.</li>
+    </ol>
+    <p class="modal-note">Lives on the X-Peps site and is linked from the peptide guides.</p>
+  </div>
+<div class="modal-src" id="a-specbuddy" hidden>
+    <h3 class="modal-title">SpecBuddy — Quick Pick</h3>
+    <p class="modal-what">The effect picker: tap what you want to feel, get the strain that does it.</p>
+    <ol class="modal-steps">
+      <li>Six effect discs around the hub — Energy, Focus, Mood, Sleep, Calm, Relief. Tap one.</li>
+      <li>SpecBuddy ranks the guide&rsquo;s strains for that effect and shows the winner plus a rotation pick, with their spectrum bars.</li>
+      <li>&ldquo;Take this one&rdquo; records your pick, so the rotation moves on next time. Tap the hub to reset.</li>
+      <li>It rides on the Rome portal, every kratom strain guide, and — keyed to situations instead of strains — the SLU-PP-332 guide.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-gsearch" hidden>
+    <h3 class="modal-title">Guide Search</h3>
+    <p class="modal-what">The search button in a guide&rsquo;s header cluster.</p>
+    <ol class="modal-steps">
+      <li>Tap search, type part of a strain name or section title.</li>
+      <li>Matching results appear as buttons; tap one to jump straight to that card.</li>
+      <li>Present in every kratom strain guide and most topic guides.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-wheel" hidden>
+    <h3 class="modal-title">Guide Effect Wheel</h3>
+    <p class="modal-what">Every strain card carries its effect wheel and Venn, sized as a pair.</p>
+    <ol class="modal-steps">
+      <li>The wheel shows the strain&rsquo;s effect mix; each slice is labeled with its effect and percent.</li>
+      <li>Tap the wheel or Venn to open the full detail popup for that strain.</li>
+      <li>The two spectrum bars under the graphics read Speed and Hours — where the strain sits, and how long it lasts.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-sort" hidden>
+    <h3 class="modal-title">Guide Comparison Sort</h3>
+    <p class="modal-what">The master comparison table at the end of a strain guide re-sorts itself.</p>
+    <ol class="modal-steps">
+      <li>Click any column header to sort the whole table by that column; click again to reverse.</li>
+      <li>On the WestKoast and DTE guides, effect chips (Mood / Energy / Calm / Sleep / Hours) re-sort the strain list itself.</li>
+      <li>The DTE guide also carries batch filter inputs that narrow the list as you type.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-glog" hidden>
+    <h3 class="modal-title">Guide Personal Log</h3>
+    <p class="modal-what">Your own tasting log inside every kratom strain guide.</p>
+    <ol class="modal-steps">
+      <li>Open the log, record a pick; entries list with delete buttons, and Clear wipes the log.</li>
+      <li>Entries persist on the device you used — nothing is sent anywhere.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-coa" hidden>
+    <h3 class="modal-title">Guide COA / Lab Viewer</h3>
+    <p class="modal-what">Opens a strain&rsquo;s certificate of analysis without leaving the guide.</p>
+    <ol class="modal-steps">
+      <li>Tap the lab button on a strain and the COA document opens in a popup frame.</li>
+      <li>Close returns you to the exact spot in the guide.</li>
+      <li>Present in 14 of the 16 strain guides — the two WestKoast guides don&rsquo;t carry it.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-map" hidden>
+    <h3 class="modal-title">Guide Shipping Map</h3>
+    <p class="modal-what">Enlarges a guide&rsquo;s state shipping map so the detail is readable.</p>
+    <ol class="modal-steps">
+      <li>Tap the map to open it large; zoom in, out, or reset; close returns to the guide.</li>
+      <li>Working in nine guides, including WestKoast, Jaya, Soap Korner, First Coast, WildCraft, and Phantom.</li>
+      <li><strong>Broken on the Sakti guide:</strong> the map popup is built into that page but nothing opens it — its zoom and close buttons can never fire.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-back" hidden>
+    <h3 class="modal-title">Guide Return Arrow</h3>
+    <p class="modal-what">The round arrow that appears bottom-right after you jump to a section.</p>
+    <ol class="modal-steps">
+      <li>Jump by a page-nav icon or a search result, and the arrow appears.</li>
+      <li>Tap it and you land back at the exact scroll position you left.</li>
+      <li><strong>Broken in three guides</strong> — Hudson Valley, Rando, and Sakti: the button sits in those pages but no script ever shows it or answers its tap.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-xconvert" hidden>
+    <h3 class="modal-title">Guide Extract Converter</h3>
+    <p class="modal-what">Leaf-to-extract dose conversion inside the WestKoast and DTE strain guides.</p>
+    <ol class="modal-steps">
+      <li>Choose the direction — leaf to extract, or extract to leaf.</li>
+      <li>Presets are loaded for the vendors&rsquo; own extracts (WestKoast 7%, DTE Astral Amber 72%, Solar Flare 78.4%).</li>
+      <li>The converted dose updates from your numbers in place.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-legality" hidden>
+    <h3 class="modal-title">Kratom Legality — State Lookup</h3>
+    <p class="modal-what">The interactive heart of the Kratom Legality guide.</p>
+    <ol class="modal-steps">
+      <li>State chips run through the guide — banned lists, 7-OH lists, and the daily news lines.</li>
+      <li>Tap any state and a popup gives its full status: law, age rules, and what changed last.</li>
+      <li>The guide is refreshed daily, and the full bulletin posts to the Peptopia Discord.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-batch" hidden>
+    <h3 class="modal-title">Master Batch Database</h3>
+    <p class="modal-what">WestKoast&rsquo;s batch record, searchable on the Kratom Desk.</p>
+    <ol class="modal-steps">
+      <li>Type in the search box, or filter by batch, vein, or confidence — the table re-renders as you type.</li>
+      <li>A chart above the table plots the batch counts; the legend sections explain each confidence grade.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-vendor" hidden>
+    <h3 class="modal-title">Kratom Desk — Vendor Viewer</h3>
+    <p class="modal-what">Vendor cards on the Kratom Desk open the vendor&rsquo;s own site without leaving the hub.</p>
+    <ol class="modal-steps">
+      <li>Tap a vendor card and its site opens in a popup frame, with the vendor&rsquo;s name and address shown.</li>
+      <li>An &ldquo;open&rdquo; link breaks out to the full site; Esc, the backdrop, or the close button returns to the hub.</li>
+      <li>The DTE card is washed out at half strength and cannot be clicked — that vendor relationship is over.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-ship" hidden>
+    <h3 class="modal-title">Shipments Report — Package Status</h3>
+    <p class="modal-what">The AfterShip shipments report&rsquo;s working buttons.</p>
+    <ol class="modal-steps">
+      <li>Each package carries Shipped / Delivered / Cancelled buttons; tapping one marks the status, shows its badge, and offers Undo.</li>
+      <li>The mark is remembered on the device and reported when it is tapped.</li>
+      <li>&ldquo;Show history&rdquo; expands the finished-sales history under the live packages.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-potions" hidden>
+    <h3 class="modal-title">Potions — Cast a Build</h3>
+    <p class="modal-what">The six flasks at the Potions portal (x-peps.com/bewitched) — the phone launchpad for builds.</p>
+    <ol class="modal-steps">
+      <li>Tap a flask — Guides, Reviews, Articles, Podcasts, Updates, or Inventory — and its form opens: topic, notes, and photo or file attachments.</li>
+      <li>Some flasks ask one follow-up (a full guide or a lean one; a full strain guide or a review only). Answer it, then Cast.</li>
+      <li>The finished command appears on the spell scroll: send it straight to Muse to start the build, or copy it and open Muse yourself.</li>
+      <li>The plain Guide Build Request form at the foot of the same page sends the same builds without the theatre.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-author" hidden>
+    <h3 class="modal-title">Author Button — Start a Build</h3>
+    <p class="modal-what">The ✒️ Author button on the Tuscarora Arboretum — the web door into the same builds.</p>
+    <ol class="modal-steps">
+      <li>Tap Author and enter the author number, 57, to open the form. No name or email fields; up to 4 photos.</li>
+      <li>Arboretum: Bottles and Plants are live (Marbles and China are not open yet). Peptopia: the same six builds as the Potions flasks.</li>
+      <li>Submit, and the find or build is researched, built, and published automatically — a confirmation email lands when it is done. There is no approval step for web submissions.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-gbuilder" hidden>
+    <h3 class="modal-title">Guide Builder</h3>
+    <p class="modal-what">The build-request form on the Rome portal and in the Studio.</p>
+    <ol class="modal-steps">
+      <li>Open Mini Guide or Full Guide, type the topic, add notes and photos (one for a Mini, up to four for a Full).</li>
+      <li>Send — the request files itself, and the finished guide is brought to you in chat.</li>
+      <li>The Mini Guide built this way is the same Mini Guide as the chat command; only the intake differs — your photo goes in as the hero.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-tasks" hidden>
+    <h3 class="modal-title">Task Tracker — Submit Updates</h3>
+    <p class="modal-what">The Today checklist at the top of the Rome portal.</p>
+    <ol class="modal-steps">
+      <li>Tap a task to mark it done; taps are remembered on the device.</li>
+      <li>Checked tasks are deleted on Submit and the page reloads; unchecked tasks carry forward.</li>
+      <li>&ldquo;Submit my updates to Muse&rdquo; sends the done and open lists in.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-vet" hidden>
+    <h3 class="modal-title">Customer Vetting</h3>
+    <p class="modal-what">The checker on the Rome portal, run before any customer is answered.</p>
+    <ol class="modal-steps">
+      <li>Type the customer&rsquo;s name and tap CHECK.</li>
+      <li>The verdict comes back in place — BANNED, CAUTION, or clear — with the reason on file.</li>
+      <li>BANNED and CAUTION names are never auto-answered.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-romelogs" hidden>
+    <h3 class="modal-title">Rome — Pain Points &amp; Change Requests</h3>
+    <p class="modal-what">The Logs popup on the Rome portal, with its two tabs.</p>
+    <ol class="modal-steps">
+      <li>Pain Points tab: pick a category, write the note, Add — the entry is stored on the device, with a weekly count and progress bar.</li>
+      <li>Change Log tab: write a request and Send — it goes in as a change request, to be logged and worked like any other.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-audiolib" hidden>
+    <h3 class="modal-title">Audio Library</h3>
+    <p class="modal-what">The Audio Library button on the Rome portal.</p>
+    <ol class="modal-steps">
+      <li>Opens the panel of every saved audio file — briefings and briefs — with title, date, and size.</li>
+      <li>Each entry links to its file in Drive, so any past briefing can be replayed or shared.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-changelog" hidden>
+    <h3 class="modal-title">Change Log — Filter &amp; Sort</h3>
+    <p class="modal-what">The header icons on the Change Log page.</p>
+    <ol class="modal-steps">
+      <li>Timeline shows every request; the green check shows completed only; the red X shows what is still open — each icon carries its live count.</li>
+      <li>In the open-only view, a bright red counter under the highest open number gives the total still outstanding.</li>
+      <li>Click any column header to sort the table; newest first is the default.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-scripts" hidden>
+    <h3 class="modal-title">Build Scripts Viewer</h3>
+    <p class="modal-what">The 📜 Build Scripts list — on this page, and as Chat Scripts on Rome and in the Studio.</p>
+    <ol class="modal-steps">
+      <li>Pick a script and its full text opens, formatted, ready to read or copy.</li>
+      <li><strong>Broken:</strong> only the Guide Build Script actually loads. The other seventeen entries — artifact, rebuild, email, briefing, audio, publishing, the design standards and the checkers — end at &ldquo;Could not load this script&rdquo;, because their text files are missing from the site folder.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-briefing" hidden>
+    <h3 class="modal-title">Briefing Player</h3>
+    <p class="modal-what">The audio briefing players — the evening player and the capstone player.</p>
+    <ol class="modal-steps">
+      <li>Play and pause from the big control; the badge flips between play and pause, and the progress and section readout follow the audio.</li>
+      <li>Twelve numbered dots ring the evening player&rsquo;s dial — tap one to jump straight to that section of the briefing.</li>
+      <li>The audio is assembled in the page from its recorded chunks, so there is nothing to download first.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-medpass" hidden>
+    <h3 class="modal-title">MedPass Audio</h3>
+    <p class="modal-what">The one-page med-pass audio, on its own page.</p>
+    <ol class="modal-steps">
+      <li>One button plays and pauses the recording; its caption flips between LISTEN and PAUSE.</li>
+      <li>If playback is refused, the button opens the audio link directly instead.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-quiz" hidden>
+    <h3 class="modal-title">Corrections Quizzes</h3>
+    <p class="modal-what">The study-quiz engines across the Corrections site.</p>
+    <ol class="modal-steps">
+      <li>Mental Health runs 50 questions; Corrections Excellence runs 180; Clinical Competency, Onboarding, and Orientation run their own sets.</li>
+      <li>Single-answer and select-all-that-apply questions grade as you go, with the rationale shown; the score circle updates live.</li>
+      <li>At the end: results, Retest Missed for just the questions you missed, Reset to start over, and Print.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-dnc" hidden>
+    <h3 class="modal-title">Do Not Crush Assessor</h3>
+    <p class="modal-what">The Corrections assessor that reads a MedPass export and flags what must not be crushed.</p>
+    <ol class="modal-steps">
+      <li>Drop in the MedPass file (PDF, CSV, or TXT); Assess unlocks once a file is chosen.</li>
+      <li>Records are grouped by pod, and every do-not-crush prescription is flagged.</li>
+      <li>The default view shows flagged meds only; the &ldquo;show full list&rdquo; box reveals everything, and the report prints.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-insulin" hidden>
+    <h3 class="modal-title">Insulin Calculator</h3>
+    <p class="modal-what">The sliding-scale calculator on the Corrections Insulin Code page.</p>
+    <ol class="modal-steps">
+      <li>Type the glucose reading; the Dose to Administer badge updates as you type.</li>
+      <li>The scale runs from 2 units at 150–199 up to &ldquo;Call Provider&rdquo; at 350 and above.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-erj" hidden>
+    <h3 class="modal-title">Intake Screening — ERJ</h3>
+    <p class="modal-what">The Eastern Regional Jail intake screening form.</p>
+    <ol class="modal-steps">
+      <li>Fill the form in; every field change recomputes the screening dashboard and scoring summary live.</li>
+      <li>Print Form prints the worksheet; Reset clears it and recomputes.</li>
+      <li>It is an on-screen scoring worksheet by design — nothing is submitted anywhere.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-vault" hidden>
+    <h3 class="modal-title">Vault Libraries &amp; Quizzes</h3>
+    <p class="modal-what">The Capstone, NCLEX, and HESI vaults — study libraries with readers and quizzes built in.</p>
+    <ol class="modal-steps">
+      <li>Browse the library or upload your own PDF (drag-and-drop works); read page by page with zoom controls. Some documents ask for a password first.</li>
+      <li>The NCLEX and HESI vaults run full quiz engines: live scoring, weak-area analysis, and Retest Missed for just the questions you got wrong.</li>
+      <li>The HESI vault adds category menus and an audio player for its tracks, plus user-guide and keyboard-shortcut popups in all three vaults.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-journal" hidden>
+    <h3 class="modal-title">Wildcraft Testing Journal</h3>
+    <p class="modal-what">The tasting journal behind the WildCraft testing pages.</p>
+    <ol class="modal-steps">
+      <li>Per day: dose, time, onset, and duration numbers, plus 0–10 sliders for Energy, Focus, Mood, Calm, Analgesia, Sleep, and Overall, with notes.</li>
+      <li>Entries save themselves on the device as you type — there is no send button, and nothing leaves the device.</li>
+      <li>Copy Summary copies a written summary of the entries; lab sheets open in a popup to view or print; Print Journal and Clear All sit beside them.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-style" hidden>
+    <h3 class="modal-title">Arboretum Style Selector</h3>
+    <p class="modal-what">The 🎨 paintbrush on every Tuscarora Arboretum page.</p>
+    <ol class="modal-steps">
+      <li>Tap the brush and pick a design style: Peptopia, Bauhaus, Fauvism, or Mid-Century Modern.</li>
+      <li>The whole wing restyles instantly. The choice lasts for the visit only — every new visit starts from the Peptopia look.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-patent" hidden>
+    <h3 class="modal-title">Artifact Patent Popup</h3>
+    <p class="modal-what">On artifact guides that carry a patent — the Hamilton bottle guide is the working example.</p>
+    <ol class="modal-steps">
+      <li>Tap the patent button and the patent opens in a popup over the guide; the card on the Bottles page links it too.</li>
+      <li>Small &ldquo;i&rdquo; buttons on the same guide open short explainers — the water test, why a bottle&rsquo;s look was patented, six cents by mail.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-ginkgo" hidden>
+    <h3 class="modal-title">Ginkgo Photo Show</h3>
+    <p class="modal-what">The ginkgo plant guide&rsquo;s photo show, the richest page in the Arboretum.</p>
+    <ol class="modal-steps">
+      <li>The slideshow steps and auto-plays; &ldquo;Hear this photo&rdquo; narrates the slide in front of you, and Pause holds the show.</li>
+      <li>Any photo opens full-screen in the lightbox; the family-tree, grove-map, and cycle diagrams enlarge the same way.</li>
+      <li>A park-map popup and a Download Map PDF button round it out, with a Sections menu and a Top button for the long page.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-podcasts" hidden>
+    <h3 class="modal-title">Arboretum Audio Briefs</h3>
+    <p class="modal-what">The spoken briefs across the Arboretum.</p>
+    <ol class="modal-steps">
+      <li>Artifact and plant podcast pages carry a standard player — play, pause, seek — with the audio assembled in the page from its recorded chunks.</li>
+      <li>The history story briefs (Clifford, the Roundhouse) carry their own controls: rewind, play/pause, stop, and a progress bar with the time.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-charts" hidden>
+    <h3 class="modal-title">Investment Charts</h3>
+    <p class="modal-what">The Finance portal&rsquo;s portfolio chart and the six stock posters (NVDA, SPCX, Novo, Chevron, Apple, Lilly).</p>
+    <ol class="modal-steps">
+      <li>Range chips — 1D through 5Y on the portal, 3M / 6M / 1Y on the posters — redraw the chart for that span.</li>
+      <li>Move a finger or pointer across the chart for a crosshair readout of the exact values at that point.</li>
+      <li>On the portal, tapping a poster card opens that poster in a popup frame.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-email" hidden>
+    <h3 class="modal-title">Email Request Form</h3>
+    <p class="modal-what">The request form on the site&rsquo;s email page — the address the store links point to.</p>
+    <ol class="modal-steps">
+      <li>First and last name, email, and the message — all required.</li>
+      <li>Send Request delivers it; the broken store links across the web were repointed to this page.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-extract" hidden>
+    <h3 class="modal-title">Extract Leaf Converter</h3>
+    <p class="modal-what">The converter page in the Admin Portal — in name, at least.</p>
+    <ol class="modal-steps">
+      <li>It shows a fixed chart of precomputed equivalents: 7% extract doses from 0.5 g to 5.0 g, converted to 1.5% leaf.</li>
+      <li><strong>It produces nothing:</strong> there is no dose input, so your own dose can never be converted — the formula (leaf = extract × 7 ÷ 1.5) is only printed as text.</li>
+      <li>The working in-guide converter on the WestKoast and DTE guides is a separate command, listed above.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-dosechart" hidden>
+    <h3 class="modal-title">&ldquo;Open Calculator&rdquo; — X-Peps Home</h3>
+    <p class="modal-what">The big calculator button on the X-Peps home page.</p>
+    <ol class="modal-steps">
+      <li>The popup opens and closes correctly — but inside it there is only a static kratom dose-conversion chart picture.</li>
+      <li><strong>It calculates nothing:</strong> no inputs, no numbers of your own. The real Reconstitution Calculator is a separate page, listed above.</li>
+    </ol>
+  </div>
+<div class="modal-src" id="a-header" hidden>
+    <h3 class="modal-title">Header Cluster — Home / Print / Theme</h3>
+    <p class="modal-what">The standard buttons riding in the header of nearly every page on the site.</p>
+    <ol class="modal-steps">
+      <li>Home returns to the page family&rsquo;s home. Print prints the page in its print layout.</li>
+      <li>The theme button switches light and dark; most pages remember your choice on the device.</li>
+      <li>Guides add their own cluster beside it — search, the date built, and on Arboretum pages the style brush and the Author button. Page-specific icons are never removed by an update.</li>
+    </ol>
   </div>
 <div class="scripts-ovl" id="scriptsOvl" role="dialog" aria-modal="true" aria-labelledby="scriptsTitle" hidden>
   <div class="scripts-card">

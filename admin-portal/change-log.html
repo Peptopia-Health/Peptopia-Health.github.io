@@ -36,7 +36,7 @@ header.peptopia-hdr{background:var(--hdr);border-bottom:1px solid var(--line);ma
 .tblwrap thead th{cursor:pointer;user-select:none}
 .tblwrap thead th .sarr{font-size:.72em;margin-left:.35em;color:var(--t2)}
 @media (max-width:640px){.hdr-in{flex-wrap:wrap}.icons{margin-left:auto}}
-.hdr-in{padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdr-in{padding:5px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand img.logo{width:46px;height:46px;border-radius:50%;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
 .wm{line-height:1.15}
@@ -59,6 +59,7 @@ table{width:100%;min-width:600px;border-collapse:collapse;background:var(--card)
 th{font-family:"Outfit",sans-serif;font-weight:700;text-align:left;padding:10px 12px;border-bottom:2px solid var(--line);color:var(--t1)}
 td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 td.num{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.05rem;text-align:right;width:52px}
+.unf-count{display:block;color:#ff0000;line-height:1.15}
 td.num.n-ok{color:var(--ok)}
 td.num.n-no{color:var(--no)}
 td.chg{width:170px}
@@ -87,7 +88,7 @@ footer .co{font-family:"Outfit",sans-serif;font-weight:700;color:var(--t1);white
  .brand img.logo{width:38px;height:38px}
  .peptopia-iconbtn,.peptopia-iconbtn img{width:40px;height:40px}
  .icons{gap:6px;margin-left:0;width:100%;justify-content:space-between}
- .hdr-in{padding:10px 16px;row-gap:8px}
+ .hdr-in{padding:5px 16px;row-gap:8px}
  h1{font-size:1.5rem}
  main{padding:0 14px}
  .tblwrap{overflow-x:visible}
@@ -146,6 +147,9 @@ footer .co{font-family:"Outfit",sans-serif;font-weight:700;color:var(--t1);white
   <table>
     <thead><tr><th style="text-align:right">#</th><th>Change</th><th>Request — exact words</th><th style="text-align:center">Status</th></tr></thead>
     <tbody>
+<tr><td class="num n-ok">396</td><td class="chg src-chat"><span class="cname">Site-wide header style — difficulty assessment + pastel mockup</span><span class="cdate">2026-12-04</span></td><td class="stmt">Assess our level of difficulty to implement this look as the header style on every page page on the site. Is it doable? If so, how soon can we update every page. - every page would need some variant of soft pastel applied as the default page color. Otherwise, we won't see the curved corners and the two color variations between header and body. You would pick a soft pastel color that suits that page theme, mock it up and show me quickly.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
+<tr><td class="num n-ok">395</td><td class="chg src-chat"><span class="cname">Change Log header bar slimmed — whitespace halved</span><span class="cdate">2026-12-04</span></td><td class="stmt">I live the effect shown on the banner / header for the change log page. Reduce by 50% the empty space --the white space--above and below the line of icons &amp; text; meaning, display the header icon bar as more sleek, a bit shorter than it does now. Keep it forced to the page content width, however.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
+<tr><td class="num n-ok">394</td><td class="chg src-chat"><span class="cname">Unfinished-view counter under highest open task number</span><span class="cdate">2026-12-04</span></td><td class="stmt">When listing results on the change log, we see the total number in the left column. When listing just unfinished tasks, please add a counter underneath the highest task number (#382 currently). Display in the same exact font as the number currently displayed, but use bright red font and place it immediately underneath the number described above.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
 <tr><td class="num n-ok">393</td><td class="chg src-chat"><span class="cname">Task 370 completed — Spectrum bars split</span><span class="cdate">2026-12-04</span></td><td class="stmt">Complete task 370.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
 <tr><td class="num n-ok">392</td><td class="chg src-chat"><span class="cname">Duplicate home icon removed from Change Log header</span><span class="cdate">2026-12-03</span></td><td class="stmt">I see 2 home icons on the https://x-peps.com/admin-portal/change-log.html page. No need for that; remove the rightmost one that leads back to the main age.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
 <tr><td class="num n-ok">391</td><td class="chg src-chat"><span class="cname">Change Log phone layout fix</span><span class="cdate">2026-12-03</span></td><td class="stmt">Nicely done. Doesn’t look great on a phone screen. But I’m not sure how to help that.</td><td class="st"><span class="st-ic ok" role="img" aria-label="Completed" title="Completed"></span></td></tr>
@@ -636,6 +640,12 @@ html:not(.dark) body,html[data-theme="light"] body{background:#DBECE3 !important
     ['clfAll','clfOk','clfNo'].forEach(function(id){ var b = document.getElementById(id); if(b) b.classList.remove('clf-on'); });
     var active = filter === 'all' ? 'clfAll' : (filter === 'ok' ? 'clfOk' : 'clfNo');
     var ab = document.getElementById(active); if(ab) ab.classList.add('clf-on');
+    var oldUc = tbody.querySelector('.unf-count'); if(oldUc) oldUc.parentNode.removeChild(oldUc);
+    if(filter === 'no'){
+      var firstNo = null;
+      dataRows.forEach(function(tr){ if(!firstNo && !isOk(tr) && tr.style.display !== 'none') firstNo = tr; });
+      if(firstNo){ var nc = firstNo.querySelector('td.num'); if(nc){ var dv = document.createElement('div'); dv.className = 'unf-count'; dv.textContent = (dataRows.length - okCount); nc.appendChild(dv); } }
+    }
   }
   function bind(id, f){
     var b = document.getElementById(id);
@@ -644,7 +654,7 @@ html:not(.dark) body,html[data-theme="light"] body{background:#DBECE3 !important
   bind('clfAll', 'all'); bind('clfOk', 'ok'); bind('clfNo', 'no');
   var sortCol = -1, sortDir = 1;
   function key(tr, col){
-    if(col === 0){ var n = tr.querySelector('td.num'); return n ? (parseInt(n.textContent, 10) || 0) : 0; }
+    if(col === 0){ var n = tr.querySelector('td.num'); return n ? (parseInt(n.firstChild ? n.firstChild.textContent : n.textContent, 10) || 0) : 0; }
     if(col === 1){ var c = tr.querySelector('.cname'); return c ? c.textContent.trim().toLowerCase() : ''; }
     if(col === 2){ var s = tr.querySelector('td.stmt'); return s ? s.textContent.trim().toLowerCase() : ''; }
     return isOk(tr) ? 0 : 1;

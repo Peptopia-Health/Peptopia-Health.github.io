@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header Style Mockup — Peptopia Health, LLC</title>
+<link rel="icon" href="https://x-peps.com/admin-portal/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/admin-portal/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#e9edfb;         /* soft pastel body — Portal powder blue */
+    --hdr:#c9d4f6;        /* deeper tone of the same family for the header bar */
+    --card:#ffffff;
+    --t1:#16213b; --t2:#4a5878; --line:#b9c4e8;
+    --accent:#e8590c;
+  }
+  body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;line-height:1.55;transition:background .25s}
+  .wrap{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+  /* ===== the Change Log header treatment, slim spec ===== */
+  .peptopia-hdr{background:var(--hdr);border:1px solid var(--line);border-radius:14px;max-width:1200px;margin:0 auto;transition:background .25s}
+  .hdr-in{padding:5px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand .ttl{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.35rem;color:var(--accent);white-space:nowrap}
+  .brand .sub{font-size:.85rem;color:var(--t2);white-space:nowrap}
+  .hbtns{display:flex;align-items:center;gap:8px}
+  .hbtns img{width:38px;height:38px;display:block}
+  .hbtns a{display:block;line-height:0}
+  /* ===== sample content ===== */
+  h1{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.6rem;margin:26px 0 4px}
+  .lede{color:var(--t2);margin:0 0 18px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{font-family:"Outfit",sans-serif;margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0;color:var(--t2);font-size:.95rem}
+  /* ===== pastel picker ===== */
+  .picker{margin:30px 0 6px;font-family:"Outfit",sans-serif;font-weight:700}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-family:"DM Sans",sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--t1)}
+  .sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+  .sw.on{border-color:var(--accent)}
+  .note{color:var(--t2);font-size:.9rem;margin-top:14px}
+  @media (max-width:640px){ .hdr-in{padding:5px 16px;row-gap:8px} .brand .sub{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="peptopia-hdr">
+    <div class="hdr-in">
+      <div class="brand">
+        <span class="ttl">Peptopia Health, LLC</span>
+        <span class="sub">— header style mockup</span>
+      </div>
+      <div class="hbtns">
+        <a href="#" onclick="return false"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+        <a href="#" onclick="return false"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></a>
+        <a href="#" onclick="return false"><img src="https://x-peps.com/btn-timeline-holo.png" alt="Timeline"></a>
+      </div>
+    </div>
+  </header>
+
+  <h1>The Change Log header, on a pastel page</h1>
+  <p class="lede">Same rounded bar, same slim height (half the whitespace above and below the icon line), now visible because the page behind it wears a soft pastel. The bar takes a deeper tone of the same family — two tones, one family, curved corners showing all the way around.</p>
+
+  <div class="cards">
+    <div class="card"><h3>Body content</h3><p>Cards and content stay on white (or their own tones) — only the page background and the header bar change.</p></div>
+    <div class="card"><h3>Forced to content width</h3><p>The bar never stretches past the page's content width — it ends where the content ends, exactly like the Change Log.</p></div>
+    <div class="card"><h3>One family per page</h3><p>Each page family gets the pastel that suits its theme. Tap a swatch below to preview the families.</p></div>
+  </div>
+
+  <p class="picker">Pastel families — tap to preview</p>
+  <div class="swatches">
+    <button class="sw on" data-bg="#e9edfb" data-hdr="#c9d4f6" data-line="#b9c4e8"><i style="background:#c9d4f6"></i>Portal — powder blue</button>
+    <button class="sw" data-bg="#e7f4e4" data-hdr="#c2e2ba" data-line="#a5cf9c"><i style="background:#c2e2ba"></i>Guides — soft leaf</button>
+    <button class="sw" data-bg="#fdf3e0" data-hdr="#f7dfae" data-line="#eec987"><i style="background:#f7dfae"></i>Tuscarora — soft amber</button>
+    <button class="sw" data-bg="#e2f6f8" data-hdr="#b5e6ea" data-line="#8fd4da"><i style="background:#b5e6ea"></i>RNTTP — soft cyan</button>
+    <button class="sw" data-bg="#f1eafd" data-hdr="#d8c6f7" data-line="#bfa5f0"><i style="background:#d8c6f7"></i>Investments — soft lilac</button>
+  </div>
+  <p class="note">Mockup only — nothing on the live site changes until you approve the rollout. Dark mode keeps its deep tones; the pastel treatment is the light-mode look.</p>
+
+</div>
+<script>
+  document.querySelectorAll('.sw').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.sw').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var r = document.documentElement.style;
+      r.setProperty('--bg', b.dataset.bg);
+      r.setProperty('--hdr', b.dataset.hdr);
+      r.setProperty('--line', b.dataset.line);
+    });
+  });
+</script>
+</body>
+</html>

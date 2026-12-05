@@ -11,7 +11,7 @@
 <style>
   :root{
     --pal-purple:#6C4FE0; --pal-cobalt:#0070D0; --pal-mood:#10C000;
-    --bg:#F4F6FA; --card:#FFFFFF; --card-sub:#F8FAFC; --border:rgba(15,23,42,.10);
+    --bg:#e9edfb; --card:#FFFFFF; --card-sub:#F8FAFC; --border:rgba(15,23,42,.10);
     --t1:#0F172A; --t2:#475569; --sh:0 2px 10px rgba(15,23,42,.07);
     --warn-bg:#FDECEC; --warn-bd:#E01020; --warn-tx:#7A0C14;
     --font-head:'Outfit',sans-serif; --font-body:'DM Sans',sans-serif;
@@ -194,19 +194,18 @@
   @keyframes medspin{to{transform:rotate(360deg)}}
   .spintext{font-family:var(--font-head);font-weight:700;margin:10px 0 0;color:var(--t1)}
 </style>
-<meta property="og:image" content="https://x-peps.com/og-rome-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://x-peps.com/og-rome-banner.png"></head>
+</head>
 <body>
   <div class="wrap">
     <div class="card">
-      <header class="headrow">
+      <div class="headrow">
         <h1>💊 Med ID</h1>
         <div class="iconrow">
           <button class="iconbtn" id="logBtn" type="button" aria-label="Show the Med ID log" title="Med ID log"><span>📋</span></button>
           <button class="iconbtn" id="printBtn" type="button" aria-label="Print" title="Print"><span>🖨️</span><img src="https://x-peps.com/btn-print-holo.png" alt="" onerror="this.remove()"></button>
-          <a class="iconbtn" href="https://x-peps.com/" type="button" aria-label="Home" title="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="" style="width:100%;height:100%;border-radius:50%"></a>
           <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark theme" title="Theme"><span>🌙</span><img id="themeImg" src="https://x-peps.com/X-Peps/btn-moon.png" alt="" onerror="this.remove()"></button>
         </div>
-      </header>
+      </div>
 
       <p class="intro">Locate the box, packet, bottle or other packaging and select the "Packaging" label below. If only the med is available, and no packaging, then select the "Medication" tab below.</p>
 
@@ -795,9 +794,5 @@
     document.getElementById('dbX').addEventListener('click', closeDbModal);
     document.getElementById('dbModal').addEventListener('click', function(e){ if (e.target === this) closeDbModal(); });
   </script>
-
-<style id="sweep-tint">/* pastel page tint (light theme only) — theme #4C1D95 */
-html:not(.dark) body,html[data-theme="light"] body{background:#E8E2F1 !important}
-</style>
 </body>
 </html>

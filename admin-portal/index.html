@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <option value="bd-jobs">💼 Job Board</option>
 <option value="bd-deals">🛍️ Black Friday Deals Board</option>
 </select>
-<section class="bd-panel" id="bd-action"><h2>✅ Action Board</h2><p>Portal's standing action board — today: all caught up, no open items (as on the live portal). <a href="#cat-adminarchive">Open the board ↓</a></p></section>
+<section class="bd-panel" id="bd-action"><h2>✅ Action Board</h2><p>Portal's standing action board — open actions are waiting on the board; tap a square to launch one. <a href="#cat-adminarchive">Open the board ↓</a></p></section>
 <section class="bd-panel" id="bd-decisions"><h2>🧭 My Open Decisions</h2><p>Every open decision in one place, each with clickable choice links. <a href="#cat-adminarchive">Open the boards desk ↓</a></p></section>
 <section class="bd-panel" id="bd-retire"><h2>💰 Retirement Board</h2><p>Retirement planning board — balances, ladder, and next steps. <a href="#cat-finance">Open the board ↓</a></p></section>
 <section class="bd-panel" id="bd-plants"><h2>🌿 Plant Collection Board</h2><p>Populated from Tuscarora / Plants — one address, all plants here. <a href="https://x-peps.com/Tuscarora_Arboretum/plants/index.html" target="_blank" rel="noopener">Open the Plant Collection Board →</a></p></section>
@@ -934,7 +934,7 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
   </section>
   <div class="cmd-grid">
 <div class="cmd-card"><span class="kind-badge kb-tool">TOOL</span><div class="pc-top"><a class="btn cardbtn b-corr" href="https://x-peps.com/admin-portal/pill-identifier.html" target="_blank" rel="noopener"><img class="pill-ico" src="https://x-peps.com/btn-medid-holo.png" alt="" width="22" height="22"> Med ID</a></div><p><b>Cross-link</b> — Med ID’s home is Nursing Tools. Snap a pill or its packet — get the drug, strength, and a reference photo.</p></div>
-<div class="cmd-card"><span class="kind-badge kb-live">LIVE</span><div class="pc-top"><a class="btn cardbtn b-purple" href="#cat-adminarchive"><img class="pill-ico" src="https://x-peps.com/btn-check-holo.png" alt="" width="22" height="22"> Action Board</a></div><p><b>All caught up</b> — no open items. The full board is in Admin &amp; Archive.</p></div>
+<div class="cmd-card"><span class="kind-badge kb-live">LIVE</span><div class="pc-top"><a class="btn cardbtn b-purple" href="#cat-adminarchive"><img class="pill-ico" src="https://x-peps.com/btn-check-holo.png" alt="" width="22" height="22"> Action Board</a></div><p><b>Actions waiting</b> — tap a square on the board to launch one. The full board is in Admin &amp; Archive.</p></div>
 <div class="cmd-card"><span class="kind-badge kb-live">LIVE</span><div class="pc-top"><a class="btn cardbtn b-purple" href="https://x-peps.com/briefings/morning-briefing-player-11-26-26.html" target="_blank" rel="noopener"><img class="pill-ico" src="https://x-peps.com/btn-briefings-holo.png" alt="" width="22" height="22"> Morning Briefing</a></div><p>The morning briefing player — today’s edition.</p></div>
   </div>
 </section>
@@ -1234,6 +1234,16 @@ a.cardbtn.b-tusc{background:linear-gradient(135deg,#E05A00,#F06000)!important;co
 <h2>Action Board</h2>
   <p class="sub">Tap a task’s square to start it: you confirm once, then Muse runs it. Results come back in chat, in the audio brief, and here on this board. The board is refreshed every Monday, in priority order.</p>
   <div class="card"><span class="kind-badge kb-live">LIVE</span>
+    <style>.act-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}.act-item{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);cursor:pointer;text-align:left}.act-item input{width:24px;height:24px;flex:0 0 auto;margin-top:1px;accent-color:#7C3AED;cursor:pointer}.act-tx{font-size:.97rem;line-height:1.45;color:var(--t1)}</style>
+    <div class="act-list">
+    <label class="act-item"><input type="checkbox" data-k="a1"><span class="act-tx"><b>🎨 Rebuild the Tailwind pages</b> — take Tailwind off the 20 active pages and rebuild them on our own approved code.</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a2"><span class="act-tx"><b>🔑 GitGuardian key</b> — find the exposed Crates.io key in the repo and remove it. (You revoke it at crates.io.)</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a3"><span class="act-tx"><b>📋 Change Log red-X run-down</b> — work every open red-X item that does not need a decision from you.</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a4"><span class="act-tx"><b>⚡ Site optimization pass</b> — page weights, dead links, and a favicon and styling sweep across the sites.</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a5"><span class="act-tx"><b>🧹 Dedupe the Drive exports</b> — the export script keeps re-copying originals (Retirement Planning appears up to 9 times). Nothing is deleted until you pick keep-newest in chat.</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a6"><span class="act-tx"><b>🗞 Kratom Legality refresh</b> — rebuild the legality guide and its news now, ahead of the daily run.</span></label>
+    <label class="act-item"><input type="checkbox" data-k="a7"><span class="act-tx"><b>🎙 Briefing on demand</b> — produce an audio briefing now.</span></label>
+    </div>
   </div>
 <h2>Running on Their Own</h2>
   <p class="sub">Every automation in one place, grouped by how often it runs — no phrase needed, they just run.</p>

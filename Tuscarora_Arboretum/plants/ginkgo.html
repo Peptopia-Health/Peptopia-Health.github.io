@@ -720,7 +720,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeZoom()
 <a href="#sec-show">Slideshow</a>
 <a href="#sec-sources">Sources</a>
 </div>
-<div class="jumpnav"><button type="button" class="pushbtn" onclick="toggleMenu()">☰ Sections</button><button type="button" class="pushbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button></div>
+<div class="jumpnav"><button type="button" class="pushbtn" id="tuscReturn" hidden>&#11013; Return</button><button type="button" class="pushbtn" onclick="toggleMenu()">☰ Sections</button><button type="button" class="pushbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button></div>
 <script>
 function toggleMenu(){var m=document.getElementById('secmenu');m.hidden=!m.hidden;}
 document.querySelectorAll('#secmenu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('secmenu').hidden=true;});});
@@ -760,5 +760,19 @@ html:not(.dark) header.site nav a{color:#4a3205}
 header.site{border-radius:14px;padding-top:5px;padding-bottom:5px}
 html:not(.dark) .hdr-clamp>div:first-child{background:#f7dfae!important;border-radius:14px}
 </style>
+
+<style id="tusc-return-css">.jumpnav .pushbtn[hidden]{display:none!important}</style>
+<script id="tusc-return-js">
+(function(){
+  var btn=document.getElementById('tuscReturn'); if(!btn) return;
+  var pos=null;
+  try{ var sv=sessionStorage.getItem('tuscPos'); if(sv!==null&&sv!==''){ var n=parseInt(sv,10); if(!isNaN(n)){ pos=n; btn.hidden=false; } } }catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target; var a=(t&&t.closest)?t.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; btn.hidden=false; try{ sessionStorage.setItem('tuscPos',String(pos)); }catch(e){} }
+  },true);
+  btn.addEventListener('click',function(){ if(pos!==null){ window.scrollTo({top:pos,behavior:'smooth'}); } });
+})();
+</script>
 </body>
 </html>

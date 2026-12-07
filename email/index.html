@@ -853,6 +853,8 @@ html.dark #orders-app .card-desc{color:#A8B3C7}
 .req-panel{margin:0 auto;max-height:none;overflow:visible}
 .rq-ask{font-size:15.5px;line-height:1.55;color:#3F3F46;margin:6px 0 0}
 html.dark .rq-ask{color:#CBD5E1}
+.rq-how{font-size:14.5px;line-height:1.55;color:#3F3F46;margin:12px 0 2px}
+html.dark .rq-how{color:#CBD5E1}
 .rq-card textarea{width:100%;box-sizing:border-box;padding:8px 12px;border:2px solid #CBD5E1;border-radius:10px;font-size:16px;font-family:'DM Sans',sans-serif;background:#FFFFFF;color:#0F172A;resize:vertical;min-height:84px}
 html.dark .rq-card textarea{background:#0B1220;color:#F1F5F9;border-color:#2A3B55}
 .rq-card textarea:focus{outline:none;border-color:#7C3AED}
@@ -869,8 +871,9 @@ html.dark .rq-card textarea{background:#0B1220;color:#F1F5F9;border-color:#2A3B5
       <label for="reqEmail">Email address</label>
       <input id="reqEmail" name="email" type="email" autocomplete="email" required>
       <label for="reqMessage">What do you need?</label>
-      <textarea id="reqMessage" name="message" rows="3" required></textarea>
+      <textarea id="reqMessage" name="message" rows="3" required placeholder="Example: Tirzepatide 30mg complete kit"></textarea>
       <div class="rq-err" id="reqError"></div>
+      <p class="rq-how"><b>How ordering works:</b> send your request here, and we&rsquo;ll email you an invoice with payment options &mdash; Western Union, MoneyGram, money order, or personal check. No payment is taken on this page.</p>
       <div class="rq-actions">
         <button type="submit" class="rq-submit" id="reqSubmit">Send Request</button>
       </div>
@@ -878,7 +881,7 @@ html.dark .rq-card textarea{background:#0B1220;color:#F1F5F9;border-color:#2A3B5
     <div class="rq-done" id="reqDone" style="display:none">
       <div class="rq-check">&#10003;</div>
       <h3>Request sent</h3>
-      <p>Thank you &mdash; Peptopia Health will email you at <b id="reqSuccessEmail"></b> shortly.</p>
+      <p>Request sent. Watch your inbox &mdash; we&rsquo;ll email your invoice and payment options (Western Union, MoneyGram, money order, or check) to <b id="reqSuccessEmail"></b>. If you don&rsquo;t see it within a day, check your spam folder.</p>
     </div>
   </div>
 </div>

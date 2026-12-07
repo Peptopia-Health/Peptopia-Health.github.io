@@ -694,72 +694,65 @@ html:not(.dark) body,html[data-theme="light"] body{background:#DBECE3 !important
 (function(){
   var tbody = document.querySelector('.tblwrap table tbody') || document.querySelector('table tbody');
   if(!tbody) return;
-  function isSec(tr){ return tr.classList.contains('sec'); }
+  function isSec(tr){ return tr.classList.contains('sec') || tr.classList.contains('gap'); }
   function isData(tr){ return !isSec(tr) && !!tr.querySelector('td.num'); }
   function isOk(tr){ var s = tr.querySelector('.st-ic'); return !!s && s.classList.contains('ok'); }
-  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-  var dataRows = rows.filter(isData);
+  var allRows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var dataRows = allRows.filter(isData);
   var okCount = dataRows.filter(isOk).length;
   function setLabel(id, txt){ var b = document.getElementById(id); if(b){ b.title = txt; b.setAttribute('aria-label', txt); } }
   setLabel('clfAll', dataRows.length + ' requests recorded \u2014 show all changes');
   setLabel('clfOk', okCount + ' completed \u2014 show only completed');
   setLabel('clfNo', (dataRows.length - okCount) + ' not completed \u2014 show only not completed');
   var filter = 'all';
-  function applyFilter(){
-    dataRows.forEach(function(tr){
+  var sortCol = 0, sortDir = -1;
+  function numOf(tr){ var n = tr.querySelector('td.num'); return n ? (parseInt(n.firstChild ? n.firstChild.textContent : n.textContent, 10) || 0) : 0; }
+  function key(tr, col){
+    if(col === 0){ return numOf(tr); }
+    if(col === 1){ var c = tr.querySelector('.cname'); return c ? c.textContent.trim().toLowerCase() : ''; }
+    if(col === 2){ var s = tr.querySelector('td.stmt'); return s ? s.textContent.trim().toLowerCase() : ''; }
+    return isOk(tr) ? 0 : 1;
+  }
+  function render(){
+    var sorted = dataRows.slice().sort(function(a, b){
+      var ka = key(a, sortCol), kb = key(b, sortCol);
+      if(ka < kb) return -1 * sortDir;
+      if(ka > kb) return 1 * sortDir;
+      return numOf(b) - numOf(a);
+    });
+    var oldUc = tbody.querySelector('.unf-count'); if(oldUc) oldUc.parentNode.removeChild(oldUc);
+    var frag = document.createDocumentFragment();
+    var firstNo = null;
+    sorted.forEach(function(tr){
       var show = filter === 'all' || (filter === 'ok' && isOk(tr)) || (filter === 'no' && !isOk(tr));
       tr.style.display = show ? '' : 'none';
+      if(show && !isOk(tr) && !firstNo) firstNo = tr;
+      frag.appendChild(tr);
     });
-    var curSec = null;
-    rows.forEach(function(tr){
-      if(isSec(tr)){ curSec = tr; tr._hasVis = false; }
-      else if(isData(tr) && curSec && tr.style.display !== 'none'){ curSec._hasVis = true; }
-    });
-    rows.forEach(function(tr){ if(isSec(tr)){ tr.style.display = tr._hasVis ? '' : 'none'; } });
+    tbody.appendChild(frag);
+    allRows.forEach(function(tr){ if(isSec(tr)){ tr.style.display = 'none'; } });
     ['clfAll','clfOk','clfNo'].forEach(function(id){ var b = document.getElementById(id); if(b) b.classList.remove('clf-on'); });
     var active = filter === 'all' ? 'clfAll' : (filter === 'ok' ? 'clfOk' : 'clfNo');
     var ab = document.getElementById(active); if(ab) ab.classList.add('clf-on');
-    var oldUc = tbody.querySelector('.unf-count'); if(oldUc) oldUc.parentNode.removeChild(oldUc);
-    if(filter === 'no'){
-      var firstNo = null;
-      dataRows.forEach(function(tr){ if(!firstNo && !isOk(tr) && tr.style.display !== 'none') firstNo = tr; });
-      if(firstNo){ var nc = firstNo.querySelector('td.num'); if(nc){ var dv = document.createElement('div'); dv.className = 'unf-count'; dv.textContent = (dataRows.length - okCount); nc.appendChild(dv); } }
+    if(filter === 'no' && firstNo){
+      var nc = firstNo.querySelector('td.num');
+      if(nc){ var dv = document.createElement('div'); dv.className = 'unf-count'; dv.textContent = (dataRows.length - okCount); nc.appendChild(dv); }
     }
+    var ths = document.querySelectorAll('.tblwrap table thead th');
+    Array.prototype.forEach.call(ths, function(th, i){
+      var sp = th.querySelector('.sarr');
+      if(sp) sp.textContent = (i === sortCol) ? (sortDir === 1 ? '\u25B2' : '\u25BC') : '';
+    });
   }
+  function applyFilter(){ render(); }
   function bind(id, f){
     var b = document.getElementById(id);
     if(b) b.addEventListener('click', function(){ filter = (filter === f && f !== 'all') ? 'all' : f; applyFilter(); });
   }
   bind('clfAll', 'all'); bind('clfOk', 'ok'); bind('clfNo', 'no');
-  var sortCol = -1, sortDir = 1;
-  function key(tr, col){
-    if(col === 0){ var n = tr.querySelector('td.num'); return n ? (parseInt(n.firstChild ? n.firstChild.textContent : n.textContent, 10) || 0) : 0; }
-    if(col === 1){ var c = tr.querySelector('.cname'); return c ? c.textContent.trim().toLowerCase() : ''; }
-    if(col === 2){ var s = tr.querySelector('td.stmt'); return s ? s.textContent.trim().toLowerCase() : ''; }
-    return isOk(tr) ? 0 : 1;
-  }
   function sortBy(col){
     if(sortCol === col){ sortDir = -sortDir; } else { sortCol = col; sortDir = (col === 0) ? -1 : 1; }
-    var groups = [], cur = [];
-    rows.forEach(function(tr){ if(isSec(tr)){ groups.push(cur); cur = [tr]; } else { cur.push(tr); } });
-    groups.push(cur);
-    var frag = document.createDocumentFragment();
-    groups.forEach(function(g){
-      var head = (g.length && isSec(g[0])) ? g[0] : null;
-      var body = head ? g.slice(1) : g.slice();
-      body.sort(function(a, b){ var ka = key(a, col), kb = key(b, col); if(ka < kb) return -1 * sortDir; if(ka > kb) return 1 * sortDir; return 0; });
-      if(head) frag.appendChild(head);
-      body.forEach(function(tr){ frag.appendChild(tr); });
-    });
-    tbody.appendChild(frag);
-    rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-    dataRows = rows.filter(isData);
-    var ths = document.querySelectorAll('.tblwrap table thead th');
-    Array.prototype.forEach.call(ths, function(th, i){
-      var sp = th.querySelector('.sarr');
-      if(sp) sp.textContent = (i === col) ? (sortDir === 1 ? '\u25B2' : '\u25BC') : '';
-    });
-    applyFilter();
+    render();
   }
   var ths = document.querySelectorAll('.tblwrap table thead th');
   Array.prototype.forEach.call(ths, function(th, i){
@@ -769,7 +762,7 @@ html:not(.dark) body,html[data-theme="light"] body{background:#DBECE3 !important
     th.title = 'Click to sort';
     th.addEventListener('click', function(){ sortBy(i); });
   });
-  applyFilter();
+  render();
 })();
 </script>
 </body>

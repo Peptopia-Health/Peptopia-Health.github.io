@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="/btn-corrections-holo.png">
+<link rel="apple-touch-icon" href="/btn-corrections-holo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrections Nursing — Peptopia Health</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* Base Reset & Typography */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --hdr:#c9d4f6;--bg-page:#e9edfb; 
+            --bg-card: #FFFFFF; 
+            --border-card: #E2E8F0; 
+            --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            --shadow-card-hover: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+            --text-primary: #0F172A; 
+            --text-secondary: #475569; 
+            --text-muted: #94A3B8;
+            --brand-purple: #9000F5; 
+            --pink: #FF85E1; 
+            --cyan: #06B6D4; 
+            --orange: #EA580C; 
+            --amber: #F59E0B; 
+            --emerald: #10B981; 
+            --slate: #64748B;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif; background: var(--bg-page); color: var(--text-primary);
+            min-height: 100vh; line-height: 1.6; display: flex; flex-direction: column;
+        }
+
+        /* Header (Top Nav) */
+        .site-header {background:var(--hdr);border-radius:14px;
+            padding:5px 24px; display: flex; align-items: center; justify-content: space-between;
+            max-width: 1200px; margin: 0 auto; width: 100%;
+        }
+        .header-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+        .brand-mark {
+            width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--brand-purple), var(--pink));
+            display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif;
+            font-weight: 800; font-size: 1.15rem; color: #fff; box-shadow: 0 0 20px rgba(144, 0, 245, 0.3);
+        }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-name {
+            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--text-primary);
+            letter-spacing: 2px; text-transform: uppercase; line-height: 1.1;
+        }
+        .brand-tagline { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+        .header-nav { display: flex; align-items: center; gap: 8px; }
+        .nav-link {
+            font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 500; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--text-secondary); text-decoration: none; padding: 8px 16px; border-radius: 8px;
+        }
+        .nav-link:hover { color: var(--text-primary); background: rgba(15, 23, 42, 0.03); }
+
+        /* Hero Section */
+        .hero {
+            text-align: center; padding: 32px 24px; max-width: 800px; margin: 0 auto;
+        }
+        .hero h1 {
+            font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px;
+        }
+        .hero h1 .gradient-text-orange {
+            background: linear-gradient(135deg, #9A3412 0%, var(--orange) 50%, var(--amber) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.05rem; color: var(--text-secondary); }
+
+        /* Section Layout */
+        .section-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; width: 100%;
+        }
+        .section-title {
+            font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text-primary);
+            margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0;
+        }
+
+        /* Grid Container */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px;
+            padding: 24px; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+            box-shadow: var(--shadow-card); position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none; color: var(--text-primary);
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; transition: height 0.3s ease;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+        
+        .card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; width: 100%; }
+        .card-icon {
+            width: 48px; height: 48px; min-width: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; transition: transform 0.3s ease;
+        }
+        .card:hover .card-icon { transform: scale(1.05); }
+
+        /* Accent Colors */
+        .card.accent-orange::before { background: var(--orange); }
+        .card.accent-orange .card-icon { background: rgba(249, 115, 22, 0.12); color: var(--orange); }
+
+        .card.accent-amber::before { background: var(--amber); }
+        .card.accent-amber .card-icon { background: rgba(245, 158, 11, 0.12); color: var(--amber); }
+
+        .card.accent-emerald::before { background: var(--emerald); }
+        .card.accent-emerald .card-icon { background: rgba(16, 185, 129, 0.12); color: var(--emerald); }
+
+        .card.accent-cyan::before { background: var(--cyan); }
+        .card.accent-cyan .card-icon { background: rgba(6, 182, 212, 0.12); color: var(--cyan); }
+
+        .card.accent-slate::before { background: var(--slate); }
+        .card.accent-slate .card-icon { background: rgba(100, 116, 139, 0.12); color: var(--slate); }
+
+        .card h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+        .card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px; flex-grow: 1; }
+
+        /* Visual Action Indicators */
+        .btn-action {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px;
+            border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px; color: #fff; width: 100%; transition: all 0.3s ease;
+        }
+        .btn-orange { background: var(--orange); }
+        .btn-amber { background: var(--amber); }
+        .btn-emerald { background: var(--emerald); }
+        .btn-cyan { background: var(--cyan); }
+        .btn-slate { background: var(--slate); }
+        
+        .card:hover .btn-action { filter: brightness(1.1); }
+    </style>
+    <style id="corr-refresh-1126">
+@media (prefers-color-scheme: dark){
+ :root{--hdr:#1E293B;--bg-page:#0F172A;--bg-card:#1E293B;--border-card:#334155;--text-primary:#F1F5F9;--text-secondary:#CBD5E1;--text-muted:#94A3B8;--shadow-card:0 4px 6px -1px rgba(0,0,0,.4),0 2px 4px -1px rgba(0,0,0,.3);--shadow-card-hover:0 10px 15px -3px rgba(0,0,0,.5),0 4px 6px -2px rgba(0,0,0,.4)}
+ .nav-link:hover{background:rgba(255,255,255,.06)}
+}
+    </style>
+<style id="corr-hdr-std">
+:root{--hdr:#c9d4f6}
+html.dark{--hdr:#16213d}
+
+/* === STANDARD HEADER BAR (slim, rounded, pastel family) === */
+.peptopia-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  background:var(--hdr);border-radius:14px;padding:5px 12px 5px 8px;
+}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.hdr-logo{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#1e1b4b;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82;text-transform:uppercase}
+.dark .hdr-name{color:#f1f5f9}
+.dark .hdr-tag{color:#94a3b8}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.hdr-quiz-btn{
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--header-bg);color:#fff;border:2px solid var(--accent);border-radius:2rem;
+  padding:0 .95rem;height:38px;cursor:pointer;transition:all .2s;
+}
+.hdr-quiz-btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.peptopia-iconbtn{
+  width:38px;height:38px;border-radius:50%;border:none;background:none;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block;
+  box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.hdr-theme-btn .icon-sun{display:none}
+.dark .hdr-theme-btn .icon-sun{display:block}
+.dark .hdr-theme-btn .icon-moon{display:none}
+@media (max-width:640px){
+  .hdr-name{font-size:.64rem;letter-spacing:.07em}
+  .hdr-tag{font-size:.42rem;letter-spacing:.2em}
+  .hdr-brand{gap:.45rem}
+  .hdr-logo{width:38px;height:38px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
+  .hdr-quiz-btn{height:34px}
+  .hdr-actions{gap:5px}
+}
+@media (max-width:400px){
+  .hdr-logo{width:34px;height:34px}
+  .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+  .hdr-quiz-btn{height:32px;font-size:.72rem;padding:0 .7rem}
+}
+.hdr-navlink{font-family:'Outfit',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#475569;text-decoration:none;padding:8px 6px;white-space:nowrap}
+html.dark .hdr-navlink{color:#CBD5E1}
+.hdr-emoji{font-size:19px;background:#fff;border:1px solid #CBD5E1;color:#0F172A}
+html.dark .hdr-emoji{background:#1E293B;border-color:#475569;color:#F1F5F9}
+.hdr-title{padding:16px 4px 0}
+.hdr-title h1{font-family:'Outfit',sans-serif;font-weight:800;color:#0F172A}
+.hdr-title p.text-blue-100{color:#475569}
+html.dark .hdr-title h1{color:#F1F5F9}
+html.dark .hdr-title p{color:#CBD5E1}
+.hdr-reset{font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#F1F5F9;color:#0F172A;border:2px solid #0F172A;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media print{.peptopia-hdr{display:none !important}}
+</style>
+<script>
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+</script>
+<script>
+function toggleTheme(e) { 
+    if(e) e.stopPropagation(); 
+    document.documentElement.classList.toggle('dark'); 
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.innerHTML = document.documentElement.classList.contains('dark') ? '☀️' : '🌙');
+}
+</script>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="peptopia-hdr">
+    <a class="hdr-brand" href="https://peptopia-health.github.io/">
+      <img class="hdr-logo" src="/btn-corrections-holo.png" alt="Peptopia Health">
+      <span class="hdr-wordmark">
+        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-tag">Corrections Nursing</span>
+      </span>
+    </a>
+    <div class="hdr-actions">
+                  <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+      <button class="peptopia-iconbtn hdr-theme-btn" onclick="toggleTheme(event)" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+    </div>
+  </header>
+
+    <section class="hero">
+        <h1><span class="gradient-text-orange">Corrections Nursing Portal</span></h1>
+        <p>Access dedicated clinical procedures, screening protocols, and training materials optimized for the corrections environment.</p>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">Onboarding & Orientation</h2>
+        <div class="grid">
+            <a href="nursing-orientation.html" class="card accent-orange">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                    <h2>Nursing Orientation v2</h2>
+                </div>
+                <p>Comprehensive baseline orientation material for newly assigned clinical staff.</p>
+                <span class="btn-action btn-orange"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="onboarding-nursing.html" class="card accent-orange">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <h2>Corrections Guide</h2>
+                </div>
+                <p>Specific guidelines and expectations for transitioning into a corrections facility.</p>
+                <span class="btn-action btn-orange"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="onboarding.html" class="card accent-orange">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-door-open"></i></div>
+                    <h2>General Onboarding</h2>
+                </div>
+                <p>Facility requirements, HR documentation, and administrative processing.</p>
+                <span class="btn-action btn-orange"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">Clinical Practice</h2>
+        <div class="grid">
+            <a href="erj-intake-screening.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+                    <h2>Intake Screening</h2>
+                </div>
+                <p>Corrections processing protocols, including standard 72-hour window compliance for PREA intake screenings.</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="clinical-competency.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <h2>Clinical Competency</h2>
+                </div>
+                <p>Standards, skills checklists, and ongoing clinical evaluation matrices.</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="insulin-code.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-syringe"></i></div>
+                    <h2>Insulin Code</h2>
+                </div>
+                <p>Protocols for diabetic management, sliding scales, and insulin administration.</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <!-- Detox Assessments -->
+            <a href="detox-assessments.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h2>Detox Assessments</h2>
+                </div>
+                <p>Clinical withdrawal scales and protocols including COWS and CIWA (Ar & B).</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <!-- Do Not Crush List -->
+            <a href="do-not-crush.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-pills"></i></div>
+                    <h2>Do Not Crush List</h2>
+                </div>
+                <p>Clinical reference guide for medications that should not be crushed or chewed.</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+            
+            <!-- Do Not Crush Assessor (NEW TILE) -->
+            <a href="dynamic-dnc-assessor.html" class="card accent-cyan">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+                    <h2>Do Not Crush Assessor</h2>
+                </div>
+                <p>Launch the dynamic assessment tool to upload MedPass reports and flag restricted prescriptions.</p>
+                <span class="btn-action btn-cyan"><i class="fa-solid fa-arrow-right"></i> LAUNCH ASSESSOR</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">Mental Health & Standards</h2>
+        <div class="grid">
+            <a href="mental-health.html" class="card accent-emerald">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h2>Mental Health Triage</h2>
+                </div>
+                <p>Acute assessment tools and triage pathways for behavioral health crises.</p>
+                <span class="btn-action btn-emerald"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="mental-health.html" class="card accent-emerald">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                    <h2>Mental Health Guidelines</h2>
+                </div>
+                <p>General management, observation protocols, and continuous mental health care.</p>
+                <span class="btn-action btn-emerald"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="lithium-thyroid-lab-report.html" class="card accent-emerald">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h2>Thyroid &amp; Lithium Lab Report</h2>
+                </div>
+                <p>Illustrated 2-page lab report for lithium therapy monitoring: TSH and Free T4 patterns, the 0.6 – 1.2 mEq/L therapeutic range, toxicity flags, and a printable reference.</p>
+                <span class="btn-action btn-emerald"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="https://x-peps.com/guides/skin-cancer-drugs.html" class="card accent-emerald">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-pills"></i></div>
+                    <h2>Skin Cancer Drugs — Mini Guide</h2>
+                </div>
+                <p>One-page mini guide to the three medicines for advanced skin cancer: Keytruda (pembrolizumab) immunotherapy, and the dabrafenib + trametinib targeted pair for BRAF-mutant melanoma.</p>
+                <span class="btn-action btn-emerald"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+
+            <a href="onboarding-nursing.html" class="card accent-slate">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                    <h2>Corrections Excellence</h2>
+                </div>
+                <p>Best practices, ethical standards, and operational excellence in correctional nursing.</p>
+                <span class="btn-action btn-slate"><i class="fa-solid fa-arrow-right"></i> OPEN FILE</span>
+            </a>
+        </div>
+    </section>
+
+<style id="autofit-std">
+/* AUTO-FIT — GDS (David, Nov 26, 2026): page opens fitted to the screen; §57 type tokens */
+:root{--fs-body:1rem;--fs-small:0.8125rem}
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+</style>
+</body>
+</html>
+<!-- republish 2026-11-24: force Pages CDN refresh -->

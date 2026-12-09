@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical-Surgical Certification (CMSRN) Study Guide — 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f8; --surface:#ffffff; --surface2:#e3eef5; --ink:#12303f; --ink-soft:#3d5a68;
+  --line:#c3d6e0; --accent:#0b6fa4; --accent2:#0e9a8b; --hdr:#cfe6f2;
+  --red:#c0272d; --amber:#b97a0c; --green:#1d7a3a; --violet:#5b4bb0;
+  --chip:#dceef7; --warn-bg:#fdecec; --ok-bg:#e6f5ea; --note-bg:#fdf3e0;
+  --code:#0b3d55;
+}
+html[data-theme="dark"]{
+  --bg:#0c1620; --surface:#14242f; --surface2:#1a2f3d; --ink:#e8f2f7; --ink-soft:#a9c3cf;
+  --line:#2c4757; --accent:#4db2e8; --accent2:#3ecbb8; --hdr:#17384c;
+  --red:#ff7a80; --amber:#f2b84b; --green:#5ed07f; --violet:#a99af0;
+  --chip:#1d3a4a; --warn-bg:#3d1e20; --ok-bg:#17301f; --note-bg:#38300f;
+  --code:#9fd8f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,h4{font-family:"Outfit","DM Sans",Arial,sans-serif;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px 40px}
+header.top{background:var(--hdr);border-bottom:3px solid var(--accent);padding:22px 14px 16px;text-align:center}
+header.top h1{font-size:clamp(24px,5vw,40px);font-weight:800;color:var(--accent);line-height:1.12}
+header.top .sub{font-size:clamp(14px,2.6vw,18px);color:var(--ink-soft);margin-top:6px;font-weight:500}
+header.top .ecg{margin:10px auto 2px;max-width:520px}
+.themebtn{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:7px 18px;font-family:"Outfit",sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 6px}
+nav.toc h2{font-size:16px;color:var(--accent);margin-bottom:8px}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+nav.toc li{margin:3px 0;break-inside:avoid}
+nav.toc a{color:var(--ink);text-decoration:none;font-weight:500}
+nav.toc a:hover{color:var(--accent);text-decoration:underline}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:16px 0}
+section>h2{font-size:clamp(20px,3.6vw,27px);font-weight:800;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:7px;margin-bottom:10px}
+section>h2 .n{display:inline-block;background:var(--accent);color:#fff;border-radius:9px;padding:0 10px;margin-right:8px;font-size:.82em;vertical-align:2px}
+h3{font-size:18px;font-weight:700;color:var(--ink);margin:14px 0 6px}
+h4{font-size:15.5px;font-weight:700;color:var(--accent);margin:10px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0 8px;padding-left:22px}
+li{margin:3px 0}
+b,strong{font-weight:700}
+.small{font-size:13.5px;color:var(--ink-soft)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+th{background:var(--accent);color:#fff;font-family:"Outfit",sans-serif;font-weight:700;text-align:left;padding:7px 9px}
+td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+tr:nth-child(even) td{background:var(--surface2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--surface2);border:1px solid var(--line);border-top:4px solid var(--accent2);border-radius:12px;padding:10px 12px;text-align:center}
+.stat .big{font-family:"Outfit",sans-serif;font-size:27px;font-weight:800;color:var(--accent)}
+.stat .lab{font-size:13px;color:var(--ink-soft);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}nav.toc ol{columns:1}}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border:1px solid var(--line)}
+.box.warn{background:var(--warn-bg);border-color:var(--red)}
+.box.ok{background:var(--ok-bg);border-color:var(--green)}
+.box.note{background:var(--note-bg);border-color:var(--amber)}
+.box .bt{font-family:"Outfit",sans-serif;font-weight:700;margin-bottom:3px}
+.box.warn .bt{color:var(--red)}.box.ok .bt{color:var(--green)}.box.note .bt{color:var(--amber)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:10px 0}
+.step{flex:1 1 130px;background:var(--chip);border:1.5px solid var(--accent);border-radius:11px;padding:8px 10px;text-align:center;font-size:14px;font-weight:500}
+.step b{display:block;font-family:"Outfit",sans-serif;color:var(--accent);font-size:14.5px}
+.arrow{align-self:center;font-size:19px;color:var(--accent);padding:0 3px;font-weight:800}
+.bars{margin:10px 0}
+.bar-row{display:grid;grid-template-columns:215px 1fr 86px;gap:9px;align-items:center;margin:6px 0;font-size:14px}
+.bar-track{background:var(--surface2);border:1px solid var(--line);border-radius:7px;height:21px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:6px}
+.bar-val{font-family:"Outfit",sans-serif;font-weight:700;color:var(--accent)}
+@media(max-width:560px){.bar-row{grid-template-columns:130px 1fr 70px;font-size:12.5px}}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--accent);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin:2px 2px}
+.pill{display:inline-block;border-radius:6px;padding:0 7px;font-weight:700;font-size:13px;color:#fff}
+.pill.r{background:var(--red)}.pill.g{background:var(--green)}.pill.a{background:var(--amber)}.pill.v{background:var(--violet)}
+details{border:1.5px solid var(--line);border-radius:11px;margin:8px 0;background:var(--surface)}
+details summary{cursor:pointer;font-weight:700;font-family:"Outfit",sans-serif;padding:9px 13px;color:var(--accent);font-size:15.5px}
+details .ans{padding:2px 15px 11px;border-top:1px solid var(--line)}
+details .ans p{margin:5px 0}
+.correct{color:var(--green);font-weight:700}
+footer{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:14px}
+.mono{font-family:"DM Sans",monospace;font-weight:700;color:var(--code)}
+@media print{
+  @page{size:letter;margin:0.55in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;color:#000;font-size:12.5px;orphans:3;widows:3}
+  h2,h3,h4{break-after:avoid}
+  header.top{background:#fff;border-bottom:2px solid #000}
+  .themebtn,nav.toc{display:none}
+  section{border:1px solid #999;break-inside:avoid-page;margin:10px 0}
+  table,tr,.box,.stat,.step{break-inside:avoid}
+  th{background:#ddd!important;color:#000}
+  details{break-inside:avoid}
+  details .ans{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Medical-Surgical Certification Study Guide</h1>
+  <div class="sub">CMSRN® Exam Review · Aligned to the MSNCB 2023 Exam Blueprint · 2026 Edition</div>
+  <svg class="ecg" viewBox="0 0 520 46" width="100%" height="46" aria-hidden="true"><polyline points="0,26 60,26 78,26 88,10 100,40 112,26 168,26 186,26 196,4 210,44 222,26 286,26 304,26 314,14 326,36 338,26 404,26 420,26 430,8 444,42 456,26 520,26" fill="none" stroke="#0e9a8b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <br><button class="themebtn" onclick="toggleTheme()">Toggle Dark / Light</button>
+</header>
+<div class="wrap">
+
+<nav class="toc">
+  <h2>Contents — tap a section to jump</h2>
+  <ol>
+    <li><a href="#s1">The CMSRN Exam at a Glance</a></li>
+    <li><a href="#s2">Cardiovascular</a></li>
+    <li><a href="#s3">Respiratory &amp; ABGs</a></li>
+    <li><a href="#s4">Gastrointestinal</a></li>
+    <li><a href="#s5">Renal &amp; Genitourinary</a></li>
+    <li><a href="#s6">Endocrine</a></li>
+    <li><a href="#s7">Neurological</a></li>
+    <li><a href="#s8">Musculoskeletal</a></li>
+    <li><a href="#s9">Hematology &amp; Immunology</a></li>
+    <li><a href="#s10">Fluids, Electrolytes &amp; Acid-Base</a></li>
+    <li><a href="#s11">Perioperative Care</a></li>
+    <li><a href="#s12">Pain, Palliative &amp; End-of-Life</a></li>
+    <li><a href="#s13">Multisystem: Sepsis, Burns, Trauma</a></li>
+    <li><a href="#s14">Professional Practice</a></li>
+    <li><a href="#s15">Rapid-Review Tables</a></li>
+    <li><a href="#s16">External Resources — Test &amp; Pass</a></li>
+    <li><a href="#s17">Practice Questions (32)</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="n">1</span>The CMSRN Exam at a Glance</h2>
+<p>The Certified Medical-Surgical Registered Nurse (CMSRN®) credential is awarded by the <b>Medical-Surgical Nursing Certification Board (MSNCB)</b>. The exam is built from a job task analysis of practicing med-surg nurses and is organized by <b>what a med-surg nurse does</b> — not by body system. Body-system knowledge is tested inside the practice domains below.</p>
+<div class="cards">
+  <div class="stat"><div class="big">150</div><div class="lab">Total questions (125 scored + 25 unscored pretest)</div></div>
+  <div class="stat"><div class="big">3 hrs</div><div class="lab">Testing time — about 72 seconds per question</div></div>
+  <div class="stat"><div class="big">95</div><div class="lab">Passing standard score (≈71% correct)</div></div>
+  <div class="stat"><div class="big">90 days</div><div class="lab">Testing window once approved to test</div></div>
+</div>
+<h3>Eligibility</h3>
+<ul>
+  <li>Current, <b>unencumbered RN license</b> in the United States, its territories, or Canada.</li>
+  <li><b>2,000 hours of practice in a medical-surgical setting within the past 3 years</b> (clinical, management, or education roles count).</li>
+  <li>MSNCB <i>recommends</i> about 2 years of med-surg experience before testing.</li>
+  <li>Delivered at Pearson VUE test centers or online with remote proctoring. Certification is valid for <b>5 years</b>.</li>
+</ul>
+<h3>Blueprint domains — where the points are</h3>
+<div class="bars">
+  <div class="bar-row"><span>Patient / Care Management</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">32% · 40 q</span></div>
+  <div class="bar-row"><span>Nursing Teamwork &amp; Collaboration</span><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><span class="bar-val">21% · 26 q</span></div>
+  <div class="bar-row"><span>Elements of Interprofessional Care</span><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div><span class="bar-val">17% · 21 q</span></div>
+  <div class="bar-row"><span>Holistic Patient Care</span><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div><span class="bar-val">15% · 19 q</span></div>
+  <div class="bar-row"><span>Professional Concepts</span><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div><span class="bar-val">15% · 19 q</span></div>
+</div>
+<table>
+<tr><th style="width:24%">Domain</th><th>What it covers</th></tr>
+<tr><td><b>Patient/Care Management</b></td><td>Patient safety and risk assessment, infection prevention and antimicrobial stewardship, medication management (IV therapy, central lines, ports, epidurals), pain management, non-pharmacologic comfort measures, surgical/procedural care, moderate sedation, nutrition.</td></tr>
+<tr><td><b>Nursing Teamwork &amp; Collaboration</b></td><td>Delegation and supervision, staffing, mentoring and precepting, leadership and change, shared governance, disaster planning and incident command.</td></tr>
+<tr><td><b>Elements of Interprofessional Care</b></td><td>Nursing process and clinical judgment, interprofessional rounds and care coordination, transitions of care and discharge planning, readmission risk, social determinants of health, documentation/EHR and downtime procedures, informatics.</td></tr>
+<tr><td><b>Holistic Patient Care</b></td><td>Patient-centered care and advocacy, culture, language and health literacy, patient/family education, health promotion, palliative and end-of-life care, postmortem care, organ donation, service recovery.</td></tr>
+<tr><td><b>Professional Concepts</b></td><td>Communication (SBAR, hand-off, closed-loop), critical thinking and prioritization, healthy work environment, scope of practice, ethics and patient rights, quality management, evidence-based practice and research.</td></tr>
+</table>
+<div class="box note"><div class="bt">Test-Taking Strategy</div>
+<ul>
+<li><b>Answer every question</b> — 25 pretest items are unidentified and unscored; there is no penalty for guessing.</li>
+<li><b>Pace:</b> ~72 seconds per question. Flag hard items, move on, return with fresh eyes.</li>
+<li>For "FIRST / PRIORITY" items, run the frameworks: <b>ABCs → safety → Maslow → least restrictive/least invasive → acute before chronic</b>.</li>
+<li>Eliminate two options first; beware absolutes ("always," "never") and options that delegate assessment, evaluation, or teaching — those stay with the RN.</li>
+<li>Two domains (Teamwork 21% + Professional Concepts 15%) reward leadership, delegation, and communication knowledge — don't spend all study time on diseases.</li>
+</ul></div>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>Cardiovascular</h2>
+<h3>Heart Failure (HF)</h3>
+<div class="grid2">
+<div class="box warn"><div class="bt">LEFT-sided HF — lungs</div>Think <b>L = Lungs</b>: dyspnea, orthopnea, paroxysmal nocturnal dyspnea, crackles, frothy pink sputum, S3 gallop, tachycardia, fatigue. Back-up of blood into the pulmonary circuit.</div>
+<div class="box note"><div class="bt">RIGHT-sided HF — body</div>Think <b>R = Rest of body</b>: jugular vein distention, dependent edema, hepatomegaly, ascites, weight gain, GI congestion/anorexia. Most often caused by left-sided HF.</div>
+</div>
+<ul>
+<li><b>Diagnostics:</b> BNP rises with ventricular stretch (&lt;100 pg/mL makes HF unlikely; &gt;900 strongly supports it); echocardiogram gives ejection fraction — <b>HFrEF ≤40%</b>, HFpEF ≥50%.</li>
+<li><b>Four pillars of HFrEF therapy:</b> ARNI (sacubitril/valsartan) or ACE inhibitor/ARB, evidence-based beta blocker (metoprolol succinate, carvedilol, bisoprolol), mineralocorticoid receptor antagonist (spironolactone), and an SGLT2 inhibitor (dapagliflozin/empagliflozin). Loop diuretics relieve congestion.</li>
+<li><b>Nursing:</b> daily weights (report gain &gt;2 lb/day or 5 lb/week), strict I&amp;O, sodium/fluid restriction teaching, monitor K⁺ and renal function with diuretics and ACE inhibitors.</li>
+<li><b>Acute decompensation:</b> sit upright, legs dependent, O₂, IV furosemide, morphine only selectively; watch for hypokalemia and hypotension.</li>
+</ul>
+<h3>Acute Coronary Syndrome (ACS)</h3>
+<div class="flow">
+<div class="step"><b>1 · Recognize</b>Chest pain/pressure, radiation to arm/jaw/back, diaphoresis, nausea, dyspnea. Women, older adults, diabetics may present atypically (fatigue, epigastric pain).</div><span class="arrow">→</span>
+<div class="step"><b>2 · 12-lead ECG ≤10 min</b>ST elevation = STEMI. ST depression/T inversion + troponin = NSTEMI. Normal ECG + negative troponin = unstable angina.</div><span class="arrow">→</span>
+<div class="step"><b>3 · MONA-B</b>Morphine (selective), Oxygen if SpO₂ &lt;90%, Nitroglycerin SL, Aspirin 162–325 mg chewed; beta blocker when stable. Heparin/antithrombotic per orders.</div><span class="arrow">→</span>
+<div class="step"><b>4 · Reperfuse</b>PCI door-to-balloon ≤90 min. If PCI unavailable within 120 min, fibrinolytics door-to-needle ≤30 min.</div>
+</div>
+<ul>
+<li><b>Troponin</b> is the gold-standard cardiac marker — rises 3–6 hrs, peaks 12–24 hrs, stays up 7–10 days.</li>
+<li><b>Nitroglycerin cautions:</b> hold if SBP &lt;90, with right-ventricular infarct, or if a PDE-5 inhibitor (sildenafil) was taken in the last 24–48 hrs.</li>
+<li><b>Post-PCI care:</b> monitor access site for bleeding/hematoma, distal pulses, watch for contrast-induced kidney injury; dual antiplatelet therapy (aspirin + P2Y12 inhibitor) adherence prevents stent thrombosis.</li>
+</ul>
+<h3>Hypertension</h3>
+<table>
+<tr><th>Category</th><th>Systolic</th><th></th><th>Diastolic</th></tr>
+<tr><td>Normal</td><td>&lt;120</td><td>and</td><td>&lt;80</td></tr>
+<tr><td>Elevated</td><td>120–129</td><td>and</td><td>&lt;80</td></tr>
+<tr><td>Stage 1</td><td>130–139</td><td>or</td><td>80–89</td></tr>
+<tr><td>Stage 2</td><td>≥140</td><td>or</td><td>≥90</td></tr>
+<tr><td><b>Hypertensive crisis</b></td><td colspan="3"><b>&gt;180 and/or &gt;120</b> — <i>urgency</i> = no target-organ damage (oral meds, gradual reduction); <i>emergency</i> = organ damage present (IV agents, ICU, reduce MAP ≤25% in first hour)</td></tr>
+</table>
+<p>First-line agents: thiazide diuretics, ACE inhibitors, ARBs, calcium channel blockers. Watch: ACE-inhibitor cough and angioedema; avoid ACE-I/ARB in pregnancy; teach orthostatic precautions and never to stop beta blockers/clonidine abruptly (rebound hypertension).</p>
+<h3>Dysrhythmias — the lethal four</h3>
+<table>
+<tr><th>Rhythm</th><th>Key features</th><th>Action</th></tr>
+<tr><td><b>Ventricular fibrillation</b></td><td>Chaotic, no pulse</td><td>CPR + <b>defibrillate</b>; epinephrine, then amiodarone</td></tr>
+<tr><td><b>Pulseless VT</b></td><td>Wide-complex, no pulse</td><td>Same as VFib — defibrillate</td></tr>
+<tr><td><b>VT with a pulse</b></td><td>Wide-complex tachycardia</td><td>Stable: amiodarone. Unstable: synchronized cardioversion</td></tr>
+<tr><td><b>Asystole / PEA</b></td><td>No shockable rhythm</td><td>CPR + epinephrine q3–5 min; <b>never defibrillate</b>; search Hs &amp; Ts</td></tr>
+<tr><td><b>Atrial fibrillation</b></td><td>Irregularly irregular, no P waves</td><td>Rate control (beta blocker, diltiazem); anticoagulate (CHA₂DS₂-VASc); if &gt;48 hrs, TEE or 3 weeks anticoagulation before cardioversion</td></tr>
+<tr><td><b>Symptomatic bradycardia</b></td><td>HR &lt;60 with hypotension/symptoms</td><td>Atropine 1 mg IV q3–5 min (max 3 mg) → transcutaneous pacing or dopamine/epinephrine infusion</td></tr>
+<tr><td><b>Torsades de pointes</b></td><td>Twisting QRS, low Mg²⁺</td><td>IV <b>magnesium sulfate</b>; stop QT-prolonging drugs</td></tr>
+</table>
+<h3>Peripheral vascular disease</h3>
+<table>
+<tr><th></th><th>Arterial (PAD)</th><th>Venous (PVD)</th></tr>
+<tr><td><b>Pain</b></td><td>Intermittent claudication; rest pain late</td><td>Aching, worse with standing</td></tr>
+<tr><td><b>Pulses</b></td><td>Diminished/absent</td><td>Present</td></tr>
+<tr><td><b>Skin</b></td><td>Cool, pale, shiny, hairless; ulcers on toes/lateral foot, punched-out</td><td>Warm, brown discoloration (hemosiderin); ulcers at medial ankle, irregular</td></tr>
+<tr><td><b>Position</b></td><td>Pain worse with elevation; dangle legs for relief</td><td>Elevate legs to relieve edema</td></tr>
+<tr><td><b>Care</b></td><td>Walk to tolerance, statins, antiplatelets, no heating pads on insensate feet</td><td>Compression stockings (only after arterial disease ruled out), leg elevation</td></tr>
+</table>
+<h3>Shock states — one picture</h3>
+<table>
+<tr><th>Type</th><th>Cause / clues</th><th>First moves</th></tr>
+<tr><td><b>Hypovolemic</b></td><td>Bleeding, dehydration; tachycardic, flat neck veins, cool clammy skin</td><td>Stop the loss, large-bore IV, isotonic fluids/blood</td></tr>
+<tr><td><b>Cardiogenic</b></td><td>MI, HF; crackles, JVD, S3, hypotension</td><td>Treat cause, inotropes (dobutamine), cautious fluids, IABP/pressors</td></tr>
+<tr><td><b>Obstructive</b></td><td>Tamponade, tension pneumothorax, massive PE</td><td>Relieve obstruction (pericardiocentesis, decompression, thrombolysis)</td></tr>
+<tr><td><b>Distributive — septic</b></td><td>Infection; warm skin early, fever, lactate ↑</td><td>See Sepsis (Section 13) — fluids, cultures, antibiotics, norepinephrine</td></tr>
+<tr><td><b>Distributive — anaphylactic</b></td><td>Allergen; airway edema, wheeze, hives</td><td><b>IM epinephrine first</b>, airway, fluids, antihistamines</td></tr>
+<tr><td><b>Distributive — neurogenic</b></td><td>Spinal cord injury; <b>bradycardia + warm dry skin</b> (unique!)</td><td>Fluids, vasopressors, atropine for bradycardia</td></tr>
+</table>
+<div class="box warn"><div class="bt">Exam traps — Cardiovascular</div>Nitro is contraindicated with sildenafil and in RV infarct. Digoxin toxicity: anorexia, nausea, vision changes (yellow halos), dysrhythmias — check K⁺ (hypokalemia potentiates it); antidote is digoxin immune Fab. Hold digoxin if HR &lt;60. Teach HF patients daily weights — the single most-tested home action.</div>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>Respiratory &amp; ABGs</h2>
+<h3>COPD vs Asthma</h3>
+<table>
+<tr><th></th><th>COPD</th><th>Asthma</th></tr>
+<tr><td><b>Core problem</b></td><td>Chronic bronchitis + emphysema; progressive, largely irreversible airflow limitation</td><td>Reversible airway inflammation and bronchospasm</td></tr>
+<tr><td><b>Clues</b></td><td>Smoking history, barrel chest, pursed-lip breathing, chronic productive cough</td><td>Triggers (allergens, cold, exercise), episodic wheeze, atopy</td></tr>
+<tr><td><b>Key meds</b></td><td>Long-acting bronchodilators (LABA/LAMA), inhaled steroids for frequent exacerbations, smoking cessation</td><td>SABA rescue (albuterol); daily inhaled corticosteroid is the controller cornerstone</td></tr>
+<tr><td><b>O₂ target</b></td><td><b>88–92%</b> — avoid over-oxygenation in chronic CO₂ retainers</td><td>94–98% typical inpatient target</td></tr>
+</table>
+<div class="box warn"><div class="bt">Silent chest = danger</div>In severe asthma, disappearance of wheeze with poor air movement means near-total obstruction — an emergency, not improvement. Status asthmaticus unresponsive to bronchodilators needs continuous nebulization, systemic steroids, IV magnesium, and preparation for intubation.</div>
+<h3>Pneumonia</h3>
+<ul>
+<li><b>Signs:</b> fever, productive cough, crackles, dullness to percussion, increased tactile fremitus, egophony over consolidation; older adults may show only confusion.</li>
+<li><b>Care:</b> sputum and blood cultures <i>before</i> antibiotics when possible, early antibiotics, O₂, incentive spirometry, mobilize, oral care; pneumococcal and influenza vaccination teaching.</li>
+<li><b>Aspiration precautions:</b> HOB 30–45°, swallow evaluation after stroke, oral hygiene with chlorhexidine in ventilated patients (VAP bundle: HOB up, sedation interruption, oral care, DVT and ulcer prophylaxis).</li>
+</ul>
+<h3>Pulmonary Embolism (PE)</h3>
+<div class="flow">
+<div class="step"><b>Suspect</b>Sudden dyspnea, pleuritic chest pain, tachycardia, hypoxemia; risk: Virchow triad — stasis, hypercoagulability, endothelial injury</div><span class="arrow">→</span>
+<div class="step"><b>Confirm</b>D-dimer (rules out if low probability); CT pulmonary angiography is definitive; V/Q scan if contrast contraindicated</div><span class="arrow">→</span>
+<div class="step"><b>Treat</b>Anticoagulate (heparin → oral agent). Massive PE with hypotension: thrombolytics or embolectomy</div>
+</div>
+<h3>ARDS</h3>
+<ul>
+<li>Acute onset, bilateral infiltrates, severe refractory hypoxemia (PaO₂/FiO₂ ≤300; severe ≤100), not explained by cardiac failure.</li>
+<li><b>Management:</b> low tidal volume ventilation (6 mL/kg predicted body weight), plateau pressure &lt;30, PEEP, prone positioning for moderate–severe ARDS, treat the underlying cause (often sepsis or pneumonia).</li>
+</ul>
+<h3>Chest tubes — the three chambers</h3>
+<table>
+<tr><th>Chamber</th><th>Normal</th><th>Abnormal — act</th></tr>
+<tr><td><b>Suction control</b></td><td>Gentle bubbling (wet suction)</td><td>Vigorous bubbling wastes water; set per order</td></tr>
+<tr><td><b>Water seal</b></td><td>Tidaling with respirations; no bubbling</td><td><b>Continuous bubbling = air leak</b>; absent tidaling may mean obstruction or lung re-expansion</td></tr>
+<tr><td><b>Collection</b></td><td>Serosanguineous, decreasing output</td><td>&gt;100 mL/hr bright red — report; sudden stop with distress = obstruction</td></tr>
+</table>
+<ul>
+<li>Keep the system <b>below chest level</b>, no dependent loops, never routinely clamp.</li>
+<li>If the tube disconnects: submerge the end in sterile water. If it falls out: cover the site with a vented sterile dressing (taped on 3 sides) and call the provider.</li>
+<li>Crepitus (subcutaneous emphysema) around the site: mark borders and monitor.</li>
+</ul>
+<h3>ABG interpretation — ROME</h3>
+<div class="cards">
+  <div class="stat"><div class="big">7.35–7.45</div><div class="lab">pH</div></div>
+  <div class="stat"><div class="big">35–45</div><div class="lab">PaCO₂ (mmHg) — respiratory</div></div>
+  <div class="stat"><div class="big">22–26</div><div class="lab">HCO₃⁻ (mEq/L) — metabolic</div></div>
+  <div class="stat"><div class="big">80–100</div><div class="lab">PaO₂ (mmHg)</div></div>
+</div>
+<p><b>ROME:</b> <b>R</b>espiratory <b>O</b>pposite (pH and CO₂ move in opposite directions); <b>M</b>etabolic <b>E</b>qual (pH and HCO₃⁻ move the same direction).</p>
+<table>
+<tr><th>Disorder</th><th>pH</th><th>Primary change</th><th>Classic causes</th></tr>
+<tr><td>Respiratory acidosis</td><td>↓</td><td>CO₂ ↑</td><td>COPD, hypoventilation, oversedation</td></tr>
+<tr><td>Respiratory alkalosis</td><td>↑</td><td>CO₂ ↓</td><td>Hyperventilation, anxiety, early sepsis, pain</td></tr>
+<tr><td>Metabolic acidosis</td><td>↓</td><td>HCO₃⁻ ↓</td><td>DKA, lactic acidosis, renal failure, diarrhea</td></tr>
+<tr><td>Metabolic alkalosis</td><td>↑</td><td>HCO₃⁻ ↑</td><td>Vomiting, NG suction, diuretics, antacid excess</td></tr>
+</table>
+<p><b>Compensation:</b> partial = pH still abnormal with the other system moving to correct; full = pH back in range. Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻); normal 8–12 — a high gap suggests DKA, lactate, toxins, or renal failure (MUDPILES).</p>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>Gastrointestinal</h2>
+<h3>GI Bleed</h3>
+<table>
+<tr><th></th><th>Upper GI bleed</th><th>Lower GI bleed</th></tr>
+<tr><td><b>Sources</b></td><td>Peptic ulcer, esophageal varices, Mallory-Weiss tear, gastritis</td><td>Diverticulosis, angiodysplasia, colitis, hemorrhoids, cancer</td></tr>
+<tr><td><b>Stool</b></td><td>Melena (black, tarry); hematemesis / coffee-ground emesis</td><td>Hematochezia (bright red) — brisk upper bleeds can also be red</td></tr>
+<tr><td><b>Key lab clue</b></td><td>BUN rises out of proportion to creatinine (digested blood)</td><td>BUN usually proportionate</td></tr>
+</table>
+<ul>
+<li><b>Priorities:</b> two large-bore IVs, type &amp; crossmatch, IV fluids and blood products, IV proton pump inhibitor, keep NPO, monitor orthostatics; endoscopy within 24 hrs once stabilized.</li>
+<li><b>Variceal bleeding:</b> octreotide infusion, prophylactic antibiotics, endoscopic band ligation; balloon tamponade (Blakemore) is a bridge — protect the airway first.</li>
+</ul>
+<h3>Cirrhosis &amp; Liver Failure</h3>
+<ul>
+<li><b>Portal hypertension triad:</b> ascites, splenomegaly, esophageal varices. Also: spider angiomas, palmar erythema, gynecomastia, jaundice, coagulopathy (↓ clotting factors, ↓ platelets), hypoalbuminemia.</li>
+<li><b>Hepatic encephalopathy:</b> ammonia ↑ → confusion → asterixis (flapping tremor) → coma. Treat with <b>lactulose</b> (titrate to 2–3 soft stools/day); rifaximin as adjunct. Avoid sedatives and excess protein during episodes; correct hypokalemia.</li>
+<li><b>Ascites care:</b> sodium restriction, spironolactone + furosemide, daily weights/abdominal girth; large-volume paracentesis (&gt;5 L) gets IV albumin. Watch for spontaneous bacterial peritonitis — fever or abdominal pain in a patient with ascites means diagnostic paracentesis.</li>
+<li><b>Safety:</b> bleeding precautions (soft toothbrush, electric razor), fall risk, avoid hepatotoxins — acetaminophen strictly limited, no alcohol.</li>
+</ul>
+<h3>Pancreatitis</h3>
+<div class="grid2">
+<div class="box note"><div class="bt">Recognize it</div>Epigastric pain radiating to the <b>back</b>, worse lying flat, better leaning forward; nausea/vomiting; ↑ amylase and <b>lipase</b> (lipase is more specific). Causes: gallstones and alcohol ("GET SMASHED"). Grey Turner (flank) and Cullen (periumbilical) signs = hemorrhagic pancreatitis.</div>
+<div class="box ok"><div class="bt">Treat it</div>NPO initially, aggressive IV fluids, pain control, antiemetics; early enteral nutrition preferred over prolonged NPO once pain allows. Monitor glucose and <b>calcium (hypocalcemia is a severity marker)</b>. Necrotizing disease may need antibiotics/surgery.</div>
+</div>
+<h3>Bowel Obstruction</h3>
+<table>
+<tr><th></th><th>Small bowel</th><th>Large bowel</th></tr>
+<tr><td><b>Common cause</b></td><td>Adhesions, hernia</td><td>Tumor, volvulus, diverticulitis</td></tr>
+<tr><td><b>Signs</b></td><td>Early vomiting, crampy pain, high-pitched tinkling bowel sounds → absent late</td><td>Distention dominates, constipation/obstipation, vomiting late</td></tr>
+<tr><td><b>Care</b></td><td colspan="2">NPO, NG tube to decompression, IV fluids, correct electrolytes; surgery if strangulation, perforation, or failure to resolve. <b>Never give laxatives/enemas in a complete obstruction.</b></td></tr>
+</table>
+<h3>Ostomies</h3>
+<ul>
+<li><b>Ileostomy:</b> liquid, continuous, enzyme-rich output — high risk for dehydration and skin breakdown; output may reach 800–1,000 mL/day early.</li>
+<li><b>Colostomy:</b> output becomes more formed the more distal the stoma (sigmoid = near-normal stool).</li>
+<li><b>Healthy stoma:</b> beefy red/pink, moist, slightly protruding. Report dusky, pale, or black stoma (ischemia/necrosis) and no output with distention/vomiting (obstruction).</li>
+<li>Empty the pouch when ⅓–½ full; teach peristomal skin care and dietary adjustments (gas/odor foods).</li>
+</ul>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>Renal &amp; Genitourinary</h2>
+<h3>Acute Kidney Injury (AKI)</h3>
+<table>
+<tr><th>Category</th><th>Mechanism</th><th>Clues</th><th>Examples</th></tr>
+<tr><td><b>Prerenal</b></td><td>Hypoperfusion</td><td>BUN:Cr ratio &gt;20:1, concentrated urine, FeNa &lt;1%</td><td>Dehydration, hemorrhage, HF, sepsis</td></tr>
+<tr><td><b>Intrarenal</b></td><td>Direct kidney damage</td><td>Muddy brown casts (ATN), FeNa &gt;2%</td><td>Nephrotoxins (aminoglycosides, contrast, NSAIDs), ATN, glomerulonephritis</td></tr>
+<tr><td><b>Postrenal</b></td><td>Obstruction</td><td>Distended bladder, hydronephrosis on ultrasound</td><td>BPH, stones, tumors, blocked catheter</td></tr>
+</table>
+<p><b>KDIGO staging:</b> creatinine ↑ ≥0.3 mg/dL in 48 hrs, ≥1.5× baseline in 7 days, or urine output &lt;0.5 mL/kg/hr for 6 hrs. Phases of ATN: onset → oliguric (hyperkalemia, fluid overload) → diuretic (hypokalemia, dehydration risk) → recovery.</p>
+<div class="box warn"><div class="bt">Hyperkalemia — the AKI emergency</div>Peaked T waves → widened QRS → sine wave → arrest. Treatment sequence: <b>IV calcium gluconate</b> (stabilize the membrane) → insulin + dextrose and albuterol (shift K⁺ into cells) → kayexalate/patiromer, loop diuretics, or dialysis (remove K⁺).</div>
+<h3>Chronic Kidney Disease (CKD)</h3>
+<ul>
+<li>Progressive, irreversible; GFR &lt;60 for &gt;3 months. Stage 5 (GFR &lt;15) = kidney failure. Diabetes and hypertension are the leading causes.</li>
+<li><b>Uremia picture:</b> fatigue, pruritus, pericarditis, encephalopathy; anemia (↓ erythropoietin — treat with epoetin), renal osteodystrophy (↓ vitamin D activation, ↑ phosphate, ↓ calcium, ↑ PTH).</li>
+<li><b>Diet teaching:</b> restrict potassium, phosphate, sodium, and fluid; adequate (not high) protein. Phosphate binders are taken <b>with meals</b>.</li>
+<li><b>Dialysis access:</b> AV fistula is preferred — <b>no BP, blood draws, or IVs in the access arm</b>; palpate thrill and auscultate bruit every shift; report absent thrill.</li>
+<li><b>Peritoneal dialysis:</b> warm the dialysate, strict aseptic technique; cloudy effluent = peritonitis until proven otherwise.</li>
+</ul>
+<h3>Dialysis quick comparison</h3>
+<table>
+<tr><th></th><th>Hemodialysis</th><th>Peritoneal dialysis</th></tr>
+<tr><td><b>Access</b></td><td>AV fistula/graft or central catheter</td><td>Abdominal Tenckhoff catheter</td></tr>
+<tr><td><b>Watch for</b></td><td>Hypotension, disequilibrium syndrome (headache, confusion after rapid shifts), bleeding (heparin)</td><td>Peritonitis (cloudy fluid, abdominal pain), hyperglycemia from dialysate, protein loss</td></tr>
+<tr><td><b>Hold before session</b></td><td colspan="2">Antihypertensives and water-soluble meds are often held pre-dialysis per orders — verify each time</td></tr>
+</table>
+<h3>UTI &amp; Pyelonephritis</h3>
+<ul>
+<li><b>Cystitis:</b> dysuria, frequency, urgency, suprapubic pain, cloudy/foul urine. Older adults: new confusion may be the only sign.</li>
+<li><b>Pyelonephritis:</b> adds fever, flank pain, costovertebral angle tenderness, nausea — risk of urosepsis.</li>
+<li><b>CAUTI prevention:</b> insert only when indicated, sterile technique, closed drainage, bag below bladder, daily necessity review and early removal.</li>
+<li>Urine culture <i>before</i> antibiotics; encourage fluids; teach women to wipe front to back and void after intercourse.</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>Endocrine</h2>
+<h3>Diabetes — DKA vs HHS</h3>
+<table>
+<tr><th></th><th>DKA</th><th>HHS</th></tr>
+<tr><td><b>Typical patient</b></td><td>Type 1 (also type 2 under stress)</td><td>Type 2, often older adult</td></tr>
+<tr><td><b>Glucose</b></td><td>&gt;250 mg/dL (can be lower with SGLT2 inhibitors — euglycemic DKA)</td><td>&gt;600 mg/dL</td></tr>
+<tr><td><b>Ketones / pH</b></td><td>Ketones present; pH &lt;7.30, HCO₃⁻ &lt;18 — metabolic acidosis</td><td>Minimal ketones; pH &gt;7.30</td></tr>
+<tr><td><b>Signature signs</b></td><td>Kussmaul respirations, fruity breath, abdominal pain</td><td>Severe dehydration, neuro changes/coma; osmolality &gt;320</td></tr>
+<tr><td><b>Treatment order</b></td><td colspan="2"><b>Fluids first</b> (isotonic), then insulin infusion; add dextrose when glucose falls to ~200 (DKA) so insulin can continue until the gap closes</td></tr>
+</table>
+<div class="box warn"><div class="bt">Potassium rules in DKA — heavily tested</div>Serum K⁺ looks normal/high but total-body potassium is depleted. <b>K⁺ &lt;3.3: hold insulin</b> and replace potassium first. K⁺ 3.3–5.2: add K⁺ to fluids. K⁺ &gt;5.2: no replacement, recheck q2h. Insulin drives K⁺ into cells and can crash the level.</div>
+<ul>
+<li><b>Chronic management targets:</b> A1C &lt;7% for most adults; premeal glucose 80–130, peak postmeal &lt;180 mg/dL. Hypoglycemia &lt;70 mg/dL: 15 g fast carbohydrate, recheck in 15 min (15-15 rule); if unable to swallow — IV dextrose or IM glucagon.</li>
+<li><b>Sick-day rules:</b> never omit basal insulin, check glucose and ketones more often, maintain hydration, call for vomiting or persistent hyperglycemia.</li>
+<li><b>Complication watch:</b> dawn phenomenon (early-morning rise — increase evening basal) vs Somogyi effect (nocturnal hypoglycemia with rebound morning high — decrease evening insulin).</li>
+</ul>
+<h3>Thyroid &amp; Adrenal — opposite poles</h3>
+<table>
+<tr><th>Disorder</th><th>Picture</th><th>Crisis &amp; treatment</th></tr>
+<tr><td><b>Hyperthyroidism</b> (Graves)</td><td>Heat intolerance, weight loss, tremor, exophthalmos, tachycardia/AFib, goiter; TSH ↓, T4 ↑</td><td><b>Thyroid storm:</b> fever, delirium, tachycardia — beta blocker, thionamide (PTU/methimazole) <i>before</i> iodine, cooling, steroids</td></tr>
+<tr><td><b>Hypothyroidism</b> (Hashimoto)</td><td>Cold intolerance, weight gain, bradycardia, constipation, myxedema; TSH ↑, T4 ↓</td><td><b>Myxedema coma:</b> hypothermia, hypoventilation, bradycardia — IV levothyroxine, warming, steroids. Levothyroxine: take on an empty stomach, same time daily</td></tr>
+<tr><td><b>Cushing syndrome</b></td><td>Cortisol excess: central obesity, moon face, buffalo hump, purple striae, hyperglycemia, hypertension, hypokalemia</td><td>Post-adrenalectomy: watch for adrenal crisis; infection precautions (immunosuppressed)</td></tr>
+<tr><td><b>Addison disease</b></td><td>Cortisol/aldosterone deficiency: fatigue, hyperpigmentation, hypotension, weight loss, hyponatremia, <b>hyperkalemia</b>, hypoglycemia</td><td><b>Addisonian crisis:</b> shock — IV hydrocortisone + fluids + dextrose. Lifelong steroids; never stop abruptly; stress-dose teaching</td></tr>
+<tr><td><b>Pheochromocytoma</b></td><td>Catecholamine-secreting adrenal tumor: episodic severe hypertension, headache, palpitations, sweating</td><td>Alpha blockade (phenoxybenzamine) <b>before</b> beta blockade and before surgery; avoid palpating the abdomen</td></tr>
+</table>
+<h3>SIADH vs Diabetes Insipidus</h3>
+<table>
+<tr><th></th><th>SIADH</th><th>Diabetes Insipidus</th></tr>
+<tr><td><b>ADH problem</b></td><td>Too much ADH — water retained</td><td>Too little ADH (central) or kidney resistance (nephrogenic)</td></tr>
+<tr><td><b>Serum Na⁺</b></td><td>↓ Dilutional hyponatremia</td><td>↑ Hypernatremia from water loss</td></tr>
+<tr><td><b>Urine</b></td><td>Concentrated, low volume</td><td>Dilute, huge volume (up to 15–20 L/day), specific gravity &lt;1.005</td></tr>
+<tr><td><b>Treatment</b></td><td>Fluid restriction, treat cause; severe: hypertonic saline — correct Na⁺ slowly (≤8–10 mEq/L/day) to avoid osmotic demyelination</td><td>Desmopressin (central DI), free water replacement; monitor for dehydration and hypernatremia</td></tr>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>Neurological</h2>
+<h3>Stroke — time is brain</h3>
+<div class="flow">
+<div class="step"><b>BE-FAST</b>Balance loss, Eyes (vision change), Face droop, Arm drift, Speech difficulty, Time to call 911</div><span class="arrow">→</span>
+<div class="step"><b>CT head STAT</b>Non-contrast CT rules out hemorrhage. Check glucose — hypoglycemia mimics stroke. Last-known-well time drives everything</div><span class="arrow">→</span>
+<div class="step"><b>Thrombolysis</b>IV alteplase or tenecteplase within 3 hrs (up to 4.5 hrs in selected patients) of onset for ischemic stroke. BP must be &lt;185/110 before, &lt;180/105 after</div><span class="arrow">→</span>
+<div class="step"><b>Thrombectomy</b>Mechanical clot retrieval for large-vessel occlusion up to 24 hrs in selected patients</div>
+</div>
+<ul>
+<li><b>Hemorrhagic stroke:</b> no thrombolytics or anticoagulants; control BP, reverse anticoagulation, neurosurgery consult; watch for herniation signs.</li>
+<li><b>NIH Stroke Scale</b> quantifies deficit (0–42). After any stroke: <b>swallow screen before anything by mouth</b>, aspiration precautions, fall and skin care, DVT prophylaxis.</li>
+<li><b>Side matters:</b> left (dominant) hemisphere — aphasia, right-sided weakness; right hemisphere — left-sided weakness, spatial neglect, impulsivity (supervise closely).</li>
+<li><b>TIA:</b> symptoms resolve &lt;24 hrs — a warning shot; urgent workup (carotid imaging, echo, rhythm monitoring), antiplatelet and statin therapy.</li>
+</ul>
+<h3>Increased Intracranial Pressure (ICP)</h3>
+<div class="box warn"><div class="bt">Cushing triad — late sign, herniation imminent</div><b>Systolic hypertension with widening pulse pressure + bradycardia + irregular respirations.</b> Earlier signs: declining level of consciousness (the most sensitive indicator), headache, vomiting, pupil changes.</div>
+<ul>
+<li>Normal ICP 5–15 mmHg; treat sustained &gt;20–22 mmHg. Cerebral perfusion pressure goal 60–70 mmHg (CPP = MAP − ICP).</li>
+<li><b>Actions:</b> HOB 30° with head midline, avoid coughing/straining/Valsalva, stool softeners, mannitol or hypertonic saline, hyperventilation only briefly for acute herniation, external ventricular drain management, seizure prophylaxis per orders.</li>
+<li><b>Pupil pearls:</b> fixed dilated pupil = CN III compression; pinpoint = opioids or pons lesion; posturing — decorticate (flexion) vs decerebrate (extension, worse).</li>
+</ul>
+<h3>Seizures</h3>
+<ul>
+<li><b>During:</b> protect from injury, turn on side, loosen clothing, time the event, do NOT put anything in the mouth, do not restrain.</li>
+<li><b>Status epilepticus</b> (&gt;5 min or repeated without regaining consciousness): airway, IV <b>lorazepam</b> first-line, then levetiracetam, fosphenytoin, or propofol infusion; check glucose and treat the cause.</li>
+<li><b>Teaching:</b> medication adherence (never stop abruptly), driving restrictions per state law, trigger avoidance (sleep deprivation, alcohol withdrawal, missed doses).</li>
+</ul>
+<h3>Delirium vs Dementia</h3>
+<table>
+<tr><th></th><th>Delirium</th><th>Dementia</th></tr>
+<tr><td><b>Onset</b></td><td>Acute (hours–days), fluctuating</td><td>Gradual (months–years), progressive</td></tr>
+<tr><td><b>Attention</b></td><td>Impaired — hallmark feature</td><td>Intact early</td></tr>
+<tr><td><b>Consciousness</b></td><td>Altered (hyper- or hypoactive)</td><td>Clear until late</td></tr>
+<tr><td><b>Action</b></td><td>Find and treat the cause: infection, electrolytes, hypoxia, meds, withdrawal (DELIRIUM workup; CAM screening)</td><td>Safety, routine, orientation cues, caregiver support</td></tr>
+</table>
+<h3>Spinal Cord Injury</h3>
+<ul>
+<li><b>Neurogenic shock</b> (injury above T6): hypotension with <b>bradycardia</b> and warm skin — loss of sympathetic tone. Fluids + vasopressors; atropine for symptomatic bradycardia.</li>
+<li><b>Spinal shock:</b> temporary loss of reflexes and flaccidity below the injury — different from neurogenic shock.</li>
+<li><b>Autonomic dysreflexia</b> (injury at/above T6, after spinal shock resolves): pounding headache, severe hypertension, flushing above the lesion, pallor below — triggered by bladder/bowel distention. <b>Sit the patient up, loosen clothing, find and remove the trigger (check catheter first), then antihypertensives.</b></li>
+<li>Log-roll, maintain spinal precautions, skin and bowel/bladder programs, VTE prophylaxis.</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="n">8</span>Musculoskeletal</h2>
+<h3>Fractures &amp; Compartment Syndrome</h3>
+<ul>
+<li><b>Fracture care:</b> assess the <b>6 Ps</b> — Pain, Pallor, Paresthesia, Paralysis, Pulselessness, Poikilothermia. Immobilize, elevate, ice, check neurovascular status before and after splinting/traction. Open fractures: sterile dressing, tetanus, antibiotics, OR irrigation.</li>
+<li><b>Fat embolism syndrome</b> (long-bone/pelvic fractures, 24–72 hrs): triad of hypoxemia/dyspnea, confusion, and petechial rash (axillae, chest, conjunctiva). Supportive care, O₂, early fracture fixation prevents it.</li>
+</ul>
+<div class="box warn"><div class="bt">Compartment syndrome — a surgical emergency</div>Earliest sign: <b>pain out of proportion</b>, worsened by passive stretch. Late signs: the other Ps — pulselessness is LAST. Actions: remove constrictive dressings/cast (bivalve), keep limb at heart level (not elevated), notify provider immediately — fasciotomy is definitive. Compartment pressure &gt;30 mmHg or within 30 of diastolic BP is concerning.</div>
+<h3>Joint Replacement (Hip &amp; Knee)</h3>
+<table>
+<tr><th>Topic</th><th>Key points</th></tr>
+<tr><td><b>Hip precautions</b> (posterior approach)</td><td>No flexion &gt;90°, no adduction past midline, no internal rotation — abductor pillow, elevated toilet seat, for ~6 weeks</td></tr>
+<tr><td><b>Dislocation signs</b></td><td>Sudden severe pain, shortened and internally rotated leg, "pop" — notify provider, keep NPO for possible closed reduction</td></tr>
+<tr><td><b>Knee replacement</b></td><td>Early ambulation and range of motion are priorities; continuous passive motion per orders; watch wound drainage</td></tr>
+<tr><td><b>Both</b></td><td>VTE prophylaxis (anticoagulation + early mobilization + SCDs), infection watch (fever, drainage, increasing pain), pain control to enable therapy</td></tr>
+</table>
+<h3>Osteoporosis &amp; Falls</h3>
+<ul>
+<li>DEXA T-score ≤ −2.5 defines osteoporosis. Risk: postmenopausal women, steroids, low body weight, smoking, alcohol.</li>
+<li><b>Bisphosphonates</b> (alendronate): take on an empty stomach with a full glass of water, stay upright 30–60 min, nothing else by mouth — esophagitis risk.</li>
+<li>Calcium + vitamin D, weight-bearing exercise, home fall-proofing; hip protectors and hourly rounding for high-fall-risk inpatients.</li>
+<li>Vertebral compression fractures: acute back pain after minimal trauma; kyphosis and height loss over time.</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2><span class="n">9</span>Hematology &amp; Immunology</h2>
+<h3>Anemias at a glance</h3>
+<table>
+<tr><th>Type</th><th>Cause / labs</th><th>Distinguishing signs &amp; care</th></tr>
+<tr><td><b>Iron deficiency</b></td><td>Blood loss; microcytic, low ferritin</td><td>Pica, glossitis, koilonychia (spoon nails). Oral iron on empty stomach with vitamin C; black stools expected; find the bleeding source</td></tr>
+<tr><td><b>B12 deficiency</b></td><td>Pernicious anemia (no intrinsic factor) or diet; macrocytic</td><td><b>Neurologic signs</b> — paresthesias, glossitis, cognitive changes. B12 injections if absorption is the problem. Folate alone can mask B12 deficiency while neuro damage continues</td></tr>
+<tr><td><b>Folate deficiency</b></td><td>Poor intake, alcohol use, pregnancy; macrocytic</td><td>No neurologic signs (contrast with B12); neural tube defect prevention</td></tr>
+<tr><td><b>Aplastic</b></td><td>Bone marrow failure — pancytopenia</td><td>Fatigue + infections + bleeding together; avoid IM injections and rectal temps</td></tr>
+<tr><td><b>Sickle cell</b></td><td>Autosomal recessive; sickled RBCs</td><td>Vaso-occlusive crisis: severe pain, priapism, splenic sequestration. Treat with hydration, oxygen, aggressive pain control; hydroxyurea reduces crises; acute chest syndrome is the leading cause of death</td></tr>
+<tr><td><b>Hemolytic / G6PD</b></td><td>RBC destruction</td><td>Jaundice, ↑ bilirubin and reticulocytes; avoid oxidative triggers in G6PD deficiency</td></tr>
+</table>
+<h3>Blood Transfusion essentials</h3>
+<div class="flow">
+<div class="step"><b>Before</b>Verify consent, type &amp; crossmatch, two-RN check of unit and patient ID, patent 18–20G IV, baseline vitals. Blood must start within 30 min of leaving the blood bank</div><span class="arrow">→</span>
+<div class="step"><b>First 15 min</b>Stay with the patient, run slowly (~2 mL/min). Most severe reactions declare themselves here</div><span class="arrow">→</span>
+<div class="step"><b>Reaction?</b><b>STOP the transfusion</b>, keep the vein open with normal saline and new tubing, recheck vitals and ID, notify provider and blood bank, return the bag and tubing</div>
+</div>
+<table>
+<tr><th>Reaction</th><th>Clues</th><th>Notes</th></tr>
+<tr><td><b>Acute hemolytic</b></td><td>Fever, chills, flank/back pain, hypotension, DIC</td><td>ABO incompatibility — often a clerical error; potentially fatal</td></tr>
+<tr><td><b>Febrile non-hemolytic</b></td><td>Temp ↑ ≥1°C, chills</td><td>Leukocyte reaction; antipyretics; leukoreduced products prevent</td></tr>
+<tr><td><b>Allergic / anaphylaxis</b></td><td>Itching, urticaria → airway compromise</td><td>Mild: antihistamine, may resume per blood bank. Severe: stop, epinephrine</td></tr>
+<tr><td><b>TRALI</b></td><td>Dyspnea, hypoxemia, bilateral infiltrates within 6 hrs</td><td>Lung injury from donor antibodies — support oxygenation</td></tr>
+<tr><td><b>TACO</b></td><td>Dyspnea, crackles, JVD, hypertension</td><td>Circulatory overload — slow/stop, sit up, diuretics; risk in older adults and HF</td></tr>
+</table>
+<p class="small">Component pearls: give platelets for active bleeding with thrombocytopenia; FFP for coagulopathy/warfarin reversal with bleeding; cryoprecipitate for low fibrinogen. Rh-negative patients receive Rh-negative RBCs. Only normal saline is hung with blood — never add medications to a unit.</p>
+<h3>DIC (Disseminated Intravascular Coagulation)</h3>
+<ul>
+<li>Simultaneous clotting and bleeding: microthrombi consume platelets and factors → oozing from lines and wounds, petechiae, organ ischemia.</li>
+<li><b>Labs:</b> platelets ↓, fibrinogen ↓, PT/aPTT prolonged, <b>D-dimer ↑↑</b>.</li>
+<li>Treat the underlying cause (sepsis, obstetric catastrophe, malignancy); replace platelets, FFP, cryoprecipitate as ordered; heparin only in selected thrombotic-predominant cases.</li>
+</ul>
+<h3>Neutropenic Precautions &amp; HIV basics</h3>
+<ul>
+<li><b>Neutropenia:</b> ANC &lt;500 cells/µL = severe risk. Protective (reverse) isolation, private room, no fresh flowers/raw foods per policy, meticulous hand hygiene, no rectal temps or IM injections. <b>Fever ≥100.4°F (38°C) in a neutropenic patient is an emergency</b> — cultures, then broad-spectrum antibiotics within 1 hour.</li>
+<li><b>HIV:</b> targets CD4 cells; normal CD4 500–1,500; AIDS = CD4 &lt;200 or an AIDS-defining illness. Antiretroviral therapy suppresses viral load (undetectable = untransmittable). Watch for opportunistic infections — PCP pneumonia (CD4 &lt;200), oral candidiasis, TB. Post-exposure prophylaxis should start within 72 hours of an occupational exposure.</li>
+</ul>
+</section>
+
+<section id="s10">
+<h2><span class="n">10</span>Fluids, Electrolytes &amp; Acid-Base</h2>
+<table>
+<tr><th>Imbalance</th><th>Key signs</th><th>ECG</th><th>Priority treatment</th></tr>
+<tr><td><b>Hypokalemia</b> &lt;3.5</td><td>Muscle weakness, cramps, ileus, fatigue; from diuretics, vomiting, NG suction</td><td>Flattened T, prominent <b>U wave</b>, ST depression</td><td>Replace K⁺ (oral preferred; IV ≤10 mEq/hr peripheral, never IV push); check and replace Mg²⁺</td></tr>
+<tr><td><b>Hyperkalemia</b> &gt;5.0</td><td>Weakness, paresthesias; renal failure, ACE-I, K⁺-sparing diuretics</td><td><b>Peaked T waves</b>, wide QRS</td><td>Calcium gluconate → insulin/dextrose, albuterol → removal (diuretics, binders, dialysis)</td></tr>
+<tr><td><b>Hyponatremia</b> &lt;135</td><td>Confusion, headache, seizures (acute); SIADH, fluid overload, thiazides</td><td>—</td><td>Fluid restriction; severe symptoms: hypertonic saline. Correct ≤8–10 mEq/L/day</td></tr>
+<tr><td><b>Hypernatremia</b> &gt;145</td><td>Thirst, restlessness, dry mucous membranes; water loss, DI, tube feeds</td><td>—</td><td>Hypotonic fluids/D5W gradually; correct ≤10–12 mEq/L/day to avoid cerebral edema</td></tr>
+<tr><td><b>Hypocalcemia</b> &lt;8.5</td><td><b>Chvostek and Trousseau signs</b>, tetany, perioral tingling; post-thyroid/parathyroid surgery, pancreatitis</td><td>Prolonged QT</td><td>IV calcium gluconate for symptoms; vitamin D; monitor after thyroidectomy</td></tr>
+<tr><td><b>Hypercalcemia</b> &gt;10.5</td><td>"Stones, bones, groans, moans, psychiatric overtones"; malignancy, hyperparathyroidism</td><td>Shortened QT</td><td>Aggressive NS hydration, calcitonin, bisphosphonates; mobilize</td></tr>
+<tr><td><b>Hypomagnesemia</b> &lt;1.3</td><td>Tremor, tetany, seizures; alcohol use, diuretics; makes K⁺ and Ca²⁺ hard to correct</td><td>Torsades risk</td><td>IV magnesium sulfate; replace Mg²⁺ before K⁺/Ca²⁺ will hold</td></tr>
+<tr><td><b>Hypermagnesemia</b> &gt;2.1</td><td>Hyporeflexia, flushing, respiratory depression; renal failure + Mg²⁺ antacids/infusions</td><td>Bradycardia, heart block</td><td>Stop Mg²⁺; IV calcium gluconate is the antidote; dialysis if severe</td></tr>
+<tr><td><b>Hypophosphatemia</b> &lt;2.5</td><td>Weakness, respiratory muscle failure; refeeding syndrome, alcohol withdrawal</td><td>—</td><td>Replace phosphate; monitor during refeeding (check K⁺, Mg²⁺, PO₄ daily)</td></tr>
+</table>
+<h3>Fluid volume states</h3>
+<div class="grid2">
+<div class="box note"><div class="bt">Fluid volume deficit (hypovolemia)</div>Tachycardia, orthostatic hypotension, dry mucous membranes, poor skin turgor, concentrated urine, BUN:Cr &gt;20:1, weight loss. Isotonic fluids (NS, LR) for replacement.</div>
+<div class="box note"><div class="bt">Fluid volume excess (hypervolemia)</div>Weight gain, edema, JVD, crackles, bounding pulses, dyspnea. Diuretics, fluid/sodium restriction, daily weights, elevate legs, monitor for skin breakdown.</div>
+</div>
+<p><b>IV fluid tonicity:</b> isotonic (NS 0.9%, LR, D5W in the bag) — stays intravascular, used for volume resuscitation; hypotonic (0.45% NS) — shifts water into cells, used for hypernatremia maintenance; hypertonic (3% saline, D10W) — pulls water out of cells, used for symptomatic hyponatremia and cerebral edema. D5W behaves as free water once the dextrose is metabolized.</p>
+<p>Acid-base disorders and full ABG rules are in <a href="#s3">Section 3</a>.</p>
+</section>
+
+<section id="s11">
+<h2><span class="n">11</span>Perioperative Care</h2>
+<h3>Preoperative</h3>
+<ul>
+<li>Verify informed consent (provider obtains it; the nurse witnesses the signature and confirms understanding), surgical site marking, allergies, NPO status (typically 8 hrs solids, 2 hrs clear liquids per anesthesia guidance), and preop checklist completion.</li>
+<li>Reconcile medications: hold/continue decisions for anticoagulants, insulin, and antihypertensives are common exam fodder — insulin doses are usually reduced the morning of surgery; metformin is often held.</li>
+<li>Prophylaxis: antibiotics within 60 minutes of incision, VTE prophylaxis, normothermia, beta-blocker continuation.</li>
+<li>Teach: incentive spirometry, leg exercises, early ambulation, pain-control expectations.</li>
+</ul>
+<h3>Intraoperative &amp; Anesthesia Complications</h3>
+<table>
+<tr><th>Complication</th><th>Recognition</th><th>Response</th></tr>
+<tr><td><b>Malignant hyperthermia</b></td><td>Rising end-tidal CO₂ (earliest), tachycardia, muscle rigidity, hyperthermia (late); triggered by succinylcholine/volatile agents</td><td>Stop triggers, <b>dantrolene</b>, active cooling, treat hyperkalemia and acidosis</td></tr>
+<tr><td><b>Hypothermia</b></td><td>Core temp &lt;36°C — delays drug metabolism, impairs clotting</td><td>Warm blankets, warmed IV fluids; monitor shivering (↑ O₂ demand)</td></tr>
+<tr><td><b>Local anesthetic systemic toxicity</b></td><td>Perioral numbness, tinnitus, seizures, cardiovascular collapse</td><td>Stop injection, airway, IV lipid emulsion therapy</td></tr>
+<tr><td><b>Post-dural puncture headache</b></td><td>Frontal headache worse upright, better lying flat, after spinal anesthesia</td><td>Hydration, caffeine, analgesics; epidural blood patch if persistent</td></tr>
+</table>
+<h3>Postoperative — the first hours</h3>
+<div class="flow">
+<div class="step"><b>Airway &amp; breathing</b>Patency, respiratory rate, SpO₂; hypoventilation from anesthesia/opioids; encourage deep breathing and incentive spirometry</div><span class="arrow">→</span>
+<div class="step"><b>Circulation</b>Vitals q15 min initially; watch for hemorrhage — tachycardia precedes hypotension; check dressings and drains</div><span class="arrow">→</span>
+<div class="step"><b>Neuro &amp; pain</b>Level of consciousness, pain assessment; multimodal analgesia; monitor sedation score with opioids (naloxone available)</div><span class="arrow">→</span>
+<div class="step"><b>Wound &amp; drains</b>Dressing intactness, drain type/output; mark and measure drainage; report sudden bright-red output</div>
+</div>
+<h3>Postoperative complications timeline</h3>
+<table>
+<tr><th>When</th><th>Complication</th><th>Clues &amp; actions</th></tr>
+<tr><td>0–24 hrs</td><td>Hemorrhage, atelectasis</td><td>Restlessness, tachycardia; fever in the first 24–48 hrs is most often atelectasis — ambulate, spirometry</td></tr>
+<tr><td>24–72 hrs</td><td>Pneumonia, ileus, urinary retention</td><td>Cough/secretions; absent bowel sounds beyond expected, distention; bladder scan and straight cath per protocol</td></tr>
+<tr><td>Day 3–5</td><td>Wound infection</td><td>Increasing pain, erythema, purulent drainage, fever — the classic "5 Ws" timing</td></tr>
+<tr><td>Day 5–7</td><td><b>Dehiscence / evisceration</b></td><td>Serosanguineous "pink" drainage surge; evisceration: cover with sterile saline-moistened towels, NPO, notify surgeon STAT, do not push organs back</td></tr>
+<tr><td>Any time</td><td>DVT / PE</td><td>Unilateral leg swelling and pain; sudden dyspnea — VTE prophylaxis and early ambulation prevent both</td></tr>
+</table>
+<p><b>The "5 Ws" of postoperative fever:</b> Wind (atelectasis/pneumonia, days 1–2), Water (UTI, day 3+), Wound (infection, day 5+), Walking (DVT/thrombophlebitis), Wonder drugs (drug fever).</p>
+<h3>Wound healing &amp; infection prevention</h3>
+<ul>
+<li><b>Healing by intention:</b> primary (closed, approximated), secondary (left open to granulate), tertiary (delayed closure).</li>
+<li><b>Pressure injury staging:</b> Stage 1 non-blanchable erythema, intact skin; Stage 2 partial-thickness (blister/shallow ulcer); Stage 3 full-thickness into subcutaneous fat; Stage 4 to muscle/bone/tendon; unstageable (eschar/slough covers depth); deep tissue injury (purple/maroon intact skin). Prevention: Braden scale, reposition q2h, moisture management, nutrition support.</li>
+<li><b>SSI prevention:</b> hand hygiene, sterile technique for dressing changes, glycemic control, normothermia, early drain removal.</li>
+</ul>
+</section>
+
+<section id="s12">
+<h2><span class="n">12</span>Pain, Palliative &amp; End-of-Life Care</h2>
+<h3>Pain assessment &amp; management</h3>
+<ul>
+<li>Pain is what the patient says it is — self-report is the gold standard. Use validated scales: numeric rating (0–10), FACES for children/cognitive impairment, PAINAD or CPOT for nonverbal patients.</li>
+<li><b>WHO ladder:</b> Step 1 non-opioids (acetaminophen, NSAIDs) → Step 2 opioids for moderate pain → Step 3 strong opioids for severe pain; adjuvants (gabapentinoids, TCAs, SNRIs) for neuropathic pain at every step.</li>
+<li><b>Opioid safety:</b> monitor respiratory rate and sedation level (sedation precedes respiratory depression); naloxone reverses overdose. Around-the-clock dosing for persistent pain, with breakthrough doses available.</li>
+<li><b>Non-pharmacologic:</b> positioning, heat/cold, relaxation, distraction, TENS, guided imagery — explicitly in the blueprint under Patient/Care Management.</li>
+<li>PCA safety: only the patient presses the button — never family or staff ("PCA by proxy" is a tested safety trap).</li>
+</ul>
+<h3>Palliative &amp; hospice essentials</h3>
+<table>
+<tr><th>Topic</th><th>Key points</th></tr>
+<tr><td><b>Palliative care</b></td><td>Symptom-focused care at any stage of serious illness, alongside curative treatment; goals-of-care conversations, advance directives</td></tr>
+<tr><td><b>Hospice</b></td><td>Prognosis ≤6 months if disease follows its usual course; comfort-focused; Medicare hospice benefit</td></tr>
+<tr><td><b>End-of-life symptoms</b></td><td>Dyspnea (opioids, positioning, fan), terminal secretions/"death rattle" (anticholinergics, repositioning, family reassurance), terminal restlessness, mottling, Cheyne-Stokes respirations, decreased intake — normal dying, explain to family</td></tr>
+<tr><td><b>Ethical anchors</b></td><td>Autonomy, beneficence, nonmaleficence, justice; principle of double effect supports adequate symptom treatment; withholding/withdrawing treatment per patient wishes is not euthanasia</td></tr>
+<tr><td><b>After death</b></td><td>Postmortem care with dignity, organ donation referral (required request laws), coroner/medical examiner cases (unexpected death, death within 24 hrs of admission, trauma) — leave lines and tubes in place</td></tr>
+</table>
+</section>
+
+<section id="s13">
+<h2><span class="n">13</span>Multisystem: Sepsis, Burns, Trauma</h2>
+<h3>Sepsis — current criteria and the bundle</h3>
+<p><b>Definitions (Sepsis-3):</b> sepsis = life-threatening organ dysfunction (SOFA score ↑ ≥2) caused by a dysregulated response to infection. <b>qSOFA</b> bedside screen: respiratory rate ≥22, altered mentation, systolic BP ≤100 — 2 or more flags high risk. <b>Septic shock:</b> vasopressors required to keep MAP ≥65 <i>and</i> lactate &gt;2 mmol/L despite adequate fluid resuscitation.</p>
+<div class="flow">
+<div class="step"><b>Hour-1: Measure</b>Lactate level (remeasure if &gt;2), blood cultures BEFORE antibiotics, broad-spectrum antibiotics started</div><span class="arrow">→</span>
+<div class="step"><b>Hour-1: Fluids</b>Begin rapid crystalloid — at least 30 mL/kg within the first 3 hours, reassessing as you go</div><span class="arrow">→</span>
+<div class="step"><b>Pressors</b>Vasopressors if MAP &lt;65 during/after fluids — <b>norepinephrine is first-line</b>, peripheral start is acceptable while central access is obtained</div><span class="arrow">→</span>
+<div class="step"><b>Source control</b>Find and fix the source (drain abscess, remove infected line, relieve obstruction); repeat lactate, monitor urine output ≥0.5 mL/kg/hr</div>
+</div>
+<ul>
+<li>SIRS criteria (temp, HR, RR, WBC) are sensitive but not specific — know both SIRS and qSOFA; early sepsis in older adults may show only confusion and tachypnea.</li>
+<li>Give antibiotics as early as possible — ideally within 1 hour of recognizing septic shock; every hour of delay worsens survival.</li>
+<li>Warm shock (early, hyperdynamic: bounding pulses, warm skin) progresses to cold shock (vasoconstriction, mottling) — don't be reassured by warm skin.</li>
+</ul>
+<h3>Burns</h3>
+<table>
+<tr><th>Depth</th><th>Appearance</th><th>Sensation / healing</th></tr>
+<tr><td>Superficial (1st°)</td><td>Red, no blisters (sunburn)</td><td>Painful; heals ~1 week, no scar</td></tr>
+<tr><td>Partial-thickness (2nd°)</td><td>Blistered, moist, pink</td><td>Very painful; heals 2–3 weeks</td></tr>
+<tr><td>Full-thickness (3rd°)</td><td>White/charred, leathery, dry</td><td><b>Insensate</b> (nerve endings destroyed); requires grafting</td></tr>
+<tr><td>Deep full-thickness (4th°)</td><td>Into fascia, muscle, bone</td><td>Surgical emergency</td></tr>
+</table>
+<ul>
+<li><b>Rule of nines</b> (adult): head 9%, each arm 9%, each leg 18%, anterior trunk 18%, posterior trunk 18%, perineum 1%.</li>
+<li><b>Parkland formula:</b> 4 mL × kg × %TBSA (2nd°+ burns) of LR over 24 hrs — half in the first 8 hours <i>from the time of the burn</i>. Titrate to urine output 30–50 mL/hr.</li>
+<li><b>Priorities:</b> stop the burning process, airway first (singed nares, soot, hoarseness → early intubation before edema closes the airway), large-bore IVs through unburned skin, cover with clean dry sheets, keep warm, tetanus prophylaxis.</li>
+<li>Emergent phase (0–48 hrs): hypovolemic shock and edema dominate. Acute phase: infection is the leading threat; watch for Curling ulcer (stress ulcer prophylaxis) and compartment syndrome under circumferential eschar (escharotomy).</li>
+</ul>
+<h3>Trauma basics</h3>
+<ul>
+<li><b>Primary survey — ABCDE:</b> Airway (with cervical spine protection), Breathing, Circulation (control external bleeding, pulses, cap refill), Disability (GCS, pupils), Exposure (full exam, keep warm).</li>
+<li><b>Damage control:</b> direct pressure and tourniquets for extremity bleeding; pelvic binder for pelvic fractures; permissive hypotension until surgical control in uncontrolled hemorrhage; balanced transfusion (PRBC : plasma : platelets).</li>
+<li><b>Never remove an impaled object</b> outside the OR — stabilize it in place.</li>
+<li>Secondary survey and reassessment follow; tetanus status, pain control, and documentation of mechanism guide the workup.</li>
+</ul>
+</section>
+
+<section id="s14">
+<h2><span class="n">14</span>Professional Practice</h2>
+<h3>Delegation — the Five Rights</h3>
+<div class="flow">
+<div class="step"><b>Right Task</b>Within the delegatee's scope and job description</div><span class="arrow">→</span>
+<div class="step"><b>Right Circumstance</b>Stable patient, predictable outcome</div><span class="arrow">→</span>
+<div class="step"><b>Right Person</b>Competent and trained for this task</div><span class="arrow">→</span>
+<div class="step"><b>Right Direction</b>Clear, specific communication of task, limits, and reporting</div><span class="arrow">→</span>
+<div class="step"><b>Right Supervision</b>Monitor, evaluate, and give feedback — the RN keeps accountability</div>
+</div>
+<table>
+<tr><th>Delegate to UAP (unlicensed assistive personnel)</th><th>NEVER delegate (RN only)</th></tr>
+<tr><td>Vital signs on stable patients, ambulation, hygiene, feeding (no aspiration risk), intake/output, specimen collection, blood glucose checks per policy</td><td><b>Assessment, nursing diagnosis, planning, evaluation, patient teaching, triage</b>, IV push medications, care of unstable patients, blood product verification</td></tr>
+</table>
+<p class="small">LPN/LVN scope varies by state: generally may reinforce teaching, give most medications, and care for stable patients with predictable outcomes — but initial assessments, initial teaching, care planning, and IV push/blood administration typically remain RN functions. When in doubt, the answer that keeps assessment, evaluation, and teaching with the RN is correct.</p>
+<h3>Prioritization frameworks</h3>
+<ul>
+<li><b>ABCs</b> (airway → breathing → circulation) beat everything; then safety risks (falls, suicide, elopement).</li>
+<li><b>Maslow:</b> physiologic needs before safety, then love/belonging, esteem, self-actualization.</li>
+<li><b>Acute before chronic; unstable before stable; actual problems before potential ones</b> (unless the risk is imminent and severe).</li>
+<li><b>Least restrictive / least invasive first</b> — try alternatives before restraints, oral before IV, simple dressing before complex.</li>
+<li><b>SBAR</b> for provider communication: Situation, Background, Assessment, Recommendation. Closed-loop communication confirms receipt of critical orders and values.</li>
+</ul>
+<h3>Safety, legal &amp; ethical quick hits</h3>
+<table>
+<tr><th>Topic</th><th>Must-know</th></tr>
+<tr><td><b>Restraints</b></td><td>Last resort after alternatives fail; time-limited provider orders; assess circulation, skin, and needs q15 min–2 hrs per policy; never as punishment or for staff convenience</td></tr>
+<tr><td><b>Informed consent</b></td><td>Provider explains risks/benefits/alternatives; nurse witnesses and advocates — if the patient has questions or seems unsure, stop and notify the provider before signing</td></tr>
+<tr><td><b>Incident reports</b></td><td>Factual, filed per policy, and <b>never referenced in the medical record</b> ("incident report filed" is not charted)</td></tr>
+<tr><td><b>Mandatory reporting</b></td><td>Child and elder abuse/neglect, certain communicable diseases, gunshot wounds per state law — overrides confidentiality</td></tr>
+<tr><td><b>HIPAA</b></td><td>Share the minimum necessary, only with those involved in care; never access records of patients not in your care</td></tr>
+<tr><td><b>Advance directives</b></td><td>Living will, durable power of attorney for health care; DNR orders must be verified and communicated at every hand-off</td></tr>
+<tr><td><b>Torts</b></td><td>Negligence = duty, breach, causation, damages. Assault = threat; battery = touching without consent; false imprisonment includes unjustified restraint</td></tr>
+<tr><td><b>Disaster response</b></td><td>Mass-casualty triage reverses the usual order: greatest good for the greatest number. START tags: <span class="pill r">RED</span> immediate, <span class="pill a">YELLOW</span> delayed, <span class="pill g">GREEN</span> minor/walking wounded, <span style="background:#222" class="pill">BLACK</span> expectant/deceased</td></tr>
+</table>
+<h3>Patient education &amp; transitions</h3>
+<ul>
+<li>Assess health literacy and learning needs first; use <b>teach-back</b> to confirm understanding; provide interpreter services (never rely on family to interpret clinical content).</li>
+<li>Discharge planning starts at admission: medication reconciliation, follow-up appointments, home needs, readmission risk factors, and social determinants (transportation, cost, food, housing) all shape the plan.</li>
+<li>Documentation: factual, timely, objective; during EHR downtime, use paper forms per procedure and reconcile when systems return.</li>
+</ul>
+</section>
+
+<section id="s15">
+<h2><span class="n">15</span>Rapid-Review Tables</h2>
+<h3>Critical lab values</h3>
+<table>
+<tr><th>Lab</th><th>Normal range</th><th>Panic / act when</th></tr>
+<tr><td>Sodium</td><td>135–145 mEq/L</td><td>&lt;120 or &gt;160 — neuro symptoms</td></tr>
+<tr><td>Potassium</td><td>3.5–5.0 mEq/L</td><td>&lt;2.5 or &gt;6.0 — ECG changes</td></tr>
+<tr><td>Calcium (total)</td><td>8.5–10.5 mg/dL</td><td>&lt;7 or &gt;13</td></tr>
+<tr><td>Magnesium</td><td>1.3–2.1 mEq/L</td><td>&lt;1 or &gt;4</td></tr>
+<tr><td>Glucose</td><td>70–99 mg/dL fasting</td><td>&lt;54 (severe hypoglycemia threshold) or &gt;600</td></tr>
+<tr><td>BUN / Creatinine</td><td>10–20 / 0.6–1.2 mg/dL</td><td>Rapid rise = AKI staging (KDIGO)</td></tr>
+<tr><td>Hemoglobin</td><td>14–18 (M) · 12–16 (F) g/dL</td><td>&lt;7 g/dL — usual transfusion threshold (restrictive strategy)</td></tr>
+<tr><td>Platelets</td><td>150,000–400,000</td><td>&lt;50,000 bleeding risk; &lt;20,000 spontaneous bleeding</td></tr>
+<tr><td>WBC</td><td>5,000–10,000</td><td>ANC &lt;500 = severe neutropenia</td></tr>
+<tr><td>INR (on warfarin)</td><td>0.9–1.2 (therapeutic 2.0–3.0)</td><td>&gt;5 with bleeding — hold, vitamin K</td></tr>
+<tr><td>aPTT (on heparin)</td><td>30–40 sec (therapeutic 1.5–2× control)</td><td>Supratherapeutic + bleeding — stop infusion, protamine</td></tr>
+<tr><td>Digoxin level</td><td>0.5–2.0 ng/mL (HF target often 0.5–0.9)</td><td>&gt;2.0 with symptoms = toxicity</td></tr>
+<tr><td>Lithium level</td><td>0.6–1.2 mEq/L</td><td>&gt;1.5 toxicity: coarse tremor, confusion, seizures</td></tr>
+<tr><td>Phenytoin level</td><td>10–20 mcg/mL</td><td>&gt;20: nystagmus, ataxia, slurred speech</td></tr>
+<tr><td>Troponin</td><td>Assay-specific (hs-cTn 99th percentile)</td><td>Rising/falling pattern = myocardial injury/MI</td></tr>
+<tr><td>Lactate</td><td>0.5–2.0 mmol/L</td><td>&gt;2 = tissue hypoperfusion; &gt;4 severe</td></tr>
+<tr><td>pH / PaCO₂ / HCO₃⁻</td><td>7.35–7.45 / 35–45 / 22–26</td><td>See ABG table, Section 3</td></tr>
+</table>
+<h3>Antidotes — match the poison</h3>
+<table>
+<tr><th>Drug / toxin</th><th>Antidote</th></tr>
+<tr><td>Opioids</td><td><b>Naloxone</b></td></tr>
+<tr><td>Benzodiazepines</td><td><b>Flumazenil</b> (caution: seizures in chronic users)</td></tr>
+<tr><td>Warfarin</td><td><b>Vitamin K</b> (phytonadione); 4-factor PCC for major bleeding</td></tr>
+<tr><td>Heparin</td><td><b>Protamine sulfate</b></td></tr>
+<tr><td>Acetaminophen</td><td><b>N-acetylcysteine</b> (best within 8 hrs)</td></tr>
+<tr><td>Digoxin</td><td><b>Digoxin immune Fab</b></td></tr>
+<tr><td>Beta blockers / calcium channel blockers</td><td><b>Glucagon</b> (also high-dose insulin therapy per toxicology)</td></tr>
+<tr><td>Tricyclic antidepressants</td><td><b>Sodium bicarbonate</b></td></tr>
+<tr><td>Methanol / ethylene glycol</td><td><b>Fomepizole</b> (or ethanol)</td></tr>
+<tr><td>Organophosphates</td><td><b>Atropine</b> + pralidoxime</td></tr>
+<tr><td>Carbon monoxide</td><td><b>100% oxygen</b> (hyperbaric in severe cases)</td></tr>
+<tr><td>Malignant hyperthermia / neuroleptic malignant syndrome</td><td><b>Dantrolene</b></td></tr>
+<tr><td>Insulin / sulfonylurea hypoglycemia</td><td><b>Dextrose 50%</b> IV or glucagon IM</td></tr>
+</table>
+<h3>Isolation precautions</h3>
+<table>
+<tr><th>Precaution</th><th>Conditions</th><th>PPE / room</th></tr>
+<tr><td><b>Airborne</b></td><td>TB, measles, varicella, disseminated zoster</td><td>N95/respirator; negative-pressure room, door closed</td></tr>
+<tr><td><b>Droplet</b></td><td>Influenza, meningococcal meningitis, pertussis, mumps, rubella</td><td>Surgical mask within 3–6 ft; private room</td></tr>
+<tr><td><b>Contact</b></td><td>MRSA, VRE, <i>C. difficile</i>, norovirus, RSV, draining wounds, scabies</td><td>Gown + gloves; dedicated equipment. <i>C. diff</i>: soap-and-water hand hygiene (spores resist alcohol)</td></tr>
+<tr><td><b>Protective (neutropenic)</b></td><td>ANC &lt;500, transplant recipients</td><td>Private room, HEPA filtration, no live plants/fresh flowers, screen visitors for illness</td></tr>
+</table>
+<h3>Emergency drug quick reference</h3>
+<table>
+<tr><th>Drug</th><th>Use &amp; key dose</th><th>Watch for</th></tr>
+<tr><td>Epinephrine 1 mg IV q3–5 min</td><td>Cardiac arrest; anaphylaxis = 0.3–0.5 mg IM (thigh)</td><td>Tachyarrhythmias, extravasation</td></tr>
+<tr><td>Amiodarone 300 mg IV</td><td>Shock-refractory VF/pulseless VT (2nd dose 150 mg)</td><td>Hypotension, bradycardia; long half-life</td></tr>
+<tr><td>Atropine 1 mg IV q3–5 min</td><td>Symptomatic bradycardia (max 3 mg)</td><td>Won't work in Mobitz II / third-degree block — pace instead</td></tr>
+<tr><td>Adenosine 6 mg rapid IV push</td><td>Stable SVT (then 12 mg)</td><td>Brief asystole/flushing — warn the patient; follow with 20 mL flush and arm elevation</td></tr>
+<tr><td>Norepinephrine infusion</td><td>First-line vasopressor in septic shock</td><td>Extravasation (treat with phentolamine), MAP goal ≥65</td></tr>
+<tr><td>Nitroglycerin</td><td>Chest pain, acute HF; SL 0.4 mg q5 min ×3</td><td>Hypotension, headache; avoid with PDE-5 inhibitors</td></tr>
+<tr><td>Furosemide</td><td>Acute pulmonary edema, fluid overload</td><td>Hypokalemia, ototoxicity with rapid IV push</td></tr>
+<tr><td>Insulin (regular) IV infusion</td><td>DKA, hyperkalemia</td><td>Hypoglycemia, hypokalemia — hourly glucose checks</td></tr>
+<tr><td>Magnesium sulfate</td><td>Torsades, eclampsia, hypomagnesemia</td><td>Respiratory depression, loss of deep tendon reflexes; antidote calcium gluconate</td></tr>
+<tr><td>Sodium bicarbonate</td><td>Severe metabolic acidosis, TCA overdose, hyperkalemia adjunct</td><td>Fluid/sodium load, hypokalemia</td></tr>
+</table>
+</section>
+
+<section id="s16">
+<h2><span class="n">16</span>External Resources — Test &amp; Pass</h2>
+<p>Use these alongside this guide. Start with the official source, then drill with question banks — timed practice under exam conditions (150 questions, 3 hours) is the single best predictor of readiness.</p>
+<table>
+<tr><th style="width:30%">Resource</th><th style="width:14%">Cost</th><th>What it's for</th></tr>
+<tr><td><b><a href="https://www.msncb.org/CMSRN/Certification" target="_blank" rel="noopener">MSNCB — CMSRN Certification (official)</a></b></td><td>Free</td><td>The source of truth: eligibility, application, the CMSRN Certification Handbook with the full exam blueprint and the board's recommended reference list. Verify every exam rule here.</td></tr>
+<tr><td><b><a href="https://amsn.org/CMSRN/join" target="_blank" rel="noopener">AMSN — Earn Your CMSRN</a></b></td><td>Free</td><td>The Academy of Medical-Surgical Nurses' certification page — exam domains, eligibility, and links to official review resources and the certification handbook.</td></tr>
+<tr><td><b><a href="https://careeremployer.com/nursing/cmsrn/cmsrn-practice-test" target="_blank" rel="noopener">Career Employer — CMSRN Practice Test</a></b></td><td><b>Free</b></td><td>280+ practice questions mapped to the official MSNCB blueprint domains, with the official exam facts summarized. Good first full-length drill.</td></tr>
+<tr><td><b><a href="https://www.pocketprep.com/posts/learn-what-to-study-for-the-cmsrn-examination/" target="_blank" rel="noopener">Pocket Prep — What to Study for the CMSRN</a></b></td><td>Free guide</td><td>A clear walkthrough of the 2023 blueprint — what each of the five domains actually asks, with scored-question counts per domain. Pocket Prep also sells a question-bank app.</td></tr>
+<tr><td><b><a href="https://nomadhealth.com/faqs/licensure-and-certifications/certified-medical-surgical-rn-certification-guide" target="_blank" rel="noopener">Nomad Health — CMSRN Certification Guide</a></b></td><td>Free</td><td>Plain-language overview of requirements, fees, renewal, and the domain weightings — useful for planning your application timeline.</td></tr>
+<tr><td><b><a href="https://prep.testtreasure.com/exams/cmsrn/learn/l1" target="_blank" rel="noopener">TTP Prep — CMSRN Study Guide</a></b></td><td>Free lessons</td><td>Structured lessons on exam format, scoring (standard score 95 ≈ 71%), and domain-by-domain content summaries.</td></tr>
+</table>
+<div class="box ok"><div class="bt">A study plan that works</div>
+<ul>
+<li><b>Weeks 1–2:</b> work through Sections 2–10 of this guide (the body systems) and the rapid-review tables. Make flashcards from every table row you miss.</li>
+<li><b>Week 3:</b> Sections 11–14 (perioperative, pain/palliative, multisystem, professional practice) — remember, teamwork + professional concepts are 36% of the exam.</li>
+<li><b>Week 4:</b> timed practice only. Take a full 150-question bank exam in one 3-hour sitting, then review every rationale — right answers included. Repeat until you score consistently above 75–80%.</li>
+<li><b>Exam week:</b> light review of the rapid-review tables and antidote/isolation charts only. Sleep the night before; arrive early with your ID and authorization.</li>
+</ul></div>
+</section>
+
+<section id="s17">
+<h2><span class="n">17</span>Practice Questions</h2>
+<p>Tap each question to reveal the answer and rationale. Cover the answer choices first, commit to one, then check.</p>
+
+<details><summary>Q1 · A patient with heart failure gains 3 lb overnight and reports new orthopnea. What is the nurse's priority action?</summary><div class="ans"><p>A. Encourage ambulation in the hall &nbsp; B. Assess lung sounds and oxygen saturation &nbsp; C. Restrict oral fluids &nbsp; D. Document and reassess in 4 hours</p><p class="correct">Answer: B</p><p>Rapid weight gain plus orthopnea signals fluid overload and possible pulmonary congestion. Assess the respiratory status first (ABCs) before intervening; then notify the provider and expect diuretic therapy.</p></div></details>
+
+<details><summary>Q2 · A patient reports crushing chest pain radiating to the left arm. The ECG shows ST elevation in leads II, III, and aVF. Priority?</summary><div class="ans"><p>A. Schedule a stress test &nbsp; B. Give oral metoprolol and recheck in 1 hour &nbsp; C. Activate the STEMI protocol for emergent reperfusion (PCI) &nbsp; D. Obtain a chest X-ray</p><p class="correct">Answer: C</p><p>ST elevation in the inferior leads = STEMI. Time is myocardium — activate the cath lab pathway; door-to-balloon goal is ≤90 minutes. Aspirin and nitrates are given per protocol alongside activation, but reperfusion is the priority.</p></div></details>
+
+<details><summary>Q3 · A patient took sildenafil 12 hours ago and now has chest pain. Which ordered medication should the nurse question?</summary><div class="ans"><p>A. Aspirin &nbsp; B. Nitroglycerin &nbsp; C. Morphine &nbsp; D. Atorvastatin</p><p class="correct">Answer: B</p><p>Nitrates combined with PDE-5 inhibitors can cause profound, refractory hypotension. Nitroglycerin is contraindicated within 24–48 hours of sildenafil use.</p></div></details>
+
+<details><summary>Q4 · ABG results: pH 7.28, PaCO₂ 58, HCO₃⁻ 26, PaO₂ 62. Interpretation?</summary><div class="ans"><p>A. Metabolic acidosis &nbsp; B. Respiratory alkalosis &nbsp; C. Respiratory acidosis, uncompensated &nbsp; D. Metabolic alkalosis</p><p class="correct">Answer: C</p><p>The pH is low (acid) and the CO₂ is high — the respiratory system is the cause, moving opposite to pH (ROME). HCO₃⁻ is still normal, so the kidneys have not yet compensated.</p></div></details>
+
+<details><summary>Q5 · A patient with COPD on 2 L nasal cannula has an SpO₂ of 97%. The nurse should:</summary><div class="ans"><p>A. Leave the oxygen as is &nbsp; B. Reduce oxygen to target SpO₂ 88–92% and assess &nbsp; C. Increase oxygen to 4 L &nbsp; D. Encourage deep breathing only</p><p class="correct">Answer: B</p><p>For patients at risk of hypercapnic respiratory failure, the evidence-based target is 88–92%. Excess oxygen can worsen CO₂ retention; titrate down and reassess respiratory status and mentation.</p></div></details>
+
+<details><summary>Q6 · Thirty minutes after a chest tube is placed for pneumothorax, the nurse notes continuous bubbling in the water-seal chamber. This indicates:</summary><div class="ans"><p>A. Normal tidaling &nbsp; B. An air leak &nbsp; C. Lung re-expansion &nbsp; D. A blocked tube</p><p class="correct">Answer: B</p><p>Continuous bubbling in the water seal means air is entering the system — an air leak at the insertion site, a connection, or from the lung. Tidaling (fluctuation with respirations) is normal; continuous bubbling is not.</p></div></details>
+
+<details><summary>Q7 · A patient with cirrhosis becomes increasingly confused and drowsy. The nurse notes asterixis. Which intervention is expected?</summary><div class="ans"><p>A. Restrict fluids &nbsp; B. Administer lactulose as ordered &nbsp; C. Increase dietary protein &nbsp; D. Give a benzodiazepine for agitation</p><p class="correct">Answer: B</p><p>Confusion plus asterixis in cirrhosis = hepatic encephalopathy from ammonia accumulation. Lactulose acidifies the colon and traps ammonia, titrated to 2–3 soft stools daily. Sedatives worsen encephalopathy.</p></div></details>
+
+<details><summary>Q8 · A patient in DKA has a potassium level of 3.1 mEq/L. The insulin infusion is ready to start. The nurse should:</summary><div class="ans"><p>A. Start the insulin and recheck potassium in 4 hours &nbsp; B. Hold the insulin and replace potassium first &nbsp; C. Give insulin at half rate &nbsp; D. Add potassium to the insulin bag</p><p class="correct">Answer: B</p><p>Insulin drives potassium into cells. With K⁺ &lt;3.3 mEq/L, insulin must be held and potassium replaced first, or the level will crash and cause lethal dysrhythmias.</p></div></details>
+
+<details><summary>Q9 · A patient with a new ileostomy has output of 1,200 mL in 24 hours, dry mucous membranes, and dizziness on standing. Priority concern?</summary><div class="ans"><p>A. Infection &nbsp; B. Fluid volume deficit &nbsp; C. Skin breakdown &nbsp; D. Bowel obstruction</p><p class="correct">Answer: B</p><p>High-output ileostomy losses cause rapid dehydration and electrolyte imbalance. Orthostatic dizziness and dry membranes confirm hypovolemia — fluids and output monitoring take priority.</p></div></details>
+
+<details><summary>Q10 · Which finding in a patient receiving IV heparin requires immediate action?</summary><div class="ans"><p>A. aPTT 1.8× control &nbsp; B. Platelet count dropped from 240,000 to 110,000 &nbsp; C. Mild bruising at the IV site &nbsp; D. INR 1.1</p><p class="correct">Answer: B</p><p>A platelet fall &gt;50% on heparin suggests heparin-induced thrombocytopenia (HIT), a prothrombotic emergency. Stop all heparin (including flushes), notify the provider, and expect a non-heparin anticoagulant.</p></div></details>
+
+<details><summary>Q11 · A patient 2 days after a total hip replacement (posterior approach) reports a "pop" and severe groin pain. The leg appears shortened and rotated inward. The nurse should:</summary><div class="ans"><p>A. Apply ice and reassess &nbsp; B. Encourage the patient to walk it off &nbsp; C. Suspect dislocation — notify the provider, keep the patient NPO &nbsp; D. Remove the abductor pillow</p><p class="correct">Answer: C</p><p>A pop, severe pain, and a shortened, internally rotated leg are classic prosthetic hip dislocation signs. Notify the provider immediately and prepare for closed reduction under sedation (hence NPO).</p></div></details>
+
+<details><summary>Q12 · The nurse is teaching a patient starting alendronate. Which instruction is correct?</summary><div class="ans"><p>A. Take it with food at bedtime &nbsp; B. Take it with a full glass of water and remain upright for 30–60 minutes &nbsp; C. Take it with an antacid &nbsp; D. Crush it if swallowing is difficult</p><p class="correct">Answer: B</p><p>Bisphosphonates can cause severe esophagitis. They are taken first thing in the morning on an empty stomach with plain water, and the patient stays upright for at least 30 minutes.</p></div></details>
+
+<details><summary>Q13 · A patient with a fractured femur develops dyspnea, confusion, and a petechial rash across the chest 36 hours after injury. The nurse suspects:</summary><div class="ans"><p>A. Compartment syndrome &nbsp; B. Fat embolism syndrome &nbsp; C. Deep vein thrombosis &nbsp; D. Osteomyelitis</p><p class="correct">Answer: B</p><p>The classic fat embolism triad — hypoxemia/respiratory distress, neurologic changes, and petechial rash — appears 24–72 hours after long-bone fractures. Care is supportive with oxygen and early notification.</p></div></details>
+
+<details><summary>Q14 · Fifteen minutes into a blood transfusion, a patient reports chills and flank pain; temperature is 102°F (38.9°C) and BP has fallen. First action?</summary><div class="ans"><p>A. Slow the infusion and give acetaminophen &nbsp; B. Stop the transfusion, keep the vein open with normal saline and new tubing, notify the provider and blood bank &nbsp; C. Finish the unit, then assess &nbsp; D. Give IV diphenhydramine and continue</p><p class="correct">Answer: B</p><p>Fever, flank pain, and hypotension suggest an acute hemolytic reaction. Stop the blood immediately — never slow and continue. Keep IV access with saline through new tubing, recheck identification, and return the bag to the blood bank.</p></div></details>
+
+<details><summary>Q15 · A neutropenic patient (ANC 320) has a temperature of 100.6°F (38.1°C). The nurse's priority is to:</summary><div class="ans"><p>A. Give acetaminophen and recheck in 2 hours &nbsp; B. Obtain cultures and ensure broad-spectrum antibiotics start within 1 hour &nbsp; C. Encourage oral fluids &nbsp; D. Place the patient in airborne isolation</p><p class="correct">Answer: B</p><p>Fever ≥100.4°F in severe neutropenia is a medical emergency — febrile neutropenia can progress to septic shock rapidly. Cultures first, then antibiotics within the hour.</p></div></details>
+
+<details><summary>Q16 · A patient with chronic kidney disease asks why phosphate binders must be taken with meals. The correct explanation:</summary><div class="ans"><p>A. They prevent nausea &nbsp; B. They bind dietary phosphate in the gut before it is absorbed &nbsp; C. They increase appetite &nbsp; D. They replace lost calcium</p><p class="correct">Answer: B</p><p>Phosphate binders work in the GI tract by binding phosphate from food during digestion. Taken between meals, they miss the phosphate load and are ineffective.</p></div></details>
+
+<details><summary>Q17 · Which action is correct when caring for a patient with an AV fistula for hemodialysis?</summary><div class="ans"><p>A. Take blood pressure in the fistula arm &nbsp; B. Palpate for a thrill and auscultate for a bruit each shift &nbsp; C. Start IV fluids in the fistula arm &nbsp; D. Draw daily labs from the fistula</p><p class="correct">Answer: B</p><p>A palpable thrill and audible bruit confirm fistula patency. BP cuffs, venipuncture, and IVs in the access arm can damage or clot the fistula and are prohibited.</p></div></details>
+
+<details><summary>Q18 · A patient with SIADH has a sodium of 118 mEq/L and a new headache. Which order should the nurse expect?</summary><div class="ans"><p>A. Encourage 3 L of water daily &nbsp; B. Fluid restriction and possible hypertonic saline &nbsp; C. D5W infusion &nbsp; D. Desmopressin</p><p class="correct">Answer: B</p><p>SIADH causes dilutional hyponatremia; treatment is fluid restriction, and hypertonic saline for symptomatic patients — with slow correction (≤8–10 mEq/L/day) to avoid osmotic demyelination. Desmopressin treats diabetes insipidus, the opposite disorder.</p></div></details>
+
+<details><summary>Q19 · A patient arrives with facial droop and right arm weakness; symptom onset was 90 minutes ago. Glucose is 142 mg/dL. After a CT shows no hemorrhage, the priority is:</summary><div class="ans"><p>A. Aspirin and discharge home &nbsp; B. IV thrombolytic therapy (alteplase or tenecteplase) after BP and eligibility checks &nbsp; C. Heparin infusion &nbsp; D. MRI before any treatment</p><p class="correct">Answer: B</p><p>Ischemic stroke within the thrombolysis window (3 hours, up to 4.5 in selected patients) with no hemorrhage on CT is treated with IV thrombolytics once BP is &lt;185/110 and eligibility criteria are confirmed. Hypoglycemia was excluded by the glucose check.</p></div></details>
+
+<details><summary>Q20 · A patient with a spinal cord injury at T4 suddenly reports a pounding headache; BP is 212/108, face flushed. First action?</summary><div class="ans"><p>A. Lay the patient flat &nbsp; B. Sit the patient upright and check for bladder distention &nbsp; C. Give a PRN opioid &nbsp; D. Restrict all fluids</p><p class="correct">Answer: B</p><p>This is autonomic dysreflexia. Sitting the patient up lowers BP by gravity; the most common trigger is a distended bladder, so check the catheter first, then loosen clothing and give antihypertensives if it persists.</p></div></details>
+
+<details><summary>Q21 · Which assessment finding is the earliest sign of increasing intracranial pressure?</summary><div class="ans"><p>A. Dilated, nonreactive pupil &nbsp; B. Cushing triad &nbsp; C. Change in level of consciousness &nbsp; D. Posturing</p><p class="correct">Answer: C</p><p>Declining level of consciousness is the most sensitive early indicator of rising ICP. Pupil changes, Cushing triad (hypertension, bradycardia, irregular respirations), and posturing are late signs.</p></div></details>
+
+<details><summary>Q22 · A patient returns from surgery and the dressing has a rapidly expanding bright-red area; the patient is restless with HR 124 and BP 98/60. The nurse suspects:</summary><div class="ans"><p>A. Atelectasis &nbsp; B. Hemorrhage &nbsp; C. Wound infection &nbsp; D. Ileus</p><p class="correct">Answer: B</p><p>Restlessness, tachycardia, and falling BP with visible bleeding are early hemorrhage/hypovolemia signs — tachycardia appears before hypotension becomes severe. Reinforce the dressing (do not remove it), notify the provider, and prepare for fluids/blood and possible return to surgery.</p></div></details>
+
+<details><summary>Q23 · On postoperative day 6, a patient reports a "popping" sensation and the wound drains a large amount of pink-tan fluid. The nurse suspects dehiscence and should:</summary><div class="ans"><p>A. Apply a tight abdominal binder &nbsp; B. Cover the wound with sterile saline-moistened towels, keep the patient NPO, and notify the surgeon &nbsp; C. Push the protruding tissue back inside &nbsp; D. Encourage the patient to cough and deep breathe</p><p class="correct">Answer: B</p><p>Serosanguineous drainage after a popping sensation signals dehiscence, possibly with evisceration. Cover with sterile moist towels, do not reinsert organs, keep NPO for surgery, and notify the surgeon immediately.</p></div></details>
+
+<details><summary>Q24 · A patient with suspected sepsis has BP 88/54, HR 118, RR 24, temp 101.8°F, lactate 3.4. Which set of actions belongs in the first hour?</summary><div class="ans"><p>A. Blood cultures, lactate, broad-spectrum antibiotics, and begin crystalloid fluids &nbsp; B. Wait for culture results before antibiotics &nbsp; C. Give IV furosemide &nbsp; D. Restrict fluids to avoid overload</p><p class="correct">Answer: A</p><p>The Surviving Sepsis hour-1 bundle: measure lactate, draw blood cultures before antibiotics, start broad-spectrum antibiotics, and begin rapid crystalloid resuscitation (30 mL/kg within 3 hours), adding norepinephrine if MAP stays &lt;65.</p></div></details>
+
+<details><summary>Q25 · A burn patient weighs 80 kg and has 45% TBSA partial- and full-thickness burns. Using the Parkland formula, how much LR is given in the first 8 hours from the time of injury?</summary><div class="ans"><p>A. 3,600 mL &nbsp; B. 7,200 mL &nbsp; C. 14,400 mL &nbsp; D. 1,800 mL</p><p class="correct">Answer: B</p><p>Parkland: 4 mL × 80 kg × 45% = 14,400 mL over 24 hours; half (7,200 mL) is given in the first 8 hours from the time of the burn, then titrated to urine output of 30–50 mL/hr.</p></div></details>
+
+<details><summary>Q26 · Which task can the RN safely delegate to unlicensed assistive personnel?</summary><div class="ans"><p>A. Assessing a newly admitted patient's pain &nbsp; B. Teaching a patient how to use an incentive spirometer &nbsp; C. Ambulating a stable postoperative patient and reporting complaints &nbsp; D. Evaluating whether PRN pain medication worked</p><p class="correct">Answer: C</p><p>Ambulation of a stable patient is within UAP scope, with direction to report symptoms. Assessment, teaching, and evaluation are RN responsibilities that can never be delegated.</p></div></details>
+
+<details><summary>Q27 · Four patients need attention. Which should the nurse see FIRST?</summary><div class="ans"><p>A. A patient with COPD asking for a breathing treatment, SpO₂ 91% on room air &nbsp; B. A patient 1 day post-op requesting pain medication, pain 7/10 &nbsp; C. A patient with new onset confusion, SpO₂ 87%, and RR 28 &nbsp; D. A patient with diabetes due for a routine glucose check</p><p class="correct">Answer: C</p><p>New confusion with hypoxemia and tachypnea signals an acute airway/breathing problem (ABCs) — possibly sepsis, PE, or pneumonia. Acute and unstable always outranks stable, chronic, or routine needs.</p></div></details>
+
+<details><summary>Q28 · A nurse is calling a provider about a deteriorating patient. Using SBAR, the "R" should include:</summary><div class="ans"><p>A. The patient's full medical history &nbsp; B. A specific recommendation or request for what is needed &nbsp; C. The results of yesterday's labs &nbsp; D. The nurse's work schedule</p><p class="correct">Answer: B</p><p>SBAR = Situation, Background, Assessment, Recommendation. The Recommendation is what you need from the provider — an order, an evaluation at the bedside, or a change in the plan.</p></div></details>
+
+<details><summary>Q29 · A patient with Addison disease is admitted with vomiting and diarrhea. BP is 84/50, Na⁺ 128, K⁺ 5.9, glucose 58. The nurse anticipates orders for:</summary><div class="ans"><p>A. Insulin and dextrose restriction &nbsp; B. IV hydrocortisone, isotonic fluids, and dextrose &nbsp; C. Fluid restriction &nbsp; D. A potassium supplement</p><p class="correct">Answer: B</p><p>This is an Addisonian crisis: hypotension, hyponatremia, hyperkalemia, and hypoglycemia from cortisol and aldosterone deficiency, triggered by GI illness. Treatment is stress-dose IV hydrocortisone plus fluids and dextrose.</p></div></details>
+
+<details><summary>Q30 · A patient receiving patient-controlled analgesia (PCA) is found with respirations of 8/min and is difficult to arouse. The family says they have been pressing the button "to help." The nurse should FIRST:</summary><div class="ans"><p>A. Document the finding and reassess in 30 minutes &nbsp; B. Stop the PCA, support ventilation, and administer naloxone per protocol &nbsp; C. Ask the family to leave &nbsp; D. Decrease the PCA dose and continue</p><p class="correct">Answer: B</p><p>Sedation and respiratory depression indicate opioid overdose — stop the infusion, support the airway and breathing, and give naloxone. "PCA by proxy" (anyone but the patient pressing the button) defeats the built-in safety of the device and requires family teaching afterward.</p></div></details>
+
+<details><summary>Q31 · A patient with type 2 diabetes has glucose 842 mg/dL, pH 7.32, no ketones, and is lethargic with dry mucous membranes. This presentation is most consistent with:</summary><div class="ans"><p>A. DKA &nbsp; B. Hyperosmolar hyperglycemic state (HHS) &nbsp; C. Hypoglycemia &nbsp; D. Somogyi effect</p><p class="correct">Answer: B</p><p>HHS: extreme hyperglycemia (&gt;600), severe dehydration, altered mentation, minimal ketones, and pH above 7.30. Fluids are the first treatment priority, followed by careful insulin therapy.</p></div></details>
+
+<details><summary>Q32 · A patient with a casted forearm fracture reports pain of 9/10 that is not relieved by opioids, and pain increases when the fingers are passively extended. The nurse should:</summary><div class="ans"><p>A. Elevate the arm above the heart and reassess in 1 hour &nbsp; B. Loosen/bivalve the cast per protocol, keep the limb at heart level, and notify the provider immediately &nbsp; C. Apply heat to the cast &nbsp; D. Give an extra opioid dose and document</p><p class="correct">Answer: B</p><p>Pain out of proportion and pain on passive stretch are the earliest signs of compartment syndrome. Release external pressure, keep the limb at heart level (elevation above the heart can worsen perfusion), and notify the provider — fasciotomy is time-critical.</p></div></details>
+
+</section>
+
+<footer>
+<p><b>Blueprint source:</b> Medical-Surgical Nursing Certification Board (MSNCB), CMSRN® Certification — exam format, eligibility, and 2023 exam blueprint domain weights (msncb.org). Clinical content reflects current standards of care from the Surviving Sepsis Campaign, AHA/ACC/HFSA heart failure guidance, ADA Standards of Care, and standard medical-surgical nursing references.</p>
+<p>Study guide prepared December 2026 · For personal exam preparation use.</p>
+</footer>
+
+</div>
+<script>
+function toggleTheme(){
+  var h=document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>

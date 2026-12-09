@@ -99,7 +99,17 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
 <article class="recipe">
 <h2>The Tapestry</h2>
 <img class="story-img" src="devil-anse-tapestry.jpg" alt="Tapestry of a bearded man in a wide pink hat, seated beside a large orange cat, on a red and black folk-art ground">
-<p class="lede">It hangs on the wall with no name and no signature — but the man in it needs neither. That's Devil Anse Hatfield, and the yaller cat beside him is his. This is their story.</p>
+<p class="lede">It hangs on the wall with no name and no signature — but the man in it needs neither. That's Devil Anse Hatfield, and the yaller cat beside him is Tom. This is their story.</p>
+<div class="portraits">
+<figure class="portrait">
+<img src="devil-anse-portrait.jpg" alt="Close-up portrait of Devil Anse Hatfield from the tapestry — a bearded face beneath a wide pink hat">
+<figcaption>Devil Anse Hatfield</figcaption>
+</figure>
+<figure class="portrait">
+<img src="tom-portrait.jpg" alt="Close-up portrait of Tom, the big yaller cat from the tapestry">
+<figcaption>Tom</figcaption>
+</figure>
+</div>
 <h3>Hear It Told</h3>
 <audio class="story-audio" controls preload="metadata" src="devil-anse-cat.mp3">Your browser cannot play this audio.</audio>
 <p class="src">Told in a heavy Appalachian drawl, the way country folk tell tales by a campfire.</p>
@@ -119,6 +129,11 @@ try{if(localStorage.getItem('lifestyle-theme')==='dark')document.body.classList.
 </script>
 <style>
 .story-img{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 14px}
+.portraits{display:flex;gap:16px;margin:2px 0 18px}
+.portrait{flex:1 1 0;min-width:0;margin:0}
+.portrait img{display:block;width:100%;height:auto;border-radius:12px}
+.portrait figcaption{margin-top:8px;text-align:center;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.02rem;color:var(--t1)}
+@media(max-width:640px){.portraits{flex-direction:column}}
 .story-audio{width:100%;margin:4px 0 8px}
 .tale{color:var(--t1);font-size:1.08rem;line-height:1.75;margin:0 0 14px}
 </style>

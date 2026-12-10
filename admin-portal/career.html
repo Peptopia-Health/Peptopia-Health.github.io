@@ -67,6 +67,33 @@
   .pillbtn.alt:active{box-shadow:0 1px 0 #581C87}
   .pcard.wide{grid-column:1/-1}
   .pdesc{color:var(--muted);margin-top:6px}
+  /* Job Applications tracker popup (portal modal pattern: overlay + card + holo close X) */
+  button.pillbtn{border:0;cursor:pointer}
+  .modal-ovl{position:fixed;inset:0;background:rgba(10,15,26,.55);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+  .modal-ovl.open{display:flex}
+  .modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);max-width:560px;width:100%;max-height:88vh;overflow:auto;border-radius:20px;padding:22px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+  .modal-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .modal-x img{width:38px;height:38px;display:block;border-radius:50%}
+  .modal-title{font-family:Outfit,sans-serif;font-weight:800;font-size:1.3rem;color:var(--head);margin:0 44px 2px 0}
+  .modal-sub{color:var(--muted);font-size:var(--fs-small);margin:0 0 12px}
+  .app-row{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+  .app-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .app-emp{font-family:Outfit,sans-serif;font-weight:800;font-size:1.02rem;color:var(--head)}
+  .app-role{font-weight:600;margin-top:1px}
+  .app-meta{color:var(--muted);font-size:var(--fs-small)}
+  .app-stat{margin-top:4px;font-size:.92rem}
+  .stchip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-family:Outfit,sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .st-sub{background:#D9F2E2;color:#14532D}
+  .st-prep{background:#DCE9FD;color:#1E3A8A}
+  .st-tmpl{background:#FDEBC8;color:#7C4A03}
+  html.dark .st-sub{background:#14532D;color:#BBF7D0}
+  html.dark .st-prep{background:#1E3A8A;color:#BFDBFE}
+  html.dark .st-tmpl{background:#7C4A03;color:#FDE68A}
+  @media (max-width:640px){
+    .modal-ovl{align-items:flex-end;padding:0}
+    .modal-card{max-width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:20px 16px 14px}
+  }
+  @media print{#appsModal{display:none!important}}
 </style>
 <script>
   function toggleTheme(){var el=document.documentElement;var dark=el.classList.toggle('dark');try{localStorage.setItem('career-theme',dark?'dark':'light');}catch(e){}}
@@ -98,6 +125,7 @@
     <div class="pcard"><span class="ptitle">RN Position Resume</span><p class="pdesc">The VA hiring campaign — interview prep, STAR stories, the study guide, and the tailored resumes. Shared via three links to the same chat.</p><div class="pillrow"><a class="pillbtn alt" href="https://share.gemini.google/Bw2QgWbrkP4d" target="_blank" rel="noopener">Open Chat</a><a class="pillbtn alt" href="https://share.gemini.google/bdS98fKdmCDQ" target="_blank" rel="noopener">Share Link 2</a><a class="pillbtn alt" href="https://share.gemini.google/PbeDyqCMyBcq" target="_blank" rel="noopener">Share Link 3</a></div></div>
     <div class="pcard"><span class="ptitle">VA Clearance</span><p class="pdesc">The SF-85 suitability campaign — the nexus framework, draft reviews, onboarding status, and the clearance and retirement matrix.</p><div class="pillrow"><a class="pillbtn alt" href="https://share.gemini.google/eT8ZHH62xm2U" target="_blank" rel="noopener">Open Chat</a><a class="pillbtn alt" href="https://share.gemini.google/PzI7Fd7ZNHSM" target="_blank" rel="noopener">Share Link 2</a></div></div>
     <div class="pcard"><span class="ptitle">Retirement</span><p class="pdesc">Retirement income year by year — pension, Social Security, and portfolio — in the full and short versions.</p><div class="pillrow"><a class="pillbtn" href="https://x-peps.com/career/retirement-withdrawals-long-11-05-26.html" target="_blank" rel="noopener">Retirement Long</a><a class="pillbtn" href="https://x-peps.com/career/retirement-withdrawals-short-11-05-26.html" target="_blank" rel="noopener">Retirement Short</a></div></div>
+    <div class="pcard"><span class="ptitle">Job Applications</span><p class="pdesc">The application tracker — every package prepared for you, with its status and its resume and cover letter.</p><div class="pillrow"><button type="button" class="pillbtn" id="appsOpen">View Tracker</button></div></div>
   </div>
 
   <h2 class="sec">VA Work Tools</h2>
@@ -108,5 +136,51 @@
 
   <footer><a href="https://x-peps.com/admin-portal/">← Back to Rome — the Admin Portal</a></footer>
 </div>
+<div class="modal-ovl" id="appsModal" role="dialog" aria-modal="true" aria-label="Job Applications">
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="appsX" aria-label="Close" title="Close"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button>
+    <h3 class="modal-title">Job Applications</h3>
+    <p class="modal-sub">Every application package prepared for you, newest first — with its resume and cover letter. Statuses are exactly as they stand.</p>
+    <div class="app-row">
+      <div class="app-top"><span class="app-emp">PeopleOne Health</span><span class="stchip st-prep">Prep ready</span></div>
+      <div class="app-role">Clinical Applications Associate (Informatics)</div>
+      <div class="app-meta">Remote · Prepared Dec 9, 2026</div>
+      <p class="app-stat"><strong>Status:</strong> Package ready for your review — not submitted.</p>
+      <div class="pillrow"><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/resume-peopleone.html" target="_blank" rel="noopener">Resume</a><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/cover-letter-peopleone.html" target="_blank" rel="noopener">Cover Letter</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-top"><span class="app-emp">Intermountain Health</span><span class="stchip st-prep">Prep ready</span></div>
+      <div class="app-role">Clinical Informatics Analyst-Staff (Epic Willow Inpatient)</div>
+      <div class="app-meta">Remote · Prepared Dec 9, 2026</div>
+      <p class="app-stat"><strong>Status:</strong> Package ready for your review — not submitted.</p>
+      <div class="pillrow"><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/resume-intermountain.html" target="_blank" rel="noopener">Resume</a><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/cover-letter-intermountain.html" target="_blank" rel="noopener">Cover Letter</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-top"><span class="app-emp">EastRidge Health Systems</span><span class="stchip st-sub">Submitted</span></div>
+      <div class="app-role">ACT Team RN Case Manager</div>
+      <div class="app-meta">Martinsburg, WV · Prepared Dec 4, 2026</div>
+      <p class="app-stat"><strong>Status:</strong> Submitted Dec 4, 2026 — you sent it yourself through EnterTime. Awaiting an HR response.</p>
+      <div class="pillrow"><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/resume-eastridge.html" target="_blank" rel="noopener">Resume</a><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/cover-letter-eastridge.html" target="_blank" rel="noopener">Cover Letter</a></div>
+    </div>
+    <div class="app-row">
+      <div class="app-top"><span class="app-emp">MHRRTP — Martinsburg VA</span><span class="stchip st-tmpl">Template only</span></div>
+      <div class="app-role">Registered Nurse — Mental Health (MHRRTP Domiciliary)</div>
+      <div class="app-meta">Martinsburg, WV · Prepared Dec 4, 2026</div>
+      <p class="app-stat"><strong>Status:</strong> Template only — the posting (USAJobs 857915600) closed and was canceled Feb 27, 2026. Not submitted.</p>
+      <div class="pillrow"><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/resume-mhrrtp.html" target="_blank" rel="noopener">Resume</a><a class="pillbtn" href="https://x-peps.com/admin-portal/career-docs/cover-letter-mhrrtp.html" target="_blank" rel="noopener">Cover Letter</a></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var ovl=document.getElementById('appsModal');
+  function openApps(){ovl.classList.add('open');}
+  function closeApps(){ovl.classList.remove('open');}
+  document.getElementById('appsOpen').addEventListener('click',openApps);
+  document.getElementById('appsX').addEventListener('click',closeApps);
+  ovl.addEventListener('click',function(ev){if(ev.target===ovl){closeApps();}});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeApps();}});
+})();
+</script>
 </body>
 </html>

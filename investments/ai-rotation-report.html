@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rotation Report — Sell the Winners to Buy AI?</title>
+<link rel="icon" type="image/png" href="ai-rotation-icon.png">
+<link rel="apple-touch-icon" href="ai-rotation-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e3f6ea;--paper:#ffffff;--ink:#14231a;--ink-soft:#43564a;--hdr:#a6dfba;
+--line:#cfe5d6;--card:#f4faf6;--green:#1e7a3c;--green-b:#2f9e44;--orange:#e8590c;
+--red:#c92a2a;--blue:#1c6fb8;--violet:#7048c9;--chip:#eef7f1;--th-bg:#e7f5ec}
+html[data-theme="dark"]{--bg:#0d1712;--paper:#152219;--ink:#e8f3ec;--ink-soft:#a9c2b2;
+--line:#2a4433;--card:#1a2d20;--chip:#1d3325;--th-bg:#1d3325;--hdr:#1f4d2e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.5;padding:0 10px 34px}
+h1,h2,h3,.outfit{font-family:'Outfit',sans-serif}
+.wrap{max-width:1060px;margin:0 auto}
+.peptopia-hdr{max-width:1060px;margin:0 auto;background:var(--hdr);border-radius:0 0 16px 16px;
+display:flex;align-items:center;gap:10px;padding:8px 14px}
+.peptopia-hdr .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.peptopia-hdr img.disc{width:38px;height:38px;border-radius:50%}
+.peptopia-hdr .wm{font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:.4px;font-size:15px}
+.peptopia-hdr .wm small{display:block;font-weight:700;font-size:11px;letter-spacing:1.6px;opacity:.75}
+.peptopia-hdr .sp{flex:1}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:2px solid rgba(20,35,26,.35);
+background:rgba(255,255,255,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.theme-btn svg{width:20px;height:20px;stroke:#14231a;fill:none;stroke-width:2;stroke-linecap:round}
+.masthead{background:var(--paper);margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:20px 22px 16px;text-align:center}
+.kicker{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;letter-spacing:2.2px;color:var(--green);text-transform:uppercase}
+.masthead h1{font-size:clamp(30px,6vw,52px);font-weight:800;line-height:1.05;margin:8px 0 6px}
+.dateline{color:var(--ink-soft);font-size:14px}
+.rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:5px;margin:14px 0 0}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+section h2{font-size:24px;font-weight:800;margin-bottom:4px}
+section h2 .no{color:var(--green-b);margin-right:8px}
+.dek{color:var(--ink-soft);margin-bottom:12px}
+p{margin:0 0 10px}
+.hero{background:linear-gradient(180deg,var(--card),var(--paper));border:2px solid var(--green-b)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:10px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px}
+.step .n{font-family:'Outfit',sans-serif;font-weight:800;font-size:30px;color:var(--green-b);line-height:1}
+.step b{font-family:'Outfit',sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat .v{font-family:'Outfit',sans-serif;font-weight:800;font-size:24px}
+.stat .l{font-size:12.5px;color:var(--ink-soft)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.bar-lab{flex:0 0 168px;font-weight:500}
+.bar-track{flex:1;background:var(--chip);border-radius:7px;height:18px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:7px}
+.bar-val{flex:0 0 210px;color:var(--ink-soft);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{background:var(--th-bg);font-family:'Outfit',sans-serif;text-align:left;padding:8px 10px;border:1px solid var(--line)}
+td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+.pos{color:var(--green-b);font-weight:700}.neg{color:var(--red);font-weight:700}
+.callout{border-left:5px solid var(--green-b);background:var(--card);border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+.callout.warn{border-left-color:var(--orange)}
+.callout.bad{border-left-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini h3{font-size:17px;margin-bottom:6px}
+.ladder{display:grid;gap:8px;margin-top:8px}
+.rung{display:flex;align-items:center;gap:10px}
+.rung .rbar{height:26px;border-radius:8px;background:var(--green-b);color:#fff;font-family:'Outfit',sans-serif;
+font-weight:700;font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.rung .rnote{font-size:13px;color:var(--ink-soft)}
+.timeline{display:flex;gap:0;margin:14px 0 4px;flex-wrap:wrap}
+.tl{flex:1 1 150px;text-align:center;padding:0 6px}
+.tl .dot{width:16px;height:16px;border-radius:50%;background:var(--green-b);margin:0 auto 6px;border:3px solid var(--paper)}
+.tl .when{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px}
+.tl .what{font-size:12.5px;color:var(--ink-soft)}
+.tl-line{border-top:3px solid var(--line);margin:8px 20px -14px}
+ul.tight{margin:0 0 10px 18px}ul.tight li{margin:4px 0}
+.srcs{font-size:13.5px}.srcs li{margin:5px 0}
+a{color:var(--blue)}
+.foot{color:var(--ink-soft);font-size:12.5px;text-align:center;margin-top:16px}
+@media(max-width:640px){.bar-lab{flex-basis:110px}.bar-val{flex-basis:130px}section{padding:14px}}
+@media print{body{background:#fff}.peptopia-hdr,.theme-btn{display:none}section,.masthead{border-color:#bbb;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+  <a class="brand" href="https://x-peps.com/investments/">
+    <img class="disc" src="ai-rotation-icon.png" alt="">
+    <span class="wm">PEPTOPIA HEALTH, LLC<small>INVESTMENTS</small></span>
+  </a>
+  <span class="sp"></span>
+  <button class="theme-btn peptopia-theme-toggle" aria-label="Toggle dark / light theme">
+    <svg viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></svg>
+  </button>
+</header>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="kicker">The Rotation Report · Portfolio Review</div>
+  <h1>Sell the Winners to Buy AI?</h1>
+  <div class="dateline">Thursday, December 10, 2026 · Your Fidelity accounts, read fresh today · Advice only — every trade is your own call and your own tap</div>
+  <div class="rule"></div>
+  <div class="stats">
+    <div class="stat"><div class="v">$654,683</div><div class="l">Fidelity money, all accounts (Plaid, Dec 10)</div></div>
+    <div class="stat"><div class="v">38.9%</div><div class="l">sits in one stock — Chevron</div></div>
+    <div class="stat"><div class="v">4.4%</div><div class="l">is direct AI today (NVDA + semi fund)</div></div>
+    <div class="stat"><div class="v">≈$10,480</div><div class="l">a year in dividends &amp; distributions</div></div>
+    <div class="stat"><div class="v">20%</div><div class="l">proposed hard cap on the AI sleeve</div></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="kicker">The Hero · Read This First</div>
+  <h2>The Plan in Seven Steps</h2>
+  <p class="dek">The short answer: <b>yes to rotating, no to swapping wholesale.</b> The same logic that makes NVIDIA
+  attractive — the AI buildout is real and still expanding — argues for re-pointing a concentrated portfolio,
+  not for piling into a new concentration. Here is the whole plan:</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>Keep the NVDA ladder exactly as it is.</b> Adds happen only at your staged limits — $130.25, then $124.50 — never at market, and the brake rules (an export order, a finding, charges, a guidance cut, a restatement) still govern.</div></div>
+    <div class="step"><div class="n">2</div><div><b>Trim Chevron, don't dump it.</b> Chevron is 39% of your Fidelity money. Sell about 400 shares (≈$85,000) in two stages of 200. You keep 800 shares — and about $5,700 a year of its dividend.</div></div>
+    <div class="step"><div class="n">3</div><div><b>Hold Apple and Amazon.</b> Selling Amazon to buy AI would sell AI to buy AI: AWS just grew 39% with a $578 billion backlog. Apple stays as your quality compounder.</div></div>
+    <div class="step"><div class="n">4</div><div><b>Start Broadcom with cash already on hand.</b> About $16,000 of the rotation pool is free after the $30,000 SpaceX reserve. Limit order only, at $310 or under — never chase the post-earnings pop.</div></div>
+    <div class="step"><div class="n">5</div><div><b>Anthropic is buyable now — treat it as the riskiest name here.</b> ANT listed on November 19. Small starter only: $10,000–$15,000, limit at $105 or under, and only after the December 15 lock-up release settles. Hard cap: $25,000.</div></div>
+    <div class="step"><div class="n">6</div><div><b>Cap the whole AI sleeve at 20%</b> of the Fidelity money (about $131,000). It is 4.4% today — there is room to rotate without betting the portfolio.</div></div>
+    <div class="step"><div class="n">7</div><div><b>Protect the income floor.</b> After the Chevron trim you still collect about $7,600 a year in dividends and distributions — roughly three-quarters of today's $10,480.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">§1</span>Your Fidelity Money Today</h2>
+  <p class="dek">Holdings and balances from the Plaid feed, read December 10, 2026. Balances are Fidelity's last
+  reported figures; security prices are as of the feed's last update (about the December 9 close), so treat
+  values as last-reported, not live. The GD 401(k) is almost entirely General Dynamics stock.</p>
+  <div class="bar-row"><span class="bar-lab">Chevron (CVX)</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#E8590C"></span></span><span class="bar-val">38.9% · $254,424</span></div>
+<div class="bar-row"><span class="bar-lab">Apple (AAPL)</span><span class="bar-track"><span class="bar-fill" style="width:57.1%;background:#5B6B7A"></span></span><span class="bar-val">22.2% · $145,135</span></div>
+<div class="bar-row"><span class="bar-lab">GD 401(k) — GD stock</span><span class="bar-track"><span class="bar-fill" style="width:34.4%;background:#7A6C5D"></span></span><span class="bar-val">13.4% · $87,854</span></div>
+<div class="bar-row"><span class="bar-lab">Cash & other</span><span class="bar-track"><span class="bar-fill" style="width:12.6%;background:#9AA5B1"></span></span><span class="bar-val">4.9% · $31,853</span></div>
+<div class="bar-row"><span class="bar-lab">Amazon (AMZN)</span><span class="bar-track"><span class="bar-fill" style="width:10.0%;background:#E8A33D"></span></span><span class="bar-val">3.9% · $25,526</span></div>
+<div class="bar-row"><span class="bar-lab">NVIDIA (NVDA)</span><span class="bar-track"><span class="bar-fill" style="width:8.5%;background:#2F9E44"></span></span><span class="bar-val">3.3% · $21,761</span></div>
+<div class="bar-row"><span class="bar-lab">Lilly (LLY)</span><span class="bar-track"><span class="bar-fill" style="width:8.5%;background:#9775FA"></span></span><span class="bar-val">3.3% · $21,428</span></div>
+<div class="bar-row"><span class="bar-lab">FXAIX (sale reported)</span><span class="bar-track"><span class="bar-fill" style="width:8.2%;background:#B9C4CE"></span></span><span class="bar-val">3.2% · $20,941</span></div>
+<div class="bar-row"><span class="bar-lab">Energy Transfer (ET)</span><span class="bar-track"><span class="bar-fill" style="width:7.5%;background:#C77B3F"></span></span><span class="bar-val">2.9% · $19,229</span></div>
+<div class="bar-row"><span class="bar-lab">Silence Therapeutics (SLN)</span><span class="bar-track"><span class="bar-fill" style="width:3.9%;background:#66A3C7"></span></span><span class="bar-val">1.5% · $9,975</span></div>
+<div class="bar-row"><span class="bar-lab">Amgen (AMGN)</span><span class="bar-track"><span class="bar-fill" style="width:3.9%;background:#4C9A8F"></span></span><span class="bar-val">1.5% · $9,625</span></div>
+<div class="bar-row"><span class="bar-lab">FSELX semiconductor fund</span><span class="bar-track"><span class="bar-fill" style="width:2.8%;background:#3E7CB1"></span></span><span class="bar-val">1.1% · $6,931</span></div>
+  <div class="callout"><b>The picture in one line:</b> this is not a diversified growth portfolio with an AI
+  tilt — it is a 39% single-stock energy position with a 22% Apple position, and only about 4 cents of every
+  dollar pointed at the AI buildout you believe in. The rotation question is really a concentration question.</div>
+  <table>
+    <tr><th>Winner</th><th>You hold</th><th>Cost basis</th><th>Unrealized</th></tr>
+    <tr><td><b>Chevron</b></td><td>1,200 sh · $254,424</td><td>$143,349</td><td class="pos">+$111,075 (+77%)</td></tr>
+    <tr><td><b>Apple</b></td><td>415.313 sh · $145,135</td><td>$66,118</td><td class="pos">+$79,017 (+120%)</td></tr>
+    <tr><td><b>Amazon</b></td><td>100 sh · $25,526</td><td>$13,310</td><td class="pos">+$12,216 (+92%)</td></tr>
+    <tr><td><b>NVIDIA</b></td><td>166.281 sh · $21,761 (feed)</td><td>$24,085</td><td class="neg">−$2,324 at feed prices; −$2,878 at today's $127.54 midday print</td></tr>
+  </table>
+  <p>Your dividends and distributions, at current declared rates:</p>
+  <div class="bar-row"><span class="bar-lab">Chevron — 1,200 sh × $7.12</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#2F9E44"></span></span><span class="bar-val">$8,544/yr · 3.35% yield · 38 straight years of raises</span></div>
+<div class="bar-row"><span class="bar-lab">Energy Transfer — ≈$1.30/unit</span><span class="bar-track"><span class="bar-fill" style="width:15.5%;background:#2F9E44"></span></span><span class="bar-val">$1,323/yr · ≈6.9% distribution (approximate)</span></div>
+<div class="bar-row"><span class="bar-lab">Apple — 415 sh × $1.08</span><span class="bar-track"><span class="bar-fill" style="width:5.3%;background:#2F9E44"></span></span><span class="bar-val">$449/yr · 0.31% yield · 14 years of raises</span></div>
+<div class="bar-row"><span class="bar-lab">NVIDIA — 166 sh × $1.00</span><span class="bar-track"><span class="bar-fill" style="width:1.9%;background:#2F9E44"></span></span><span class="bar-val">$166/yr · $0.25 a quarter · ≈0.8% yield</span></div>
+</section>
+
+<section>
+  <h2><span class="no">§2</span>What the Research Says</h2>
+  <p class="dek">Fresh checks on December 10, 2026 — headlines verified before any claim below.</p>
+  <div class="grid2">
+    <div class="mini"><h3>Broadcom just reported (Dec 9)</h3>
+      <p>Revenue <b>$35.4 billion, up 97%</b>; AI semiconductor revenue <b>$22.3 billion, up 245%</b>;
+      custom-chip (XPU) revenue up 270%. Management <b>raised fiscal 2027 AI guidance to $125 billion</b>
+      (from $115 billion), guided next quarter to $38.7 billion, set aside $20 billion for buybacks and
+      raised the dividend 11%. Anthropic is on track to become Broadcom's largest custom-chip customer
+      in 2027. (Fool earnings transcript; Zacks.)</p></div>
+    <div class="mini"><h3>NVIDIA's quarter (from the filed 10-Q)</h3>
+      <p>Revenue <b>$115.8 billion, up about 103%</b> year over year; net income $65.3 billion; operating
+      margin 66.9%; a $150 billion buyback increase; $28.1 billion returned to shareholders in the quarter.
+      Analysts today: Cantor Fitzgerald reiterated Overweight at <b>$250</b>; Rosenblatt cut its target
+      to <b>$250</b> but kept Buy. The open risks are the export investigations and today's hearing — your
+      brake list, unchanged.</p></div>
+    <div class="mini"><h3>Amazon is already an AI stock</h3>
+      <p>AWS revenue grew <b>39%</b> last quarter — its fastest in nearly five years — with a
+      <b>$578 billion backlog</b>; management expects AWS growth north of 40% in both 2027 and 2028.
+      The stock trades near <b>20× earnings</b> with targets of $296–$332 against a ~$259 price.
+      The honest cost: about $220 billion of 2026 capex has pushed free cash flow negative for now.</p></div>
+    <div class="mini"><h3>Anthropic, per the Fool (Dec 9)</h3>
+      <p>The Fool's own analysis calls Anthropic "public, but still losing money": a <b>$1.3 billion
+      operating loss</b> over the first three quarters of 2026 on $33.2 billion of revenue ($17 billion
+      in Q3 alone). Growth is spectacular; profitability is not there yet. New analyst targets:
+      Evercore ISI <b>$160</b> (Outperform), Rosenblatt <b>$145</b> (Buy), average about $141.67.</p></div>
+  </div>
+  <div class="callout warn"><b>Research note — your Fool subscription:</b> the seven premium Stock Advisor
+  pieces you linked in your email sit behind the subscription sign-in and could not be opened for this
+  report (they need your signed-in browser session). What was used instead: the Fool's public reporting —
+  the Broadcom earnings call transcript and takeaways, its December 9 Anthropic analysis, its Broadcom
+  buy case, and its reporting on the Amazon/Alphabet Anthropic stakes — plus Zacks, TipRanks and
+  MarketBeat. No premium pick was invented or paraphrased blind.</div>
+</section>
+
+<section>
+  <h2><span class="no">§3</span>Head to Head</h2>
+  <p class="dek">Prices as of December 9–10, 2026 (ANT and NVDA: December 10 intraday). Multiples are
+  trailing, from MarketBeat / Finnhub snapshots.</p>
+  <table>
+    <tr><th>Company</th><th>Price</th><th>The growth story</th><th>Valuation</th><th>Dividend</th><th>The risk in one line</th></tr>
+    <tr><td><b>NVIDIA</b></td><td>≈$128</td><td>Revenue +103%; the buildout's arms dealer</td><td>≈15× earnings — cheap-looking because earnings exploded</td><td>$1.00/yr (≈0.8%)</td><td>Export investigations; your brake list governs</td></tr>
+    <tr><td><b>Broadcom</b></td><td>≈$330s (post-earnings)</td><td>AI revenue +245%; FY27 AI guide raised to $125B</td><td>Premium multiple; FY28 guide is the open question</td><td>≈$2.60/yr (≈0.8%), just raised 11%</td><td>Customer concentration — a handful of giant buyers</td></tr>
+    <tr><td><b>Anthropic (ANT)</b></td><td>≈$119.58</td><td>Revenue $33.2B in nine months; Q3 $17B</td><td>≈44× trailing sales — richest on this page</td><td>None</td><td>Still losing money; Dec 15 lock-up; swings of ±40% in three weeks</td></tr>
+    <tr><td><b>Amazon</b></td><td>≈$259</td><td>AWS +39%, $578B backlog, &gt;40% guided for 2027–28</td><td>≈20× earnings — cheapest AI exposure here</td><td>None</td><td>$220B capex year; free cash flow negative for now</td></tr>
+    <tr><td><b>Apple</b></td><td>≈$352</td><td>Steady compounder; services + buybacks</td><td>≈39× earnings — priced for perfection</td><td>$1.08/yr (0.31%)</td><td>Multiple, not business: little room for disappointment</td></tr>
+    <tr><td><b>Chevron</b></td><td>≈$212</td><td>Mature cash machine; your biggest winner</td><td>≈13–15× earnings</td><td><b>$7.12/yr (3.35%)</b>, 38 years of raises</td><td>It is 39% of the portfolio — the concentration is the risk</td></tr>
+  </table>
+  <div class="callout"><b>Read of the table:</b> you are not choosing between "safe" and "AI." You already own
+  the cheapest AI exposure on the page (Amazon at ~20×), the arms dealer (NVDA at ~15×), and a 39% energy
+  concentration. The swap that improves the portfolio is Chevron → Broadcom/Anthropic in stages — trimming
+  the concentration to fund the buildout, at limits, with caps.</div>
+</section>
+
+<section>
+  <h2><span class="no">§4</span>The Anthropic Reality</h2>
+  <p class="dek">Your email assumed Anthropic is private. That changed three weeks ago — checked and
+  verified today:</p>
+  <table>
+    <tr><th>Fact</th><th>Detail</th></tr>
+    <tr><td><b>It is public</b></td><td>Anthropic (Anthropic, PBC) priced its IPO at <b>$83</b> on November 18, 2026 and has traded on Nasdaq as <b>ANT</b> since <b>November 19</b> — the largest IPO on record ($81.3 billion raised).</td></tr>
+    <tr><td><b>The ride so far</b></td><td>First trade $111.50 → low $73.85 (Nov 25, below the IPO price) → high $128.27 (Dec 4) → $118.47 close Dec 9 → ≈$119.58 midday today. Market value ≈ $1.68 trillion.</td></tr>
+    <tr><td><b>The business</b></td><td>Revenue $33.2 billion in the first nine months of 2026 — and a $1.3 billion operating loss over the same span. Growth first, profits later.</td></tr>
+    <tr><td><b>Two dates that matter</b></td><td><b>December 15:</b> about 303 million pre-IPO shares unlock for sale — expect volatility. <b>December 21:</b> ANT joins the Nasdaq-100; index funds may need to buy ≈$12.7 billion (J.P. Morgan estimate).</td></tr>
+    <tr><td><b>You already own a slice</b></td><td>Amazon holds about 14.7% of Anthropic after the IPO (a stake worth well over $135 billion) and Alphabet about 13.7%. Your $25,526 of Amazon carries roughly <b>$1,300 of look-through Anthropic exposure</b> (estimate). Broadcom is also an Anthropic play: Anthropic is set to be its largest custom-chip customer in 2027.</td></tr>
+  </table>
+  <div class="callout bad"><b>Verdict:</b> ANT is buyable — and it is still the closest thing on this page to a
+  venture bet wearing a public ticker: ~44× sales, no profit, a lock-up overhang five days out, and a
+  three-week trading range of $73.85–$128.27. That is why the plan gives it the smallest check, the latest
+  start, a limit price, and a hard $25,000 cap.</div>
+</section>
+
+<section>
+  <h2><span class="no">§5</span>The Risk Math</h2>
+  <p class="dek">Direct AI exposure = NVDA + the FSELX semiconductor fund today; AVGO, ANT and the SPCX
+  position as the plan fills. Percentages are of the $654,683 Fidelity total.</p>
+  <div class="ladder">
+    <div class="rung"><span class="rbar" style="width:22%">Today · 4.4% · $28,692</span><span class="rnote">NVDA $21,761 + FSELX $6,931</span></div>
+    <div class="rung"><span class="rbar" style="width:45%">After SPCX fills · 9.0% · $58,692</span><span class="rnote">+$30,000 at your $110 limit, if it ever gets there</span></div>
+    <div class="rung"><span class="rbar" style="width:76%">Full plan · 15.2% · $99,692</span><span class="rnote">+ AVGO ≈$16,000 + ANT up to $25,000</span></div>
+    <div class="rung"><span class="rbar" style="width:100%;background:var(--orange)">Hard cap · 20% · $130,937</span><span class="rnote">Leaves ≈$31,000 of headroom for the NVDA ladder — and not a dollar more</span></div>
+  </div>
+  <table>
+    <tr><th>If the AI sleeve drops 40%…</th><th>Loss</th><th>Share of Fidelity money</th></tr>
+    <tr><td>At today's size</td><td>−$11,477</td><td>1.8% — a bad week, nothing more</td></tr>
+    <tr><td>At the full plan's size</td><td>−$39,877</td><td>6.1% — painful, fully survivable</td></tr>
+    <tr><td>If all $654,683 were in AI</td><td>−$261,873</td><td>40% — the outcome your design rule exists to prevent</td></tr>
+  </table>
+  <div class="callout"><b>Income check:</b> the Chevron trim (400 of 1,200 shares) gives up about $2,848 a year
+  of dividend. What remains — Chevron ≈$5,696 + Energy Transfer ≈$1,323 + Apple $449 + NVIDIA $166 ≈
+  <b>$7,634 a year</b> — keeps about 73% of today's income while cutting the single-stock risk by a third.</div>
+</section>
+
+<section>
+  <h2><span class="no">§6</span>Data Centers in Orbit — Your Thesis, Tested</h2>
+  <p class="dek">You believe ground resistance pushes compute to space. The evidence says: direction right,
+  timing long — and you are already positioned for it through the two names that supply it.</p>
+  <div class="tl-line"></div>
+  <div class="timeline">
+    <div class="tl"><div class="dot"></div><div class="when">Nov 2025</div><div class="what">Starcloud-1 flies an NVIDIA H100 to orbit and trains a small AI model in space — a first</div></div>
+    <div class="tl"><div class="dot"></div><div class="when">Aug 2026</div><div class="what">Starcloud raises $250M more ($450M total, $2.3B value); FCC filing for up to 88,000 satellites</div></div>
+    <div class="tl"><div class="dot"></div><div class="when">Oct 2026</div><div class="what">Google's Project Suncatcher puts a TPU prototype in orbit; first AI response returned Oct 30</div></div>
+    <div class="tl"><div class="dot"></div><div class="when">Dec 1, 2026</div><div class="what">NVIDIA announces Kyber Galaxy, a compute system designed with SpaceX for a Starmind flight</div></div>
+    <div class="tl"><div class="dot"></div><div class="when">2028 →</div><div class="what">SpaceX's Starmind targets first production deployments; meaningful orbital capacity is a late-decade story</div></div>
+  </div>
+  <div class="grid2">
+    <div class="mini"><h3>What supports you</h3><ul class="tight">
+      <li>Real hardware is already flying — this is no longer a slide deck.</li>
+      <li>Orbit offers near-constant solar power and no land, permits, or grid queues.</li>
+      <li>SpaceX has filed for up to a million data-center satellites; five U.S. companies have orbital filings.</li>
+      <li>NVIDIA chips ride both worlds — Starcloud's next satellites use its Space-1 Vera Rubin module.</li></ul></div>
+    <div class="mini"><h3>What pushes back</h3><ul class="tight">
+      <li>Heat rejection, radiation, launch cost and debris are unsolved at scale.</li>
+      <li>Economics today suit training runs, not everyday inference — which stays on the ground.</li>
+      <li>Starcloud-2 has already slipped to 2027; SpaceX production starts 2028 at the earliest.</li>
+      <li>No listed pure-play exists; the theme pays through NVDA and SPCX over years, not quarters.</li></ul></div>
+  </div>
+  <div class="callout"><b>Verdict:</b> your thesis needs no new purchase. NVIDIA sells the chips whichever
+  side of the atmosphere they run on, and your SPCX limit plan is the launch position. Orbit is a reason to
+  hold those two with conviction — not a reason to chase the theme today.</div>
+</section>
+
+<section>
+  <h2><span class="no">§7</span>The Staged Plan</h2>
+  <table>
+    <tr><th>Stage</th><th>Move</th><th>Size &amp; price discipline</th><th>Funded by</th></tr>
+    <tr><td><b>0 · Done</b></td><td>Rotation pool built (Novo + FXAIX sold)</td><td>≈$46,321 cash; $30,000 reserved for SPCX at the $110 limit</td><td>—</td></tr>
+    <tr><td><b>1 · Now</b></td><td>Start Broadcom</td><td>≈$16,000 · <b>limit $310 or under</b> · no chasing the earnings pop</td><td>Free pool cash</td></tr>
+    <tr><td><b>2 · After Dec 15</b></td><td>Chevron trim, stage one: sell 200 sh</td><td>≈$42,400 at ~$212 · into strength, not on a down day</td><td>—</td></tr>
+    <tr><td><b>3 · After the lock-up settles</b></td><td>Start Anthropic (ANT)</td><td>$10,000–$15,000 · <b>limit $105 or under</b> · hard cap $25,000 total</td><td>Chevron stage one</td></tr>
+    <tr><td><b>4 · Q1 2027</b></td><td>Chevron trim, stage two: sell 200 sh</td><td>≈$42,400 · completes the ≈$85,000 trim; 800 sh remain</td><td>—</td></tr>
+    <tr><td><b>5 · Ongoing</b></td><td>NVDA ladder + SPCX limit run themselves</td><td>NVDA $130.25 → $124.50 · SPCX $110 · caps in §5 govern everything</td><td>Stage-two proceeds held as cash reserve</td></tr>
+  </table>
+  <h3 style="margin:10px 0 6px">What would change this call</h3>
+  <ul class="tight">
+    <li><b>Your NVDA brake fires</b> — an export-control order or finding, charges against NVIDIA, a guidance cut, or a restatement: the whole rotation pauses, not just NVDA.</li>
+    <li><b>Broadcom walks back 2028:</b> management pointedly declined to re-commit to the ~$230 billion FY28 AI figure on this week's call. A formal cut halves the AVGO starter's follow-on adds.</li>
+    <li><b>ANT's lock-up cascades</b> or its first public earnings miss: the starter waits; the $105 limit is a ceiling, not a target to chase upward.</li>
+    <li><b>AWS growth breaks below ~30%</b> or Amazon's capex stops converting to backlog: the "hold Amazon" leg gets re-argued.</li>
+    <li><b>Chevron runs hard on an oil spike:</b> trim into strength sooner — the plan sells the concentration, whatever the price path.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">§8</span>Sources</h2>
+  <ul class="srcs">
+    <li>Holdings, balances and cost basis: Plaid feed on your Fidelity accounts, read December 10, 2026 (last-reported figures).</li>
+    <li><a href="https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/">The Motley Fool — Broadcom Q4 2026 earnings call transcript &amp; takeaways</a></li>
+    <li><a href="https://www.zacks.com/stock/news/3043972/broadcom-q4-earnings-beat-on-ai-chip-and-software-strength">Zacks — Broadcom Q4 beat; FY27 AI guidance raised to $125B</a></li>
+    <li><a href="https://www.fool.com/investing/2026/12/09/anthropic-is-public-but-its-still-losing-money-this-1-profitable-ai-stock-is-the-safer-way-to-play-2027/">The Motley Fool — Anthropic is public, but still losing money (Dec 9, 2026)</a></li>
+    <li><a href="https://www.tipranks.com/news/anthropic-stock-gets-2-new-buy-ratings-after-a-43-ipo-rally-where-does-ant-stock-go-from-here">TipRanks — ANT initiations: Evercore $160, Rosenblatt $145</a></li>
+    <li><a href="https://productwatch.io/stories/amazon-and-google-will-own-nearly-30-of-anthropic-the-filing-shows-how">ProductWatch — Amazon 14.7% / Google 13.7% of Anthropic per the S-1</a></li>
+    <li><a href="https://www.marketbeat.com/compare-stocks/?Symbols=NYSE:CVX,NYSE:XOM,NASDAQ:AAPL">MarketBeat — CVX / AAPL prices, multiples and dividend comparison</a></li>
+    <li><a href="https://www.webull.com/news/16036153358181376">24/7 Wall St. via Webull — Amazon: AWS +39%, $578B backlog, targets to $323</a></li>
+    <li><a href="https://www.geekwire.com/2026/starcloud-250m-data-center-satellite-network-nvidia/">GeekWire — Starcloud raises $250M for orbital data centers with NVIDIA</a></li>
+    <li><a href="https://aiwiki.ai/wiki/space_based_data_centers">AI Wiki — Space-based data centers: filings, Suncatcher, Kyber Galaxy, obstacles</a></li>
+    <li><a href="https://roboforex.com/blog/education/how-to-invest-in-anthropic/?class=plh">RoboForex — ANT listing facts and valuation (≈44× sales)</a></li>
+  </ul>
+  <p class="foot">The Rotation Report · Built December 10, 2026 · Companion to the daily NVDA and SPCX posters ·
+  <a href="https://x-peps.com/investments/">Finance Portal</a> · Advice only — nothing here places a trade.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  if (window.__ppThemeBound) return; window.__ppThemeBound = true;
+  try { var t = localStorage.getItem('rotation-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.peptopia-theme-toggle'); if (!b) return;
+    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    try { localStorage.setItem('rotation-theme', cur); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

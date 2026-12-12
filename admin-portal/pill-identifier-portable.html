@@ -1106,5 +1106,15 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
     function stripHtml(h){ var dv = document.createElement('div'); dv.innerHTML = h || ''; return (dv.textContent || '').trim(); }
     function stopSpeech(){ if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch(e){} } }
   </script>
+
+<style>
+/* WIDTH FIX (Dec 12, 2026 — David: header must always show aligned with body):
+   the RNTTP header was added as a second child of a row-flex body, so header and
+   .wrap sat side by side and overflowed every phone screen. Stack them in a
+   column, and give the header the same 760px box as the body wrap. */
+html,body{overflow-x:clip}
+body{flex-direction:column !important;align-items:center !important;justify-content:flex-start !important}
+.rnttp-hdr{width:100% !important;max-width:760px !important;box-sizing:border-box}
+</style>
 </body>
 </html>

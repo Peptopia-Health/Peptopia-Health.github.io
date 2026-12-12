@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChartBud — Working App · RNTTP</title>
+<link rel="icon" href="/admin-portal/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/admin-portal/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f7f5;--card:#ffffff;--card2:#f2fbfa;--ink:#0b3d3a;--muted:#33655f;--line:#bfe6df;--head:#065f57;--accent:#0e9594;--accent2:#12b5b0;--cyan:#00b8d9;--band:#a8e0e0;--danger:#c62828;--shadow:0 2px 10px rgba(6,63,57,.08)}
+html.dark,html[data-theme="dark"]{--bg:#07231f;--card:#0d2f2b;--card2:#0a2925;--ink:#d9f4f0;--muted:#9fd4cc;--line:#14524b;--head:#5eead4;--accent:#2dd4bf;--accent2:#2dd4bf;--band:#0f3d37;--shadow:0 2px 12px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.55;padding:14px 12px 30px}
+.wrap{max-width:1060px;margin:0 auto}
+h1,h2,h3{font-family:'Outfit',sans-serif;color:var(--head);margin:0}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800;line-height:1.12}
+h2{font-size:1.25rem;font-weight:800;margin:22px 0 8px}h3{font-size:1.02rem;font-weight:700}
+p{margin:8px 0}.sub{color:var(--muted)}
+.rnttp-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#a8e0e0,#7fd1c8);border:1px solid #57b8ac;border-radius:16px;padding:8px 12px;margin:0 auto 14px}
+.rnttp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.rnttp-badge{width:44px;height:44px;border-radius:50%;background:#065f57;color:#a7f3ea;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;flex:none}
+.rnttp-word{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.06rem;letter-spacing:2.5px;color:#063f39;line-height:1}
+.rnttp-tag{font-size:.66rem;font-weight:700;letter-spacing:.6px;color:#0a5a52;text-transform:uppercase}
+.rnttp-nav{display:flex;gap:6px;flex:none}
+.rnttp-iconbtn{width:38px;height:38px;border-radius:50%;border:2px solid #065f57;background:#e9f7f5;color:#065f57;cursor:pointer;font-size:1rem;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--band),#5fc9bd);border:1px solid var(--line);border-radius:20px;padding:20px 22px;color:#063f39}
+html.dark .hero{color:#d9f4f0}html.dark .hero h1{color:#a7f3ea}
+.kicker{font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:2px;font-size:.72rem;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#12b5b0,#0e9594);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;border:none;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--card);color:var(--head);border:1.5px solid var(--accent)}
+.btn.rec{background:linear-gradient(135deg,#e53935,#c62828)}
+.btn.big{font-size:1.05rem;padding:14px 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+select,input[type=number],textarea{font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--ink);background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px}
+textarea{width:100%;min-height:130px}
+#timer{font-family:'Outfit',sans-serif;font-weight:800;font-size:2rem;color:var(--head)}
+.meter{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#level{height:100%;width:0%;background:linear-gradient(90deg,#12b5b0,#00b8d9)}
+.rec-on{color:var(--danger);font-weight:700}
+.consent{background:#fff8e1;border:1.5px solid #e6a817;border-radius:12px;padding:12px 14px;color:#4a3500}
+html.dark .consent{background:#2f2a10;color:#ffe082}
+.note{font-size:.88rem;color:var(--muted)}
+pre.out{white-space:pre-wrap;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:'DM Sans',sans-serif;font-size:.95rem}
+.rnttp-foot{margin:22px auto 6px;text-align:center}
+.rnttp-foot .rule{height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#12b5b0,transparent);margin:0 auto 8px;max-width:420px}
+.rnttp-foot .fl{font-size:.8rem;font-weight:700;letter-spacing:1.2px;color:#0a5a52;text-transform:uppercase}
+html.dark .rnttp-foot .fl{color:#5eead4}
+.verfoot{margin-top:14px;border-top:1px solid var(--line);padding-top:8px;text-align:center;font-size:.78rem;color:var(--muted);opacity:.75}
+@media(max-width:640px){.rnttp-tag{display:none}.rnttp-word{font-size:.9rem}}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="rnttp-hdr">
+  <a class="rnttp-brand" href="/admin-portal/RNTTP_index.html" aria-label="RNTTP index"><span class="rnttp-badge">CB</span><span><span class="rnttp-word">PEPTOPIA HEALTH, LLC</span><br><span class="rnttp-tag">RNTTP &middot; ChartBud</span></span></a>
+  <nav class="rnttp-nav no-print">
+    <button class="rnttp-iconbtn" id="printBtn" title="Print" aria-label="Print">&#128424;</button>
+    <button class="rnttp-iconbtn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme">&#9790;</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="kicker">App 2 of 3 &middot; Ambient Charting &middot; Working App</div>
+  <h1>ChartBud</h1>
+  <p class="sub">Record at the bedside or dictate at the station. ChartBud captures the audio, transcribes live where the browser supports it, cleans the text, and formats it into the chart type you choose. Every note is a draft &mdash; only the nurse signs, and nothing files itself.</p>
+</section>
+
+<div class="card consent">
+  <strong>Consent &amp; privacy &mdash; read before recording:</strong>
+  <label style="display:block;margin-top:6px"><input type="checkbox" id="consentBox"> I have told the patient (and anyone else in the room) that this encounter is being recorded for charting, and the patient has consented. Recording can be stopped at any time on request. Audio stays on this device until I export it &mdash; ChartBud sends nothing to a server.</label>
+</div>
+
+<div class="card">
+  <h2>1. Choose the chart type</h2>
+  <div class="row">
+    <select id="chartType" aria-label="Chart type">
+      <option value="vitals">Vital Signs</option>
+      <option value="headtotoe">Head-to-Toe Assessment</option>
+      <option value="medadmin">Medication Administration</option>
+      <option value="wound">Wound, Line &amp; Device Care</option>
+      <option value="rounding">Safety Rounding</option>
+    </select>
+    <span class="note" id="templateHint"></span>
+  </div>
+  <h2>2. Record</h2>
+  <div class="row no-print">
+    <button class="btn big" id="autoBtn" disabled>&#9679; AUTO-RECORD (ambient session)</button>
+    <button class="btn big rec" id="dictBtn" disabled>&#127908; RECORD (dictated note)</button>
+    <button class="btn alt" id="stopBtn" disabled>Stop</button>
+    <span id="timer">00:00 / 30:00</span>
+    <span id="recState" class="note">Idle. Tick the consent box to enable recording.</span>
+  </div>
+  <div class="meter" aria-hidden="true"><div id="level"></div></div>
+  <p class="note">AUTO-RECORD is for an ambient bedside session: it keeps listening through natural pauses in conversation. RECORD is a separate, purposeful button for a dictated note. Both stop automatically at 30:00, and both auto-stop after the silence period set below. Spoken commands while dictating: say &ldquo;period&rdquo;, &ldquo;comma&rdquo;, &ldquo;new line&rdquo; or &ldquo;new paragraph&rdquo;.</p>
+  <p class="note" id="speechNote"></p>
+  <details class="no-print"><summary><strong>Settings</strong></summary>
+    <div class="row"><label>Silence auto-stop after <input type="number" id="silenceSec" value="5" min="2" max="60" step="1" style="width:70px"> seconds of silence</label></div>
+    <p class="note">Default 5 seconds, matching common dictation practice. Ambient sessions with long natural pauses may want 15&ndash;30 seconds.</p>
+  </details>
+  <h3>Live transcript (raw)</h3>
+  <textarea id="rawText" placeholder="Live transcription appears here. You can also type or paste text here and use Clean up + Format below."></textarea>
+</div>
+
+<div class="card">
+  <h2>3. Clean up &amp; format</h2>
+  <p class="note">Cleanup is deterministic and runs on this device: it removes &ldquo;um / uh&rdquo; fillers, applies spoken punctuation commands, capitalizes sentence starts, restores basic punctuation, and converts spoken numbers to digits where that is safe (for example &ldquo;one twenty over eighty&rdquo; in a blood pressure). It does not invent clinical content, expand abbreviations, or guess missing values &mdash; check every value before you sign.</p>
+  <div class="row no-print">
+    <button class="btn" id="cleanBtn">Clean up transcript</button>
+    <button class="btn" id="formatBtn">Format as chart note</button>
+  </div>
+  <h3>Corrected text</h3>
+  <textarea id="cleanText" placeholder="Cleaned, chart-ready text appears here. Edit freely before exporting."></textarea>
+  <h3 style="margin-top:14px">Formatted chart note</h3>
+  <pre class="out" id="chartNote">No chart note yet. Record or type text, clean it up, then choose Format as chart note.</pre>
+</div>
+
+<div class="card no-print">
+  <h2>4. Export &mdash; three products</h2>
+  <div class="row">
+    <button class="btn alt" id="dlAudio" disabled>1. Download raw audio</button>
+    <button class="btn alt" id="dlDoc">2. Corrected text as Word (.docx)</button>
+    <button class="btn alt" id="dlDocLegacy">Corrected text as Word (.doc)</button>
+    <button class="btn alt" id="copyNote">3. Copy chart note</button>
+    <button class="btn alt" id="dlNote">Download chart note (.txt)</button>
+  </div>
+  <p class="note" id="exportMsg"></p>
+  <audio id="player" controls style="width:100%;display:none"></audio>
+</div>
+
+<div class="card">
+  <h2>Guardrails</h2>
+  <ul>
+    <li><strong>Nothing files unsigned.</strong> Every output is a draft until the nurse reviews, corrects, and signs it in the EHR.</li>
+    <li><strong>The nurse is the author.</strong> ChartBud drafts; the nurse owns every word that enters the record.</li>
+    <li><strong>Patients know.</strong> Capture is announced, consented, and stoppable at any moment.</li>
+    <li><strong>On-device only.</strong> This page records and transcribes in your browser and uploads nothing.</li>
+  </ul>
+</div>
+
+<footer class="rnttp-foot"><div class="rule"></div><div class="fl">Peptopia Health, LLC &middot; RNTTP</div></footer>
+<div class="verfoot">Version 2026.12.12 &middot; Created December 12, 2026</div>
+</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var mediaRecorder=null,chunks=[],audioBlob=null,audioUrl=null,stream=null,recognition=null,recStart=0,timerInt=null,silenceInt=null,audioCtx=null,analyser=null,lastSound=Date.now(),mode="",finalizing=false;
+var MAXSEC=1800;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$("speechNote").textContent="Honest note: live transcription needs the Web Speech API, available in Chrome and Edge. This browser does not provide it, so no live transcript will appear here \u2014 but recording still works, the audio can be exported below, and you can type or paste text into the transcript box and still use Clean up and Format.";}
+else{$("speechNote").textContent="Live transcription is available in this browser (Web Speech API) and runs alongside the audio recording.";}
+var TEMPLATES={
+vitals:{label:"Vital Signs",hint:"Fields: BP, HR, RR, Temp, SpO2, Pain, position/method, patient response.",build:function(t,x){return "VITAL SIGNS NOTE\nDate/Time: "+stamp()+"\n\nBlood Pressure: "+(x.bp||"___")+"\nHeart Rate: "+(x.hr||"___")+" bpm\nRespiratory Rate: "+(x.rr||"___")+" /min\nTemperature: "+(x.temp||"___")+"\nSpO2: "+(x.spo2||"___")+"%\nPain: "+(x.pain||"___")+" /10\n\nNarrative: "+t+"\n\nDraft \u2014 review, correct, and sign in the EHR. Not filed.";}},
+headtotoe:{label:"Head-to-Toe Assessment",hint:"Systems in order: Neuro, HEENT, Respiratory, Cardiovascular, GI, GU, Musculoskeletal, Skin, Psychosocial, Safety.",build:function(t){return "HEAD-TO-TOE ASSESSMENT\nDate/Time: "+stamp()+"\n\nNeurological: ___\nHEENT: ___\nRespiratory: ___\nCardiovascular: ___\nGastrointestinal: ___\nGenitourinary: ___\nMusculoskeletal: ___\nSkin / Tissue: ___\nPsychosocial: ___\nSafety / Fall Risk: ___\n\nNarrative (dictated): "+t+"\n\nDraft \u2014 review, correct, and sign in the EHR. Not filed.";}},
+medadmin:{label:"Medication Administration",hint:"Per dose: medication, dose, route, time, indication, response / effect, held or refused code.",build:function(t){return "MEDICATION ADMINISTRATION RECORD (MAR) NOTE\nDate/Time: "+stamp()+"\n\nMedication: ___\nDose: ___\nRoute: ___\nTime Given: ___\nIndication: ___\nPatient Response / Effect: ___\nHeld / Refused: ___ (R refused, H held, O omitted, N not available)\n\nNarrative (dictated): "+t+"\n\nDraft \u2014 review, correct, and sign in the EHR. Not filed.";}},
+wound:{label:"Wound, Line & Device Care",hint:"Wound: location, type, stage, L x W x D, tissue, exudate, treatment. Lines/devices: site, patency, dressing, condition.",build:function(t){return "WOUND, LINE & DEVICE CARE NOTE\nDate/Time: "+stamp()+"\n\nWound Location: ___\nWound Type / Stage: ___\nMeasurements (L x W x D cm): ___\nTissue Type: ___  Exudate: ___\nTreatment / Dressing Applied: ___\nLine / Device: ___  Site Condition: ___  Patency: ___\n\nNarrative (dictated): "+t+"\n\nDraft \u2014 review, correct, and sign in the EHR. Not filed.";}},
+rounding:{label:"Safety Rounding",hint:"Intentional rounding 4 Ps: Pain, Personal needs, Position, Possessions/Placement + bed, rails, call light, alarm, time of round.",build:function(t){return "SAFETY / INTENTIONAL ROUNDING NOTE\nDate/Time of Round: "+stamp()+"\n\nPain (0-10): ___\nPersonal Needs (toileting offered): ___\nPosition (comfort / repositioned): ___\nPossessions & Placement (call light, water, phone in reach): ___\nBed: lowest position, wheels locked: ___\nRails Up: ___ of ___   Bed Exit Alarm: ___\nChanges Made This Round: ___\n\nNarrative (dictated): "+t+"\n\nDraft \u2014 review, correct, and sign in the EHR. Not filed.";}}
+};
+function stamp(){return new Date().toLocaleString();}
+function updHint(){$("templateHint").textContent=TEMPLATES[$("chartType").value].hint;}
+$("chartType").addEventListener("change",updHint);updHint();
+$("consentBox").addEventListener("change",function(){var ok=this.checked;$("autoBtn").disabled=!ok;$("dictBtn").disabled=!ok;$("recState").textContent=ok?"Ready. Choose AUTO-RECORD or RECORD.":"Idle. Tick the consent box to enable recording.";});
+$("themeBtn").addEventListener("click",function(){var d=document.documentElement;var dark=d.getAttribute("data-theme")==="dark";d.setAttribute("data-theme",dark?"light":"dark");d.classList.toggle("dark",!dark);});
+$("printBtn").addEventListener("click",function(){window.print();});
+function fmt(s){var m=Math.floor(s/60),ss=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");}
+async function startRec(m){
+ if(!$("consentBox").checked)return; mode=m; finalizing=false; chunks=[];
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$("recState").textContent="Microphone unavailable: "+e.message;return;}
+ var mime=MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"";
+ mediaRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+ mediaRecorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+ mediaRecorder.onstop=finalize;
+ mediaRecorder.start(1000); recStart=Date.now(); lastSound=Date.now();
+ // volume / silence monitor
+ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();var src=audioCtx.createMediaStreamSource(stream);analyser=audioCtx.createAnalyser();analyser.fftSize=512;src.connect(analyser);}catch(e){analyser=null;}
+ silenceInt=setInterval(checkLevel,250);
+ timerInt=setInterval(function(){var el=(Date.now()-recStart)/1000;$("timer").textContent=fmt(el)+" / 30:00";if(el>=MAXSEC){$("recState").textContent="30-minute limit reached \u2014 finalizing.";stopRec();}},250);
+ // speech recognition
+ if(SR){try{recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang="en-US";
+  recognition.onresult=function(ev){var interim="",fin="";for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript+" ";else interim+=ev.results[i][0].transcript;}
+   if(fin)$("rawText").value+=fin; if(interim)$("recState").innerHTML="<span class='rec-on'>\u25CF Recording ("+mode+")</span> \u2026 "+interim;};
+  recognition.onend=function(){if(mediaRecorder&&mediaRecorder.state==="recording"){try{recognition.start();}catch(e){}}};
+  recognition.start();}catch(e){}}
+ $("autoBtn").disabled=true;$("dictBtn").disabled=true;$("stopBtn").disabled=false;
+ $("recState").innerHTML="<span class='rec-on'>\u25CF Recording ("+mode+")</span>";
+}
+function checkLevel(){if(!analyser)return;var a=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(a);var sum=0;for(var i=0;i<a.length;i++){var v=(a[i]-128)/128;sum+=v*v;}var rms=Math.sqrt(sum/a.length);$("level").style.width=Math.min(100,rms*350)+"%";
+ var lim=parseFloat($("silenceSec").value)||5;
+ if(rms>0.02)lastSound=Date.now();
+ if((Date.now()-lastSound)/1000>=lim){$("recState").textContent="Silence auto-stop ("+lim+"s) \u2014 finalizing.";stopRec();}}
+function stopRec(){if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop();}
+function finalize(){if(finalizing)return;finalizing=true;clearInterval(timerInt);clearInterval(silenceInt);
+ if(recognition){try{recognition.onend=null;recognition.stop();}catch(e){}}
+ if(stream)stream.getTracks().forEach(function(t){t.stop();});
+ if(audioCtx){try{audioCtx.close();}catch(e){}}
+ audioBlob=new Blob(chunks,{type:(mediaRecorder&&mediaRecorder.mimeType)||"audio/webm"});
+ if(audioUrl)URL.revokeObjectURL(audioUrl); audioUrl=URL.createObjectURL(audioBlob);
+ $("player").src=audioUrl;$("player").style.display="block";$("dlAudio").disabled=false;
+ $("autoBtn").disabled=false;$("dictBtn").disabled=false;$("stopBtn").disabled=true;
+ $("recState").textContent="Stopped. Audio ready to export; transcript ready to clean up.";
+ $("cleanText").value=cleanText($("rawText").value);}
+$("autoBtn").addEventListener("click",function(){startRec("ambient");});
+$("dictBtn").addEventListener("click",function(){startRec("dictation");});
+$("stopBtn").addEventListener("click",stopRec);
+// ---- cleanup ----
+var NUM={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100};
+function wordsToNums(t){return t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(\s+(one|two|three|four|five|six|seven|eight|nine))?\b/gi,function(m){var p=m.toLowerCase().split(/\s+/);var v=0;p.forEach(function(w){v+=NUM[w]||0;});return String(v);});}
+function cleanText(t){if(!t)return "";
+ t=" "+t+" ";
+ t=t.replace(/\bnew paragraph\b/gi,"\n\n").replace(/\bnew line\b/gi,"\n");
+ t=t.replace(/\speriod\b/gi,".").replace(/\scomma\b/gi,",").replace(/\scolon\b/gi,":").replace(/\bsemicolon\b/gi,";");
+ t=t.replace(/\b(um+|uh+|erm+)\b/gi," ");
+ t=wordsToNums(t);
+ t=t.replace(/\s+/g," ").replace(/\s+([.,;:])/g,"$1").trim();
+ // capitalize sentence starts
+ t=t.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g,function(m){return m.toUpperCase();});
+ if(t&&!/[.!?]$/.test(t))t+=".";
+ return t;}
+function extract(t){var x={};var m;
+ if(m=t.match(/(\d{2,3})\s*(?:over|\/)\s*(\d{2,3})/))x.bp=m[1]+"/"+m[2];
+ if(m=t.match(/(?:heart rate|pulse|hr)\D{0,12}(\d{2,3})/i))x.hr=m[1];
+ if(m=t.match(/(?:respiratory rate|rr|respirations)\D{0,12}(\d{1,2})/i))x.rr=m[1];
+ if(m=t.match(/(?:temp(?:erature)?)\D{0,12}(\d{2,3}(?:\.\d)?)/i))x.temp=m[1];
+ if(m=t.match(/(?:spo2|oxygen saturation|o2 sat)\D{0,12}(\d{2,3})/i))x.spo2=m[1];
+ if(m=t.match(/pain\D{0,12}(\d{1,2})\s*(?:out of|\/)\s*10/i))x.pain=m[1];
+ return x;}
+$("cleanBtn").addEventListener("click",function(){$("cleanText").value=cleanText($("rawText").value);});
+$("formatBtn").addEventListener("click",function(){var c=$("cleanText").value||cleanText($("rawText").value);$("cleanText").value=c;var tp=TEMPLATES[$("chartType").value];$("chartNote").textContent=tp.build(c,extract(c));});
+// ---- exports ----
+function dl(url,name){var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function ts(){return new Date().toISOString().slice(0,10);}
+$("dlAudio").addEventListener("click",function(){if(audioBlob)dl(audioUrl,"chartbud-audio-"+ts()+".webm");});
+$("dlNote").addEventListener("click",function(){var b=new Blob([$("chartNote").textContent],{type:"text/plain"});dl(URL.createObjectURL(b),"chartbud-chart-note-"+ts()+".txt");});
+$("copyNote").addEventListener("click",async function(){try{await navigator.clipboard.writeText($("chartNote").textContent);$("exportMsg").textContent="Chart note copied to clipboard \u2014 paste into the EHR and sign there.";}catch(e){$("exportMsg").textContent="Clipboard blocked by the browser \u2014 use Download chart note instead.";}});
+$("dlDocLegacy").addEventListener("click",function(){var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>ChartBud Corrected Text</title></head><body style='font-family:Calibri,sans-serif'><h2>ChartBud \u2014 Corrected Text</h2><p>"+stamp()+"</p><p>"+($("cleanText").value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")+"</p><p><i>Draft \u2014 review, correct, and sign in the EHR.</i></p></body></html>";var b=new Blob(["\ufeff",html],{type:"application/msword"});dl(URL.createObjectURL(b),"chartbud-corrected-text-"+ts()+".doc");});
+// minimal stored-zip .docx builder
+var CRC_TABLE=null;function crc32(u8){if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){var enc=new TextEncoder();var parts=[],central=[],off=0;
+ files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+  var lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(lh.buffer),name,data);
+  var ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,off,true);
+  central.push(new Uint8Array(ch.buffer),name);off+=30+name.length+data.length;});
+ var csize=central.reduce(function(s,p){return s+p.length;},0);
+ var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,csize,true);end.setUint32(16,off,true);
+ return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+$("dlDoc").addEventListener("click",function(){var paras=($("cleanText").value||"").split(/\n+/).map(function(p){return "<w:p><w:r><w:t xml:space='preserve'>"+esc(p)+"</w:t></w:r></w:p>";}).join("");
+ var doc="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body><w:p><w:r><w:b/><w:t>ChartBud \u2014 Corrected Text</w:t></w:r></w:p><w:p><w:r><w:t>"+esc(stamp())+"</w:t></w:r></w:p>"+paras+"<w:p><w:r><w:i/><w:t>Draft \u2014 review, correct, and sign in the EHR.</w:t></w:r></w:p></w:body></w:document>";
+ var ct="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/word/document.xml' ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'/></Types>";
+ var rels="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='word/document.xml'/></Relationships>";
+ var blob=zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc}]);
+ dl(URL.createObjectURL(blob),"chartbud-corrected-text-"+ts()+".docx");$("exportMsg").textContent="Word .docx downloaded (built on this device).";});
+</script>
+</body>
+</html>

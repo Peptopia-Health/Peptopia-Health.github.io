@@ -38,23 +38,23 @@ assert 'David' not in BODY, 'personal name in page content'
 html = prefix + BODY + '\n' + suffix
 
 # SHARE BANNER STANDARD (added Dec 1, 2026): the live page carries the universal
-# 1200x630 banner (og-peptopia-banner.png). Older shells carry the square
+# 1200x630 banner (og-runner.png — runner-only bead, David Dec 12, 2026). Older shells carry the square
 # IMG_3345 image; the current spacex.html shell carries no og meta at all.
 # Normalize or insert so a rebuild never regresses the banner.
 html = html.replace('content="https://x-peps.com/X-Peps/IMG_3345.png"',
-                    'content="https://x-peps.com/og-peptopia-banner.png"')
+                    'content="https://x-peps.com/og-runner.png"')
 html = html.replace('<meta property="og:image:width" content="512">',
                     '<meta property="og:image:width" content="1200">')
 html = html.replace('<meta property="og:image:height" content="512">',
                     '<meta property="og:image:height" content="630">')
-if 'og-peptopia-banner.png' not in html:
-    banner_meta = ('<meta property="og:image" content="https://x-peps.com/og-peptopia-banner.png">\n'
+if 'og-runner.png' not in html:
+    banner_meta = ('<meta property="og:image" content="https://x-peps.com/og-runner.png">\n'
                    '<meta property="og:image:width" content="1200">\n'
                    '<meta property="og:image:height" content="630">\n'
                    '<meta name="twitter:card" content="summary_large_image">\n'
-                   '<meta name="twitter:image" content="https://x-peps.com/og-peptopia-banner.png">\n')
+                   '<meta name="twitter:image" content="https://x-peps.com/og-runner.png">\n')
     html = re.sub(r'(<title>.*?</title>\n)', r'\1' + banner_meta, html, count=1, flags=re.S)
-assert 'og-peptopia-banner.png' in html, 'share banner missing after build'
+assert 'og-runner.png' in html, 'share banner missing after build'
 
 OUT.write_text(html)
 print('wrote', OUT, len(html), 'bytes')

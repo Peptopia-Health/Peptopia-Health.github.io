@@ -441,6 +441,21 @@ try {
 } catch(e){}
 var entries = [];
 try { entries = JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); if (!Array.isArray(entries)) entries = []; } catch(e){ entries = []; }
+/* auto-populated entries: top pain points identified from David's chats each export cycle
+   (procedure: RNTTP goal workspace, pain-points-export-procedure). Merged once, by id;
+   David can delete any of them like his own entries. */
+var SEED_ENTRIES = [
+  { id: "seed-2026-12-12-1", ts: 1797078540000, cat: "Other", note: "MedID opened on my phone with the header shifted off the screen and the body clipped. The header must always show aligned with the body — a tool I cannot read at work is a tool I cannot use." },
+  { id: "seed-2026-12-12-2", ts: 1797110700000, cat: "Other", note: "Same work rebuilt three times in one day because the documented standard was not followed the first time. Every redo costs review time between patients and burns credits. Get it right once, to the script." },
+  { id: "seed-2026-12-12-3", ts: 1797112440000, cat: "Other", note: "Education links dead at work: the Success Vault and HESI Skills Center sit on Poe, which the work network blocks. Study content has to live on GitHub to be reachable during a shift." }
+];
+try {
+  var seedAdded = false;
+  SEED_ENTRIES.forEach(function(s){
+    if (!entries.some(function(e){ return e.id === s.id; })) { entries.push(s); seedAdded = true; }
+  });
+  if (seedAdded) localStorage.setItem(LOG_KEY, JSON.stringify(entries));
+} catch(e){}
 var entriesEl = document.getElementById("entries");
 var weekCountEl = document.getElementById("weekCount"), weekFill = document.getElementById("weekFill");
 var fCat = document.getElementById("fCat"), fNote = document.getElementById("fNote"), fErr = document.getElementById("fErr");

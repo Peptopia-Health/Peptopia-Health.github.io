@@ -96,6 +96,16 @@ details.more summary{cursor:pointer;font-family:'Outfit',sans-serif;font-weight:
 .chip{font-size:.7rem;font-weight:500;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:3px 9px;word-break:break-all}
 .chip.orph{border-style:dashed;border-color:#DC2626}
 .chip.lnk{border-color:var(--gc)}
+/* ---------- title links + legend columns (Dec 12, 2026 — cleanup items 3 + 5) ---------- */
+.panel>h2 a.tlink,.panel>.ph a.tlink{color:inherit;text-decoration:none}
+.panel>h2 a.tlink:hover,.panel>.ph a.tlink:hover{text-decoration:underline}
+.legend .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px}
+.legend .lcol{display:flex;flex-direction:column;gap:7px}
+.legend .sw{border-radius:50%}
+.legend a.swl{flex:none;line-height:0;border-radius:50%}
+.legend a.swl:hover{outline:2px solid rgb(238,85,253);outline-offset:1px}
+.legend a.swl .sw{display:block}
+@media (max-width:640px){.legend .cols{grid-template-columns:1fr}}
 /* ---------- orphans ---------- */
 .orphwrap{margin-top:14px}
 .orphgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;align-items:start}
@@ -157,22 +167,29 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   </div>
   <div class="legend">
     <h2>Legend — family colors (taken from the pages' own themes)</h2>
-    <div class="row">
-      <span class="lg"><span class="sw" style="background:#9333EA"></span>Homepage holder <span class="n">1</span></span>
-      <span class="lg"><span class="sw" style="background:#2563EB"></span>Admin Portal <span class="n">12</span></span>
-      <span class="lg"><span class="sw" style="background:#F59E0B"></span>Briefings <span class="n">50</span></span>
-      <span class="lg"><span class="sw" style="background:linear-gradient(90deg,#D97706,#F59E0B)"></span>Tuscarora Arboretum <span class="n">30</span></span>
-      <span class="lg"><span class="sw" style="background:#08672B"></span>Kratom <span class="n">31</span></span>
-      <span class="lg"><span class="sw" style="background:#10B981"></span>Pharma &amp; Peptide <span class="n">22</span></span>
-      <span class="lg"><span class="sw" style="background:#9333EA"></span>GLP-1 &amp; Smart Drug News <span class="n">12</span></span>
-      <span class="lg"><span class="sw" style="background:#7C3AED"></span>Mental Health &amp; Nursing <span class="n">17</span></span>
-      <span class="lg"><span class="sw" style="background:#F7A040"></span>Corrections Nursing <span class="n">14</span></span>
-      <span class="lg"><span class="sw" style="background:#0070D0"></span>Career &amp; Finance <span class="n">5</span></span>
-      <span class="lg"><span class="sw" style="background:#F06000"></span>Store &amp; Shipping Ops <span class="n">7</span></span>
-      <span class="lg"><span class="sw" style="background:#7C3AED"></span>Email <span class="n">1</span></span>
-      <span class="lg"><span class="sw" style="background:#D97706"></span>X-Peps Research Hub <span class="n">1</span></span>
-      <span class="lg"><span class="sw" style="background:#64748B"></span>Previews &amp; Mockups <span class="n">49</span></span>
-      <span class="lg"><span class="sw" style="background:#64748B"></span>Standalone / Ops Docs <span class="n">2</span></span>
+    <div class="cols">
+      <div class="lcol">
+        <span class="lg"><a class="swl" href="#c-portal" aria-label="Admin Portal container"><span class="sw" style="background:#2563EB"></span></a>Admin Portal <span class="n">12</span></span>
+        <span class="lg"><a class="swl" href="#c-career" aria-label="Career and Finance container"><span class="sw" style="background:#0070D0"></span></a>Career &amp; Finance <span class="n">5</span></span>
+        <span class="lg"><a class="swl" href="#c-homepage" aria-label="Homepage holder container"><span class="sw" style="background:#9333EA"></span></a>Homepage holder <span class="n">1</span></span>
+        <span class="lg"><a class="swl" href="#c-glp" aria-label="GLP-1 and Smart Drug News container"><span class="sw" style="background:#9333EA"></span></a>GLP-1 &amp; Smart Drug News <span class="n">12</span></span>
+        <span class="lg"><a class="swl" href="#c-mhnursing" aria-label="Mental Health and Nursing container"><span class="sw" style="background:#7C3AED"></span></a>Mental Health &amp; Nursing <span class="n">17</span></span>
+        <span class="lg"><a class="swl" href="#c-email" aria-label="Email container"><span class="sw" style="background:#7C3AED"></span></a>Email <span class="n">1</span></span>
+      </div>
+      <div class="lcol">
+        <span class="lg"><a class="swl" href="#c-kratom" aria-label="Kratom container"><span class="sw" style="background:#08672B"></span></a>Kratom <span class="n">31</span></span>
+        <span class="lg"><a class="swl" href="#c-pharma" aria-label="Pharma and Peptide container"><span class="sw" style="background:#10B981"></span></a>Pharma &amp; Peptide <span class="n">22</span></span>
+        <span class="lg"><a class="swl" href="#c-previews" aria-label="Previews and Mockups container"><span class="sw" style="background:#64748B"></span></a>Previews &amp; Mockups <span class="n">49</span></span>
+        <span class="lg"><a class="swl" href="#c-standalone" aria-label="Standalone and Ops Docs container"><span class="sw" style="background:#64748B"></span></a>Standalone / Ops Docs <span class="n">2</span></span>
+      </div>
+      <div class="lcol">
+        <span class="lg"><a class="swl" href="#c-briefings" aria-label="Briefings container"><span class="sw" style="background:#F59E0B"></span></a>Briefings <span class="n">7</span></span>
+        <span class="lg"><a class="swl" href="#c-tuscarora" aria-label="Tuscarora Arboretum container"><span class="sw" style="background:linear-gradient(90deg,#D97706,#F59E0B)"></span></a>Tuscarora Arboretum <span class="n">30</span></span>
+        <span class="lg"><a class="swl" href="#c-xpeps" aria-label="X-Peps Research Hub container"><span class="sw" style="background:#D97706"></span></a>X-Peps Research Hub <span class="n">1</span></span>
+        <span class="lg"><a class="swl" href="#c-guides" aria-label="Corrections Nursing container"><span class="sw" style="background:#F7A040"></span></a>Corrections Nursing <span class="n">14</span></span>
+        <span class="lg"><a class="swl" href="#c-store" aria-label="Store and Shipping Ops container"><span class="sw" style="background:#F06000"></span></a>Store &amp; Shipping Ops <span class="n">7</span></span>
+        <span class="lg"><a class="swl" href="#c-orphans" aria-label="Orphans container"><span class="sw" style="background:#DC2626"></span></a>Orphans <span class="n">133</span></span>
+      </div>
     </div>
   </div>
   <div class="zbar">
@@ -185,24 +202,24 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   <div id="stage">
   <div id="canvas">
   <div class="rootrow">
-    <div class="panel rootcard" style="--gc:#9333EA">
-      <div class="ph">ROOT — Homepage (holder) <span class="cnt">1 page</span></div>
+    <div class="panel rootcard" id="c-homepage" style="--gc:#9333EA">
+      <div class="ph"><a class="tlink" href="https://x-peps.com/" target="_blank" rel="noopener">ROOT — Homepage (holder)</a> <span class="cnt">1 page</span></div>
       <div class="bd">
         <div class="cd"><b>Peptopia Health</b><i>index.html</i><span class="rp">M</span></div>
-        <p class="note" style="margin-top:8px">The holder homepage carries <b>zero outbound links</b>. The site does not hang off the homepage — it hangs off the two hubs to the right, both reached by direct URL, header icons, and bookmarks.</p>
+        <p class="note" style="margin-top:8px">The holder homepage carried <b>zero outbound links</b> until December 12, 2026, when the <b>Briefings — Audio</b> container was added under its Email button (cleanup item 2), listing the seven surviving briefing players. The rest of the site hangs off the two hubs to the right, both reached by direct URL, header icons, and bookmarks.</p>
       </div>
     </div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="hubcards">
       <div class="panel" style="--gc:#2563EB">
-        <div class="ph">HUB 1 — Admin Portal <span class="cnt">12 pages</span></div>
+        <div class="ph"><a class="tlink" href="https://x-peps.com/admin-portal/" target="_blank" rel="noopener">HUB 1 — Admin Portal</a> <span class="cnt">12 pages</span></div>
         <div class="bd">
           <div class="cd orph"><span class="odot"></span><b>Admin Portal</b><i>admin-portal/index.html</i><span class="rp">M</span></div>
           <p class="note" style="margin-top:8px">The site's command center and its only true crossroads — the one page that links across five families (Tuscarora, Kratom, Briefings, Career, Store). Itself an orphan by static links. Full tree in its panel below.</p>
         </div>
       </div>
-      <div class="panel" style="--gc:#D97706">
-        <div class="ph" style="color:#241533">HUB 2 — X-Peps Research Hub <span class="cnt">1 page</span></div>
+      <div class="panel" id="c-xpeps" style="--gc:#D97706">
+        <div class="ph" style="color:#241533"><a class="tlink" href="https://x-peps.com/X-Peps/" target="_blank" rel="noopener">HUB 2 — X-Peps Research Hub</a> <span class="cnt">1 page</span></div>
         <div class="bd">
           <div class="cd orph"><span class="odot"></span><b>Research Guides — Peptopia Health</b><i>X-Peps/index.html</i><span class="rp">X</span></div>
           <p class="note" style="margin-top:8px">Root hub of the X-Peps repo. Links out to 26 pages across the Kratom, Pharma, News, and Nursing families — but has zero inbound links itself.</p>
@@ -211,8 +228,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
     </div>
   </div>
   <div class="grid">
-    <section class="panel" style="--gc:#2563EB">
-      <h2>Admin Portal <span class="cnt">12 pages · all M</span></h2>
+    <section class="panel" id="c-portal" style="--gc:#2563EB">
+      <h2><a class="tlink" href="https://x-peps.com/admin-portal/" target="_blank" rel="noopener">Admin Portal</a> <span class="cnt">12 pages · all M</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd orph"><span class="odot"></span><b>Admin Portal</b><i>admin-portal/index.html</i><span class="rp">M</span></div>
@@ -235,32 +252,24 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note" style="margin-top:8px">The portal also holds the build-script texts under <i>admin-portal/scripts/</i> (.txt files, not pages).</p>
       </div>
     </section>
-    <section class="panel darktext" style="--gc:#F59E0B">
-      <h2>Briefings <span class="cnt">50 pages · all M</span></h2>
+    <section class="panel darktext" id="c-briefings" style="--gc:#F59E0B">
+      <h2><a class="tlink" href="https://x-peps.com/#briefings-audio" target="_blank" rel="noopener">Briefings</a> <span class="cnt">7 pages · all M</span></h2>
       <div class="bd">
-        <p class="note">One family of near-identical audio player pages under <i>briefings/</i>. Only 4 of the 50 receive any inbound link; the other 46 players are orphans (dashed chips below).</p>
+        <p class="note">Audio player pages under <i>briefings/</i>. After the December 12, 2026 cleanup (item 2), only the seven players linked from a content page survive — all seven are listed in the <b>Briefings — Audio</b> container on the homepage. The December 11 morning player, linked from nowhere, was deleted under the same rule; its standalone audio had already been removed on David's order.</p>
         <ul class="flat">
+          <li><div class="cd"><b>Briefings — Audio (homepage container)</b><i>index.html#briefings-audio</i><span class="rp">M</span></div></li>
           <li><div class="cd"><b>Capstone Kickoff Briefing — November 19, 2026</b><i>briefings/capstone-briefing-11-19-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Morning Briefing — November 3, 2026</b><i>briefings/morning-briefing-player-11-03-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Evening Briefing — November 6, 2026</b><i>briefings/evening-briefing-player-11-06-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Evening Briefing — November 22, 2026</b><i>briefings/evening-briefing-player-11-22-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Morning Briefing — November 26, 2026</b><i>briefings/morning-briefing-player-11-26-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Evening Briefing — December 1, 2026</b><i>briefings/evening-briefing-player-12-01-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b>Evening Briefing — December 3, 2026</b><i>briefings/evening-briefing-player-12-03-26.html</i><span class="rp">M</span></div></li>
         </ul>
-        <details class="more">
-          <summary>All 49 dated players — morning ×24 · evening ×24 · midday ×1</summary>
-          <p class="note" style="margin-top:6px"><b>Morning players (24)</b></p>
-          <div class="chips">
-            <span class="chip orph">morning-briefing-player-10-30-26.html</span><span class="chip orph">morning-briefing-player-10-31-26.html</span><span class="chip orph">morning-briefing-player-11-01-26.html</span><span class="chip orph">morning-briefing-player-11-02-26.html</span><span class="chip lnk">morning-briefing-player-11-03-26.html</span><span class="chip orph">morning-briefing-player-11-04-26.html</span><span class="chip orph">morning-briefing-player-11-05-26.html</span><span class="chip orph">morning-briefing-player-11-06-26.html</span><span class="chip orph">morning-briefing-player-11-07-26.html</span><span class="chip orph">morning-briefing-player-11-08-26.html</span><span class="chip orph">morning-briefing-player-11-09-26.html</span><span class="chip orph">morning-briefing-player-11-10-26.html</span><span class="chip orph">morning-briefing-player-11-11-26.html</span><span class="chip orph">morning-briefing-player-11-12-26.html</span><span class="chip orph">morning-briefing-player-11-13-26.html</span><span class="chip orph">morning-briefing-player-11-14-26.html</span><span class="chip orph">morning-briefing-player-11-15-26.html</span><span class="chip orph">morning-briefing-player-11-16-26.html</span><span class="chip orph">morning-briefing-player-11-17-26.html</span><span class="chip orph">morning-briefing-player-11-18-26.html</span><span class="chip orph">morning-briefing-player-11-19-26.html</span><span class="chip orph">morning-briefing-player-11-20-26.html</span><span class="chip orph">morning-briefing-player-11-21-26.html</span><span class="chip orph">morning-briefing-player-11-22-26.html</span>
-          </div>
-          <p class="note" style="margin-top:8px"><b>Evening players (24)</b></p>
-          <div class="chips">
-            <span class="chip orph">evening-briefing-player-10-27-26.html</span><span class="chip orph">evening-briefing-player-10-31-26.html</span><span class="chip orph">evening-briefing-player-11-01-26.html</span><span class="chip orph">evening-briefing-player-11-02-26.html</span><span class="chip orph">evening-briefing-player-11-03-26.html</span><span class="chip orph">evening-briefing-player-11-04-26.html</span><span class="chip orph">evening-briefing-player-11-05-26.html</span><span class="chip lnk">evening-briefing-player-11-06-26.html</span><span class="chip orph">evening-briefing-player-11-07-26.html</span><span class="chip orph">evening-briefing-player-11-08-26.html</span><span class="chip orph">evening-briefing-player-11-09-26.html</span><span class="chip orph">evening-briefing-player-11-10-26.html</span><span class="chip orph">evening-briefing-player-11-11-26.html</span><span class="chip orph">evening-briefing-player-11-12-26.html</span><span class="chip orph">evening-briefing-player-11-13-26.html</span><span class="chip orph">evening-briefing-player-11-14-26.html</span><span class="chip orph">evening-briefing-player-11-15-26.html</span><span class="chip orph">evening-briefing-player-11-16-26.html</span><span class="chip orph">evening-briefing-player-11-17-26.html</span><span class="chip orph">evening-briefing-player-11-18-26.html</span><span class="chip orph">evening-briefing-player-11-19-26.html</span><span class="chip orph">evening-briefing-player-11-20-26.html</span><span class="chip orph">evening-briefing-player-11-21-26.html</span><span class="chip lnk">evening-briefing-player-11-22-26.html</span>
-          </div>
-          <p class="note" style="margin-top:8px"><b>Midday player (1)</b></p>
-          <div class="chips">
-            <span class="chip orph">midday-briefing-player-11-09-26.html</span>
-          </div>
-        </details>
       </div>
     </section>
-    <section class="panel grad-amber" style="--gc:#D97706">
-      <h2>Tuscarora Arboretum <span class="cnt">30 pages · all M</span></h2>
+    <section class="panel grad-amber" id="c-tuscarora" style="--gc:#D97706">
+      <h2><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/" target="_blank" rel="noopener">Tuscarora Arboretum</a> <span class="cnt">30 pages · all M</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd"><b>Tuscarora Arboretum — Martinsburg, West Virginia</b><i>Tuscarora_Arboretum/index.html</i><span class="rp">M</span></div>
@@ -311,8 +320,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#08672B">
-      <h2>Kratom <span class="cnt">31 pages · 30 X + 1 M</span></h2>
+    <section class="panel" id="c-kratom" style="--gc:#08672B">
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" target="_blank" rel="noopener">Kratom</a> <span class="cnt">31 pages · 30 X + 1 M</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd"><b>Kratom Reviews</b> <span class="tag">reviews hub</span><i>X-Peps/kratom-vendor-reviews.html</i><span class="rp">X</span></div>
@@ -355,8 +364,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#10B981">
-      <h2>Pharma &amp; Peptide Research <span class="cnt">22 pages · all X</span></h2>
+    <section class="panel" id="c-pharma" style="--gc:#10B981">
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/" target="_blank" rel="noopener">Pharma &amp; Peptide Research</a> <span class="cnt">22 pages · all X</span></h2>
       <div class="bd">
         <p class="note">All children of the X-Peps Research Hub (Hub 2, above), which links to nearly all of them.</p>
         <ul class="flat">
@@ -384,8 +393,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#9333EA">
-      <h2>GLP-1 &amp; Smart Drug News <span class="cnt">12 pages · all X</span></h2>
+    <section class="panel" id="c-glp" style="--gc:#9333EA">
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">GLP-1 &amp; Smart Drug News</a> <span class="cnt">12 pages · all X</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd"><b>Biohacking News</b> <span class="tag">news hub</span><i>X-Peps/biohacking-news.html</i><span class="rp">X</span></div>
@@ -405,8 +414,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#7C3AED">
-      <h2>Mental Health &amp; Nursing <span class="cnt">17 pages · 2 M + 15 X</span></h2>
+    <section class="panel" id="c-mhnursing" style="--gc:#7C3AED">
+      <h2><a class="tlink" href="https://x-peps.com/mental-health/" target="_blank" rel="noopener">Mental Health &amp; Nursing</a> <span class="cnt">17 pages · 2 M + 15 X</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd orph"><span class="odot"></span><b>Mental Health Nursing</b> <span class="tag">portal</span><i>mental-health/index.html</i><span class="rp">M</span></div>
@@ -440,8 +449,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note" style="margin-top:8px">The Mental Health portal is the site's only other crossroads — it links out to Med ID, the Corrections pages, and the X-Peps nursing guides.</p>
       </div>
     </section>
-    <section class="panel darktext" style="--gc:#F7A040">
-      <h2>Corrections Nursing <span class="cnt">14 pages · all M</span></h2>
+    <section class="panel darktext" id="c-guides" style="--gc:#F7A040">
+      <h2><a class="tlink" href="https://x-peps.com/guides/" target="_blank" rel="noopener">Corrections Nursing</a> <span class="cnt">14 pages · all M</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd"><b>Corrections Nursing</b> <span class="tag">portal</span><i>guides/index.html</i><span class="rp">M</span></div>
@@ -463,8 +472,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note" style="margin-top:8px">Color note: the family color is this orange, but the pages themselves declare blue accents (#2563EB / #3B82F6) — the family and its pages genuinely disagree. Repo copies are the refreshed set; the live site still serves pre-refresh bytes (flip pending at crawl time).</p>
       </div>
     </section>
-    <section class="panel" style="--gc:#0070D0">
-      <h2>Career &amp; Finance <span class="cnt">5 pages · 4 M + 1 X</span></h2>
+    <section class="panel" id="c-career" style="--gc:#0070D0">
+      <h2><a class="tlink" href="https://x-peps.com/investments/" target="_blank" rel="noopener">Career &amp; Finance</a> <span class="cnt">5 pages · 4 M + 1 X</span></h2>
       <div class="bd">
         <ul class="tree">
           <li><div class="cd"><b>Retirement Withdrawals — The Long Guide</b><i>career/retirement-withdrawals-long-11-05-26.html</i><span class="rp">M</span></div></li>
@@ -477,8 +486,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel darktext" style="--gc:#F06000">
-      <h2>Store &amp; Shipping Ops <span class="cnt">7 pages · 3 M + 4 X</span></h2>
+    <section class="panel darktext" id="c-store" style="--gc:#F06000">
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/aftership-shipments-report.html" target="_blank" rel="noopener">Store &amp; Shipping Ops</a> <span class="cnt">7 pages · 3 M + 4 X</span></h2>
       <div class="bd">
         <ul class="flat">
           <li><div class="cd orph"><span class="odot"></span><b>Shipping &amp; Tracking</b> <span class="tag">main-repo copy</span><i>aftership-shipments-report.html</i><span class="rp">M</span></div></li>
@@ -491,8 +500,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#7C3AED">
-      <h2>Email / Customer Contact <span class="cnt">1 page · M</span></h2>
+    <section class="panel" id="c-email" style="--gc:#7C3AED">
+      <h2><a class="tlink" href="https://x-peps.com/email/" target="_blank" rel="noopener">Email / Customer Contact</a> <span class="cnt">1 page · M</span></h2>
       <div class="bd">
         <ul class="flat">
           <li><div class="cd orph"><span class="odot"></span><b>Peptopia Health — Research &amp; Education</b> <span class="tag">THE /email/ page</span><i>email/index.html</i><span class="rp">M</span></div></li>
@@ -500,8 +509,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note" style="margin-top:8px">The customer contact page every store link on the site now points to. It reads as an orphan only in static links — in practice it is reached from buttons and scripts across the portal family.</p>
       </div>
     </section>
-    <section class="panel" style="--gc:#64748B">
-      <h2>Standalone / Ops Docs <span class="cnt">2 pages · both X</span></h2>
+    <section class="panel" id="c-standalone" style="--gc:#64748B">
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/guide-standards.html" target="_blank" rel="noopener">Standalone / Ops Docs</a> <span class="cnt">2 pages · both X</span></h2>
       <div class="bd">
         <ul class="flat">
           <li><div class="cd orph"><span class="odot"></span><b>Guide Standards — How Our Guides Are Built</b><i>X-Peps/guide-standards.html</i><span class="rp">X</span></div></li>
@@ -509,8 +518,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         </ul>
       </div>
     </section>
-    <section class="panel" style="--gc:#64748B">
-      <h2>Previews &amp; Mockups <span class="cnt">49 pages · 48 M + 1 X</span></h2>
+    <section class="panel" id="c-previews" style="--gc:#64748B">
+      <h2><a class="tlink" href="https://x-peps.com/admin-portal/" target="_blank" rel="noopener">Previews &amp; Mockups</a> <span class="cnt">49 pages · 48 M + 1 X</span></h2>
       <div class="bd">
         <p class="note">Working mockups and snapshots — not production pages. Only the three design-style guides link anywhere (to each other); all 46 others are orphans, as expected for mockups.</p>
         <ul class="flat">
@@ -547,8 +556,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
       </div>
     </section>
   </div>
-  <section class="panel orphwrap" style="--gc:#DC2626">
-    <h2>Orphans — no inbound links <span class="cnt">133 pages</span></h2>
+  <section class="panel orphwrap" id="c-orphans" style="--gc:#DC2626">
+    <h2><a class="tlink" href="https://x-peps.com/site-map/site-tree.html#c-orphans" target="_blank" rel="noopener">Orphans — no inbound links</a> <span class="cnt">133 pages</span></h2>
     <div class="bd">
       <p class="note">Measured on static links found in the crawl: “orphan” means no other page's links point to it — several (the Admin Portal, the /email/ page) are reached constantly by direct URL, header icons, and scripts. Two families — briefing players and previews — account for 92 of the 133; the remaining 41 are grouped by family below.</p>
       <div class="orphgrid">

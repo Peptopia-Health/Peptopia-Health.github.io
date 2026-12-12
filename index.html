@@ -88,6 +88,19 @@
   html.dark .peptopia-theme-toggle .pp-sun{display:block}
   html.dark .peptopia-theme-toggle .pp-moon{display:none}
 
+  /* Briefings audio container (added Dec 12, 2026 — cleanup item 2) */
+  .audio-box{width:min(430px,92vw);margin:36px auto 0}
+  .audio-box h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:#1e1b4b;margin:0 0 12px;text-align:center}
+  html.dark .audio-box h2{color:#f1f5f9}
+  .audio-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+  .audio-list a{display:flex;align-items:center;gap:11px;text-decoration:none;background:#fff;border:1.5px solid #e3def5;border-radius:12px;padding:9px 14px;color:#1e1b4b;transition:filter .2s}
+  html.dark .audio-list a{background:#1d1630;border-color:#3b2f5c;color:#f1f5f9}
+  .audio-list a:hover{filter:brightness(1.05)}
+  .bead{flex:none;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffd7ef,#ec4899 55%,#9333ea);box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -3px 5px rgba(0,0,0,.28),0 3px 6px rgba(15,23,42,.3);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.6rem;padding-left:2px}
+  .audio-list b{font-family:'Outfit',sans-serif;font-weight:700;font-size:.93rem;line-height:1.25;display:block}
+  .audio-list .dt{font-size:.78rem;color:#5b5470}
+  html.dark .audio-list .dt{color:#b7aed6}
+
   @media (max-width:480px){
     .holder{padding:40px 18px 56px}
     .peptopia-logo{width:112px;height:112px}
@@ -108,6 +121,18 @@
     <div class="email-wrap">
       <a class="btn b-purple" href="/email/">Email</a>
     </div>
+    <section class="audio-box" id="briefings-audio">
+      <h2>Briefings — Audio</h2>
+      <ul class="audio-list">
+        <li><a href="/briefings/evening-briefing-player-12-03-26.html"><span class="bead">▶</span><span><b>Evening Briefing</b><span class="dt">Thursday, December 3, 2026</span></span></a></li>
+        <li><a href="/briefings/evening-briefing-player-12-01-26.html"><span class="bead">▶</span><span><b>Evening Briefing</b><span class="dt">Tuesday, December 1, 2026</span></span></a></li>
+        <li><a href="/briefings/morning-briefing-player-11-26-26.html"><span class="bead">▶</span><span><b>Morning Briefing</b><span class="dt">Thursday, November 26, 2026</span></span></a></li>
+        <li><a href="/briefings/evening-briefing-player-11-22-26.html"><span class="bead">▶</span><span><b>Evening Briefing</b><span class="dt">Sunday, November 22, 2026</span></span></a></li>
+        <li><a href="/briefings/capstone-briefing-11-19-26.html"><span class="bead">▶</span><span><b>Kickoff Briefing · RNTTP</b><span class="dt">Thursday, November 19, 2026</span></span></a></li>
+        <li><a href="/briefings/evening-briefing-player-11-06-26.html"><span class="bead">▶</span><span><b>Evening Briefing</b><span class="dt">Friday, November 6, 2026</span></span></a></li>
+        <li><a href="/briefings/morning-briefing-player-11-03-26.html"><span class="bead">▶</span><span><b>Morning Briefing</b><span class="dt">Tuesday, November 3, 2026</span></span></a></li>
+      </ul>
+    </section>
   </main>
   <script>
     function toggleTheme(){document.documentElement.classList.toggle('dark');}

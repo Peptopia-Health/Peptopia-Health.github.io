@@ -349,7 +349,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
     </ol>
   </div>
 
-  <footer><a href="/admin-portal/RNTTP_index.htmlrnttp.html">&larr; Back to RNTTP</a> &middot; </footer>
+  <footer><a href="/admin-portal/rnttp.html">&larr; Back to RNTTP</a> &middot; </footer>
 </div>
 
 <!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
@@ -427,5 +427,53 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+
+<div class="rnttp-trio">
+  <button type="button" data-rpop="rnttpIndexPop" title="Site index" aria-label="Site index"><img src="/btn-index-holo.png" alt="Index"></button>
+  <button type="button" id="rnttpUp" title="Back to top" aria-label="Back to top"><img src="/btn-up-holo.png" alt="Top"></button>
+  <button type="button" id="rnttpReturn" title="Return" aria-label="Return"><img src="/btn-return-holo.png" alt="Return"></button>
+</div>
+<script>
+(function(){
+  if(window.__rnttpStd)return; window.__rnttpStd=1;
+  function openPop(id){var p=document.getElementById(id);if(p)p.classList.add('open');}
+  function closePops(){document.querySelectorAll('.rnttp-pop').forEach(function(p){p.classList.remove('open');});}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rpop]'); if(b){openPop(b.getAttribute('data-rpop'));return;}
+    if(e.target.classList&&e.target.classList.contains('rnttp-pop')){closePops();return;}
+    var x=e.target.closest('[data-rpopx]'); if(x){closePops();return;}
+    var t=e.target.closest('.rnttp-theme-toggle');
+    if(t){var h=document.documentElement;var dark=!(h.classList.contains('dark')||h.getAttribute('data-theme')==='dark');
+      h.classList.toggle('dark',dark);h.setAttribute('data-theme',dark?'dark':'light');
+      try{localStorage.setItem('rnttp-theme',dark?'dark':'light');}catch(_){}}
+    var u=e.target.closest('#rnttpUp'); if(u){window.scrollTo({top:0,behavior:'smooth'});return;}
+    var r=e.target.closest('#rnttpReturn'); if(r){if(history.length>1){history.back();}else{window.scrollTo({top:0,behavior:'smooth'});}return;}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePops();});
+  try{var th=localStorage.getItem('rnttp-theme');if(th){document.documentElement.classList.toggle('dark',th==='dark');document.documentElement.setAttribute('data-theme',th);}}catch(_){}
+  // lazy chunked-audio player for the audio popup
+  window.__rnttpPlay=function(btn){
+    var pat=btn.getAttribute('data-chunks'), n=parseInt(btn.getAttribute('data-n'),10), v=btn.getAttribute('data-var');
+    var aud=document.getElementById('rnttpPopAudio'); if(!aud)return;
+    btn.textContent='…';
+    function assemble(){
+      try{
+        var b64=window[v]||''; var bin=atob(b64); var bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+        aud.play().catch(function(){}); btn.textContent='▶';
+      }catch(e){ btn.textContent='▶'; }
+    }
+    if(window[v]){assemble();return;}
+    var loaded=0;
+    for(var k=1;k<=n;k++){
+      var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
+      sc.onload=function(){loaded++; if(loaded>=n)assemble();};
+      sc.onerror=function(){loaded++; if(loaded>=n)assemble();};
+      document.head.appendChild(sc);
+    }
+  };
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Header Standards — Preview for Approval</title>
+<link rel="icon" type="image/png" href="https://x-peps.com/btn-index-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-index-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--paper:#fff;--ink:#16233a;--soft:#5a6b84;--line:#d5e0ee;--hdr:#dcebfb}
+html[data-theme="dark"]{--bg:#0c1420;--paper:#14202f;--ink:#e9f1fa;--soft:#a7b8cc;--line:#27374d;--hdr:#1b2f47}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.5;padding:0 12px 40px}
+.wrap{max-width:1060px;margin:0 auto}
+h1{font-family:'Outfit',sans-serif;font-size:clamp(26px,5vw,40px);font-weight:800;margin:22px 0 6px}
+.dek{color:var(--soft);max-width:75ch}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+section h2{font-family:'Outfit',sans-serif;font-size:20px;margin-bottom:2px}
+.status{font-size:13.5px;color:var(--soft);margin-bottom:10px}
+.status b{color:var(--ink)}
+.done{display:inline-block;background:#1e7a3c;color:#fff;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;border-radius:20px;padding:2px 10px;vertical-align:2px;margin-left:8px}
+.pend{display:inline-block;background:#b97d10;color:#fff;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;border-radius:20px;padding:2px 10px;vertical-align:2px;margin-left:8px}
+.mock{background:var(--hdr);border-radius:12px;display:flex;align-items:center;gap:10px;padding:8px 12px}
+.mock .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mock img.bead{width:38px;height:38px;border-radius:50%;display:block}
+.mock .wm{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;letter-spacing:.4px}
+.mock .wm small{display:block;font-size:10.5px;letter-spacing:1.6px;opacity:.75;font-weight:700}
+.mock .sp{flex:1}
+.mock .nav{display:flex;gap:8px;align-items:center}
+.mock .nav img{width:38px;height:38px;border-radius:50%;display:block}
+.spec{font-size:13.5px;margin-top:10px}
+.spec li{margin:3px 0 3px 18px}
+.foot{color:var(--soft);font-size:12.5px;text-align:center;margin-top:22px}
+button.theme{position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px}
+@media print{button.theme{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Portal Header Standards — Mockups for Your Approval</h1>
+<p class="dek">Your Dec 12 email set one universal rule: each portal's own header set — custom icon upper-left, index, home to that portal, print, theme — transfers to every page under it, and the favicon is an exact replica of the page's theme icon. Finance is DONE and live. Below is the same standard mocked up for every other content area, with the audit counts from all 252 live pages. Nothing else changes until you approve.</p>
+
+<section>
+<h2>Finance Portal <span class="done">DONE — LIVE</span></h2>
+<p class="status"><b>10 pages</b> · all carry the full set · verified by live md5, Dec 12</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/investments/"><img class="bead" src="https://x-peps.com/btn-chart-gold.png" alt=""><span class="wm">PEPTOPIA<small>MY PORTFOLIO</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/investments/ai-rotation-icon.png" alt="AI Rotation Report">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec">
+<li>Brand bead (btn-chart-gold) → Finance Portal. The purple Admin bead that sat next to the moon is replaced by the <b>index bead</b> — it opens a panel listing all 10 finance pages, every one clickable.</li>
+<li><b>AI Rotation Report bead</b> (its own custom icon) is new in the header; the report's favicon is that same icon. The report is also linked in Favorites.</li>
+<li>Green home bead → Finance Portal on every page. Print bead added everywhere. Version footer on all 10 pages.</li>
+</ul>
+</section>
+
+<section>
+<h2>Admin Portal — Rome</h2>
+<p class="status"><b>62 pages</b> · 61 home icons point at x-peps.com today · 17 pages have no print control · 18 no theme toggle detected</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/admin-portal/"><img class="bead" src="https://x-peps.com/logo-runner-only.png" alt=""><span class="wm">PEPTOPIA<small>ADMIN PORTAL</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Home bead → the Admin Portal index on all Rome subpages. Index bead → the Site Tree. Rome's runner brand stays (it is the portal's own logo).</li></ul>
+</section>
+
+<section>
+<h2>Research Guides (X-Peps)</h2>
+<p class="status"><b>99 pages</b> · 40 pages have no print control · 24 no theme toggle detected · favicons already uniform (btn-guides-holo)</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/"><img class="bead" src="https://x-peps.com/X-Peps/btn-guides-holo.png" alt=""><span class="wm">PEPTOPIA<small>RESEARCH GUIDES</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Your named exception stands: top-left bead → x-peps.com; house → the Research Guides portal. Print + theme beads added to the pages missing them.</li></ul>
+</section>
+
+<section>
+<h2>Kratom Portal &amp; Vendor Guides</h2>
+<p class="status">Part of the X-Peps family · portal bead btn-leaf-holo already set · favicon = the leaf bead</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/X-Peps/kratom-portal.html"><img class="bead" src="https://x-peps.com/btn-leaf-holo.png" alt=""><span class="wm">PEPTOPIA<small>KRATOM PORTAL</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Home bead → the Kratom Portal on the vendor guides; the SpecBuddy picker beads and strain-card template stay untouched.</li></ul>
+</section>
+
+<section>
+<h2>Guides Library (/guides/)</h2>
+<p class="status"><b>19 pages</b> · 18 home icons point at x-peps.com today · 11 no theme toggle detected · 6 no print control</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/guides/"><img class="bead" src="https://x-peps.com/btn-corrections-holo.png" alt=""><span class="wm">PEPTOPIA<small>GUIDES LIBRARY</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Home bead → the library index on all 18 guides. Theme + print beads added where missing.</li></ul>
+</section>
+
+<section>
+<h2>Tuscarora Arboretum <span class="done">THE MODEL</span></h2>
+<p class="status"><b>36 pages</b> · the index header is your reference build; subpages use the same bead family in a compact bar</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/Tuscarora_Arboretum/index.html"><img class="bead" src="https://x-peps.com/logo-runner-only.png" alt=""><span class="wm">TUSCARORA<small>ARBORETUM</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>No change proposed — every other area is being brought to this pattern.</li></ul>
+</section>
+
+<section>
+<h2>RNTTP &amp; Nursing Education</h2>
+<p class="status">Part of the admin-portal family · beads btn-rnttp-holo / btn-nursinged-holo already live</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/admin-portal/nursing-education.html"><img class="bead" src="https://x-peps.com/btn-nursinged-holo.png" alt=""><span class="wm">PEPTOPIA<small>NURSING EDUCATION</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-index-holo.png" alt="Index">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Home bead → the Nursing Education portal on RNTTP and vault pages; MedID / ChartBud / SINurse keep their own beads as their pages' favicons.</li></ul>
+</section>
+
+<section>
+<h2>Lifestyle · Meds List · Potions</h2>
+<p class="status"><b>Lifestyle 3 pages</b> (compliant set; home retarget only) · <b>Meds List 1 page</b> (compliant set; home retarget only) · <b>Potions 1 page</b> (no theme toggle or print today)</p>
+<div class="mock">
+  <a class="brand" href="https://x-peps.com/lifestyle/"><img class="bead" src="https://x-peps.com/btn-lifestyle-holo.png" alt=""><span class="wm">PEPTOPIA<small>LIFESTYLE</small></span></a>
+  <span class="sp"></span>
+  <span class="nav">
+    <img src="https://x-peps.com/btn-medbuddy-holo.png" alt="Meds List">
+    <img src="https://x-peps.com/btn-home-holo.png" alt="Home">
+    <img src="https://x-peps.com/btn-print-holo.png" alt="Print">
+    <img src="https://x-peps.com/btn-moon-holo.png" alt="Theme">
+  </span>
+</div>
+<ul class="spec"><li>Potions gets the full set added; its custom flask icon is in the separate icon mockups awaiting your approval — the runner stays until you approve it.</li></ul>
+</section>
+
+<p class="foot">Preview built Dec 12, 2026 · Audit of 252 live pages: full table in the Dec 12 change list · Finance is live now; the rest publishes on your one approval.</p>
+</div>
+<button class="theme" title="Toggle light / dark" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">◐</button>
+<div class="peptopia-vfoot" style="max-width:1100px;margin:20px auto 0;padding:12px 8px 6px;border-top:1px solid #c9d6ce;text-align:center;color:#8a97a5;font-size:12px">Version 2026.12.12 · Created December 12, 2026</div>
+</body>
+</html>

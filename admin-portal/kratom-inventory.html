@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kratom Inventory — What&rsquo;s On Hand</title>
+<meta name="description" content="David's kratom inventory record — per-vendor on-hand stock and incoming orders, reconciled against the canonical order history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9f4; --surface:#ffffff; --surface2:#eef6ec;
+  --t1:#1c2a1c; --t2:#4c5f4c; --border:#cfe3cc;
+  --hdr:#dcebd2; --accent:#e85d04; --green:#1d9e4b; --red:#b3261e;
+}
+html.dark{
+  --bg:#0d150d; --surface:#162116; --surface2:#1b2a1b;
+  --t1:#e8f2e6; --t2:#a9bfa4; --border:#2c442c;
+  --hdr:#131711; --accent:#ff8c42; --green:#3ecf6e; --red:#ff7a70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Outfit",sans-serif}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:10px auto 0;padding:5px 24px}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--t1)}
+.peptopia-logo{width:46px;height:46px;border-radius:50%}
+.peptopia-wordmark{display:flex;flex-direction:column;font-family:"Outfit",sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;line-height:1.15}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--t2)}
+.peptopia-nav{display:flex;align-items:center;gap:.55rem}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.peptopia-iconbtn:active{transform:translateY(1px)}
+main{max-width:1200px;margin:0 auto;padding:8px 24px 40px}
+.hero{padding:22px 4px 4px}
+.hero h1{font-size:2.2rem;font-weight:800;color:var(--accent);margin:0 0 4px}
+.hero p{color:var(--t2);margin:0;font-size:1rem;max-width:75ch}
+h2.sec{font-size:1.35rem;font-weight:800;color:var(--accent);margin:30px 0 8px}
+.tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:.93rem;vertical-align:top}
+th{font-family:"Outfit",sans-serif;font-weight:700;background:var(--surface2);font-size:.85rem;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+td.kg{font-weight:700;white-space:nowrap}
+td.num,th.num{text-align:center;width:2.2rem}
+tr.prosp td{background:rgba(232,93,4,.06)}
+.tag{display:inline-block;font-family:"Outfit",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.tag-list{background:var(--red);color:#fff}
+.tag-offer{background:var(--green);color:#fff}
+.foot{color:var(--t2);font-size:.85rem;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px 20px 12px;margin-top:12px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin:7px 0}
+.card li b{color:var(--t1)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stat{flex:1 1 220px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.stat .big{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.7rem;color:var(--accent);line-height:1.1}
+.stat .lbl{color:var(--t2);font-size:.88rem;margin-top:2px}
+.peptopia-ftr{max-width:1200px;margin:40px auto 0;padding:22px 24px;border-top:1px solid var(--border);text-align:center;font-size:.85rem;color:var(--t2)}
+.peptopia-ftr a{color:var(--green);text-decoration:none;font-weight:600}
+.ver{margin-top:14px;text-align:center;font-size:.78rem;color:var(--t2);opacity:.75}
+@media(max-width:640px){
+  .peptopia-hdr{padding:5px 10px;gap:8px}
+  .peptopia-logo{width:38px;height:38px}
+  .peptopia-wordmark{font-size:.68rem}
+  main{padding:8px 14px 32px}
+  .hero h1{font-size:1.7rem}
+  th,td{padding:8px 9px}
+}
+@media print{
+  .peptopia-hdr .peptopia-nav{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+<style id="kratom-inventory-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  .tblwrap{overflow-x:auto}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  @page{size:letter portrait;margin:.4in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.tblwrap{break-inside:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+  <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
+    <img class="peptopia-logo" src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health">
+    <span class="peptopia-wordmark">PEPTOPIA HEALTH<span class="peptopia-tagline">ADMIN PORTAL</span></span>
+  </a>
+  <nav class="peptopia-nav" aria-label="Page">
+    <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button type="button" class="peptopia-iconbtn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Kratom Inventory — What&rsquo;s On Hand</h1>
+    <p>The standing inventory record: every kratom purchase on file, vendor by vendor, with what&rsquo;s on hand and what&rsquo;s still incoming. Reconciled December 13, 2026 against the canonical order history (shop-order-history.csv). Companion record: <a href="https://x-peps.com/admin-portal/kratom-spend.html">Kratom Spend</a>.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="big">~60.1 kg</div><div class="lbl">Total on hand — confirmed grams only, across 14 vendors/sources</div></div>
+    <div class="stat"><div class="big">2,250 g</div><div class="lbl">Total incoming — Tree Leaf Dec 11 order (1,250 g) + Jaya split kilo (1,000 g)</div></div>
+    <div class="stat"><div class="big">25 kg</div><div class="lbl">Largest single holding — Mr. Nice Ky White Maeng Da (June 2026)</div></div>
+  </div>
+
+  <h2 class="sec">Summary by Vendor</h2>
+  <div class="tblwrap">
+    <table>
+      <tr><th>Vendor</th><th>On hand</th><th>Incoming</th><th>Notes</th></tr>
+      <tr><td><b>Mr. Nice Ky</b></td><td class="kg">25,000 g</td><td>&mdash;</td><td>25 kg White Maeng Da, order #HPOTC (Jun 10, 2026).</td></tr>
+      <tr><td><b>DTE Botanicals</b></td><td class="kg">~9,125 g</td><td>&mdash;</td><td>Six weighed orders incl. #92997 (2,000 g, arrived Nov 20, 2026). Plus #90441 and the Oct 30 replacement box — quantities not recorded.</td></tr>
+      <tr><td><b>WestKoast Botanicals</b></td><td class="kg">5,750 g</td><td>&mdash;</td><td>Orders #19233, #20175, #20406.</td></tr>
+      <tr><td><b>Tree Leaf Naturalist</b></td><td class="kg">~3,367 g</td><td class="kg">1,250 g</td><td>Incoming: Dec 11, 2026 order ($406, paid via Wise) — six enhanced blends &times;125 g + two-way half-kilo split; awaiting shipment.</td></tr>
+      <tr><td><b>Bewitched Botanical</b></td><td class="kg">3,250 g</td><td>&mdash;</td><td>Orders #62190 (750 g), #62230 (1,000 g), #62267 (1,500 g). Order #62330 was candles/wax melts only — no leaf.</td></tr>
+      <tr><td><b>Wildcraft Herb Company</b></td><td class="kg">2,730 g</td><td>&mdash;</td><td>WCHC-20336 (750 g), WCHC-20370 (750 g), WCHC-21148 (750 g), WCHC-21254 (480 g).</td></tr>
+      <tr><td><b>Lucky Herbals</b></td><td class="kg">2,000 g</td><td>&mdash;</td><td>Two split kilos, #67413 + #67467 (Aug 2026).</td></tr>
+      <tr><td><b>Otie&rsquo;s Botanicals</b></td><td class="kg">1,500 g</td><td>&mdash;</td><td>Order #98076 — Super Green 500 g + split kilo.</td></tr>
+      <tr><td><b>Soap Korner</b></td><td class="kg">1,500 g</td><td>&mdash;</td><td>Order #Soap138618 — 6 &times; 250 g, received; paper invoice verified Dec 7, 2026.</td></tr>
+      <tr><td><b>First Coast Tea Co.</b></td><td class="kg">1,500 g</td><td>&mdash;</td><td>Invoices #1322 (250 g, delivered Nov 27) + #1323 (1,250 g, delivered Dec 2, 2026).</td></tr>
+      <tr><td><b>Phantom Herbal</b></td><td class="kg">1.3 kg+</td><td>&mdash;</td><td>#8959 (300 g + free samplers) + #9212 Thanksgiving Green Blend 1 kg — received Dec 8, 2026.</td></tr>
+      <tr><td><b>KratomHive</b></td><td class="kg">1,000 g</td><td>&mdash;</td><td>Capsules, order #4385.</td></tr>
+      <tr><td><b>Hudson Valley Botanicals</b></td><td class="kg">1,000 g</td><td>&mdash;</td><td>Order #24940 — 4-way split kilo (Oct 15, 2026).</td></tr>
+      <tr><td><b>Secondhand (Discord)</b></td><td class="kg">~1,085 g</td><td>&mdash;</td><td>Sarah lot Sep 18, 2026 (1,005 g weighed + 2 items unweighed); Tracey_08 lots (80 g weighed + 3 items unweighed).</td></tr>
+      <tr><td><b>Jaya Kratom</b></td><td class="kg">&mdash;</td><td class="kg">1,000 g</td><td>Order #26827 (Nov 23, 2026) — 4-way split kilo, 50+ yr wild harvest; tracking not yet received — delivery not confirmed.</td></tr>
+      <tr><td><b>Organic Botanicals USA</b></td><td class="kg">qty not recorded</td><td>&mdash;</td><td>Order VQYCX4VE-0001 (Oct 16, 2026), $43.86 — invoice carries no product detail.</td></tr>
+      <tr><td><b>Tribe Botanicals</b></td><td class="kg">1 oz sample</td><td>&mdash;</td><td>Order #1542 (Oct 14, 2026) — sample size as sold; not folded into the gram totals.</td></tr>
+      <tr><td><b>High Monk</b></td><td class="kg">unknown</td><td>&mdash;</td><td>~$1,000 across Mar&ndash;Jun 2026; order #11272. Quantities never recorded.</td></tr>
+      <tr class="prosp"><td><b>God&rsquo;s Kratom Kingdom</b><span class="tag tag-list">NOT ORDERED</span></td><td class="kg">&mdash;</td><td>&mdash;</td><td>Prospective only — no order placed as of Dec 13, 2026. Nothing from this vendor is inventory.</td></tr>
+    </table>
+  </div>
+  <p class="foot">Totals count confirmed grams only. Every &ldquo;quantity not recorded&rdquo; item is listed but adds nothing to the totals — nothing is estimated or invented.</p>
+
+  <h2 class="sec">On Hand, Vendor by Vendor</h2>
+
+  <div class="card">
+    <h3>Mr. Nice Ky — 25,000 g</h3>
+    <ul>
+      <li><b>#HPOTC (Jun 10, 2026):</b> 25 kg box of White Maeng Da — $747.50, arrived; David &ldquo;very happy with everything.&rdquo; No labels on the shipment, so the exact subtype is unverified.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>DTE Botanicals — ~9,125 g</h3>
+    <ul>
+      <li><b>#79517 (Jun 18, 2026):</b> 1,500 g — 5&times;250 g split (Super Red Bika-A31, Super Yellow Indo-A31, Wild White Jongkong-A30, North Hulu Kapuas J11, Super Red Dragon-A31) + 30-Year Wild Red MD-A31 250 g. $158.10.</li>
+      <li><b>#80752 (Jul 21, 2026):</b> 500 g split — Elder Tree Gold 125 g, Pink Panther 2.0 125 g, Golden Moon Bear 250 g. $65.00.</li>
+      <li><b>Aug 31, 2026 order:</b> 750 g, strains not listed in email — arrived.</li>
+      <li><b>Sep 28, 2026 orders A + B:</b> 3,125 g combined (Wild Green Saka, Super White Elephant, 30-Year Pure Green MD, Old School Red Sumatra, OG Imperial Green Dragon, Old School Red Hulu, Ancient White Dragon). Both confirmed received Nov 3, 2026.</li>
+      <li><b>Discord lot (Oct 24, 2026):</b> 1,250 g — 8 unopened bags bought privately. $150.00.</li>
+      <li><b>#92997 (Nov 15, 2026):</b> 2,000 g — 30-Year Wild Green Bakar 500 g, Banshee White 625 g, Bali G7 375 g, Premium Green Bali G4 250 g, Anniversary PURE 125 g, 20-Year Pure White MD A33 125 g. $281.19. <b>Arrived Nov 20, 2026.</b></li>
+      <li><b>Quantity not recorded:</b> order #90441 ($232.36 — resolved Nov 3, 2026: shipped and received; contents identified in a stock check) and the Oct 30, 2026 replacement box (15 bags photographed Nov 15, 2026; sizes unconfirmed except Wild Green Dragon 265 g handwritten).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>WestKoast Botanicals — 5,750 g</h3>
+    <ul>
+      <li><b>#19233 (Sep 3, 2026):</b> 4,000 g — 1 kg each Green Monster, Greens-or-White, Green Vietnam, W. Ultra/W. Lemon. $165.00.</li>
+      <li><b>#20175 (Oct 17, 2026):</b> 750 g — Green Hulk 1026 500 g + White Lemon 1026 250 g. $78.50. Received.</li>
+      <li><b>#20406 (Oct 27, 2026):</b> 1,000 g — 4-way split: Green Bali, Bright Green, White Asia, Red Fuzzy Blanket (250 g each). $100.10.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Tree Leaf Naturalist — ~3,367 g on hand &middot; 1,250 g incoming</h3>
+    <ul>
+      <li><b>Aug 9, 2026 order:</b> 2,112 g — Green Malay full kilo (1,000 g) + 4-way kilo split (1,000 g) + Shockwave Enhanced 28 g + Monster Malay Enhanced 28 g &times;3. $214.00.</li>
+      <li><b>Oct 20, 2026 order:</b> 1,255 g — Pink Fire 250 g, Green Giant 250 g, Deep River Red 250 g, D&rsquo;Anjou Green 250 g, DK&rsquo;s Special Enhanced 125 g, Anvil Red 100 g + three 10 g samplers. $200.00. Received.</li>
+      <li><b>INCOMING — Dec 11, 2026 order:</b> 1,250 g — Shockwave, DK&rsquo;s Special Enhanced, Jade Junction, Gold Alchemist, Anvil Red, Velociraptor 3.0% (125 g each, enhanced) + Green Sunda 2&times;125 g + 2&times;125 g surprise bags. $406.00, paid via Wise, free shipping — <b>awaiting shipment</b>.</li>
+      <li><b>Not counted:</b> pre&ndash;Aug 9 sampler pack and the Red Clay bag (label photographed Oct 6, 2026; purchase unconfirmed) — quantities not recorded.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Bewitched Botanical — 3,250 g</h3>
+    <ul>
+      <li><b>#62190 (Oct 4, 2026):</b> 750 g — Screams Of Green 125 g, Wishbone 250 g, Horseman 125 g, Supernova 250 g. $134.00.</li>
+      <li><b>#62230 (Oct 10, 2026):</b> 1,000 g — 4&times;250 g: 1692, Enhanced 4078 Blend, Liminal Space, Cleopatra. $150.00.</li>
+      <li><b>#62267 (Oct 21, 2026):</b> 1,500 g kratom — Cleopatra 250 g, 1692 125 g &times;2, Enhanced 4078 250 g, Liminal Space 250 g, Grinch 125 g, Horseman 250 g, Wishbone 250 g (plus a candle and wax melts). $207.75. Delivered Oct 29, 2026.</li>
+      <li><b>#62330 (Oct 31, 2026):</b> candles/wax melts only — no leaf, excluded from totals.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Wildcraft Herb Company — 2,730 g</h3>
+    <ul>
+      <li><b>WCHC-20336 (Aug 7, 2026):</b> 750 g — Premium Select Green Vein 500 g + Premium Select White Vein 250 g. $94.75. Delivered.</li>
+      <li><b>WCHC-20370 (Aug 10, 2026):</b> 750 g — Private Garden Green 250 g &times;2 + Here Comes the Sun 250 g. $105.75. Delivered.</li>
+      <li><b>WCHC-21148 (Oct 30, 2026):</b> 750 g — Premium Select Green Vein 250 g &times;2 + Golden Powdered Leaf Premium Select 250 g. $90.00.</li>
+      <li><b>WCHC-21254 (Nov 4, 2026):</b> 480 g — six 80 g Batch #1020 pure strains (OG Wild Green, OG Wild Red, Pure Green, Pure White, Pure Red, Red Fermented). $101.87.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Lucky Herbals — 2,000 g</h3>
+    <ul>
+      <li><b>#67413 (Aug 11, 2026):</b> 1,000 g 4-way split kilo. $66.75. Delivered.</li>
+      <li><b>#67467 (Aug 13, 2026):</b> 1,000 g 4-way split kilo (Chill Mode, Super Green, White Hulu, Borneo Blast Blend). $89.00. Delivered.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Otie&rsquo;s Botanicals — 1,500 g</h3>
+    <ul>
+      <li><b>#98076 (Sep 22, 2026):</b> Super Green 500 g + 5-way split kilo (Super Green / Super Green MD / Super White MD / Super Gold). $155.78.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Soap Korner — 1,500 g</h3>
+    <ul>
+      <li><b>#Soap138618 (Nov 29, 2026):</b> 6 &times; 250 g — White Koa (free promo bag), Maui Kanu &times;2, Trifecta, Gold Maeng Da, Super Green. $75.00. <b>Received</b> — paper invoice verified Dec 7, 2026 (UPS 1Z28Y3790399645343).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>First Coast Tea Co. — 1,500 g</h3>
+    <ul>
+      <li><b>Invoice #1322 (Nov 24, 2026):</b> Green Zareena 250 g + free samples (sample sizes not stated — not counted). $37.20. Delivered Nov 27, 2026.</li>
+      <li><b>Invoice #1323 / #SO-2345 (Nov 27, 2026):</b> 1,250 g — 5 &times; 250 g (Green Malay, Green Vein Evo, White Bali, White Borneo, Red Thai). $87.20. Shipped Nov 27, delivered Dec 2, paid Dec 3, 2026.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Phantom Herbal — 1.3 kg+</h3>
+    <ul>
+      <li><b>#8959 (Oct 4, 2026):</b> Sunrise Blend 100 g + Happy Phantom 100 g + Phantom Yellow Haze 100 g + free sample products (Green 10 g + White 10 g on the shelf). $42.98. Received Oct 13, 2026.</li>
+      <li><b>#9212 (Nov 26, 2026):</b> Thanksgiving Green Blend 1 kg. $56.99. <b>Received</b> — bag and packing slip photographed Dec 8, 2026.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>KratomHive — 1,000 g</h3>
+    <ul>
+      <li><b>#4385 (May 22, 2026):</b> 4&times;250-capsule split kilo (Super White, Super Green Indo, Red Kali, Yellow Elephant) + free samples. $48.50.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Hudson Valley Botanicals — 1,000 g</h3>
+    <ul>
+      <li><b>#24940 (Oct 15, 2026):</b> 4-way split kilo — Super Maeng Da, Super Green, White Maeng Da, Red Bali. $74.52.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Secondhand (Discord) — ~1,085 g weighed</h3>
+    <ul>
+      <li><b>Sarah lot (Sep 18, 2026):</b> 1,005 g weighed — Wild Red Dragon A27 250 g, Wild Green Dragon 255 g, Green Dragon 124 g, Gold 125 g, GH Dragon 125 g, Golden Ghost 126 g — plus PMD and Beetlejuice Green 2.0, quantities not recorded. $215.00.</li>
+      <li><b>Tracey_08 (Aug 11, 2026):</b> sealed white bag, received Aug 17 — quantity not recorded. $31.20.</li>
+      <li><b>Tracey_08 (Aug 26, 2026):</b> Bodisiva (red/white) sealed 80 g + a Wildcraft sealed bag + Mitra Bros — the last two, quantity not recorded. $50.00.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Incoming — 2,250 g</h3>
+    <ul>
+      <li><b>Tree Leaf Naturalist (Dec 11, 2026):</b> 1,250 g — $406.00 paid via Wise; awaiting shipment/tracking.</li>
+      <li><b>Jaya Kratom #26827 (Nov 23, 2026):</b> 1,000 g 4-way split kilo (50+ Year Wild Harvest) — $189.00; tracking not yet received, delivery not confirmed.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Not Counted — Quantity Not Recorded</h3>
+    <ul>
+      <li><b>Organic Botanicals USA (Oct 16, 2026):</b> $43.86, single line item — invoice carries no product detail.</li>
+      <li><b>Tribe Botanicals #1542 (Oct 14, 2026):</b> one 1 oz sample, $5.95 — sample size as sold, kept out of the gram totals.</li>
+      <li><b>High Monk (Mar&ndash;Jun 2026):</b> ~$1,000 of orders incl. #11272 (JongKong, Trainwreck) — quantities never recorded.</li>
+      <li><b>Bank charges only:</b> Sakti Botanicals ($69.04, Aug 5, 2026) and Primo Botanica ($6.00, Jul 24, 2026) — strains unknown.</li>
+      <li><b>God&rsquo;s Kratom Kingdom:</b> NOT ordered — nothing on hand, nothing incoming.</li>
+    </ul>
+  </div>
+
+  <footer class="peptopia-ftr">
+    <div>Peptopia Health, LLC &middot; Kratom Inventory Record &middot; Sources: my order record (shop-order-history.csv) and the inventory report first compiled October 9, 2026 — all figures as of December 13, 2026. Companion record: <a href="https://x-peps.com/admin-portal/kratom-spend.html">Kratom Spend</a>.</div>
+    <p class="ver">Version 2026.12.13 · Created October 9, 2026</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'), im=document.getElementById('themeImg');
+  function upd(){ im.src = document.documentElement.classList.contains('dark')
+    ? 'https://x-peps.com/btn-sun-holo.png' : 'https://x-peps.com/btn-moon-holo.png'; }
+  b.addEventListener('click', function(){ document.documentElement.classList.toggle('dark'); upd(); });
+  upd();
+})();
+</script>
+</body>
+</html>

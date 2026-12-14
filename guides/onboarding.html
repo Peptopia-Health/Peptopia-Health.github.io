@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/png" href="/btn-corrections-holo.png">
-<link rel="apple-touch-icon" href="/btn-corrections-holo.png">
+<link rel="icon" type="image/png" href="https://x-peps.com/btn-corrections-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-corrections-holo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Onboarding - Peptopia Health</title>
@@ -188,24 +188,36 @@ img, video { max-width: 100%; height: auto; }
 @media (prefers-color-scheme: dark) { .dark\:bg-slate-700 { background-color: rgb(51 65 85 / 1) } .dark\:bg-slate-800 { background-color: rgb(30 41 59 / 1) } .dark\:border-slate-700 { border-color: rgb(51 65 85 / 1) } .dark\:text-red-400 { color: rgb(248 113 113 / 1) } .dark\:text-white { color: rgb(255 255 255 / 1) } }
 @media (min-width: 768px) { .md\:p-10 { padding: 2.5rem } .md\:p-8 { padding: 2rem } .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem } .md\:w-auto { width: auto } }
 </style>
+<style id="guides-hdr-css">
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 24px;position:relative;z-index:50}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0;color:inherit}
+.hdr-logo{width:38px;height:38px;border-radius:50%}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.peptopia-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:none;border:none;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+</style>
 </head>
 <body>
 
-    <header class="site-header">
-        <a href="https://peptopia-health.github.io/" class="header-brand">
-            <div class="brand-mark">P</div>
-            <div class="brand-text">
-                <span class="brand-name">Peptopia</span>
-            </div>
-        </a>
-        <div class="flex items-center gap-4">
-            <button class="quiz-badge-btn" onclick="startQuiz(event)">📝 Start Quiz</button>
-            <button class="theme-toggle" onclick="toggleTheme()">
-                <i class="fa-solid fa-moon"></i>
-                <i class="fa-solid fa-sun"></i>
-            </button>
-        </div>
-    </header>
+    <header class="peptopia-hdr">
+    <a class="hdr-brand" href="https://x-peps.com/guides/">
+      <img class="hdr-logo" src="https://x-peps.com/btn-corrections-holo.png" alt="Peptopia Health">
+      <span class="hdr-wordmark">
+        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-tag">Corrections Nursing</span>
+      </span>
+    </a>
+    <div class="hdr-actions">
+<a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+<button type="button" class="peptopia-iconbtn" title="Print this page" aria-label="Print this page" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button class="quiz-badge-btn" onclick="startQuiz(event)">📝 Start Quiz</button>
+<button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme" style="display:none"></button>
+    </div>
+  </header>
 
     <div id="view-study" class="max-w-5xl mx-auto p-4 md:p-8">
         <div class="mb-8">

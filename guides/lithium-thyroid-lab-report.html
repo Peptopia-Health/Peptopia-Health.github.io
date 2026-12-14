@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="icon" href="/btn-corrections-holo.png">
-<link rel="apple-touch-icon" href="/btn-corrections-holo.png">
+<link rel="icon" href="https://x-peps.com/btn-corrections-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-corrections-holo.png">
 <style>
   :root {
     --bg-canvas: #e2e8f0;
@@ -936,22 +936,34 @@
   }
   @media print { .site-header { display: none !important; } }
 </style>
+<style id="guides-hdr-css">
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 24px;position:relative;z-index:50}
+.hdr-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0;color:inherit}
+.hdr-logo{width:38px;height:38px;border-radius:50%}
+.hdr-wordmark{line-height:1.15}
+.hdr-name{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;white-space:nowrap}
+.hdr-tag{font-size:.48rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.hdr-actions{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.peptopia-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:none;border:none;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+</style>
 </head>
 <body>
 
   <!-- Site Header (Corrections Nursing) -->
-  <header class="site-header no-print">
-    <a href="index.html" class="header-brand">
-      <div class="brand-mark">P</div>
-      <div class="brand-text">
-        <span class="brand-name">Peptopia</span>
-        <span class="brand-tagline">Health &amp; Wellness</span>
-      </div>
+  <header class="peptopia-hdr">
+    <a class="hdr-brand" href="https://x-peps.com/guides/">
+      <img class="hdr-logo" src="https://x-peps.com/btn-corrections-holo.png" alt="Peptopia Health">
+      <span class="hdr-wordmark">
+        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-tag">Corrections Nursing</span>
+      </span>
     </a>
-    <nav class="header-nav">
-      <a href="index.html" class="nav-link">Library Home</a>
-      <a href="mental-health.html" class="nav-link">Mental Health</a>
-    </nav>
+    <div class="hdr-actions">
+<a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+<button type="button" class="peptopia-iconbtn" title="Print this page" aria-label="Print this page" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    </div>
   </header>
 
 

@@ -957,6 +957,45 @@ img.mh-ic{width:26px;height:26px;border-radius:50%;vertical-align:middle}
 .admin-zoom-body .admin-item{margin-left:22px}
 .admin-ver{padding:7px 10px 9px;text-align:center;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.68rem;color:#8b9096}
 @media (max-width:768px){.ph-hdr .t2{display:none}}
+/* --- home / welcome page: the default view (David, Dec 13, 2026) ---
+   The old default was the app's dark empty pane ("Select a document from the
+   library") — a massive black box. It is now a light main page in this same
+   theme that introduces the capstone and outlines the whole site. */
+#library-loading{display:block;overflow-y:auto;background:linear-gradient(180deg,#f2fbfb 0%,#e0f3f0 100%)}
+.ph-home{max-width:1040px;margin:0 auto;padding:36px 34px 46px;font-family:'DM Sans',sans-serif;color:#0b3d3a}
+.ph-kick{font-size:.72rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#0e9594}
+.ph-h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:2.5rem;line-height:1.05;color:#063f39;margin:6px 0 10px}
+.ph-lede{font-size:1.02rem;line-height:1.55;max-width:72ch;margin:0}
+.ph-case{margin-top:22px;background:#ffffff;border:1px solid #bfe6e0;border-top:4px solid #0e9594;border-radius:14px;padding:18px 20px}
+.ph-case-h{display:flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.12rem;color:#063f39}
+.ph-case-h img{width:38px;height:38px;border-radius:50%;flex:none}
+.ph-case p{line-height:1.55;margin:10px 0 0}
+.ph-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ph-card{background:#eefaf8;border:1px solid #bfe6e0;border-radius:12px;padding:12px 14px}
+.ph-card b{display:block;font-family:'Outfit',sans-serif;color:#0a5a52;margin-bottom:4px}
+.ph-card span{font-size:.9rem;line-height:1.45}
+.ph-h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.35rem;color:#063f39;margin:28px 0 4px}
+.ph-note{color:#3d6b66;margin:0 0 12px;line-height:1.5}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph-box{background:#ffffff;border:1px solid #bfe6e0;border-radius:14px;padding:14px 16px}
+.ph-box-h{display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:800;color:#063f39;margin-bottom:8px}
+.ph-box-h img{width:30px;height:30px;border-radius:50%;flex:none}
+.ph-box-h .core-tag{margin-left:0}
+.ph-item{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;color:#0b3d3a;text-decoration:none;cursor:pointer;font-weight:600;font-size:.95rem}
+.ph-item:hover{background:#eefaf8}
+.ph-item img{width:26px;height:26px;border-radius:50%;flex:none}
+.ph-item .sub{font-weight:500;color:#3d6b66;font-size:.82rem}
+.ph-small{font-size:.92rem;line-height:1.5;margin:2px 0 0}
+.ph-cta{display:flex;align-items:center;gap:12px;margin-top:22px;background:linear-gradient(90deg,#0e9594,#7fd1c8);color:#ffffff;border-radius:14px;padding:14px 18px;font-size:1rem;line-height:1.45}
+.ph-cta img{width:40px;height:40px;border-radius:50%;flex:none}
+.ph-cta b{font-family:'Outfit',sans-serif}
+@media (max-width:900px){.ph-cards{grid-template-columns:1fr}.ph-grid{grid-template-columns:1fr}.ph-h1{font-size:2rem}}
+/* --- keep-nav (David, Dec 13, 2026): a deck opens in the content pane and
+   NEVER hides the left navigation, so users can find their way through the
+   site. Reading mode can no longer take the sidebar away. --- */
+.app-layout.reading-mode .sidebar{display:flex}
+.app-layout.reading-mode .main-content{width:auto}
+.app-layout.reading-mode .show-sidebar-btn{display:none}
 </style>
 </head>
 <body>
@@ -1208,16 +1247,54 @@ img.mh-ic{width:26px;height:26px;border-radius:50%;vertical-align:middle}
                 <!-- Library View -->
                 <div class="view-container active" id="library-view">
                     <div class="loading" id="library-loading">
-                        <div class="doc-icon">
-                            <div class="doc-lines">
-                                <div class="doc-line"></div>
-                                <div class="doc-line"></div>
-                                <div class="doc-line"></div>
-                                <div class="doc-line"></div>
-                                <div class="doc-line"></div>
+                        <div class="ph-home">
+                            <div class="ph-kick">Nursing Education &middot; Capstone Presentation</div>
+                            <h1 class="ph-h1">Pulmonary Herniation</h1>
+                            <p class="ph-lede">This site is the capstone presentation <b>Pulmonary Hernias</b> &mdash; a case-study library built around one rare case: a lung herniation that arrived looking like a routine COPD exacerbation. The decks, clinical references, and study vaults collected here follow that case from first presentation to the mechanics underneath it.</p>
+
+                            <div class="ph-case">
+                                <div class="ph-case-h"><img src="icons/btn-ph-lungs.png" alt=""> The Case &mdash; The Mechanical Failure of the Thoracic Cage</div>
+                                <p>Analyze a rare case of lung herniation masquerading as a routine COPD exacerbation. The human thorax functions as a pressurized containment vessel. When the containment wall is breached, standard respiratory protocols may cause catastrophic failure. The same mechanical lens runs through the whole collection: ARDS reframed as structural failure, and the heart presented as a biomechanical engine.</p>
+                                <div class="ph-cards">
+                                    <div class="ph-card"><b>A pressurized vessel</b><span>The human thorax functions as a pressurized containment vessel.</span></div>
+                                    <div class="ph-card"><b>A breached wall</b><span>When the containment wall is breached, lung herniates through it &mdash; masquerading as a routine COPD exacerbation.</span></div>
+                                    <div class="ph-card"><b>A dangerous standard</b><span>Standard respiratory protocols, applied to a breached vessel, may cause catastrophic failure.</span></div>
+                                </div>
                             </div>
+
+                            <h2 class="ph-h2">What&rsquo;s Inside</h2>
+                            <p class="ph-note">Everything below is also in the menu on the left &mdash; and the menu stays open while you read, so you can move through the whole presentation without losing your place. Click any item here to open it.</p>
+                            <div class="ph-grid">
+                                <div class="ph-box">
+                                    <div class="ph-box-h"><img src="icons/btn-ph-lungs.png" alt=""> Case Studies <span class="core-tag">Core</span></div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('thoracic-mechanical')"><img src="icons/btn-ph-gear.png" alt=""> Thoracic Mechanical Failure</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('ards-structural-failure')"><img src="icons/btn-ph-ards.png" alt=""> ARDS Structural Failure</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('thoracic-herniation-clinical')"><img src="icons/btn-ph-hospital.png" alt=""> Thoracic Herniation - Clinical Insights</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('forensic-ards-review')"><img src="icons/btn-ph-forensic.png" alt=""> Forensic ARDS Review</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('mechanical-failure-insights')"><img src="icons/btn-ph-bulb.png" alt=""> Mechanical Failure - New Insights</div>
+                                </div>
+                                <div class="ph-box">
+                                    <div class="ph-box-h"><img src="icons/btn-ph-hospital.png" alt=""> Clinical Resources</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('thoracic-herniation')"><img src="icons/btn-ph-nejm.png" alt=""> Thoracic Herniation - NEJM</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('intercostal-herniation')"><img src="icons/btn-ph-ribs.png" alt=""> Intercostal Pulmonary Herniation</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('o2-therapy')"><img src="icons/btn-ph-wind.png" alt=""> O2 Therapy Guide</div>
+                                    <div class="ph-item" onclick="loadLibraryPDF('cardiac-mastery')"><img src="icons/btn-ph-heart.png" alt=""> Cardiac Mastery <span class="sub">The Biomechanical Engine</span></div>
+                                </div>
+                                <div class="ph-box">
+                                    <div class="ph-box-h"><img src="icons/btn-ph-youtube.png" alt=""> Featured Video</div>
+                                    <a class="ph-item" href="https://youtu.be/3145Y8cdGZI" target="_blank" rel="noopener noreferrer"><img src="icons/btn-ph-youtube.png" alt=""> Watch it Wiggle! <span class="sub">watch first</span></a>
+                                    <div class="ph-box-h" style="margin-top:12px"><img src="icons/btn-ph-checklist.png" alt=""> Study Vaults</div>
+                                    <a class="ph-item" href="success-vault.html" target="_blank" rel="noopener"><img src="icons/btn-ph-star.png" alt=""> Success Vault</a>
+                                    <a class="ph-item" href="hesi-skills-center.html" target="_blank" rel="noopener"><img src="icons/btn-ph-checklist.png" alt=""> HESI Skills Center</a>
+                                </div>
+                                <div class="ph-box">
+                                    <div class="ph-box-h"><img src="icons/btn-ph-admin.png" alt=""> Admin &amp; Tools</div>
+                                    <p class="ph-small">At the bottom of the left menu, the Admin panel holds the helper tools: upload your own PDF, open Adobe PDF Reader, SmallPDF, or iLovePDF, set a default zoom, and read the user guide and keyboard shortcuts.</p>
+                                </div>
+                            </div>
+
+                            <div class="ph-cta"><img src="icons/btn-ph-lungs.png" alt=""><span>Start with the menu on the left &mdash; try <b>Thoracic Mechanical Failure</b>, the lead case study. Every deck opens right here, and the menu stays put while you read.</span></div>
                         </div>
-                        <div class="upload-text">Select a document from the library</div>
                     </div>
                     <div class="pdf-wrapper hidden" id="library-pdf-content">
                         <div class="pdf-page-container">
@@ -1528,8 +1605,8 @@ img.mh-ic{width:26px;height:26px;border-radius:50%;vertical-align:middle}
             switchToLibrary();
             closeMobileSidebar();
 
-            // Enter reading mode - hide sidebar for full content view
-            elements.appLayout.classList.add('reading-mode');
+            // Decks present in the content pane beside the sidebar — the left
+            // navigation stays visible while a document is open (no reading mode).
         }
 
         // Password modal
@@ -1566,7 +1643,7 @@ img.mh-ic{width:26px;height:26px;border-radius:50%;vertical-align:middle}
         elements.videoCloseBtn.addEventListener('click', () => {
             elements.libraryVideoContent.classList.add('hidden');
             elements.videoPlayer.src = '';
-            elements.libraryLoading.style.display = 'flex';
+            elements.libraryLoading.style.display = 'block';
             // Exit reading mode - show sidebar again
             elements.appLayout.classList.remove('reading-mode');
         });
@@ -1677,7 +1754,7 @@ img.mh-ic{width:26px;height:26px;border-radius:50%;vertical-align:middle}
         elements.libraryZoomInBtn.addEventListener('click', () => zoomIn('library'));
         elements.libraryCloseBtn.addEventListener('click', () => {
             elements.libraryPdfContent.classList.add('hidden');
-            elements.libraryLoading.style.display = 'flex';
+            elements.libraryLoading.style.display = 'block';
             pdfState.library.pdfDoc = null;
             currentLibraryDocId = null;
             elements.appLayout.classList.remove('reading-mode');

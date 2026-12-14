@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advice Log</title>
+<link rel="icon" href="https://x-peps.com/btn-chart-gold.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-chart-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#ffffff;--ink:#1c1a17;--muted:#6f6a61;--line:#e5e0d5;--accent:#e8590c;--gold:#b8860b;--ok:#1e9e62;--wait:#b8860b;--chip:#f1ede3}
+html[data-theme="dark"]{--bg:#141311;--card:#1e1c19;--ink:#f2efe9;--muted:#a49d92;--line:#33302a;--chip:#292622}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;padding:0 14px 40px}
+.wrap{max-width:1200px;margin:0 auto}
+.peptopia-hdr{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:2px solid var(--line);position:relative}
+.peptopia-hdr .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.peptopia-hdr .brand img{width:46px;height:46px}
+.peptopia-hdr .brand .bt{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;letter-spacing:.4px}
+.peptopia-hdr .brand .bs{font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}
+.ic{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.ic img{width:38px;height:38px}
+.fin-index-panel{position:absolute;top:64px;right:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;z-index:50;min-width:210px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.fin-index-panel a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.fin-index-panel a:hover{background:var(--chip)}
+.hero{padding:22px 2px 6px}
+.kick{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--accent)}
+h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:32px;color:var(--accent);margin:4px 0 6px}
+.sub{color:var(--muted);font-size:15px;max-width:760px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 6px}
+.rules h2{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px}
+.rules ul{list-style:none}
+.rules li{font-size:14px;padding:3px 0 3px 18px;position:relative;color:var(--ink)}
+.rules li::before{content:"•";position:absolute;left:4px;color:var(--accent);font-weight:700}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.entry .when{font-size:12px;font-weight:700;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
+.entry h3{font-family:'Outfit',sans-serif;font-size:19px;font-weight:700;margin:3px 0 8px}
+.tape{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tape span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500}
+.tape b{font-weight:700}
+.entry p{font-size:14.5px;line-height:1.55;margin-bottom:8px}
+.entry p:last-child{margin-bottom:0}
+.verdict{border-left:4px solid var(--accent);padding:2px 0 2px 12px;font-weight:500}
+.status{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;letter-spacing:.6px;padding:4px 11px;border-radius:999px;background:var(--chip)}
+.status.open{color:var(--wait)}
+.status.standing{color:var(--ok)}
+.peptopia-ftr{max-width:1200px;margin:26px auto 0;border-top:1px solid var(--line);padding-top:10px;text-align:center;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="peptopia-hdr">
+  <a class="brand" href="https://x-peps.com/investments/">
+    <img src="https://x-peps.com/btn-chart-gold.png" alt="Finance Portal">
+    <span><span class="bt">PEPTOPIA HEALTH, LLC</span><br><span class="bs">Finance Portal</span></span>
+  </a>
+  <button class="ic" id="finIndexBtn" aria-label="Finance index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+  <a class="ic" href="https://x-peps.com/investments/ai-rotation-report.html" aria-label="AI Rotation Report"><img src="https://x-peps.com/investments/ai-rotation-icon.png" alt="AI Rotation"></a>
+  <a class="ic" href="https://x-peps.com/investments/" aria-label="Finance home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+  <button class="ic" onclick="window.print()" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+  <button class="ic" id="themeBtn" aria-label="Toggle theme" style="font-size:20px;line-height:38px;width:38px;text-align:center">🌙</button>
+  <div class="fin-index-panel" id="finIndexPanel" hidden>
+    <a href="https://x-peps.com/investments/">Finance Portal</a>
+    <a href="https://x-peps.com/investments/ai-rotation-report.html">AI Rotation Report</a>
+    <a href="https://x-peps.com/investments/advice-log.html">Advice Log</a>
+    <a href="https://x-peps.com/investments/rotation-plan.html">Rotation Plan</a>
+    <a href="https://x-peps.com/investments/nvda.html">NVDA Poster</a>
+    <a href="https://x-peps.com/investments/spacex.html">SpaceX (SPCX) Poster</a>
+    <a href="https://x-peps.com/investments/apple.html">Apple Poster</a>
+    <a href="https://x-peps.com/investments/chevron.html">Chevron Poster</a>
+    <a href="https://x-peps.com/investments/lilly.html">Lilly Poster</a>
+    <a href="https://x-peps.com/investments/novo.html">Novo Nordisk Poster</a>
+    <a href="https://x-peps.com/retirement/mark-projection.html">Mark's Projection</a>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="kick">📓 INVESTMENT ADVICE LOG</span>
+  <h1>Every Call, On the Record</h1>
+  <p class="sub">A running log of the investment advice Muse gives David — the prices at the time, the call, and the reasoning. Advice only: David makes every trade himself. Newest first; each entry's status is updated as the call plays out.</p>
+</div>
+
+<div class="rules">
+  <h2>The priorities every call is judged against</h2>
+  <ul>
+    <li>The TSP is the safe core the retirement rests on. Fidelity money is aggressive growth only — money that can be risked.</li>
+    <li>Buy at limits, never chase at market. A missed fill is acceptable; a broken rule is not.</li>
+    <li>The BRAKE (set Dec 8): an export-control order against Nvidia, charges, a restatement, or a guidance cut pauses the NVDA ladder.</li>
+    <li>The AI sleeve stays under 20% of Fidelity money. The dividend income floor (~$7,600/yr after the planned Chevron trim) is protected.</li>
+    <li>Cash waiting to work stays in FDRXX — liquid and earning — ready the hour a limit prints.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="when">Monday, December 14, 2026 · 3:39 PM ET</div>
+  <h3>Full re-evaluation: buy nothing today; the cash stays in FDRXX</h3>
+  <div class="tape"><span><b>NVDA</b> $125.12 · −1.9%</span><span><b>SPCX</b> $146.96 · +1.5%</span><span><b>ANT</b> ~$125</span><span><b>AVGO</b> $351</span><span>Cash ~$40k in FDRXX</span></div>
+  <p>David asked for a fresh check of prices, the outlook for NVDA and SPCX, whether to buy anything today, and whether the $40k cash should be parked somewhere earning interest.</p>
+  <p class="verdict">Advice: no market buys. The four good-til-cancelled limits are the buy plan — NVDA $124.50 (which is also the 52-week low; the day's low was $124.68), AVGO $310, ANT $105 after tomorrow's lock-up release settles ($25k cap), SPCX $110 with a walk-away above $135. Leave the $40k in FDRXX: it already earns money-market interest (~3½–4%) with same-day access, and its job is to be ready when a limit prints. Moving it would earn a few dollars and cost that readiness.</p>
+  <p>Reasoning: NVDA's downtrend is intact (Bank of America cut its target to $180 today) but the brake has not tripped and the price sits on the year's floor. SPCX has momentum (+11% in five sessions, Tesla merger talks ended) but trades above the walk-away line. ANT's 303M-share unlock lands tomorrow at 6 AM — buying the day before it makes no sense at $125 against a $105 limit.</p>
+  <span class="status open">● OPEN — limits working, none filled</span>
+</div>
+
+<div class="entry">
+  <div class="when">Monday, December 14, 2026 · 12:57 PM ET</div>
+  <h3>NVDA coaching: no market buys; the ladder stands</h3>
+  <div class="tape"><span><b>NVDA</b> $125.05 · −1.95%</span><span><b>AVGO</b> $352.50</span><span><b>SPCX</b> $146.92</span><span><b>ANT</b> $125.89</span><span><b>CVX</b> $197.40</span></div>
+  <p class="verdict">Advice: no market buys today. NVDA's intraday low of $124.68 came within $0.18 of the $124.50 tranche-3 limit — that limit order is the only plan-consistent action. The morning's fade was the Dec 9 10-Q overhang being sold into, rotation into AVGO/ANT/SPCX, and export-control headlines — no new brake event.</p>
+  <p>Also confirmed from David's holdings statement: he still holds exactly 166.281 NVDA shares — none of the earlier day-limit orders ever filled.</p>
+  <span class="status open">● OPEN — superseded by the 3:39 PM entry, same verdict</span>
+</div>
+
+<div class="entry">
+  <div class="when">Saturday, December 12, 2026</div>
+  <h3>AI strategy reassessment: the plan does not change</h3>
+  <div class="tape"><span><b>NVDA</b> $127.53 · +1.56%</span><span><b>AVGO</b> $350.80 · +8.72%</span><span><b>ANT</b> $121.64 · +4.68%</span><span><b>SPCX</b> $144.76 · +3.98%</span><span><b>CVX</b> $198.47 · −5.53%</span></div>
+  <p class="verdict">Advice: hold the plan exactly as written. The AVGO starter does not trigger ($310 limit stands, price $350.80). The ANT starter still waits for the Dec 15 lock-up to settle. The Chevron trim waits for strength. SPCX levels unchanged ($110 buy, $135 walk-away). The brake has not fired. The AI sleeve is ~4.4% of its 20% cap.</p>
+  <span class="status standing">● STANDING — reaffirmed Dec 14</span>
+</div>
+
+<div class="entry">
+  <div class="when">Thursday, December 10, 2026</div>
+  <h3>The AI Rotation Report: the seven steps</h3>
+  <div class="tape"><span>Report: <b>AI Rotation Report</b></span><span>Rotation pool ≈ $46,321</span></div>
+  <p class="verdict">The plan this log measures against: (1) keep the NVDA ladder; (2) trim Chevron ~400 shares in two stages of 200, keeping 800 (~$5,700/yr of dividends); (3) hold Apple and Amazon; (4) start Broadcom ~$16,000 at a $310 limit or under; (5) ANT starter $10,000–$15,000 at $105 or under, only after the Dec 15 lock-up settles, hard cap $25,000; (6) cap the AI sleeve at 20% of Fidelity money; (7) protect the income floor — about $7,600/yr of dividends remains after the trim.</p>
+  <span class="status standing">● STANDING PLAN — full text in the AI Rotation Report</span>
+</div>
+
+<footer class="peptopia-ftr">Version 2026.12.14 · Created December 14, 2026</footer>
+</div>
+<script>
+var p=document.getElementById('finIndexPanel'),b=document.getElementById('finIndexBtn');
+b.addEventListener('click',function(e){e.stopPropagation();p.hidden=!p.hidden;});
+document.addEventListener('click',function(){p.hidden=true;});
+var t=document.getElementById('themeBtn');
+t.addEventListener('click',function(){var h=document.documentElement;var d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');t.textContent=d?'🌙':'☀️';});
+</script>
+</body>
+</html>

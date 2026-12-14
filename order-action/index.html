@@ -10,8 +10,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://x-peps.com/og-runner.png">
 
-<link rel="icon" type="image/png" href="/X-Peps/btn-orders-holo.png">
-<link rel="apple-touch-icon" href="/X-Peps/btn-orders-holo.png">
+<link rel="icon" type="image/png" href="https://x-peps.com/btn-orders-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-orders-holo.png">
 <!--
   Peptopia order-action page (NOT YET DEPLOYED — staged in
   ~/workspace/order-pipeline/; publish target: x-peps.com/order-action/,
@@ -43,8 +43,29 @@
   .spin { font-size:34px; }
   .fine { font-size:13px; color:#94A3B8; margin-top:16px; }
 </style>
+<style id="rome-hdr-css">
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 24px;position:relative;z-index:50}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.peptopia-logo{width:46px;height:46px;border-radius:50%}
+.peptopia-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;letter-spacing:.4px;line-height:1.15}
+.peptopia-tagline{display:block;font-size:10.5px;letter-spacing:1.6px;opacity:.75;font-weight:700}
+.peptopia-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.peptopia-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:none;border:none;cursor:pointer;padding:0}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+</style>
 </head>
 <body>
+<header class="peptopia-hdr">
+<a class="peptopia-brand" href="https://x-peps.com/">
+<img class="peptopia-logo" src="https://x-peps.com/btn-orders-holo.png" alt="Peptopia">
+<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">ORDERS</span></span>
+</a>
+<nav class="peptopia-nav" aria-label="Site">
+<a class="peptopia-iconbtn" href="https://x-peps.com/site-map/site-tree.html" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+<button type="button" class="peptopia-iconbtn" title="Print this page" aria-label="Print this page" onclick="window.print()"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+</nav>
+</header>
 <div class="wrap">
   <div class="card">
     <header>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kratom Spend — What I Pay</title>
+<meta name="description" content="What David pays for kratom, vendor by vendor — ranked by plain-leaf price per kilo, with a comparative analysis of the buys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f9f4; --surface:#ffffff; --surface2:#eef6ec;
+  --t1:#1c2a1c; --t2:#4c5f4c; --border:#cfe3cc;
+  --hdr:#dcebd2; --accent:#e85d04; --green:#1d9e4b; --red:#b3261e;
+}
+html.dark{
+  --bg:#0d150d; --surface:#162116; --surface2:#1b2a1b;
+  --t1:#e8f2e6; --t2:#a9bfa4; --border:#2c442c;
+  --hdr:#131711; --accent:#ff8c42; --green:#3ecf6e; --red:#ff7a70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Outfit",sans-serif}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:10px auto 0;padding:5px 24px}
+.peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--t1)}
+.peptopia-logo{width:46px;height:46px;border-radius:50%}
+.peptopia-wordmark{display:flex;flex-direction:column;font-family:"Outfit",sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;line-height:1.15}
+.peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--t2)}
+.peptopia-nav{display:flex;align-items:center;gap:.55rem}
+.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.peptopia-iconbtn:active{transform:translateY(1px)}
+main{max-width:1200px;margin:0 auto;padding:8px 24px 40px}
+.hero{padding:22px 4px 4px}
+.hero h1{font-size:2.2rem;font-weight:800;color:var(--accent);margin:0 0 4px}
+.hero p{color:var(--t2);margin:0;font-size:1rem;max-width:75ch}
+h2.sec{font-size:1.35rem;font-weight:800;color:var(--accent);margin:30px 0 8px}
+.tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:.93rem;vertical-align:top}
+th{font-family:"Outfit",sans-serif;font-weight:700;background:var(--surface2);font-size:.85rem;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+td.kg{font-weight:700;white-space:nowrap}
+td.num,th.num{text-align:center;width:2.2rem}
+tr.prosp td{background:rgba(232,93,4,.06)}
+.tag{display:inline-block;font-family:"Outfit",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.tag-list{background:var(--red);color:#fff}
+.tag-offer{background:var(--green);color:#fff}
+.foot{color:var(--t2);font-size:.85rem;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px 20px 12px;margin-top:12px}
+.card ul{margin:8px 0;padding-left:22px}
+.card li{margin:7px 0}
+.card li b{color:var(--t1)}
+.peptopia-ftr{max-width:1200px;margin:40px auto 0;padding:22px 24px;border-top:1px solid var(--border);text-align:center;font-size:.85rem;color:var(--t2)}
+.peptopia-ftr a{color:var(--green);text-decoration:none;font-weight:600}
+.ver{margin-top:14px;text-align:center;font-size:.78rem;color:var(--t2);opacity:.75}
+@media(max-width:640px){
+  .peptopia-hdr{padding:5px 10px;gap:8px}
+  .peptopia-logo{width:38px;height:38px}
+  .peptopia-wordmark{font-size:.68rem}
+  main{padding:8px 14px 32px}
+  .hero h1{font-size:1.7rem}
+  th,td{padding:8px 9px}
+}
+@media print{
+  .peptopia-hdr .peptopia-nav{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+<style id="kratom-spend-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  .tblwrap{overflow-x:auto}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  @page{size:letter portrait;margin:.4in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.tblwrap{break-inside:avoid}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="peptopia-hdr">
+  <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
+    <img class="peptopia-logo" src="https://x-peps.com/logo-runner-only.png" alt="Peptopia Health">
+    <span class="peptopia-wordmark">PEPTOPIA HEALTH<span class="peptopia-tagline">ADMIN PORTAL</span></span>
+  </a>
+  <nav class="peptopia-nav" aria-label="Page">
+    <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button type="button" class="peptopia-iconbtn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Kratom Spend — What I Pay</h1>
+    <p>Every kratom vendor I buy from, ranked by the one number that compares fairly: plain-leaf dollars per kilo. Built from my own order record (June–December 2026) plus menu prices on file.</p>
+  </div>
+
+  <h2 class="sec">The Ranking — Most Expensive to Least</h2>
+  <div class="tblwrap">
+    <table>
+      <tr><th class="num">#</th><th>Vendor</th><th>Typical order</th><th>$ per kg</th><th>Notes</th></tr>
+      <tr class="prosp"><td class="num">1</td><td><b>God&rsquo;s Kratom Kingdom</b><span class="tag tag-list">AT LIST</span></td><td>Split kilo, list price</td><td class="kg">$189.95</td><td>Prospective — never ordered. Single kilos list $159.95&ndash;$179.95/kg.</td></tr>
+      <tr><td class="num">2</td><td><b>Jaya Kratom</b></td><td>4-way split kilo, 50+ yr wild harvest</td><td class="kg">$189.00</td><td>Nov 23, 2026. Premium wild-harvest outlier &mdash; ~2&times; my norm.</td></tr>
+      <tr><td class="num">3</td><td><b>Bewitched Botanical</b></td><td>Mixed 125g/250g bags</td><td class="kg">$178.67&dagger;</td><td>Small sizes only. A 4&times;250g order ran $150.00/kg but included an enhanced bag.</td></tr>
+      <tr><td class="num">4</td><td><b>Wildcraft Herb Company</b></td><td>750g in 250g bags</td><td class="kg">$120.00&dagger;</td><td>Never a kilo order. Four orders ran $120.00&ndash;$212.23/kg.</td></tr>
+      <tr><td class="num">5</td><td><b>DTE Botanicals</b></td><td>1.5 kg split order</td><td class="kg">$105.40</td><td>Orders ran $105.40&ndash;$140.59/kg. Dropped Nov 21, 2026.</td></tr>
+      <tr><td class="num">6</td><td><b>Otie&rsquo;s Botanicals</b></td><td>500g + 5-way split kilo</td><td class="kg">$103.85</td><td>One order on record (Sep 22, 2026).</td></tr>
+      <tr><td class="num">7</td><td><b>WestKoast Botanicals</b></td><td>4-way split kilo</td><td class="kg">$99.00</td><td>Oct 250g-bag order ran $104.67/kg&dagger;.</td></tr>
+      <tr><td class="num">8</td><td><b>Tree Leaf Naturalist</b></td><td>4-way split kilo (menu)</td><td class="kg">$89.00</td><td>My actual mixed-size Oct order ran $159.36/kg; enhanced far higher (below).</td></tr>
+      <tr><td class="num">9</td><td><b>Lucky Herbals</b></td><td>4-way split kilo</td><td class="kg">$89.00</td><td>One earlier split kilo came in at $66.75/kg.</td></tr>
+      <tr><td class="num">10</td><td><b>Hudson Valley Botanicals</b></td><td>4-way split kilo</td><td class="kg">$74.52</td><td>Best true kilo rate I&rsquo;ve paid. One order on record.</td></tr>
+      <tr><td class="num">11</td><td><b>First Coast Tea Co.</b></td><td>5 &times; 250g bags</td><td class="kg">$69.76&dagger;</td><td>Beat most kilo prices from 250g bags. Second order ($37.20): quantity not recorded.</td></tr>
+      <tr><td class="num">12</td><td><b>Phantom Herbal</b></td><td>1 kg bag</td><td class="kg">$56.99</td><td>$49.99 + $7.00 shipping. Earlier 100g-bag order ran $143.27/kg&dagger;.</td></tr>
+      <tr class="prosp"><td class="num">13</td><td><b>God&rsquo;s Kratom Kingdom</b><span class="tag tag-offer">67% OFFER</span></td><td>1 kg powder at my offer price</td><td class="kg">$52.78&ndash;$59.38</td><td>Prospective — not yet ordered. Split kilo at the offer: $62.68.</td></tr>
+      <tr><td class="num">14</td><td><b>Soap Korner</b></td><td>6 &times; 250g bags (1.5 kg)</td><td class="kg">$50.00</td><td>Cheapest plain leaf I&rsquo;ve paid — free promo bag + free shipping.</td></tr>
+    </table>
+  </div>
+  <p class="foot">&dagger; Figure comes from sub-kilo sizes (250g or smaller), not a kilo order — small sizes always cost more per kilo. Full order-by-order detail: kratom-spend-ledger spreadsheet.</p>
+
+  <h2 class="sec">How the Buys Stack Up</h2>
+  <div class="card">
+    <ul>
+      <li><b>My kilo-split norm is $89&ndash;$100/kg</b> (Tree Leaf $89 &middot; WestKoast $99&ndash;$100.10 &middot; Lucky Herbals $89) — right at the established-vendor average of $90&ndash;$100/kg. Market context: retail single kilos run $75&ndash;$120, premium brands $140&ndash;$160, wholesale $40&ndash;$60.</li>
+      <li><b>Best true kilo rate paid:</b> Hudson Valley split kilo, <b>$74.52/kg</b> (Oct 15, 2026) — but only one order on record there.</li>
+      <li><b>Best rate overall:</b> Soap Korner, <b>$50.00/kg</b> — 1.5 kg for $75 with a free promo bag and free shipping (Nov 29, 2026). That is wholesale-level pricing.</li>
+      <li><b>Phantom Herbal&rsquo;s kilo:</b> $56.99/kg all-in ($49.99 + $7 shipping) — second-cheapest kilo on record.</li>
+      <li><b>First Coast beat the kilo buyers from small bags:</b> $69.76/kg across 5 &times; 250g ($87.20 for 1.25 kg). A second First Coast order ($37.20) has no quantity recorded, so no rate can be computed.</li>
+      <li><b>The size premium is real money.</b> Tree Leaf&rsquo;s own menu: $210/kg at 100g &middot; $144/kg at 250g &middot; $112&ndash;$118/kg at 500g &middot; $89/kg by the kilo. WestKoast&rsquo;s October 250g-bag order cost $104.67/kg against $99 for its kilo split.</li>
+      <li><b>Wildcraft has never sold me a kilo:</b> four orders at $120.00&ndash;$212.23/kg, the worst being 80g bags at $212.23/kg (Nov 4, 2026). Total Wildcraft spend: $392.37.</li>
+      <li><b>Bewitched plain leaf at 125&ndash;250g sizes cost $178.67/kg</b> (Oct 4, 2026) — near premium-brand pricing, for small bags.</li>
+      <li><b>Enhanced blends are the priciest habit on this page:</b> Tree Leaf, Dec 11, 2026 — six 125g enhanced blends averaged <b>$466.67/kg ($414.96&ndash;$640.88 by item)</b> against $89/kg for plain leaf. That one order was $406.</li>
+      <li><b>Jaya&rsquo;s wild-harvest kilo was $189.00</b> (Nov 23, 2026) — about double my $89&ndash;$100 norm and above the premium-brand band ($140&ndash;$160).</li>
+      <li><b>Otie&rsquo;s ran $103.85/kg</b> for 1.5 kg (500g + split kilo, Sep 22, 2026) — slightly above my kilo norm.</li>
+      <li><b>DTE took $679.50 across Oct&ndash;Nov 2026 orders ($837.60 including June)</b> — with a vendor I dropped on Nov 21, 2026. It includes a $248.31 order whose box was lost (replaced free) and whose quantity was never recorded.</li>
+      <li><b>Bewitched&rsquo;s $523.00 vendor total isn&rsquo;t all leaf:</b> a $31.25 candle/wax-melts-only order (Oct 31, 2026), plus a candle and wax melts inside the $207.75 order of Oct 21, 2026.</li>
+      <li><b>God&rsquo;s Kratom Kingdom at list ($159.95&ndash;$189.95/kg)</b> would be my most expensive vendor — premium-plus pricing. At my 67% offer ($52.78&ndash;$59.38/kg single kilo; $62.68 split) it drops to near the bottom of this table, under every kilo rate I currently pay.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">Where I Could Do Better</h2>
+  <div class="card">
+    <ul>
+      <li><b>Consolidate plain-leaf buying into kilo splits</b> at the best kilo vendors — Hudson Valley ($74.52) and Tree Leaf / WestKoast ($89&ndash;$99) — instead of scattering 250g reorders.</li>
+      <li><b>When a 250g bag proves itself, re-order it as a kilo.</b> The 250g size costs roughly $105&ndash;$179/kg depending on vendor, versus $89&ndash;$99 by the kilo.</li>
+      <li><b>Cap the enhanced blends.</b> At $415&ndash;$641/kg they are a treat line, not a staple — the Dec 11 Tree Leaf order alone ($406) equals about 4.5 plain kilos at Tree Leaf&rsquo;s $89.</li>
+      <li><b>Treat Jaya-tier wild-harvest pricing ($189/kg) as one-off sampling,</b> not rotation stock.</li>
+      <li><b>Use the God&rsquo;s Kratom Kingdom offer sample-first</b> (their free 130g sample), and only ever at the offer price — never at list.</li>
+      <li><b>Get a kilo quote from Wildcraft before any further order</b> — $392.37 spent there without ever seeing a bulk rate.</li>
+      <li><b>Keep candles and gifts out of vendor comparisons</b> — $31.25+ of the Bewitched total was never leaf.</li>
+    </ul>
+  </div>
+
+  <footer class="peptopia-ftr">
+    <div>Peptopia Health, LLC &middot; Kratom Spend Ledger &middot; Sources: my order record (shop-order-history.csv), Tree Leaf menu prices, and the God&rsquo;s Kratom Kingdom guide — all figures as of December 13, 2026.</div>
+    <p class="ver">Version 2026.12.13 · Created December 13, 2026</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'), im=document.getElementById('themeImg');
+  function upd(){ im.src = document.documentElement.classList.contains('dark')
+    ? 'https://x-peps.com/btn-sun-holo.png' : 'https://x-peps.com/btn-moon-holo.png'; }
+  b.addEventListener('click', function(){ document.documentElement.classList.toggle('dark'); upd(); });
+  upd();
+})();
+</script>
+</body>
+</html>

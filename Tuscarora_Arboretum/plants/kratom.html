@@ -84,6 +84,13 @@ html.dark .foot{color:#a7c4ae}
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="../style-themes.css"><script src="../style-switch.js" defer></script>
 
+<style id="hdr-logo-lock">
+.peptopia-hdr .peptopia-logo{width:46px!important;height:46px!important;flex:none;border-radius:50%}
+.peptopia-hdr .peptopia-logo.logo-light{display:none}
+html.dark .peptopia-hdr .peptopia-logo.logo-light,html[data-theme="dark"] .peptopia-hdr .peptopia-logo.logo-light{display:block}
+html.dark .peptopia-hdr .peptopia-logo.logo-dark,html[data-theme="dark"] .peptopia-hdr .peptopia-logo.logo-dark{display:none}
+@media(max-width:640px){.peptopia-hdr .peptopia-logo{width:38px!important;height:38px!important}}
+</style>
 </head><body>
 <header class="peptopia-hdr">
 <a class="peptopia-brand" href="../index.html">

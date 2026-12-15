@@ -31,7 +31,7 @@ html.dark{
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--font-body);line-height:1.5}
 /* ===== Peptopia site chrome (from x-peps.com; logo recolored to portal theme steel blue) ===== */
-.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:860px;margin:0 auto;padding:14px 24px 8px;position:relative;z-index:50}
+.peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 24px 8px;position:relative;z-index:50}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:none}
 .peptopia-logo.logo-light,.ftr-logo .logo-light{display:none}
@@ -82,7 +82,7 @@ html.dark .peptopia-ftr .ftr-logo:hover img{filter:none;opacity:1}
 #portalRoot{display:none}
 #portalRoot.unlocked{display:block}
 /* ===== Portal body ===== */
-main{max-width:860px;margin:0 auto;padding:10px 14px 10px}
+main{max-width:1200px;margin:0 auto;padding:10px 14px 10px}
 .ptitle{font-family:var(--font-head);font-weight:800;color:var(--orange);font-size:1.6rem;margin:0 0 2px}
 .psub{color:var(--t2);margin:0 0 8px}
 .strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
@@ -2821,7 +2821,7 @@ document.getElementById('bdPick').addEventListener('change',function(){
 
 <style id="portal-rework-css">
 /* ===== PORTAL REWORK PREVIEW (Nov 30, 2026) ===== */
-:root{--pagew:860px}
+:root{--pagew:1200px}
 header.peptopia-hdr,main{box-sizing:border-box!important;width:100%!important;max-width:var(--pagew)!important;margin-left:auto!important;margin-right:auto!important}
 header.peptopia-hdr{padding-left:14px!important;padding-right:14px!important}
 main>*{width:min(var(--uw,100%),100%)!important}

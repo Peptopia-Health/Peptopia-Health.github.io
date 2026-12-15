@@ -80,7 +80,7 @@
     .deliv-band h2{color:#000}
     h1,.step h2,.peptopia-wordmark{color:#005E8F}
   }
-</style>
+ .deliv .dnote{color:var(--muted)} .evh{font-family:Outfit,sans-serif;font-weight:800;font-size:1.05rem;color:var(--head);margin:16px 0 6px} .evtable{width:100%;border-collapse:collapse;font-size:.92rem} .evtable th,.evtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} .evtable th{font-family:Outfit,sans-serif;background:var(--callout)} </style>
 <script>
   function toggleTheme(){var el=document.documentElement;var dark=el.classList.toggle('dark');try{localStorage.setItem('rnttp-theme',dark?'dark':'light');}catch(e){}}
   (function(){try{if(localStorage.getItem('rnttp-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
@@ -201,6 +201,8 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <li>Confirm the problem is relevant to nursing practice and patient outcomes.</li>
     </ul>
   </section>
+    <div class="picot"><span class="picot-label">Deliverable 1 &middot; Problem statement</span>
+      <p>Nurses spend a large share of every shift feeding the record instead of facing the patient. A nurse holding an unfamiliar medication needs a fast, reliable way to research what it is before it goes any further. And AI is arriving in clinical practice faster than nurses are being trained for it: in a national VHA clinician survey, 88.2% called AI training a priority, but only 26.5% had received any, and confidence in judging AI bias sat at 36.5%. This project answers those three gaps &mdash; documentation burden, medication identification, and the AI literacy gap &mdash; with tools a nurse designs, tests, and critiques.</p></div>
 
   <section class="step">
     <div class="step-head"><span class="step-num">2</span><h2>Define the Project Purpose</h2></div>
@@ -225,6 +227,15 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <p>&ldquo;In [population/setting], how does [intervention], compared with [comparison], affect [outcome] within [time frame]?&rdquo;</p>
     </div>
   </section>
+    <div class="picot"><span class="picot-label">Deliverable 2 &middot; This project&rsquo;s PICOT question</span>
+      <p>&ldquo;In nurses on the mental-health unit at the Martinsburg VA during the RNTTP residency year, how does the three-tool AI suite &mdash; MedID, ChartBud, and SINurse, used under the project&rsquo;s guardrails &mdash; compared with current documentation, medication-identification, and AI-training practice, affect documentation burden, AI literacy, and medication-identification accuracy within the residency year (November 2026 &ndash; September 2027)?&rdquo;</p>
+      <ul>
+        <li><b>Population/setting:</b> Nurses on the mental-health unit at the Martinsburg VA &mdash; the RNTTP resident and the unit&rsquo;s nursing staff.</li>
+        <li><b>Intervention:</b> The three-tool AI suite: MedID (medication identification), ChartBud (AI-drafted documentation the nurse critiques before signing), and SINurse (the 10-part SI literacy series), used under the project&rsquo;s guardrails &mdash; human in the loop, privacy first, checked for bias, nurses at the design table.</li>
+        <li><b>Comparison:</b> Current practice &mdash; documentation, medication identification, and AI training as they stand without the tools.</li>
+        <li><b>Outcome:</b> Documentation burden, AI literacy (the pre/post literacy check), and medication-identification accuracy.</li>
+        <li><b>Time frame:</b> The RNTTP residency year &mdash; November 2026 to September 2027, Foundation to Delivery.</li>
+      </ul></div>
 
   <section class="step">
     <div class="step-head"><span class="step-num">4</span><h2>Obtain Stakeholder Support</h2></div>
@@ -234,6 +245,16 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <li>Obtain leadership approval before implementation.</li>
     </ul>
   </section>
+    <div class="picot"><span class="picot-label">This project&rsquo;s stakeholders</span>
+      <ul>
+        <li><b>RNTTP coordinator</b> &mdash; holds the project format; confirmed the project format early, and the topic was shared with the coordinator early (Project Lifecycle, Phases 1&ndash;2).</li>
+        <li><b>Preceptor</b> &mdash; Priscilla Odia, preceptor of record for the residency; Beth, Ade, and Brittany served as orientation preceptors on the unit.</li>
+        <li><b>Nurse manager</b> &mdash; &mdash;</li>
+        <li><b>Clinical educator</b> &mdash; &mdash;</li>
+        <li><b>Subject-matter experts</b> &mdash; &mdash;</li>
+        <li><b>Interdisciplinary partners</b> &mdash; &mdash;</li>
+      </ul>
+      <p><b>Leadership approval:</b> the project runs inside the RNTTP program structure &mdash; the kickoff briefing was delivered at the RNTTP Catch Up Hours / Orientation session on November 19, 2026, and the final presentation goes to the RNTTP class and VA leadership in Phase 5 (Delivery, September 2027).</p></div>
 
   <section class="step">
     <div class="step-head"><span class="step-num">5</span><h2>Search for Evidence</h2></div>
@@ -256,6 +277,8 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <li>Consistency of findings</li>
     </ul>
   </section>
+    <div class="picot"><span class="picot-label">Deliverable 4 &middot; Critical appraisal summary</span>
+      <p>The <a href="/admin-portal/rnttp-assessment.html">Tool Assessment</a> is this project&rsquo;s critical appraisal summary: five candidate tools weighed for existence, feasibility, and evidence &mdash; two cut, and ChartBud reframed as an evaluation and design study. The ChartBud page appraises the VA&rsquo;s first peer-reviewed ambient-scribe evaluation (Reddy et al., <i>Annals of Internal Medicine</i>, 2026) and builds its lesson into the design: AI drafts are starting points that require a nurse&rsquo;s critique before signature, never finished notes.</p></div>
 
   <section class="step">
     <div class="step-head"><span class="step-num">7</span><h2>Design the Practice Change</h2></div>
@@ -334,20 +357,65 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <li>Incorporate successful practices into routine care.</li>
     </ul>
   </section>
+    <div class="picot"><span class="picot-label">Deliverable 9 &middot; Sustainability recommendation</span>
+      <p>Keep the improvement by keeping the tools current and the checks scheduled. SINurse is a living page set &mdash; when the tools change, the modules change &mdash; and its literacy check repeats at 3 months. MedID and MedBuddy are portable, offline-capable copies, so the practice survives device and network changes. Recommendation: fold the literacy series into unit orientation materials, assign ongoing accountability for the three tools, and schedule follow-up audits of the Pain Points Log and the literacy check after Delivery.</p></div>
+
+  <div class="deliv-band"><h2>Project Measures &amp; Evaluation Plan</h2></div>
+  <div class="deliv">
+    <p class="lead">The project&rsquo;s measures, consolidated from the tools themselves (Point 8), and how the results will be evaluated (Point 10). This section is Deliverable 7, the evaluation plan.</p>
+    <div class="measures">
+      <div class="measure proc">
+        <h3>Process measures</h3>
+        <ul>
+          <li>Pain Points Log entries per week &mdash; target 3 entries a week, tracked in MedBuddy; the log has run since November 2026.</li>
+          <li>SINurse education completion &mdash; Parts 1&ndash;10 of the literacy series.</li>
+          <li>MedBuddy medication checks &mdash; the Eight Rights counter on each check (&ldquo;0 of 8 rights confirmed&rdquo;).</li>
+          <li>MedID identifications &mdash; counted in the on-device Med ID Log.</li>
+        </ul>
+      </div>
+      <div class="measure outc">
+        <h3>Outcome measures</h3>
+        <ul>
+          <li>AI literacy &mdash; a short literacy check before SINurse Part 1 and after Part 10, with a follow-up at 3 months.</li>
+          <li>Documentation burden &mdash; the documentation-burden audit and structured critique of AI-drafted nursing notes, using the Reddy et al. rubric extended to flowsheets and med-pass.</li>
+          <li>Medication-identification performance &mdash; the Med ID Log&rsquo;s record of identifications and the defects it catches (for example, the acamprosate lookup that returned nothing, then was fixed).</li>
+        </ul>
+      </div>
+      <div class="measure bal">
+        <h3>Balancing measures</h3>
+        <ul>
+          <li>Workload friction &mdash; the Pain Points Log&rsquo;s own categories (workarounds, scanner fights, unclear orders) are the project&rsquo;s running signal for unintended burden.</li>
+          <li>Privacy and safety guardrails &mdash; no patient identifiers in any tool, by construction; medication checks and charting are exercised in simulation only (November 25 rule).</li>
+        </ul>
+      </div>
+    </div>
+    <p><b>Evaluation plan (Point 10).</b> Baseline data collection is already running: the Pain Points Log has collected baseline workflow evidence since November 2026. Evaluation compares pre- and post-intervention data &mdash; the literacy check before Part 1 against after Part 10 and at 3 months; Pain Points Log patterns before and after each tool&rsquo;s introduction; the documentation-burden audit against ChartBud&rsquo;s drafts in simulation. Results will be read for whether outcomes improved, with limitations and unexpected findings named, using descriptive statistics or run charts as available. Formal evaluation lands in the project&rsquo;s later phases; the final presentation is Phase 5 (Delivery, September 2027).</p>
+  </div>
 
   <div class="deliv-band"><h2>Suggested RNTTP Project Deliverables</h2></div>
   <div class="deliv">
     <ol>
-      <li>Problem statement</li>
-      <li>PICOT question</li>
-      <li>Evidence table</li>
-      <li>Critical appraisal summary</li>
-      <li>Implementation plan</li>
-      <li>Data collection tool</li>
-      <li>Evaluation plan</li>
-      <li>Final presentation or poster</li>
-      <li>Sustainability recommendation</li>
+      <li>Problem statement <span class="dnote">&mdash; stated at Step 1 above, drawn from the Kickoff, ChartBud, and SINurse pages.</span></li>
+      <li>PICOT question <span class="dnote">&mdash; written out at Step 3 above.</span></li>
+      <li>Evidence table <span class="dnote">&mdash; below.</span></li>
+      <li>Critical appraisal summary <span class="dnote">&mdash; the <a href="/admin-portal/rnttp-assessment.html">Tool Assessment</a>; see Step 6 above.</span></li>
+      <li>Implementation plan <span class="dnote">&mdash; the <a href="/admin-portal/capstone-lifeline.html">Project Lifecycle</a>: five phases, November 2026 &ndash; September 2027.</span></li>
+      <li>Data collection tool <span class="dnote">&mdash; the <a href="/admin-portal/medbuddy.html#logH">Pain Points Log</a> in MedBuddy, running since November 2026.</span></li>
+      <li>Evaluation plan <span class="dnote">&mdash; Project Measures &amp; Evaluation Plan, above.</span></li>
+      <li>Final presentation or poster <span class="dnote">&mdash; scheduled: Phase 5, Delivery, September 2027.</span></li>
+      <li>Sustainability recommendation <span class="dnote">&mdash; at Step 12 above.</span></li>
     </ol>
+    <h3 class="evh">Deliverable 3 &middot; Evidence table</h3>
+    <table class="evtable">
+      <thead><tr><th>Source</th><th>What it shows</th><th>Where the project uses it</th></tr></thead>
+      <tbody>
+        <tr><td>Urbina et al., <i>Nature Machine Intelligence</i> 4(3):189&ndash;191 (2022), with the 2023 follow-up and the OECD incident record</td><td>A drug-discovery AI with its reward sign flipped generated 40,000 candidate molecules, rediscovering the nerve agent VX on its own.</td><td>The Vertical Launch; the project&rsquo;s guardrails</td></tr>
+        <tr><td>Reddy et al., <i>Annals of Internal Medicine</i> (2026)</td><td>The VA&rsquo;s first peer-reviewed evaluation of ambient scribes: human notes scored higher than AI-drafted notes in every case and every quality domain.</td><td>ChartBud&rsquo;s design &mdash; AI drafts require a nurse&rsquo;s critique before signature</td></tr>
+        <tr><td>National VHA clinician survey</td><td>88.2% called AI training a priority, but only 26.5% had received any; confidence in judging AI bias sat at 36.5%.</td><td>SINurse &mdash; the AI literacy gap</td></tr>
+        <tr><td>RxNav / RxNorm, openFDA, DailyMed (NLM &amp; FDA)</td><td>The authoritative medication data MedID checks live, with NDC lookup.</td><td>MedID&rsquo;s identification workflow</td></tr>
+        <tr><td>VA-wide landscape sources &mdash; PubMed / VA HSR&amp;D, ANA, VHA Directive 1351, VA.gov, FedScoop, Nextgov/FCW, Microsoft Learn</td><td>What already exists, what the VA has bought, and the rules any tool must fit.</td><td>Tool Assessment &mdash; which tools stand</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <footer><a href="/admin-portal/rnttp.html">&larr; Back to RNTTP</a> &middot; </footer>

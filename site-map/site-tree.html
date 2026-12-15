@@ -133,59 +133,89 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   #canvas{transform:none!important}
   body{background:#fff}
 }
+
+/* ---------- standard two-row header (Dec 15, 2026 — Workstream B) ---------- */
+.peptopia-hdr{background:var(--hdr);border-radius:14px;max-width:var(--hdrw);margin:0 auto;padding:8px 18px}
+.peptopia-hdr .hdr-row{display:flex;align-items:center;gap:12px}
+.peptopia-brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;text-decoration:none;color:inherit}
+.peptopia-logo{width:38px;height:38px;border-radius:50%;display:block;flex:none}
+.peptopia-wordmark{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.14em;line-height:1.1}
+.peptopia-tagline{font-family:'Outfit',sans-serif;font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.hdr-tools{display:flex;gap:10px;align-items:center;flex:none;margin-left:auto}
+.page-nav{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:6px;padding-top:6px;border-top:1.5px solid var(--line)}
+.pagehead{max-width:var(--hdrw);margin:14px auto 0;padding:0 4px}
+.pagehead h1{font-size:1.65rem;font-weight:800;line-height:1.1;color:#F06000}
+.pagehead .sub{color:var(--muted);font-size:.92rem;font-weight:500;margin-top:3px}
+/* selected-icon glow spec */
+.clf-on{box-shadow:0 0 0 3px #EE55FD,0 0 16px 5px rgba(238,85,253,.80),0 0 30px 10px rgba(238,85,253,.40),0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+/* legend collapse bar */
+.legend{padding:0;overflow:hidden}
+.legendbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;cursor:pointer;padding:10px 14px;font-family:'Outfit',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink)}
+.legendbar .lgarrow{font-size:1rem;line-height:1;transition:transform .18s ease}
+.legendbar[aria-expanded="true"] .lgarrow{transform:rotate(180deg)}
+.legendbody{padding:0 14px 12px}
+.cd a.tlink{color:inherit;text-decoration:none}
+.cd a.tlink:hover{text-decoration:underline}
+.ofam li a.tlink{color:inherit}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="ttl">
-    <h1>Site Tree — x-peps.com</h1>
-    <div class="sub">Every page on Peptopia Health, in its own container, color-coded by family — Full crawl of both GitHub repos, December 15, 2026.</div>
+<header class="peptopia-hdr">
+  <div class="hdr-row">
+    <a class="peptopia-brand" href="https://x-peps.com/site-map/site-tree.html" aria-label="Site Tree">
+      <img class="peptopia-logo" src="https://x-peps.com/btn-sitetree-holo.png" alt="Site Tree">
+      <span><span class="peptopia-wordmark">PEPTOPIA</span><br><span class="peptopia-tagline">Health &amp; Wellness</span></span>
+    </a>
+    <div class="hdr-tools">
+      <div class="hcell">
+        <button class="hbtn" id="printBtn" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+        <div class="hlbl">Print</div>
+      </div>
+      <div class="hcell">
+        <button class="hbtn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"><img id="themeIco" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Toggle dark mode"></button>
+        <div class="hlbl">Theme</div>
+      </div>
+    </div>
   </div>
-  <div class="hbtns">
+  <nav class="page-nav" aria-label="Page">
     <div class="hcell">
-      <a class="hbtn" href="https://x-peps.com/admin-portal/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
-      <div class="hlbl">Home</div>
-    </div>
-    <div class="hcell">
-      <button class="hbtn" id="sitetreeBtn" title="Site Tree" aria-label="Site Tree" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="https://x-peps.com/btn-sitetree-holo.png" alt="Site Tree"></button>
+      <button class="hbtn" id="sitetreeBtn" title="Site Tree — back to top" aria-label="Site Tree — back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="https://x-peps.com/btn-sitetree-holo.png" alt="Site Tree"></button>
       <div class="hlbl">Site Tree</div>
-    </div>
-    <div class="hcell">
-      <button class="hbtn" id="printBtn" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-      <div class="hlbl">Print</div>
     </div>
     <div class="hcell">
       <button class="hbtn" id="enlargeBtn" title="Enlarge the diagram" aria-label="Enlarge the diagram"><img src="https://x-peps.com/btn-enlarge-holo.png" alt="Enlarge"></button>
       <div class="hlbl">Enlarge</div>
     </div>
-    <div class="hcell">
-      <button class="hbtn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"><img id="themeIco" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Toggle dark mode"></button>
-      <div class="hlbl">Theme</div>
-    </div>
-  </div>
+  </nav>
 </header>
+<section class="pagehead">
+  <h1>Site Tree — x-peps.com</h1>
+  <div class="sub">Every page on Peptopia Health, in its own container, color-coded by family — Full crawl of both GitHub repos, December 15, 2026.</div>
+</section>
 <div class="wrap">
   <div class="stats">
-    <span class="stat"><b>251</b> pages total</span>
-    <span class="stat"><b>151</b> in the main repo</span>
+    <span class="stat"><b>250</b> pages total</span>
+    <span class="stat"><b>150</b> in the main repo</span>
     <span class="stat"><b>100</b> in the X-Peps repo</span>
     <span class="stat"><b>246</b> pages linked from another page</span>
-    <span class="stat"><b>5</b> orphans — no inbound link</span>
+    <span class="stat"><b>4</b> orphans — no inbound link</span>
     <span class="stat">Repo badge: <b>M</b> = main · <b>X</b> = X-Peps · <span class="odot" style="display:inline-block"></span> dashed card = orphan</span>
   </div>
   <div class="legend">
+    <button class="legendbar" id="legendToggle" aria-expanded="false" aria-controls="legendBody">Legend <span class="lgarrow" aria-hidden="true">&#9662;</span></button>
+    <div class="legendbody" id="legendBody" hidden>
     <h2>Legend — family colors (taken from the pages' own themes)</h2>
     <div class="cols">
       <div class="lcol">
         <span class="lg"><a class="swl" href="#c-portal" aria-label="Admin Portal container"><span class="sw" style="background:#2563EB"></span></a>Admin Portal <span class="n">64</span></span>
-        <span class="lg"><a class="swl" href="#c-career" aria-label="Career and Finance container"><span class="sw" style="background:#0070D0"></span></a>Career &amp; Finance <span class="n">15</span></span>
+        <span class="lg"><a class="swl" href="#c-career" aria-label="Career and Finance container"><span class="sw" style="background:#0070D0"></span></a>Career &amp; Finance <span class="n">14</span></span>
         <span class="lg"><a class="swl" href="#c-homepage" aria-label="Homepage holder container"><span class="sw" style="background:#9333EA"></span></a>Homepage holder <span class="n">1</span></span>
-        <span class="lg"><a class="swl" href="#c-glp" aria-label="GLP-1 and Smart Drug News container"><span class="sw" style="background:#9333EA"></span></a>GLP-1 &amp; Smart Drug News <span class="n">17</span></span>
+        <span class="lg"><a class="swl" href="#c-glp" aria-label="News: GLP-1 and Smart Drug News container"><span class="sw" style="background:#9333EA"></span></a>News: GLP-1 &amp; Smart Drug News <span class="n">17</span></span>
         <span class="lg"><a class="swl" href="#c-mhnursing" aria-label="Mental Health and Nursing container"><span class="sw" style="background:#7C3AED"></span></a>Mental Health &amp; Nursing <span class="n">22</span></span>
         <span class="lg"><a class="swl" href="#c-email" aria-label="Email container"><span class="sw" style="background:#7C3AED"></span></a>Email <span class="n">1</span></span>
       </div>
       <div class="lcol">
-        <span class="lg"><a class="swl" href="#c-kratom" aria-label="Kratom container"><span class="sw" style="background:#08672B"></span></a>Kratom <span class="n">38</span></span>
+        <span class="lg"><a class="swl" href="#c-kratom" aria-label="Kratom Portal container"><span class="sw" style="background:#08672B"></span></a>Kratom Portal <span class="n">38</span></span>
         <span class="lg"><a class="swl" href="#c-pharma" aria-label="Pharma and Peptide container"><span class="sw" style="background:#10B981"></span></a>Pharma &amp; Peptide <span class="n">22</span></span>
         <span class="lg"><a class="swl" href="#c-previews" aria-label="Previews and Mockups container"><span class="sw" style="background:#64748B"></span></a>Previews &amp; Mockups <span class="n">6</span></span>
         <span class="lg"><a class="swl" href="#c-standalone" aria-label="Standalone and Ops Docs container"><span class="sw" style="background:#64748B"></span></a>Standalone / Ops Docs <span class="n">7</span></span>
@@ -196,8 +226,9 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <span class="lg"><a class="swl" href="#c-xpeps" aria-label="X-Peps Research Hub container"><span class="sw" style="background:#D97706"></span></a>X-Peps Research Hub <span class="n">1</span></span>
         <span class="lg"><a class="swl" href="#c-guides" aria-label="Corrections Nursing container"><span class="sw" style="background:#F7A040"></span></a>Corrections Nursing <span class="n">16</span></span>
         <span class="lg"><a class="swl" href="#c-store" aria-label="Store and Shipping Ops container"><span class="sw" style="background:#F06000"></span></a>Store &amp; Shipping Ops <span class="n">4</span></span>
-        <span class="lg"><a class="swl" href="#c-orphans" aria-label="Orphans container"><span class="sw" style="background:#DC2626"></span></a>Orphans <span class="n">5</span></span>
+        <span class="lg"><a class="swl" href="#c-orphans" aria-label="Orphans container"><span class="sw" style="background:#DC2626"></span></a>Orphans <span class="n">4</span></span>
       </div>
+    </div>
     </div>
   </div>
   <div class="zbar">
@@ -213,7 +244,7 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
     <div class="panel rootcard" id="c-homepage" style="--gc:#9333EA">
       <div class="ph"><a class="tlink" href="https://x-peps.com/" target="_blank" rel="noopener">ROOT — Homepage (holder)</a> <span class="cnt">1 page</span></div>
       <div class="bd">
-        <div class="cd"><b>Peptopia Health</b><i>index.html</i><span class="rp">M</span></div>
+        <div class="cd"><b><a class="tlink" href="https://x-peps.com/index.html" target="_blank" rel="noopener">Peptopia Health</a></b><i>index.html</i><span class="rp">M</span></div>
         <p class="note" style="margin-top:8px">The holder homepage carries exactly <b>one outbound link</b> — to the /email/ page. The site does not hang off the homepage — it hangs off the two hubs to the right, both reached by direct URL, header icons, and bookmarks.</p>
       </div>
     </div>
@@ -222,14 +253,14 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
       <div class="panel" style="--gc:#2563EB">
         <div class="ph"><a class="tlink" href="https://x-peps.com/admin-portal/" target="_blank" rel="noopener">HUB 1 — Admin Portal</a> <span class="cnt">64 pages</span></div>
         <div class="bd">
-          <div class="cd"><b>Admin Portal</b><i>admin-portal/index.html</i><span class="rp">M</span></div>
+          <div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/index.html" target="_blank" rel="noopener">Admin Portal</a></b><i>admin-portal/index.html</i><span class="rp">M</span></div>
           <p class="note" style="margin-top:8px">The site's command center and its only true crossroads — it links out to 89 pages across every family on the site, and 50 pages link back to it. Full tree in its panel below.</p>
         </div>
       </div>
       <div class="panel" id="c-xpeps" style="--gc:#D97706">
         <div class="ph" style="color:#241533"><a class="tlink" href="https://x-peps.com/X-Peps/" target="_blank" rel="noopener">HUB 2 — X-Peps Research Hub</a> <span class="cnt">1 page</span></div>
         <div class="bd">
-          <div class="cd"><b>Research Guides — Peptopia Health</b><i>X-Peps/index.html</i><span class="rp">X</span></div>
+          <div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/index.html" target="_blank" rel="noopener">Research Guides — Peptopia Health</a></b><i>X-Peps/index.html</i><span class="rp">X</span></div>
           <p class="note" style="margin-top:8px">Root hub of the X-Peps repo. Links out to 30 pages, most of them Pharma &amp; Peptide guides — and 81 pages link back to it.</p>
         </div>
       </div>
@@ -242,79 +273,79 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note" style="margin-top:8px">The portal also holds the build-script texts under <i>admin-portal/scripts/</i> (.txt files, not pages).</p>
 
         <ul class="tree">
-          <li><div class="cd"><b>Admin Portal</b><i>admin-portal/index.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/index.html" target="_blank" rel="noopener">Admin Portal</a></b><i>admin-portal/index.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>AI &amp;amp; the Future of Veteran Care</b><i>admin-portal/rnttp.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/rnttp.html" target="_blank" rel="noopener">AI &amp;amp; the Future of Veteran Care</a></b><i>admin-portal/rnttp.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>Homework W1</b><i>admin-portal/homework-2026-11-01.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Homework W2</b><i>admin-portal/homework-2026-11-08.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Homework W3</b><i>admin-portal/homework-2026-11-15.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Homework W4</b><i>admin-portal/homework-2026-11-22.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Homework W5</b><i>admin-portal/homework-2026-11-29.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Homework W6</b><i>admin-portal/homework-2026-12-06.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>RNTTP Portal</b><i>admin-portal/RNTTP_index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Tool Assessment</b><i>admin-portal/rnttp-assessment.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-11-01.html" target="_blank" rel="noopener">Homework W1</a></b><i>admin-portal/homework-2026-11-01.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-11-08.html" target="_blank" rel="noopener">Homework W2</a></b><i>admin-portal/homework-2026-11-08.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-11-15.html" target="_blank" rel="noopener">Homework W3</a></b><i>admin-portal/homework-2026-11-15.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-11-22.html" target="_blank" rel="noopener">Homework W4</a></b><i>admin-portal/homework-2026-11-22.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-11-29.html" target="_blank" rel="noopener">Homework W5</a></b><i>admin-portal/homework-2026-11-29.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/homework-2026-12-06.html" target="_blank" rel="noopener">Homework W6</a></b><i>admin-portal/homework-2026-12-06.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/RNTTP_index.html" target="_blank" rel="noopener">RNTTP Portal</a></b><i>admin-portal/RNTTP_index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/rnttp-assessment.html" target="_blank" rel="noopener">Tool Assessment</a></b><i>admin-portal/rnttp-assessment.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Build Commands</b><i>admin-portal/build-commands.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Cancel GoDaddy</b><i>admin-portal/cancel-godaddy-services.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Career</b><i>admin-portal/career.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/build-commands.html" target="_blank" rel="noopener">Build Commands</a></b><i>admin-portal/build-commands.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/cancel-godaddy-services.html" target="_blank" rel="noopener">Cancel GoDaddy</a></b><i>admin-portal/cancel-godaddy-services.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career.html" target="_blank" rel="noopener">Career</a></b><i>admin-portal/career.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>VA Tasking</b><i>admin-portal/va-tasking.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/va-tasking.html" target="_blank" rel="noopener">VA Tasking</a></b><i>admin-portal/va-tasking.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Change Log</b><i>admin-portal/change-log.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>ChartBud</b><i>admin-portal/chartbud.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Cover Eastridge</b><i>admin-portal/career-docs/cover-letter-eastridge.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Cover Intermountain</b><i>admin-portal/career-docs/cover-letter-intermountain.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Cover MHRRTP</b><i>admin-portal/career-docs/cover-letter-mhrrtp.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Cover PeopleOne</b><i>admin-portal/career-docs/cover-letter-peopleone.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>EBP Project</b><i>admin-portal/rnttp-ebp-project.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Essential Drugs</b><i>admin-portal/essential-drugs.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Extract to Leaf Converter</b><i>admin-portal/extract-leaf-converter.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Favorites</b><i>admin-portal/favorites.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/change-log.html" target="_blank" rel="noopener">Change Log</a></b><i>admin-portal/change-log.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/chartbud.html" target="_blank" rel="noopener">ChartBud</a></b><i>admin-portal/chartbud.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/cover-letter-eastridge.html" target="_blank" rel="noopener">Cover Eastridge</a></b><i>admin-portal/career-docs/cover-letter-eastridge.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/cover-letter-intermountain.html" target="_blank" rel="noopener">Cover Intermountain</a></b><i>admin-portal/career-docs/cover-letter-intermountain.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/cover-letter-mhrrtp.html" target="_blank" rel="noopener">Cover MHRRTP</a></b><i>admin-portal/career-docs/cover-letter-mhrrtp.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/cover-letter-peopleone.html" target="_blank" rel="noopener">Cover PeopleOne</a></b><i>admin-portal/career-docs/cover-letter-peopleone.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/rnttp-ebp-project.html" target="_blank" rel="noopener">EBP Project</a></b><i>admin-portal/rnttp-ebp-project.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/essential-drugs.html" target="_blank" rel="noopener">Essential Drugs</a></b><i>admin-portal/essential-drugs.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/extract-leaf-converter.html" target="_blank" rel="noopener">Extract to Leaf Converter</a></b><i>admin-portal/extract-leaf-converter.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/favorites.html" target="_blank" rel="noopener">Favorites</a></b><i>admin-portal/favorites.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>ChartBud App</b><i>admin-portal/chartbud-app.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Favicon Store</b><i>admin-portal/icon-store-favicons.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Kratom Legality — theme color palette</b> <span class="tag">retained Nov 16, 2026</span><i>admin-portal/palette-legality-11-16-26.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Nursing Education</b><i>admin-portal/nursing-education.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Shipping &amp; Pharma</b> <span class="tag">sales flow log</span><i>admin-portal/sales-flow-log.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Vertical Launch — Capstone Research Sighting</b><i>admin-portal/capstone-vertical-launch.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/chartbud-app.html" target="_blank" rel="noopener">ChartBud App</a></b><i>admin-portal/chartbud-app.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-favicons.html" target="_blank" rel="noopener">Favicon Store</a></b><i>admin-portal/icon-store-favicons.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/palette-legality-11-16-26.html" target="_blank" rel="noopener">Kratom Legality — theme color palette</a></b> <span class="tag">retained Nov 16, 2026</span><i>admin-portal/palette-legality-11-16-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/nursing-education.html" target="_blank" rel="noopener">Nursing Education</a></b><i>admin-portal/nursing-education.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/sales-flow-log.html" target="_blank" rel="noopener">Shipping &amp; Pharma</a></b> <span class="tag">sales flow log</span><i>admin-portal/sales-flow-log.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/capstone-vertical-launch.html" target="_blank" rel="noopener">The Vertical Launch — Capstone Research Sighting</a></b><i>admin-portal/capstone-vertical-launch.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Finance</b><i>admin-portal/finance.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Store</b><i>admin-portal/icon-store.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/finance.html" target="_blank" rel="noopener">Finance</a></b><i>admin-portal/finance.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store.html" target="_blank" rel="noopener">Icon Store</a></b><i>admin-portal/icon-store.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>Icon Beads</b><i>admin-portal/icon-store-beads.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Catch-All</b><i>admin-portal/icon-store-catch-all.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Charts</b><i>admin-portal/icon-store-charts.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Clinical</b><i>admin-portal/icon-store-clinical.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Flasks</b><i>admin-portal/icon-store-flasks.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Guides</b><i>admin-portal/icon-store-guides.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Kratom</b><i>admin-portal/icon-store-kratom.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Logos</b><i>admin-portal/icon-store-logos.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Navigation</b><i>admin-portal/icon-store-navigation.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Themes</b><i>admin-portal/icon-store-themes.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Icon Time</b><i>admin-portal/icon-store-time.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-beads.html" target="_blank" rel="noopener">Icon Beads</a></b><i>admin-portal/icon-store-beads.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-catch-all.html" target="_blank" rel="noopener">Icon Catch-All</a></b><i>admin-portal/icon-store-catch-all.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-charts.html" target="_blank" rel="noopener">Icon Charts</a></b><i>admin-portal/icon-store-charts.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-clinical.html" target="_blank" rel="noopener">Icon Clinical</a></b><i>admin-portal/icon-store-clinical.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-flasks.html" target="_blank" rel="noopener">Icon Flasks</a></b><i>admin-portal/icon-store-flasks.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-guides.html" target="_blank" rel="noopener">Icon Guides</a></b><i>admin-portal/icon-store-guides.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-kratom.html" target="_blank" rel="noopener">Icon Kratom</a></b><i>admin-portal/icon-store-kratom.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-logos.html" target="_blank" rel="noopener">Icon Logos</a></b><i>admin-portal/icon-store-logos.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-navigation.html" target="_blank" rel="noopener">Icon Navigation</a></b><i>admin-portal/icon-store-navigation.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-themes.html" target="_blank" rel="noopener">Icon Themes</a></b><i>admin-portal/icon-store-themes.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/icon-store-time.html" target="_blank" rel="noopener">Icon Time</a></b><i>admin-portal/icon-store-time.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Kratom Inventory</b><i>admin-portal/kratom-inventory.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Kratom Orders</b><i>admin-portal/kratom-orders.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Kratom Spend</b><i>admin-portal/kratom-spend.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Med ID</b> <span class="tag">pill identifier app</span><i>admin-portal/pill-identifier.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>MedBuddy</b><i>admin-portal/medbuddy.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>MedPass</b><i>admin-portal/medpass-one-page.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Peptides</b><i>admin-portal/peptides.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Pill Identifier</b> <span class="tag">portable copy</span><i>admin-portal/pill-identifier-portable.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Platforms</b><i>admin-portal/platforms.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Resume Eastridge</b><i>admin-portal/career-docs/resume-eastridge.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Resume Intermountain</b><i>admin-portal/career-docs/resume-intermountain.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Resume MHRRTP</b><i>admin-portal/career-docs/resume-mhrrtp.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Resume PeopleOne</b><i>admin-portal/career-docs/resume-peopleone.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>RNTTP Capstone — Project Lifeline</b><i>admin-portal/capstone-lifeline.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>SBAR</b><i>admin-portal/sbar-handover.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>SINurse</b><i>admin-portal/sinurse.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Stimulants</b><i>admin-portal/stimulants.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Studio</b><i>admin-portal/studio.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Toolbox — Peptopia Admin</b><i>admin-portal/toolbox.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Vendor Review Research — DTE, WildCraft, Tree Leaf</b><i>admin-portal/vendor-review-research-11-09-26.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>WestKoast Botanicals — 4-Way Split Recommendation</b><i>admin-portal/recommendations/westkoast-4-way-split.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/kratom-inventory.html" target="_blank" rel="noopener">Kratom Inventory</a></b><i>admin-portal/kratom-inventory.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/kratom-orders.html" target="_blank" rel="noopener">Kratom Orders</a></b><i>admin-portal/kratom-orders.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/kratom-spend.html" target="_blank" rel="noopener">Kratom Spend</a></b><i>admin-portal/kratom-spend.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/pill-identifier.html" target="_blank" rel="noopener">Med ID</a></b> <span class="tag">pill identifier app</span><i>admin-portal/pill-identifier.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/medbuddy.html" target="_blank" rel="noopener">MedBuddy</a></b><i>admin-portal/medbuddy.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/medpass-one-page.html" target="_blank" rel="noopener">MedPass</a></b><i>admin-portal/medpass-one-page.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/peptides.html" target="_blank" rel="noopener">Peptides</a></b><i>admin-portal/peptides.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/pill-identifier-portable.html" target="_blank" rel="noopener">Pill Identifier</a></b> <span class="tag">portable copy</span><i>admin-portal/pill-identifier-portable.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/platforms.html" target="_blank" rel="noopener">Platforms</a></b><i>admin-portal/platforms.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/resume-eastridge.html" target="_blank" rel="noopener">Resume Eastridge</a></b><i>admin-portal/career-docs/resume-eastridge.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/resume-intermountain.html" target="_blank" rel="noopener">Resume Intermountain</a></b><i>admin-portal/career-docs/resume-intermountain.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/resume-mhrrtp.html" target="_blank" rel="noopener">Resume MHRRTP</a></b><i>admin-portal/career-docs/resume-mhrrtp.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/career-docs/resume-peopleone.html" target="_blank" rel="noopener">Resume PeopleOne</a></b><i>admin-portal/career-docs/resume-peopleone.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/capstone-lifeline.html" target="_blank" rel="noopener">RNTTP Capstone — Project Lifeline</a></b><i>admin-portal/capstone-lifeline.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/sbar-handover.html" target="_blank" rel="noopener">SBAR</a></b><i>admin-portal/sbar-handover.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/sinurse.html" target="_blank" rel="noopener">SINurse</a></b><i>admin-portal/sinurse.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/stimulants.html" target="_blank" rel="noopener">Stimulants</a></b><i>admin-portal/stimulants.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/studio.html" target="_blank" rel="noopener">Studio</a></b><i>admin-portal/studio.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/toolbox.html" target="_blank" rel="noopener">The Toolbox — Peptopia Admin</a></b><i>admin-portal/toolbox.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/vendor-review-research-11-09-26.html" target="_blank" rel="noopener">Vendor Review Research — DTE, WildCraft, Tree Leaf</a></b><i>admin-portal/vendor-review-research-11-09-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/admin-portal/recommendations/westkoast-4-way-split.html" target="_blank" rel="noopener">WestKoast Botanicals — 4-Way Split Recommendation</a></b><i>admin-portal/recommendations/westkoast-4-way-split.html</i><span class="rp">M</span></div></li>
           </ul></li>
         </ul>
       </div>
@@ -325,7 +356,7 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note">Audio player pages under <i>briefings/</i>. Only the Capstone Kickoff Briefing survives: the six daily morning/evening players and their audio chunks were deleted on December 12, 2026 on David's order, and the homepage audio container that listed them was removed the same day. (The December 11 morning player had already been deleted on December 11 under the linked-from-a-content-page rule.)</p>
 
         <ul class="flat">
-          <li><div class="cd"><b>Capstone Kickoff Briefing — November 19, 2026</b><i>briefings/capstone-briefing-11-19-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/briefings/capstone-briefing-11-19-26.html" target="_blank" rel="noopener">Capstone Kickoff Briefing — November 19, 2026</a></b><i>briefings/capstone-briefing-11-19-26.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
@@ -333,93 +364,97 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
       <h2><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/" target="_blank" rel="noopener">Tuscarora Arboretum</a> <span class="cnt">36 pages · all M</span></h2>
       <div class="bd">
         <ul class="tree">
-          <li><div class="cd"><b>Plants</b><i>Tuscarora_Arboretum/plants/index.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/index.html" target="_blank" rel="noopener">Tuscarora Arboretum — Martinsburg, West Virginia</a></b><i>Tuscarora_Arboretum/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/index.html" target="_blank" rel="noopener">Artifacts</a></b><i>Tuscarora_Arboretum/artifacts/index.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>Aglaonema 'Lady Valentine'</b><i>Tuscarora_Arboretum/plants/aglaonema-lady-valentine.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Aglaonema 'Siam Aurora'</b><i>Tuscarora_Arboretum/plants/aglaonema-siam-aurora.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Aglaonema — Chinese Evergreen</b><i>Tuscarora_Arboretum/plants/aglaonema.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Artifacts</b><i>Tuscarora_Arboretum/artifacts/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Canada Goldenrod</b><i>Tuscarora_Arboretum/plants/canada-goldenrod.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Coral Cactus</b><i>Tuscarora_Arboretum/plants/euphorbia-lactea-cristata.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Firesticks</b><i>Tuscarora_Arboretum/plants/euphorbia-tirucalli.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Ginkgo — The Tree That Outlived the Dinosaurs</b><i>Tuscarora_Arboretum/plants/ginkgo.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Gooseberry</b><i>Tuscarora_Arboretum/plants/gooseberry.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>History</b><i>Tuscarora_Arboretum/history/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Hoya 'Snow Caps'</b><i>Tuscarora_Arboretum/plants/hoya-lacunosa-snow-caps.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Kratom Plant</b><i>Tuscarora_Arboretum/plants/kratom.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Monstera adansonii</b><i>Tuscarora_Arboretum/plants/monstera-adansonii.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Oakland Holly</b><i>Tuscarora_Arboretum/plants/oakland-holly.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Snow White Waffle Plant</b><i>Tuscarora_Arboretum/plants/snow-white-waffle-plant.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Stapelia grandiflora — Carrion Flower</b><i>Tuscarora_Arboretum/plants/stapelia-grandiflora.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Tiger Paws</b><i>Tuscarora_Arboretum/plants/begonia-tiger-paws.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/bottles/index.html" target="_blank" rel="noopener">Bottles</a></b><i>Tuscarora_Arboretum/artifacts/bottles/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/marbles/index.html" target="_blank" rel="noopener">Marbles</a></b><i>Tuscarora_Arboretum/artifacts/marbles/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-planter-guide.html" target="_blank" rel="noopener">McCoy Floraline Pedestal Planter</a></b><i>Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-planter-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-strategy.html" target="_blank" rel="noopener">McCoy's Floraline Strategy</a></b><i>Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-strategy.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/pottery/index.html" target="_blank" rel="noopener">Pottery</a></b><i>Tuscarora_Arboretum/artifacts/pottery/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-guide.html" target="_blank" rel="noopener">The 1937 Hamilton Bottle — Identification &amp; History Guide</a></b><i>Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-podcast.html" target="_blank" rel="noopener">The 1937 Hamilton Bottle — Podcast</a></b><i>Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-podcast.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-guide.html" target="_blank" rel="noopener">The Galaxy Marble — Identification &amp; History Guide</a></b><i>Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-podcast.html" target="_blank" rel="noopener">The Galaxy Marble — Podcast</a></b><i>Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-podcast.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-guide.html" target="_blank" rel="noopener">The Mint Swirl — Identification &amp; History Guide</a></b><i>Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-podcast.html" target="_blank" rel="noopener">The Mint Swirl — Podcast</a></b><i>Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-podcast.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Tuscarora Arboretum — Martinsburg, West Virginia</b><i>Tuscarora_Arboretum/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Bottles</b><i>Tuscarora_Arboretum/artifacts/bottles/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Build a New Item</b> <span class="tag">internal build page</span><i>Tuscarora_Arboretum/build.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Clifford Guide</b><i>Tuscarora_Arboretum/history/j-r-clifford-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>J.R. Clifford</b><i>Tuscarora_Arboretum/history/clifford.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Marbles</b><i>Tuscarora_Arboretum/artifacts/marbles/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>McCoy Floraline Pedestal Planter</b><i>Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-planter-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>McCoy's Floraline Strategy</b><i>Tuscarora_Arboretum/artifacts/pottery/mccoy-floraline-strategy.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Pottery</b><i>Tuscarora_Arboretum/artifacts/pottery/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Roundhouse</b><i>Tuscarora_Arboretum/history/roundhouse.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Roundhouse Guide</b><i>Tuscarora_Arboretum/history/roundhouse-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Stapelia grandiflora — Podcast</b><i>Tuscarora_Arboretum/plants/stapelia-grandiflora-podcast.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The 1937 Hamilton Bottle — Identification &amp; History Guide</b><i>Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The 1937 Hamilton Bottle — Podcast</b><i>Tuscarora_Arboretum/artifacts/bottles/hamilton-bottle-podcast.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Galaxy Marble — Identification &amp; History Guide</b><i>Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Galaxy Marble — Podcast</b><i>Tuscarora_Arboretum/artifacts/marbles/galaxy-marble-podcast.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Mint Swirl — Identification &amp; History Guide</b><i>Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>The Mint Swirl — Podcast</b><i>Tuscarora_Arboretum/artifacts/marbles/mint-swirl-marble-podcast.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/index.html" target="_blank" rel="noopener">Plants</a></b><i>Tuscarora_Arboretum/plants/index.html</i><span class="rp">M</span></div>
+          <ul>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/aglaonema-lady-valentine.html" target="_blank" rel="noopener">Aglaonema 'Lady Valentine'</a></b><i>Tuscarora_Arboretum/plants/aglaonema-lady-valentine.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/aglaonema-siam-aurora.html" target="_blank" rel="noopener">Aglaonema 'Siam Aurora'</a></b><i>Tuscarora_Arboretum/plants/aglaonema-siam-aurora.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/aglaonema.html" target="_blank" rel="noopener">Aglaonema — Chinese Evergreen</a></b><i>Tuscarora_Arboretum/plants/aglaonema.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/canada-goldenrod.html" target="_blank" rel="noopener">Canada Goldenrod</a></b><i>Tuscarora_Arboretum/plants/canada-goldenrod.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/euphorbia-lactea-cristata.html" target="_blank" rel="noopener">Coral Cactus</a></b><i>Tuscarora_Arboretum/plants/euphorbia-lactea-cristata.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/euphorbia-tirucalli.html" target="_blank" rel="noopener">Firesticks</a></b><i>Tuscarora_Arboretum/plants/euphorbia-tirucalli.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/ginkgo.html" target="_blank" rel="noopener">Ginkgo — The Tree That Outlived the Dinosaurs</a></b><i>Tuscarora_Arboretum/plants/ginkgo.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/gooseberry.html" target="_blank" rel="noopener">Gooseberry</a></b><i>Tuscarora_Arboretum/plants/gooseberry.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/hoya-lacunosa-snow-caps.html" target="_blank" rel="noopener">Hoya 'Snow Caps'</a></b><i>Tuscarora_Arboretum/plants/hoya-lacunosa-snow-caps.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/kratom.html" target="_blank" rel="noopener">Kratom Plant</a></b><i>Tuscarora_Arboretum/plants/kratom.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/monstera-adansonii.html" target="_blank" rel="noopener">Monstera adansonii</a></b><i>Tuscarora_Arboretum/plants/monstera-adansonii.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/oakland-holly.html" target="_blank" rel="noopener">Oakland Holly</a></b><i>Tuscarora_Arboretum/plants/oakland-holly.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/snow-white-waffle-plant.html" target="_blank" rel="noopener">Snow White Waffle Plant</a></b><i>Tuscarora_Arboretum/plants/snow-white-waffle-plant.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/stapelia-grandiflora.html" target="_blank" rel="noopener">Stapelia grandiflora — Carrion Flower</a></b><i>Tuscarora_Arboretum/plants/stapelia-grandiflora.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/begonia-tiger-paws.html" target="_blank" rel="noopener">Tiger Paws</a></b><i>Tuscarora_Arboretum/plants/begonia-tiger-paws.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/plants/stapelia-grandiflora-podcast.html" target="_blank" rel="noopener">Stapelia grandiflora — Podcast</a></b><i>Tuscarora_Arboretum/plants/stapelia-grandiflora-podcast.html</i><span class="rp">M</span></div></li>
+          </ul></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/history/index.html" target="_blank" rel="noopener">History</a></b><i>Tuscarora_Arboretum/history/index.html</i><span class="rp">M</span></div>
+          <ul>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/history/j-r-clifford-guide.html" target="_blank" rel="noopener">Clifford Guide</a></b><i>Tuscarora_Arboretum/history/j-r-clifford-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/history/clifford.html" target="_blank" rel="noopener">J.R. Clifford</a></b><i>Tuscarora_Arboretum/history/clifford.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/history/roundhouse.html" target="_blank" rel="noopener">Roundhouse</a></b><i>Tuscarora_Arboretum/history/roundhouse.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/history/roundhouse-guide.html" target="_blank" rel="noopener">Roundhouse Guide</a></b><i>Tuscarora_Arboretum/history/roundhouse-guide.html</i><span class="rp">M</span></div></li>
+          </ul></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Tuscarora_Arboretum/build.html" target="_blank" rel="noopener">Build a New Item</a></b> <span class="tag">internal build page</span><i>Tuscarora_Arboretum/build.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
     <section class="panel" id="c-kratom" style="--gc:#08672B">
-      <h2><a class="tlink" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" target="_blank" rel="noopener">Kratom</a> <span class="cnt">38 pages · 36 X + 2 M</span></h2>
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" target="_blank" rel="noopener">Kratom Portal</a> <span class="cnt">38 pages · 36 X + 2 M</span></h2>
       <div class="bd">
         <p class="note">Vendor strain guides and kratom references, nearly all in the X-Peps repo. The Admin Portal links to 26 of these pages directly.</p>
 
         <ul class="tree">
-          <li><div class="cd"><b>4-Year Anniversary Pure MD — DTE</b><i>X-Peps/4-year-anniversary-pure-md.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Bewitched Botanical — Complete Strain Guide</b><i>X-Peps/bewitched-botanical-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>California Kratom Law</b> <span class="tag">addendum — hub links Oregon only</span><i>X-Peps/kratom-legality-california.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>DTE Botanicals — Complete Strain Guide</b><i>X-Peps/dte-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>First Coast</b><i>X-Peps/first-coast-tea-co-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Holiday Pictures</b><i>bewitched_pics.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Hudson Valley Botanicals — Complete Strain Guide</b><i>X-Peps/hudson-valley-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Jaya Kratom</b><i>X-Peps/jaya-kratom-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Journal</b><i>X-Peps/kratom-journal.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Legality by State — November 2026</b><i>X-Peps/kratom-legality-by-state.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Market</b><i>X-Peps/kratom-us-market-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Portal</b><i>X-Peps/kratom-portal.html</i><span class="rp">X</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/4-year-anniversary-pure-md.html" target="_blank" rel="noopener">4-Year Anniversary Pure MD — DTE</a></b><i>X-Peps/4-year-anniversary-pure-md.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/bewitched-botanical-strain-guide.html" target="_blank" rel="noopener">Bewitched Botanical — Complete Strain Guide</a></b><i>X-Peps/bewitched-botanical-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-legality-california.html" target="_blank" rel="noopener">California Kratom Law</a></b> <span class="tag">addendum — hub links Oregon only</span><i>X-Peps/kratom-legality-california.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/dte-botanicals-strain-guide.html" target="_blank" rel="noopener">DTE Botanicals — Complete Strain Guide</a></b><i>X-Peps/dte-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/first-coast-tea-co-strain-guide.html" target="_blank" rel="noopener">First Coast</a></b><i>X-Peps/first-coast-tea-co-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/bewitched_pics.html" target="_blank" rel="noopener">Holiday Pictures</a></b><i>bewitched_pics.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/hudson-valley-botanicals-strain-guide.html" target="_blank" rel="noopener">Hudson Valley Botanicals — Complete Strain Guide</a></b><i>X-Peps/hudson-valley-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/jaya-kratom-strain-guide.html" target="_blank" rel="noopener">Jaya Kratom</a></b><i>X-Peps/jaya-kratom-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-journal.html" target="_blank" rel="noopener">Kratom Journal</a></b><i>X-Peps/kratom-journal.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html" target="_blank" rel="noopener">Kratom Legality by State — November 2026</a></b><i>X-Peps/kratom-legality-by-state.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-us-market-guide.html" target="_blank" rel="noopener">Kratom Market</a></b><i>X-Peps/kratom-us-market-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-portal.html" target="_blank" rel="noopener">Kratom Portal</a></b><i>X-Peps/kratom-portal.html</i><span class="rp">X</span></div>
           <ul>
-          <li><div class="cd"><b>Direct-from-Asia Kratom Exporters</b><i>X-Peps/kratom-asia-exporters-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Drug Testing</b><i>X-Peps/kratom-in-your-system.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Imperial Green Dragon D10</b><i>X-Peps/imperial-green-dragon-d10-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Buying</b><i>X-Peps/kratom-buying-procedure-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Kingdom</b><i>X-Peps/gods-kratom-kingdom-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Science</b><i>X-Peps/kratom-science-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Starters</b><i>X-Peps/kratom-seedlings-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Wildcraft Herb Company — Complete Strain Guide</b><i>X-Peps/wildcraft-herb-company-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-asia-exporters-guide.html" target="_blank" rel="noopener">Direct-from-Asia Kratom Exporters</a></b><i>X-Peps/kratom-asia-exporters-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-in-your-system.html" target="_blank" rel="noopener">Drug Testing</a></b><i>X-Peps/kratom-in-your-system.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/imperial-green-dragon-d10-guide.html" target="_blank" rel="noopener">Imperial Green Dragon D10</a></b><i>X-Peps/imperial-green-dragon-d10-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-buying-procedure-guide.html" target="_blank" rel="noopener">Kratom Buying</a></b><i>X-Peps/kratom-buying-procedure-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/gods-kratom-kingdom-guide.html" target="_blank" rel="noopener">Kratom Kingdom</a></b><i>X-Peps/gods-kratom-kingdom-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-science-guide.html" target="_blank" rel="noopener">Kratom Science</a></b><i>X-Peps/kratom-science-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-seedlings-guide.html" target="_blank" rel="noopener">Kratom Starters</a></b><i>X-Peps/kratom-seedlings-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/wildcraft-herb-company-guide.html" target="_blank" rel="noopener">Wildcraft Herb Company — Complete Strain Guide</a></b><i>X-Peps/wildcraft-herb-company-guide.html</i><span class="rp">X</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>Kratom Potentiators Protocol</b><i>X-Peps/kratom_potentiators.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Reviews</b> <span class="tag">reviews hub</span><i>X-Peps/kratom-vendor-reviews.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Strain Guide</b><i>X-Peps/kratom_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Kratom Variation</b><i>X-Peps/kratom-variation-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Nighttime Reds at DTE Botanicals</b><i>X-Peps/dte-nighttime-reds-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Nighttime Reds at WestKoast Botanicals</b><i>X-Peps/westkoast-nighttime-reds-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Oregon Kratom Law</b> <span class="tag">addendum</span><i>X-Peps/kratom-legality-oregon.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptopia Potions — Creator's Den</b> <span class="tag">Bewitched portal, main repo</span><i>bewitched/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Phantom Herbal — Complete Strain Guide</b><i>X-Peps/phantom-herbal-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Phantom Review</b><i>X-Peps/phantom-herbal-review.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Rando — Complete Strain Guide</b><i>X-Peps/rando-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Sakti Botanicals — Complete Strain Guide</b><i>X-Peps/sakti-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Soap Korner</b><i>X-Peps/soap-korner-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Tree Leaf Naturalist — Complete Strain Guide</b><i>X-Peps/treeleaf-naturalist-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>WestKoast Botanicals — Complete Strain Guide</b><i>X-Peps/westkoast-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>WestKoast Master Batch Database</b><i>X-Peps/westkoast-master-batch-database.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>I Love Witches</b><i>X-Peps/i_love_witches.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd orph"><span class="odot"></span><b>WildCraft Testing — Batch #1020</b> <span class="tag">duplicate</span><i>X-Peps/wildcraft_testing_final.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom_potentiators.html" target="_blank" rel="noopener">Kratom Potentiators Protocol</a></b><i>X-Peps/kratom_potentiators.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-vendor-reviews.html" target="_blank" rel="noopener">Kratom Reviews</a></b> <span class="tag">reviews hub</span><i>X-Peps/kratom-vendor-reviews.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom_guide.html" target="_blank" rel="noopener">Kratom Strain Guide</a></b><i>X-Peps/kratom_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-variation-guide.html" target="_blank" rel="noopener">Kratom Variation</a></b><i>X-Peps/kratom-variation-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/dte-nighttime-reds-guide.html" target="_blank" rel="noopener">Nighttime Reds at DTE Botanicals</a></b><i>X-Peps/dte-nighttime-reds-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/westkoast-nighttime-reds-guide.html" target="_blank" rel="noopener">Nighttime Reds at WestKoast Botanicals</a></b><i>X-Peps/westkoast-nighttime-reds-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/kratom-legality-oregon.html" target="_blank" rel="noopener">Oregon Kratom Law</a></b> <span class="tag">addendum</span><i>X-Peps/kratom-legality-oregon.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/bewitched/index.html" target="_blank" rel="noopener">Peptopia Potions — Creator's Den</a></b> <span class="tag">Bewitched portal, main repo</span><i>bewitched/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/phantom-herbal-strain-guide.html" target="_blank" rel="noopener">Phantom Herbal — Complete Strain Guide</a></b><i>X-Peps/phantom-herbal-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/phantom-herbal-review.html" target="_blank" rel="noopener">Phantom Review</a></b><i>X-Peps/phantom-herbal-review.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/rando-strain-guide.html" target="_blank" rel="noopener">Rando — Complete Strain Guide</a></b><i>X-Peps/rando-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/sakti-botanicals-strain-guide.html" target="_blank" rel="noopener">Sakti Botanicals — Complete Strain Guide</a></b><i>X-Peps/sakti-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/soap-korner-strain-guide.html" target="_blank" rel="noopener">Soap Korner</a></b><i>X-Peps/soap-korner-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/treeleaf-naturalist-strain-guide.html" target="_blank" rel="noopener">Tree Leaf Naturalist — Complete Strain Guide</a></b><i>X-Peps/treeleaf-naturalist-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/westkoast-botanicals-strain-guide.html" target="_blank" rel="noopener">WestKoast Botanicals — Complete Strain Guide</a></b><i>X-Peps/westkoast-botanicals-strain-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/westkoast-master-batch-database.html" target="_blank" rel="noopener">WestKoast Master Batch Database</a></b><i>X-Peps/westkoast-master-batch-database.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/i_love_witches.html" target="_blank" rel="noopener">I Love Witches</a></b><i>X-Peps/i_love_witches.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd orph"><span class="odot"></span><b><a class="tlink" href="https://x-peps.com/X-Peps/wildcraft_testing_final.html" target="_blank" rel="noopener">WildCraft Testing — Batch #1020</a></b> <span class="tag">duplicate</span><i>X-Peps/wildcraft_testing_final.html</i><span class="rp">X</span></div></li>
         </ul>
       </div>
     </section>
@@ -427,54 +462,54 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
       <h2><a class="tlink" href="https://x-peps.com/X-Peps/" target="_blank" rel="noopener">Pharma &amp; Peptide Research</a> <span class="cnt">22 pages · all X</span></h2>
       <div class="bd">
         <ul class="flat">
-          <li><div class="cd"><b>5-Amino 1MQ Research Guide</b><i>X-Peps/5_amino_1mq_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Armodafinil Research Guide</b><i>X-Peps/armodafinil-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>BPC-157 &amp; KPV Research Guide</b><i>X-Peps/bpc_157_kpv_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Cagrilintide Research Guide</b><i>X-Peps/cagrilintide-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>CagriSema Research Guide</b><i>X-Peps/cagrisema-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>CJC-1295 / Ipamorelin Research Guide</b><i>X-Peps/cjc_1295_ipamorelin_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>DSIP &amp; Cancer Treatment</b><i>X-Peps/dsip.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Eloralintide Research Guide</b><i>X-Peps/eloralintide-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>GLOW &amp; KLOW Research Guide</b><i>X-Peps/glow_klow_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Melanotan I &amp; Melanotan II — A Complete Guide</b><i>X-Peps/melanotan-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Modafinil Research Guide</b><i>X-Peps/modafinil_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Retatrutide Research Guide</b><i>X-Peps/retatrutide_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Semaglutide Research Guide</b><i>X-Peps/semaglutide_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>SLU-PP-332 Research Guide</b><i>X-Peps/slu_pp_332_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Storage &amp; Handling Guide</b><i>X-Peps/storage_handling.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>The Ultimate Guide to Tesofensine</b><i>X-Peps/tesofensine.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Tirzepatide &amp; Retatrutide in Oncology Research</b><i>X-Peps/oncology_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Tirzepatide Research Guide</b><i>X-Peps/tirzepatide_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Wolverine Research Guide — BPC-157 + TB-500</b><i>X-Peps/wolverine-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptide Reconstitution Calculator</b><i>X-Peps/peptopia_reconstitution_calculator.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Universal Reconstitution Guide</b><i>X-Peps/reconstitution_guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd orph"><span class="odot"></span><b>Tirz Troubleshooting</b><i>X-Peps/tirzepatide-troubleshooting-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/5_amino_1mq_guide.html" target="_blank" rel="noopener">5-Amino 1MQ Research Guide</a></b><i>X-Peps/5_amino_1mq_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/armodafinil-guide.html" target="_blank" rel="noopener">Armodafinil Research Guide</a></b><i>X-Peps/armodafinil-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/bpc_157_kpv_guide.html" target="_blank" rel="noopener">BPC-157 &amp; KPV Research Guide</a></b><i>X-Peps/bpc_157_kpv_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/cagrilintide-guide.html" target="_blank" rel="noopener">Cagrilintide Research Guide</a></b><i>X-Peps/cagrilintide-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/cagrisema-guide.html" target="_blank" rel="noopener">CagriSema Research Guide</a></b><i>X-Peps/cagrisema-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/cjc_1295_ipamorelin_guide.html" target="_blank" rel="noopener">CJC-1295 / Ipamorelin Research Guide</a></b><i>X-Peps/cjc_1295_ipamorelin_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/dsip.html" target="_blank" rel="noopener">DSIP &amp; Cancer Treatment</a></b><i>X-Peps/dsip.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/eloralintide-guide.html" target="_blank" rel="noopener">Eloralintide Research Guide</a></b><i>X-Peps/eloralintide-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glow_klow_guide.html" target="_blank" rel="noopener">GLOW &amp; KLOW Research Guide</a></b><i>X-Peps/glow_klow_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/melanotan-guide.html" target="_blank" rel="noopener">Melanotan I &amp; Melanotan II — A Complete Guide</a></b><i>X-Peps/melanotan-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/modafinil_guide.html" target="_blank" rel="noopener">Modafinil Research Guide</a></b><i>X-Peps/modafinil_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/retatrutide_guide.html" target="_blank" rel="noopener">Retatrutide Research Guide</a></b><i>X-Peps/retatrutide_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/semaglutide_guide.html" target="_blank" rel="noopener">Semaglutide Research Guide</a></b><i>X-Peps/semaglutide_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/slu_pp_332_guide.html" target="_blank" rel="noopener">SLU-PP-332 Research Guide</a></b><i>X-Peps/slu_pp_332_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/storage_handling.html" target="_blank" rel="noopener">Storage &amp; Handling Guide</a></b><i>X-Peps/storage_handling.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/tesofensine.html" target="_blank" rel="noopener">The Ultimate Guide to Tesofensine</a></b><i>X-Peps/tesofensine.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/oncology_guide.html" target="_blank" rel="noopener">Tirzepatide &amp; Retatrutide in Oncology Research</a></b><i>X-Peps/oncology_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/tirzepatide_guide.html" target="_blank" rel="noopener">Tirzepatide Research Guide</a></b><i>X-Peps/tirzepatide_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/wolverine-guide.html" target="_blank" rel="noopener">Wolverine Research Guide — BPC-157 + TB-500</a></b><i>X-Peps/wolverine-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/peptopia_reconstitution_calculator.html" target="_blank" rel="noopener">Peptide Reconstitution Calculator</a></b><i>X-Peps/peptopia_reconstitution_calculator.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/reconstitution_guide.html" target="_blank" rel="noopener">Universal Reconstitution Guide</a></b><i>X-Peps/reconstitution_guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd orph"><span class="odot"></span><b><a class="tlink" href="https://x-peps.com/X-Peps/tirzepatide-troubleshooting-guide.html" target="_blank" rel="noopener">Tirz Troubleshooting</a></b><i>X-Peps/tirzepatide-troubleshooting-guide.html</i><span class="rp">X</span></div></li>
         </ul>
       </div>
     </section>
     <section class="panel" id="c-glp" style="--gc:#9333EA">
-      <h2><a class="tlink" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">GLP-1 &amp; Smart Drug News</a> <span class="cnt">17 pages · 16 X + 1 M</span></h2>
+      <h2><a class="tlink" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">News: GLP-1 &amp; Smart Drug News</a> <span class="cnt">17 pages · 16 X + 1 M</span></h2>
       <div class="bd">
         <ul class="tree">
-          <li><div class="cd"><b>Biohacking News</b> <span class="tag">news hub</span><i>X-Peps/biohacking-news.html</i><span class="rp">X</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">Biohacking News</a></b> <span class="tag">news hub</span><i>X-Peps/biohacking-news.html</i><span class="rp">X</span></div>
           <ul>
-          <li><div class="cd"><b>Ozempic Pill</b><i>X-Peps/glp-news-2026-12-07.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-12-07.html" target="_blank" rel="noopener">Ozempic Pill</a></b><i>X-Peps/glp-news-2026-12-07.html</i><span class="rp">X</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>GLP-1s &amp; Biological Aging — The Longevity Report</b><i>X-Peps/glps_and_aging.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Heart Events</b><i>X-Peps/glp-news-2026-11-23.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptide News</b><i>X-Peps/peptides-news.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptopia Journal</b><i>peptopia-journal.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>TikTok Kills Peptide Sales</b><i>X-Peps/tiktok-peptide-bans-2026-10-21.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>ASC39</b><i>X-Peps/glp-news-2026-11-30-asc39.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>EloraTZP Beats Tirzepatide: 23.3% Weight Change</b><i>X-Peps/glp-news-2026-10-26.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>FDA Adds an Eye Warning to Every GLP-1 Label</b><i>X-Peps/glp-news-2026-11-16.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Foundayo: The Once-Daily GLP-1 Pill</b><i>X-Peps/glp-news-2026-10-19.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>GLP-1s Help Shed Regained Weight After Bariatric Surgery</b><i>X-Peps/glp-news-2026-11-02-bariatric.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>GLP-1s vs Other Diabetes Drugs Across 181 Outcomes</b><i>X-Peps/glp-news-2026-11-02-outcomes.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Heart Risk</b><i>X-Peps/glp-news-2026-11-30.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Retatrutide Beats Semaglutide in First Head-to-Head Trial</b><i>X-Peps/glp-news-2026-11-02-retatrutide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Retatrutide TRIUMPH-2: 18.8% Weight Change</b><i>X-Peps/glp-news-2026-10-12.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Science Devotes a Whole Issue to GLP-1s</b><i>X-Peps/glp-news-2026-11-09-science.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glps_and_aging.html" target="_blank" rel="noopener">GLP-1s &amp; Biological Aging — The Longevity Report</a></b><i>X-Peps/glps_and_aging.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-23.html" target="_blank" rel="noopener">Heart Events</a></b><i>X-Peps/glp-news-2026-11-23.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/peptides-news.html" target="_blank" rel="noopener">Peptide News</a></b><i>X-Peps/peptides-news.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/peptopia-journal.html" target="_blank" rel="noopener">Peptopia Journal</a></b><i>peptopia-journal.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html" target="_blank" rel="noopener">TikTok Kills Peptide Sales</a></b><i>X-Peps/tiktok-peptide-bans-2026-10-21.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-30-asc39.html" target="_blank" rel="noopener">ASC39</a></b><i>X-Peps/glp-news-2026-11-30-asc39.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-10-26.html" target="_blank" rel="noopener">EloraTZP Beats Tirzepatide: 23.3% Weight Change</a></b><i>X-Peps/glp-news-2026-10-26.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-16.html" target="_blank" rel="noopener">FDA Adds an Eye Warning to Every GLP-1 Label</a></b><i>X-Peps/glp-news-2026-11-16.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-10-19.html" target="_blank" rel="noopener">Foundayo: The Once-Daily GLP-1 Pill</a></b><i>X-Peps/glp-news-2026-10-19.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-02-bariatric.html" target="_blank" rel="noopener">GLP-1s Help Shed Regained Weight After Bariatric Surgery</a></b><i>X-Peps/glp-news-2026-11-02-bariatric.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-02-outcomes.html" target="_blank" rel="noopener">GLP-1s vs Other Diabetes Drugs Across 181 Outcomes</a></b><i>X-Peps/glp-news-2026-11-02-outcomes.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-30.html" target="_blank" rel="noopener">Heart Risk</a></b><i>X-Peps/glp-news-2026-11-30.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-02-retatrutide.html" target="_blank" rel="noopener">Retatrutide Beats Semaglutide in First Head-to-Head Trial</a></b><i>X-Peps/glp-news-2026-11-02-retatrutide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-10-12.html" target="_blank" rel="noopener">Retatrutide TRIUMPH-2: 18.8% Weight Change</a></b><i>X-Peps/glp-news-2026-10-12.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/glp-news-2026-11-09-science.html" target="_blank" rel="noopener">Science Devotes a Whole Issue to GLP-1s</a></b><i>X-Peps/glp-news-2026-11-09-science.html</i><span class="rp">X</span></div></li>
         </ul>
       </div>
     </section>
@@ -484,30 +519,30 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note">The Mental Health portal is the site's only other crossroads — it links out to Med ID, the Corrections pages, and the X-Peps nursing guides.</p>
 
         <ul class="tree">
-          <li><div class="cd"><b>Discharge Procedures</b><i>X-Peps/discharge-procedures-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Health Psychology</b> <span class="tag">guide hub</span><i>X-Peps/health-psychology.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Intake Procedures — 6A Mental Health Admission Guide</b><i>X-Peps/intake-procedures-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Lithium Labs</b><i>X-Peps/lithium-thyroid-labs.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Medication Administration</b> <span class="tag">Med Admin app</span><i>mental-health/medication-administration.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>TSH &amp; Mental Health — A Nursing Guide</b><i>X-Peps/tsh-mental-health-nursing-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Dissociative Fugue — A Nursing Guide</b><i>X-Peps/dissociative-fugue-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Dissociative Identity Disorder — A Nursing Guide</b><i>X-Peps/dissociative-identity-disorder-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>HESI Exit Study Guide</b><i>X-Peps/! HESI Vault.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Intake Procedures — Short Guide · 6A</b><i>X-Peps/va-intake-instructions.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>MedBuddy</b><i>Meds_List/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>MedSurg I / Peptopia Health</b><i>X-Peps/! MedSurg Teasers.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Mental Health Nursing</b> <span class="tag">portal</span><i>mental-health/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Mental Health Nursing — Interview Study Guide</b><i>X-Peps/Mental Health Interview.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Mini Intake — 6A Mental Health Unit</b><i>X-Peps/mini-intake-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>NCLEX Vault v1.2</b><i>X-Peps/! NCLEX Vault.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Patient Assessment — Mental Health Unit</b><i>X-Peps/va-daily-assessment-form.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>PEPTOPIA Portals</b><i>X-Peps/! Peptopia Nurse Portals.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Pro-Nurse Portal</b><i>X-Peps/! Pro-Nurse Portal.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Pulmonary Hernias</b><i>X-Peps/pulmonary-hernias.html</i><span class="rp">X</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/mental-health/index.html" target="_blank" rel="noopener">Mental Health Nursing</a></b> <span class="tag">portal</span><i>mental-health/index.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>HESI Skills</b><i>X-Peps/hesi-skills-center.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Success Vault</b><i>X-Peps/success-vault.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/mental-health/medication-administration.html" target="_blank" rel="noopener">Medication Administration</a></b> <span class="tag">Med Admin app</span><i>mental-health/medication-administration.html</i><span class="rp">M</span></div></li>
           </ul></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/discharge-procedures-guide.html" target="_blank" rel="noopener">Discharge Procedures</a></b><i>X-Peps/discharge-procedures-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/health-psychology.html" target="_blank" rel="noopener">Health Psychology</a></b> <span class="tag">guide hub</span><i>X-Peps/health-psychology.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/intake-procedures-guide.html" target="_blank" rel="noopener">Intake Procedures — 6A Mental Health Admission Guide</a></b><i>X-Peps/intake-procedures-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/lithium-thyroid-labs.html" target="_blank" rel="noopener">Lithium Labs</a></b><i>X-Peps/lithium-thyroid-labs.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/tsh-mental-health-nursing-guide.html" target="_blank" rel="noopener">TSH &amp; Mental Health — A Nursing Guide</a></b><i>X-Peps/tsh-mental-health-nursing-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/dissociative-fugue-guide.html" target="_blank" rel="noopener">Dissociative Fugue — A Nursing Guide</a></b><i>X-Peps/dissociative-fugue-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/dissociative-identity-disorder-guide.html" target="_blank" rel="noopener">Dissociative Identity Disorder — A Nursing Guide</a></b><i>X-Peps/dissociative-identity-disorder-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/! HESI Vault.html" target="_blank" rel="noopener">HESI Exit Study Guide</a></b><i>X-Peps/! HESI Vault.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/va-intake-instructions.html" target="_blank" rel="noopener">Intake Procedures — Short Guide · 6A</a></b><i>X-Peps/va-intake-instructions.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/Meds_List/index.html" target="_blank" rel="noopener">MedBuddy</a></b><i>Meds_List/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/! MedSurg Teasers.html" target="_blank" rel="noopener">MedSurg I / Peptopia Health</a></b><i>X-Peps/! MedSurg Teasers.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/Mental Health Interview.html" target="_blank" rel="noopener">Mental Health Nursing — Interview Study Guide</a></b><i>X-Peps/Mental Health Interview.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/mini-intake-guide.html" target="_blank" rel="noopener">Mini Intake — 6A Mental Health Unit</a></b><i>X-Peps/mini-intake-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/! NCLEX Vault.html" target="_blank" rel="noopener">NCLEX Vault v1.2</a></b><i>X-Peps/! NCLEX Vault.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/va-daily-assessment-form.html" target="_blank" rel="noopener">Patient Assessment — Mental Health Unit</a></b><i>X-Peps/va-daily-assessment-form.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/! Peptopia Nurse Portals.html" target="_blank" rel="noopener">PEPTOPIA Portals</a></b><i>X-Peps/! Peptopia Nurse Portals.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/! Pro-Nurse Portal.html" target="_blank" rel="noopener">Pro-Nurse Portal</a></b><i>X-Peps/! Pro-Nurse Portal.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/pulmonary-hernias.html" target="_blank" rel="noopener">Pulmonary Hernias</a></b><i>X-Peps/pulmonary-hernias.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/hesi-skills-center.html" target="_blank" rel="noopener">HESI Skills</a></b><i>X-Peps/hesi-skills-center.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/success-vault.html" target="_blank" rel="noopener">Success Vault</a></b><i>X-Peps/success-vault.html</i><span class="rp">X</span></div></li>
         </ul>
       </div>
     </section>
@@ -517,57 +552,60 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note">Color note: the family color is this orange, but the pages themselves declare blue accents (#2563EB / #3B82F6) — the family and its pages genuinely disagree.</p>
 
         <ul class="tree">
-          <li><div class="cd"><b>Corrections Nursing</b> <span class="tag">portal</span><i>guides/index.html</i><span class="rp">M</span></div>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/index.html" target="_blank" rel="noopener">Corrections Nursing</a></b> <span class="tag">portal</span><i>guides/index.html</i><span class="rp">M</span></div>
           <ul>
-          <li><div class="cd"><b>Lithium Report</b><i>guides/lithium-thyroid-lab-report.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Mental Health Triage &amp; Screening Study Guide</b><i>guides/mental-health.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Skin Cancer</b><i>guides/skin-cancer-drugs.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/lithium-thyroid-lab-report.html" target="_blank" rel="noopener">Lithium Report</a></b><i>guides/lithium-thyroid-lab-report.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/mental-health.html" target="_blank" rel="noopener">Mental Health Triage &amp; Screening Study Guide</a></b><i>guides/mental-health.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/skin-cancer-drugs.html" target="_blank" rel="noopener">Skin Cancer</a></b><i>guides/skin-cancer-drugs.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/ciwa-guide.html" target="_blank" rel="noopener">CIWA</a></b><i>guides/ciwa-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/clinical-workflow.html" target="_blank" rel="noopener">Clinical Workflow</a></b><i>guides/clinical-workflow.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/cows-guide.html" target="_blank" rel="noopener">COWS</a></b><i>guides/cows-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/detox-assessments.html" target="_blank" rel="noopener">Detox Assessments Hub</a></b><i>guides/detox-assessments.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/dynamic-dnc-assessor.html" target="_blank" rel="noopener">Do Not Crush Assessor</a></b><i>guides/dynamic-dnc-assessor.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/do-not-crush.html" target="_blank" rel="noopener">Do Not Crush or Chew List</a></b><i>guides/do-not-crush.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/erj-intake-screening.html" target="_blank" rel="noopener">ERJ: Intake Screening</a></b><i>guides/erj-intake-screening.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/nursing-orientation.html" target="_blank" rel="noopener">Harassment, Incivility &amp; Violence</a></b><i>guides/nursing-orientation.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/insulin-code.html" target="_blank" rel="noopener">MedPass: B-Pod Management</a></b><i>guides/insulin-code.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/onboarding-nursing.html" target="_blank" rel="noopener">Onboarding — Corrections Nursing</a></b><i>guides/onboarding-nursing.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/onboarding.html" target="_blank" rel="noopener">Onboarding — Peptopia Health</a></b><i>guides/onboarding.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/guides/clinical-competency.html" target="_blank" rel="noopener">Wexford Training — Clinical Competency</a></b><i>guides/clinical-competency.html</i><span class="rp">M</span></div></li>
           </ul></li>
-          <li><div class="cd"><b>CIWA</b><i>guides/ciwa-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Clinical Workflow</b><i>guides/clinical-workflow.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>COWS</b><i>guides/cows-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Detox Assessments Hub</b><i>guides/detox-assessments.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Do Not Crush Assessor</b><i>guides/dynamic-dnc-assessor.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Do Not Crush or Chew List</b><i>guides/do-not-crush.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>ERJ: Intake Screening</b><i>guides/erj-intake-screening.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Harassment, Incivility &amp; Violence</b><i>guides/nursing-orientation.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>MedPass: B-Pod Management</b><i>guides/insulin-code.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Onboarding — Corrections Nursing</b><i>guides/onboarding-nursing.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Onboarding — Peptopia Health</b><i>guides/onboarding.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Wexford Training — Clinical Competency</b><i>guides/clinical-competency.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
     <section class="panel" id="c-career" style="--gc:#0070D0">
-      <h2><a class="tlink" href="https://x-peps.com/investments/" target="_blank" rel="noopener">Career &amp; Finance</a> <span class="cnt">15 pages · 14 M + 1 X</span></h2>
+      <h2><a class="tlink" href="https://x-peps.com/investments/" target="_blank" rel="noopener">Career &amp; Finance</a> <span class="cnt">14 pages · 14 M + 1 X</span></h2>
       <div class="bd">
         <ul class="tree">
-          <li><div class="cd"><b>Advice Log</b><i>investments/advice-log.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Finance Portal — NVDA Chart</b><i>investments/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>NVDA Daily Poster — Sunday, November 22, 2026</b><i>investments/nvda.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Retirement Withdrawals — The Long Guide</b><i>career/retirement-withdrawals-long-11-05-26.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Retirement Withdrawals — The Short Guide</b><i>career/retirement-withdrawals-short-11-05-26.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>SPCX Daily Poster — Tuesday, December 15, 2026</b><i>investments/spacex.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>AAPL Daily Poster — Tuesday, December 1, 2026</b><i>investments/apple.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>CVX Daily Poster — Tuesday, December 1, 2026</b><i>investments/chevron.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>LLY Daily Poster — Tuesday, December 1, 2026</b><i>investments/lilly.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Mark Projection</b><i>retirement/mark-projection.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>NVO Daily Poster — Tuesday, December 1, 2026</b><i>investments/novo.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Retirement Projection — October 2026</b><i>X-Peps/retirement-projection.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Rotation Plan — Out of the Dead Stocks, Into Growth</b><i>investments/rotation-plan.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Rotation Report</b><i>investments/ai-rotation-report.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd orph"><span class="odot"></span><b>Six Stocks</b><i>investments/six-stocks-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/index.html" target="_blank" rel="noopener">Finance Portal — NVDA Chart</a></b><i>investments/index.html</i><span class="rp">M</span></div>
+          <ul>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/advice-log.html" target="_blank" rel="noopener">Advice Log</a></b><i>investments/advice-log.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/nvda.html" target="_blank" rel="noopener">NVDA Daily Poster — Sunday, November 22, 2026</a></b><i>investments/nvda.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/spacex.html" target="_blank" rel="noopener">SPCX Daily Poster — Tuesday, December 15, 2026</a></b><i>investments/spacex.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/apple.html" target="_blank" rel="noopener">AAPL Daily Poster — Tuesday, December 1, 2026</a></b><i>investments/apple.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/chevron.html" target="_blank" rel="noopener">CVX Daily Poster — Tuesday, December 1, 2026</a></b><i>investments/chevron.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/lilly.html" target="_blank" rel="noopener">LLY Daily Poster — Tuesday, December 1, 2026</a></b><i>investments/lilly.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/novo.html" target="_blank" rel="noopener">NVO Daily Poster — Tuesday, December 1, 2026</a></b><i>investments/novo.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/rotation-plan.html" target="_blank" rel="noopener">Rotation Plan — Out of the Dead Stocks, Into Growth</a></b><i>investments/rotation-plan.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/investments/ai-rotation-report.html" target="_blank" rel="noopener">Rotation Report</a></b><i>investments/ai-rotation-report.html</i><span class="rp">M</span></div></li>
+          </ul></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/career/retirement-withdrawals-long-11-05-26.html" target="_blank" rel="noopener">Retirement Withdrawals — The Long Guide</a></b><i>career/retirement-withdrawals-long-11-05-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/career/retirement-withdrawals-short-11-05-26.html" target="_blank" rel="noopener">Retirement Withdrawals — The Short Guide</a></b><i>career/retirement-withdrawals-short-11-05-26.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/retirement/mark-projection.html" target="_blank" rel="noopener">Mark Projection</a></b><i>retirement/mark-projection.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/retirement-projection.html" target="_blank" rel="noopener">Retirement Projection — October 2026</a></b><i>X-Peps/retirement-projection.html</i><span class="rp">X</span></div></li>
         </ul>
       </div>
     </section>
     <section class="panel darktext" id="c-store" style="--gc:#F06000">
       <h2><a class="tlink" href="https://x-peps.com/X-Peps/aftership-shipments-report.html" target="_blank" rel="noopener">Store &amp; Shipping Ops</a> <span class="cnt">4 pages · 3 X + 1 M</span></h2>
       <div class="bd">
-        <ul class="flat">
-          <li><div class="cd"><b>Shipping &amp; Tracking</b> <span class="tag">X-Peps copy</span><i>X-Peps/aftership-shipments-report.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Email — PEPTOPIA Health</b> <span class="tag">the disabled orders page</span><i>X-Peps/orders/index.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptopia Health — Email Action</b><i>order-action/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd orph"><span class="odot"></span><b>Pharma — PEPTOPIA Health</b> <span class="tag">orders thank-you</span><i>X-Peps/orders/thank-you/index.html</i><span class="rp">X</span></div></li>
+        <ul class="tree">
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/orders/index.html" target="_blank" rel="noopener">Email — PEPTOPIA Health</a></b> <span class="tag">the disabled orders page</span><i>X-Peps/orders/index.html</i><span class="rp">X</span></div>
+          <ul>
+          <li><div class="cd orph"><span class="odot"></span><b><a class="tlink" href="https://x-peps.com/X-Peps/orders/thank-you/index.html" target="_blank" rel="noopener">Pharma — PEPTOPIA Health</a></b> <span class="tag">orders thank-you</span><i>X-Peps/orders/thank-you/index.html</i><span class="rp">X</span></div></li>
+          </ul></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/aftership-shipments-report.html" target="_blank" rel="noopener">Shipping &amp; Tracking</a></b> <span class="tag">X-Peps copy</span><i>X-Peps/aftership-shipments-report.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/order-action/index.html" target="_blank" rel="noopener">Peptopia Health — Email Action</a></b><i>order-action/index.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
@@ -577,7 +615,7 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note">The customer contact page every store link on the site points to — and the one page the holder homepage links to.</p>
 
         <ul class="flat">
-          <li><div class="cd"><b>Peptopia Health — Research &amp; Education</b> <span class="tag">THE /email/ page</span><i>email/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/email/index.html" target="_blank" rel="noopener">Peptopia Health — Research &amp; Education</a></b> <span class="tag">THE /email/ page</span><i>email/index.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
@@ -585,13 +623,13 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
       <h2><a class="tlink" href="https://x-peps.com/X-Peps/guide-standards.html" target="_blank" rel="noopener">Standalone / Ops Docs</a> <span class="cnt">7 pages · 5 M + 2 X</span></h2>
       <div class="bd">
         <ul class="flat">
-          <li><div class="cd"><b>Lifestyle</b><i>lifestyle/index.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Site Tree</b><i>site-map/site-tree.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Devil Anse</b><i>lifestyle/devil-anse-cat.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Family Tree</b><i>site-map/site-family-tree.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Guide Standards — How Our Guides Are Built</b><i>X-Peps/guide-standards.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Peptopia Website Strategy Guide / Operations Manual</b><i>X-Peps/peptopia-website-strategy-guide.html</i><span class="rp">X</span></div></li>
-          <li><div class="cd"><b>Recipes</b><i>lifestyle/recipes.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/lifestyle/index.html" target="_blank" rel="noopener">Lifestyle</a></b><i>lifestyle/index.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/site-map/site-tree.html" target="_blank" rel="noopener">Site Tree</a></b><i>site-map/site-tree.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/lifestyle/devil-anse-cat.html" target="_blank" rel="noopener">Devil Anse</a></b><i>lifestyle/devil-anse-cat.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/site-map/site-family-tree.html" target="_blank" rel="noopener">Family Tree</a></b><i>site-map/site-family-tree.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/guide-standards.html" target="_blank" rel="noopener">Guide Standards — How Our Guides Are Built</a></b><i>X-Peps/guide-standards.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/X-Peps/peptopia-website-strategy-guide.html" target="_blank" rel="noopener">Peptopia Website Strategy Guide / Operations Manual</a></b><i>X-Peps/peptopia-website-strategy-guide.html</i><span class="rp">X</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/lifestyle/recipes.html" target="_blank" rel="noopener">Recipes</a></b><i>lifestyle/recipes.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
@@ -601,49 +639,43 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
         <p class="note">Working mockups and snapshots — not production pages. The November bulk (Corrections mirrors, orders tests, portal snapshots) was deleted in December; the six files that remain are listed here.</p>
 
         <ul class="flat">
-          <li><div class="cd"><b>Bauhaus — A Design Guide for Peptopia</b><i>previews/design-bauhaus.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Fauvism — A Design Guide for Peptopia</b><i>previews/design-fauvism.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>Mid-Century Modern — A Design Guide for Peptopia</b><i>previews/design-mid-century.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>SpecBuddy</b><i>previews/specbuddy-rev4.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd"><b>CMSRN Guide</b><i>previews/medsurg-certification-study-guide.html</i><span class="rp">M</span></div></li>
-          <li><div class="cd orph"><span class="odot"></span><b>Header Standards</b><i>previews/portal-header-standards.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/previews/design-bauhaus.html" target="_blank" rel="noopener">Bauhaus — A Design Guide for Peptopia</a></b><i>previews/design-bauhaus.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/previews/design-fauvism.html" target="_blank" rel="noopener">Fauvism — A Design Guide for Peptopia</a></b><i>previews/design-fauvism.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/previews/design-mid-century.html" target="_blank" rel="noopener">Mid-Century Modern — A Design Guide for Peptopia</a></b><i>previews/design-mid-century.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/previews/specbuddy-rev4.html" target="_blank" rel="noopener">SpecBuddy</a></b><i>previews/specbuddy-rev4.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd"><b><a class="tlink" href="https://x-peps.com/previews/medsurg-certification-study-guide.html" target="_blank" rel="noopener">CMSRN Guide</a></b><i>previews/medsurg-certification-study-guide.html</i><span class="rp">M</span></div></li>
+          <li><div class="cd orph"><span class="odot"></span><b><a class="tlink" href="https://x-peps.com/previews/portal-header-standards.html" target="_blank" rel="noopener">Header Standards</a></b><i>previews/portal-header-standards.html</i><span class="rp">M</span></div></li>
         </ul>
       </div>
     </section>
   </div>
   <section class="panel orphwrap" id="c-orphans" style="--gc:#DC2626">
-    <h2><a class="tlink" href="https://x-peps.com/site-map/site-tree.html#c-orphans" target="_blank" rel="noopener">Orphans — no inbound links</a> <span class="cnt">5 pages</span></h2>
+    <h2><a class="tlink" href="https://x-peps.com/site-map/site-tree.html#c-orphans" target="_blank" rel="noopener">Orphans — no inbound links</a> <span class="cnt">4 pages</span></h2>
     <div class="bd">
-        <p class="note">Measured on static links found in the crawl: “orphan” means no other page's links point to it. In the November crawl there were 133; the December header sweep — a home or portal link on nearly every page — cut that to five. The five:</p>
+        <p class="note">Measured on static links found in the crawl: “orphan” means no other page's links point to it. In the November crawl there were 133; the December header sweep — a home or portal link on nearly every page — cut that to four. The four:</p>
         <div class="orphgrid">
         <div class="ofam">
           <h3>Kratom — <span class="n">1</span></h3>
           <ul>
-            <li><b>WildCraft Testing — Batch #1020</b> — X-Peps/wildcraft_testing_final.html · X</li>
+            <li><b><a class="tlink" href="https://x-peps.com/X-Peps/wildcraft_testing_final.html" target="_blank" rel="noopener">WildCraft Testing — Batch #1020</a></b> — X-Peps/wildcraft_testing_final.html · X</li>
           </ul>
         </div>
         <div class="ofam">
           <h3>Pharma &amp; Peptide Research — <span class="n">1</span></h3>
           <ul>
-            <li><b>Tirz Troubleshooting</b> — X-Peps/tirzepatide-troubleshooting-guide.html · X</li>
-          </ul>
-        </div>
-        <div class="ofam">
-          <h3>Career &amp; Finance — <span class="n">1</span></h3>
-          <ul>
-            <li><b>Six Stocks</b> — investments/six-stocks-guide.html · M</li>
+            <li><b><a class="tlink" href="https://x-peps.com/X-Peps/tirzepatide-troubleshooting-guide.html" target="_blank" rel="noopener">Tirz Troubleshooting</a></b> — X-Peps/tirzepatide-troubleshooting-guide.html · X</li>
           </ul>
         </div>
         <div class="ofam">
           <h3>Store &amp; Shipping Ops — <span class="n">1</span></h3>
           <ul>
-            <li><b>Pharma — PEPTOPIA Health</b> — X-Peps/orders/thank-you/index.html · X</li>
+            <li><b><a class="tlink" href="https://x-peps.com/X-Peps/orders/thank-you/index.html" target="_blank" rel="noopener">Pharma — PEPTOPIA Health</a></b> — X-Peps/orders/thank-you/index.html · X</li>
           </ul>
         </div>
         <div class="ofam">
           <h3>Previews &amp; Mockups — <span class="n">1</span></h3>
           <ul>
-            <li><b>Header Standards</b> — previews/portal-header-standards.html · M</li>
+            <li><b><a class="tlink" href="https://x-peps.com/previews/portal-header-standards.html" target="_blank" rel="noopener">Header Standards</a></b> — previews/portal-header-standards.html · M</li>
           </ul>
         </div>
         </div>
@@ -652,17 +684,12 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   <div class="footnotes">
     <h2>What the crawl surfaced</h2>
     <ul>
-      <li><b>The orphan count collapsed — 133 in November, 5 now</b> — the December header sweep put a home or portal link on nearly every page, so both hubs and almost every guide now receive inbound links. Only five pages still have none.</li>
       <li><b>The homepage is still nearly a dead end</b> — holder page with exactly one outbound link (to /email/). The two hubs it should hang from are no longer orphans: 50 pages link to the Admin Portal and 81 to the X-Peps Research Hub.</li>
-      <li><b>The November duplicates are gone</b> — the second DTE and WestKoast URLs, the WildCraft testing twins, the nested /X-Peps/X-Peps/ Aftership copy, the main-repo Aftership copy, and the whole shadow Corrections section inside /previews/ were all deleted. Aftership now lives only in the X-Peps repo.</li>
-      <li><b>Previews shrank from 49 pages to 6, briefings from 50 to 1</b> — only the Capstone Kickoff Briefing player survives; the six daily players and their audio chunks were deleted on December 12, 2026 on David's order.</li>
-      <li><b>The Admin Portal family grew from 12 pages to 64</b> — the Icon Store set, six RNTTP homework pages, the career-docs folder, and the Kratom desk pages (inventory, orders, spend) were all added since November. Career &amp; Finance grew from 5 to 15 with the investments section.</li>
       <li><b>China has no pages</b> — it exists only as a collection tile on the Tuscarora Artifacts index.</li>
-      <li><b>The five remaining “!” vault pages are no longer isolated</b> — each now receives inbound links (the Capstone Vault was deleted). The Kratom legality hub now links both its Oregon and California addenda.</li>
       <li><b>Method note:</b> links are static links resolved against the page inventory; navigation injected by JavaScript, portal card scripts, and links in emails are not captured — so “orphan” means no static inbound link, not “unreachable in practice.”</li>
     </ul>
   </div>
-  <footer class="site">Site Tree — built from the full site-map crawl of December 15, 2026 · 251 pages · Peptopia Health</footer>
+  <footer class="site">Site Tree — built from the full site-map crawl of December 15, 2026 · 250 pages · Peptopia Health</footer>
   </div><!-- /canvas -->
   </div><!-- /stage -->
 </div><!-- /wrap -->
@@ -682,6 +709,8 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   window.addEventListener('beforeprint',openAll);
   window.addEventListener('afterprint',closeOpened);
   document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+  var lgT=document.getElementById('legendToggle'), lgB=document.getElementById('legendBody');
+  if(lgT&&lgB){lgT.addEventListener('click',function(){var open=lgB.hidden;lgB.hidden=!open;lgT.setAttribute('aria-expanded',String(open));});}
   /* zoom + enlarge */
   var stage=document.getElementById('stage'), canvas=document.getElementById('canvas');
   var z=1, enlarged=false;

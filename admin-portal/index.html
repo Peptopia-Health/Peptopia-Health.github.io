@@ -835,6 +835,66 @@ html.dark .rtv-scan{background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0
 .rtv-fitwrap.rtv-compact section.catsec{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .rtv-fitwrap.rtv-compact section.catsec>*{flex:1 1 300px;min-width:min(300px,100%);margin-top:0}
 .rtv-fitwrap.rtv-compact section.catsec>.cat-title{flex:1 1 100%}
+
+/* ===== MOCKUP Dec 15, 2026 — Desk One · TV Edition: a condensed,
+   large-type, PAGED view of the Today desk, built for the 4:3 screen.
+   Only the Desk One channel uses it; the TV set, the screen and every
+   other channel are untouched. No scrolling: content is packed into
+   panels that each fit the screen at scale 1. */
+.tvt{display:flex;flex-direction:column;gap:10px;width:100%}
+.tvt-panels{display:flex;flex-direction:column}
+.tvt-panel{display:none;flex-direction:column;gap:10px}
+.tvt-panel.on{display:flex}
+.tvt-block{display:block}
+.tvt-stack{display:flex;flex-direction:column;gap:8px}
+.tvt-date{font-family:var(--font-head);font-weight:800;font-size:1.06rem;color:var(--t1);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvt-sub{font-size:.88rem;color:var(--t2);line-height:1.4}
+.tvt-lab{font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--t2)}
+.tvt-lab span{text-transform:none;letter-spacing:0;font-weight:600}
+.tvt-task{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 13px}
+.tvt-box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;line-height:1}
+html.dark .tvt-box{background:transparent}
+.tvt-task.done{background:rgba(22,163,74,.10);border-color:#16A34A}
+.tvt-task.done .tvt-box{background:#16A34A;border-color:#15803D}
+.tvt-task.done .tvt-box::after{content:"\2713"}
+.tvt-task-tx{font-size:1.03rem;color:var(--t1);line-height:1.35}
+.tvt-task.done .tvt-task-tx{color:var(--t2)}
+.tvt-chips{display:flex;gap:7px}
+.tvt-chip{flex:1 1 0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 3px 7px;text-align:center}
+.tvt-chip b{display:block;font-family:var(--font-head);font-weight:800;font-size:1.5rem;line-height:1.05;color:var(--t1)}
+.tvt-chip span{font-size:.72rem;color:var(--t2);letter-spacing:.02em}
+.tvt-attn{background:rgba(245,217,10,.16);border:1px solid rgba(180,83,9,.45);border-radius:12px;padding:10px 13px;font-size:.92rem;line-height:1.42;color:var(--t1)}
+.tvt-kit{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 13px}
+.tvt-kit-t{font-family:var(--font-head);font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);flex:0 0 auto}
+.tvt-kit-cell{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1 1 0}
+.tvt-kit-cell img{width:36px;height:36px;display:block}
+.tvt-kit-cell span{font-size:.74rem;color:var(--t2)}
+.tvt-btnrow{display:flex;gap:8px}
+.tvt-bigbtn{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#0891B2,#06B6D4);color:#241533;text-shadow:0 1px 0 rgba(255,255,255,.45);font-family:var(--font-head);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 3px 0 rgba(36,21,51,.35),0 6px 12px rgba(36,21,51,.16)}
+.tvt-bigbtn:active{transform:translateY(2px)}
+.tvt-tile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 13px;cursor:pointer;font-family:var(--font-body)}
+.tvt-tile img{width:40px;height:40px;flex:0 0 auto;display:block}
+.tvt-tile-t{display:block;font-family:var(--font-head);font-weight:800;font-size:1rem;color:var(--t1)}
+.tvt-tile-s{display:block;font-size:.86rem;color:var(--t2);line-height:1.35;margin-top:1px}
+.tvt-go{margin-left:auto;flex:0 0 auto;font-family:var(--font-head);font-weight:800;color:#1D4ED8;font-size:.9rem;white-space:nowrap}
+html.dark .tvt-go{color:#93C5FD}
+.tvt-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1.5px solid rgba(101,78,40,.35);padding-top:7px}
+html.dark .tvt-nav{border-top-color:rgba(0,0,0,.5)}
+.tvt-pbtn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 16px;border-radius:999px;border:1.5px solid #B45309;background:rgba(255,251,235,.6);color:#7C2D12;font-family:var(--font-head);font-weight:800;font-size:.92rem;cursor:pointer}
+html.dark .tvt-pbtn{background:rgba(0,0,0,.25);color:#FCD34D}
+.tvt-pbtn:active{transform:translateY(1px)}
+.tvt-count{font-family:var(--font-head);font-weight:700;font-size:.85rem;color:var(--t2);letter-spacing:.05em}
+/* narrow sets (phones): one step smaller so more of the desk fits a panel */
+@container (max-width:420px){
+  .tvt-attn{font-size:.86rem;line-height:1.38}
+  .tvt-task-tx{font-size:.97rem}
+  .tvt-chip b{font-size:1.28rem}
+  .tvt-chip span{font-size:.66rem}
+  .tvt-tile-t{font-size:.95rem}
+  .tvt-tile-s{font-size:.82rem;line-height:1.32}
+  .tvt-date{font-size:.92rem}
+  .tvt-date-pre{display:none}
+}
 </style>
 <!-- ===== CS3 (Dec 3, 2026): top admin menu — Boards / Desks / Categories — + retro TV app window ===== -->
 <div class="cs3" id="cs3">
@@ -2936,6 +2996,223 @@ main>*{width:min(var(--uw,100%),100%)!important}
     return wrap;
   }
 
+
+  /* ===== MOCKUP Dec 15, 2026 — Desk One · TV Edition builder.
+     Reads the Today desk's own live DOM and restates its essentials as
+     large-type blocks, packed into panels that each fit the 4:3 screen
+     at scale 1 — no clone-and-shrink, no scrolling. ===== */
+  function tvEl(tag, cls, text){
+    var e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+  function tvJump(sel){
+    closeTv();
+    setTimeout(function(){
+      var t=document.querySelector(sel);
+      if(t){ try{ t.scrollIntoView({block:'start'}); }catch(e){} }
+    },60);
+  }
+  function buildTodayTv(secs){
+    var src=secs && secs[0];
+    if(!src) return wrapSections(secs);
+    var root=tvEl('div','tvt');
+    var panels=tvEl('div','tvt-panels'); root.appendChild(panels);
+    var p1=tvEl('div','tvt-panel on'); panels.appendChild(p1);
+    var blocks=[];
+    function block(node){ node.classList.add('tvt-block'); blocks.push(node); p1.appendChild(node); return node; }
+    /* — header: the desk's own date line — */
+    var head=tvEl('div','tvt-stack');
+    var fresh=src.querySelector('#tdFresh');
+    var dateTxt=fresh?fresh.textContent.trim():'';
+    var dEl=tvEl('div','tvt-date');
+    dEl.appendChild(tvEl('span','tvt-date-pre','\u2600\uFE0F Today'+(dateTxt?' \u2014 ':'')));
+    if(dateTxt) dEl.appendChild(tvEl('span',null,dateTxt));
+    head.appendChild(dEl);
+    block(head);
+    /* — task tracker — */
+    var items=src.querySelectorAll('#tdList .td-item');
+    if(items.length){
+      var tb=tvEl('div','tvt-stack');
+      tb.appendChild(tvEl('div','tvt-lab','\u2705 Task Tracker'));
+      items.forEach(function(it){
+        var row=tvEl('div','tvt-task'+(it.classList.contains('done')?' done':''));
+        row.appendChild(tvEl('span','tvt-box'));
+        var tx=it.querySelector('.td-txt');
+        row.appendChild(tvEl('span','tvt-task-tx',tx?tx.textContent.trim():it.textContent.trim()));
+        tb.appendChild(row);
+      });
+      block(tb);
+    }
+    /* — shipments: the five counters as big stats — */
+    var chips=src.querySelectorAll('.ship-chip');
+    if(chips.length){
+      var sb=tvEl('div','tvt-stack');
+      var sf=src.querySelector('.ship-fresh');
+      var lab=tvEl('div','tvt-lab','\uD83D\uDCE6 Shipments');
+      if(sf){ var s=tvEl('span',null,' \u00B7 '+sf.textContent.trim()); lab.appendChild(s); }
+      sb.appendChild(lab);
+      var row=tvEl('div','tvt-chips');
+      chips.forEach(function(ch){
+        var b=ch.querySelector('b');
+        var num=b?b.textContent.trim():'';
+        var name=ch.textContent.replace(num,'').trim();
+        var cell=tvEl('div','tvt-chip');
+        cell.appendChild(tvEl('b',null,num));
+        cell.appendChild(tvEl('span',null,name));
+        row.appendChild(cell);
+      });
+      sb.appendChild(row);
+      block(sb);
+    }
+    /* — shipments: the attention line, kept whole; split at a sentence
+       boundary into two blocks when it has a natural break, so the
+       packer can page the halves on small screens — */
+    var attn=src.querySelector('.ship-attn');
+    if(attn){
+      var ahtml=attn.innerHTML.trim();
+      var cut=ahtml.indexOf('. ', Math.floor(ahtml.length*0.35));
+      if(cut>0 && ahtml.length-cut>40){
+        var ab1=tvEl('div','tvt-attn'); ab1.innerHTML=ahtml.slice(0,cut+1); block(ab1);
+        var ab2=tvEl('div','tvt-attn'); ab2.innerHTML=ahtml.slice(cut+2); block(ab2);
+      }else{
+        var ab=tvEl('div','tvt-attn'); ab.innerHTML=ahtml;
+        block(ab);
+      }
+    }
+    /* — in every kit — */
+    var kit=src.querySelector('.kit-strip');
+    if(kit){
+      var kb=tvEl('div','tvt-kit');
+      var kt=kit.querySelector('.kit-strip-t');
+      kb.appendChild(tvEl('span','tvt-kit-t',kt?kt.textContent.trim():'In every kit'));
+      kit.querySelectorAll('.kit-cell').forEach(function(cell){
+        var c=tvEl('span','tvt-kit-cell');
+        var im=cell.querySelector('img');
+        if(im){ var i2=tvEl('img'); i2.src=im.getAttribute('src'); i2.alt=im.getAttribute('alt')||''; c.appendChild(i2); }
+        var lb=cell.querySelector('span');
+        c.appendChild(tvEl('span',null,lb?lb.textContent.trim():''));
+        kb.appendChild(c);
+      });
+      block(kb);
+    }
+    /* — shipment links — */
+    var opens=src.querySelectorAll('.ship-open');
+    if(opens.length){
+      var lb2=tvEl('div','tvt-btnrow');
+      opens.forEach(function(a){
+        var x=tvEl('a','tvt-bigbtn',a.textContent.trim()+' \u2197');
+        x.href=a.getAttribute('href'); x.target='_blank'; x.rel='noopener';
+        lb2.appendChild(x);
+      });
+      block(lb2);
+    }
+    /* — customer vetting card — */
+    var vcard=null;
+    src.querySelectorAll('.cmd-card').forEach(function(c){ if(!vcard && /vetting/i.test(c.textContent)) vcard=c; });
+    if(vcard){
+      var vb=vcard.querySelector('.btn');
+      var vt=tvEl('button','tvt-tile'); vt.type='button';
+      var vim=vb?vb.querySelector('img'):null;
+      if(vim){ var vi=tvEl('img'); vi.src=vim.getAttribute('src'); vi.alt=''; vt.appendChild(vi); }
+      var vtxt=tvEl('span');
+      vtxt.appendChild(tvEl('span','tvt-tile-t',vb?vb.textContent.trim():'Customer Vetting'));
+      var vp=vcard.querySelector('p');
+      if(vp) vtxt.appendChild(tvEl('span','tvt-tile-s',vp.textContent.trim()));
+      vt.appendChild(vtxt);
+      vt.appendChild(tvEl('span','tvt-go','Open \u2193'));
+      vt.addEventListener('click',function(){ tvJump('#vetting'); });
+      block(vt);
+    }
+    /* — SpecBuddy — */
+    var qp=src.querySelector('#quickpick');
+    if(qp){
+      var qb=tvEl('button','tvt-tile'); qb.type='button';
+      var qi=tvEl('img'); qi.src='https://x-peps.com/btn-leaf-holo.png'; qi.alt=''; qb.appendChild(qi);
+      var qtxt=tvEl('span');
+      var qh=qp.querySelector('h2');
+      qtxt.appendChild(tvEl('span','tvt-tile-t',qh?qh.textContent.trim():'\uD83C\uDF3F SpecBuddy'));
+      var qs=qp.querySelector('.sub');
+      if(qs) qtxt.appendChild(tvEl('span','tvt-tile-s',qs.textContent.trim()));
+      qb.appendChild(qtxt);
+      qb.appendChild(tvEl('span','tvt-go','Open \u2193'));
+      qb.addEventListener('click',function(){ tvJump('#quickpick'); });
+      block(qb);
+    }
+    if(!blocks.length) return wrapSections(secs);
+    /* — pager — */
+    var nav=tvEl('div','tvt-nav');
+    var prev=tvEl('button','tvt-pbtn','\u25C0 Prev'); prev.type='button';
+    var count=tvEl('span','tvt-count','');
+    var next=tvEl('button','tvt-pbtn','Next \u25B6'); next.type='button';
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+    root.appendChild(nav);
+    root._tvt={panelsEl:panels, nav:nav, count:count, cur:0};
+    function go(n){
+      var ps=[].slice.call(panels.querySelectorAll('.tvt-panel'));
+      if(!ps.length) return;
+      root._tvt.cur=((n%ps.length)+ps.length)%ps.length;
+      ps.forEach(function(pn,i){ pn.classList.toggle('on', i===root._tvt.cur); });
+      count.textContent='Panel '+(root._tvt.cur+1)+' of '+ps.length;
+      if(typeof fitTv==='function') fitTv();
+    }
+    root._tvt.go=go;
+    prev.addEventListener('click',function(e){ e.stopPropagation(); go(root._tvt.cur-1); });
+    next.addEventListener('click',function(e){ e.stopPropagation(); go(root._tvt.cur+1); });
+    return root;
+  }
+  /* Pack the TV Edition's blocks into panels that each fit the screen.
+     Idempotent: gathers every block in order, measures, redistributes. */
+  function packTvPanels(root){
+    if(!root || !root._tvt) return;
+    var screen=document.getElementById('cs3TvScreen'); if(!screen) return;
+    var panelsEl=root._tvt.panelsEl, nav=root._tvt.nav;
+    var blocks=[].slice.call(panelsEl.querySelectorAll('.tvt-block'));
+    if(!blocks.length) return;
+    /* Budget against the STANDARD TV size (section 11A rule 4): reset any
+       fit-growth first so the panels are packed for the 480px set, and
+       fitTv then confirms the channel fits at the standard size. */
+    var tv=document.getElementById('cs3Tv');
+    if(tv) tv.style.width='';
+    /* gather into one visible panel to measure true heights */
+    panelsEl.innerHTML='';
+    var probe=tvEl('div','tvt-panel on'); panelsEl.appendChild(probe);
+    blocks.forEach(function(b){ probe.appendChild(b); });
+    var budget=screen.clientHeight-(nav?nav.offsetHeight:0)-14;
+    if(budget<120) budget=120;
+    var heights=blocks.map(function(b){ return b.offsetHeight; });
+    /* greedy pack, 10px gaps between blocks in a panel */
+    var groups=[], cur=[], curH=0;
+    blocks.forEach(function(b,i){
+      var h=heights[i], add=(cur.length?10:0)+h;
+      if(cur.length && curH+add>budget){ groups.push(cur); cur=[]; curH=0; add=h; }
+      cur.push(b); curH+=add;
+    });
+    if(cur.length) groups.push(cur);
+    panelsEl.innerHTML='';
+    var maxH=0;
+    groups.forEach(function(g){
+      var p=tvEl('div','tvt-panel');
+      var h=0;
+      g.forEach(function(b,j){ p.appendChild(b); h+=heights[blocks.indexOf(b)]+(j?10:0); });
+      if(h>maxH) maxH=h;
+      panelsEl.appendChild(p);
+    });
+    var capH=Math.min(maxH,budget);
+    panelsEl.querySelectorAll('.tvt-panel').forEach(function(p){ p.style.minHeight=capH+'px'; });
+    root._tvt.go(0);
+    nav.style.display=groups.length>1?'':'none';
+  }
+  var tvtResizeT=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(tvtResizeT);
+    tvtResizeT=setTimeout(function(){
+      var ed=document.querySelector('#cs3TvScreen .tvt');
+      if(ed) packTvPanels(ed);
+    },220);
+  });
+
   var NEWS=[
     ['Portal','https://x-peps.com/admin-portal/news.html'],
     ['Biohacking News','https://x-peps.com/X-Peps/biohacking-news.html'],
@@ -3027,6 +3304,13 @@ main>*{width:min(var(--uw,100%),100%)!important}
       if(!hdr) return;
       var secs=[]; var n=hdr.nextElementSibling;
       while(n && !n.classList.contains('catgroup-hdr')){ if(n.classList.contains('catsec')) secs.push(n); n=n.nextElementSibling; }
+      if(hid==='catgroup-today'){
+        var tvNode=buildTodayTv(secs);
+        showTv('desk:'+hid, d, 'D'+(deskBtns.indexOf(d)+1), d.textContent.trim(), fill(tvNode));
+        requestAnimationFrame(function(){ packTvPanels(tvNode); });
+        setTimeout(function(){ packTvPanels(tvNode); fitTv(); },480);
+        return;
+      }
       showTv('desk:'+hid, d, 'D'+(deskBtns.indexOf(d)+1), d.textContent.trim(), fill(wrapSections(secs)));
       return;
     }

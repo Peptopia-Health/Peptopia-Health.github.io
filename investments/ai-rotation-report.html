@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e3f6ea;--paper:#ffffff;--ink:#14231a;--ink-soft:#43564a;--hdr:#a6dfba;
---line:#cfe5d6;--card:#f4faf6;--green:#1e7a3c;--green-b:#2f9e44;--orange:#e8590c;
+--line:#cfe5d6;--card:#f4faf6;--green:#1e7a3c;--green-b:#2E9E63;--orange:#e8590c;
 --red:#c92a2a;--blue:#1c6fb8;--violet:#7048c9;--chip:#eef7f1;--th-bg:#e7f5ec}
 html[data-theme="dark"]{--bg:#0d1712;--paper:#152219;--ink:#e8f3ec;--ink-soft:#a9c2b2;
 --line:#2a4433;--card:#1a2d20;--chip:#1d3325;--th-bg:#1d3325;--hdr:#1f4d2e}
@@ -29,7 +29,7 @@ display:flex;align-items:center;gap:10px;padding:8px 14px}
 .theme-btn{width:38px;height:38px;border-radius:50%;border:2px solid rgba(20,35,26,.35);
 background:rgba(255,255,255,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .theme-btn svg{width:20px;height:20px;stroke:#14231a;fill:none;stroke-width:2;stroke-linecap:round}
-.masthead{background:var(--paper);margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:20px 22px 16px;text-align:center}
+.masthead{background:linear-gradient(135deg,#E4F5EE,#D3EEE2 55%,#C2E7D8);margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:20px 22px 16px;text-align:center}
 .kicker{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;letter-spacing:2.2px;color:var(--green);text-transform:uppercase}
 .masthead h1{font-size:clamp(30px,6vw,52px);font-weight:800;line-height:1.05;margin:8px 0 6px}
 .dateline{color:var(--ink-soft);font-size:14px}
@@ -39,7 +39,7 @@ section h2{font-size:24px;font-weight:800;margin-bottom:4px}
 section h2 .no{color:var(--green-b);margin-right:8px}
 .dek{color:var(--ink-soft);margin-bottom:12px}
 p{margin:0 0 10px}
-.hero{background:linear-gradient(180deg,var(--card),var(--paper));border:2px solid var(--green-b)}
+.hero{background:linear-gradient(135deg,#E2F5EC 0%,#C9EEDD 34%,#B0E6D2 62%,#9ADCC4 100%);border:2px solid var(--green-b)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:10px}
 .step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px}
 .step .n{font-family:'Outfit',sans-serif;font-weight:800;font-size:30px;color:var(--green-b);line-height:1}
@@ -80,6 +80,7 @@ a{color:var(--blue)}
 .foot{color:var(--ink-soft);font-size:12.5px;text-align:center;margin-top:16px}
 @media(max-width:640px){.bar-lab{flex-basis:110px}.bar-val{flex-basis:130px}section{padding:14px}}
 @media print{body{background:#fff}.peptopia-hdr,.theme-btn{display:none}section,.masthead{border-color:#bbb;break-inside:avoid}}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .masthead{--ink:#14231a;--ink-soft:#43564a}
 </style>
 <style id="fin-hdr-css">
 .peptopia-hdr{position:relative}

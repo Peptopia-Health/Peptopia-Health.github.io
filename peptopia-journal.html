@@ -148,6 +148,20 @@ footer .fine{font-size:.78rem;color:var(--muted);margin-top:5px}
 footer a{color:var(--violet);font-weight:700;text-decoration:none}
 footer a:hover{color:var(--magenta)}
 </style>
+
+<style id="idxpop-style">
+.idxpop{position:fixed;inset:0;z-index:10050;display:none;align-items:flex-start;justify-content:center;background:rgba(4,32,29,.55);padding:5vh 12px 12px}
+.idxpop.open{display:flex}
+.idxpop-card{background:#f4fcfb;color:#0b3d3a;border-radius:18px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 14px;border:2px solid #57b8ac;font-family:'DM Sans',sans-serif}
+html.dark .idxpop-card,[data-theme="dark"] .idxpop-card{background:#0d2f2b;color:#d9f4f0;border-color:#1d7a6e}
+.idxpop-card h3{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.12rem;margin:0 34px 10px 0;color:inherit}
+.idxpop-x{position:sticky;top:0;float:right;width:34px;height:34px;border:none;background:none;cursor:pointer;padding:0}
+.idxpop-x img{width:34px;height:34px;border-radius:50%;display:block}
+.idxpop-item{display:block;padding:9px 8px;border-radius:12px;text-decoration:none;color:inherit;font-weight:700;font-size:.98rem}
+.idxpop-item:hover{background:rgba(14,149,148,.12)}
+.idxpop-item .s{display:block;font-size:.8rem;opacity:.75;font-weight:400}
+@media print{.idxpop{display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -158,11 +172,24 @@ footer a:hover{color:var(--magenta)}
       <span class="peptopia-wordmark">NEWS</span>
     </a>
     <nav class="peptopia-nav" aria-label="Site">
-<a class="peptopia-iconbtn" href="https://x-peps.com/site-map/site-tree.html" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
       <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon-holo.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun-holo.png?v=3" alt="Light theme"></button>
     </nav>
   </header>
+<div class="idxpop" id="idxPop" role="dialog" aria-modal="true" aria-label="Index">
+<div class="idxpop-card"><button type="button" class="idxpop-x" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button>
+<h3>Peptopia Journal — Index</h3>
+<a class="idxpop-item" href="https://x-peps.com/X-Peps/biohacking-news.html" target="_blank" rel="noopener">Biohacking News<br><span class="s">FDA Approves the 25 mg Ozempic Pill</span></a>
+<a class="idxpop-item" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html" target="_blank" rel="noopener">Kratom Legality<br><span class="s">Federal Hemp Ban Now in Effect</span></a>
+<a class="idxpop-item" href="https://x-peps.com/X-Peps/glp-news-2026-12-07.html" target="_blank" rel="noopener">GLP News<br><span class="s">FDA Approves 25 mg Ozempic Pill</span></a>
+<a class="idxpop-item" href="https://x-peps.com/X-Peps/tiktok-peptide-bans-2026-10-21.html" target="_blank" rel="noopener">TikTok Peptide Bans<br><span class="s">TikTok Kills Peptide Sales</span></a>
+<a class="idxpop-item" href="#lead-bio">Biohacking News<br><span class="s">Section on this page</span></a>
+<a class="idxpop-item" href="#story-legal">Kratom Legality<br><span class="s">Section on this page</span></a>
+<a class="idxpop-item" href="#story-glp">GLP News<br><span class="s">Section on this page</span></a>
+<a class="idxpop-item" href="#story-tiktok">TikTok Peptide Bans<br><span class="s">Section on this page</span></a>
+</div></div>
+
 
   <header class="masthead">
     <div class="nameplate">The Peptopia <span class="amp">Journal</span></div>
@@ -279,5 +306,17 @@ fitHeadlines();
 <style id="sweep-tint">/* pastel page tint (light theme only) — theme #7C3AED */
 html:not(.dark) body,html[data-theme="light"] body{background:#e9edfb !important}
 </style>
+
+<script>
+(function(){
+  var pop=document.getElementById('idxPop'); if(!pop) return;
+  function open(){ pop.classList.add('open'); }
+  function close(){ pop.classList.remove('open'); }
+  var btn=document.getElementById('idxPopBtn'); if(btn) btn.addEventListener('click',open);
+  var x=pop.querySelector('.idxpop-x'); if(x) x.addEventListener('click',close);
+  pop.addEventListener('click',function(e){ if(e.target===pop) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
 </body>
 </html>

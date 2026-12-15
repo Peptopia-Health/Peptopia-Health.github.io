@@ -17,8 +17,8 @@ body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;padd
 .peptopia-hdr{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:2px solid var(--line);position:relative}
 .peptopia-hdr .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
 .peptopia-hdr .brand img{width:46px;height:46px}
-.peptopia-hdr .brand .bt{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;letter-spacing:.4px}
-.peptopia-hdr .brand .bs{font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}
+.peptopia-hdr .brand .bt{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;white-space:nowrap}
+.peptopia-hdr .brand .bs{font-size:.48rem;font-weight:600;color:var(--muted);letter-spacing:.3em;text-transform:uppercase}
 .ic{background:none;border:0;cursor:pointer;padding:0;line-height:0}
 .ic img{width:38px;height:38px}
 .fin-index-panel{position:absolute;top:64px;right:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;z-index:50;min-width:210px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
@@ -45,11 +45,10 @@ h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:32px;color:var(--ac
 <header class="peptopia-hdr">
   <a class="brand" href="https://x-peps.com/investments/">
     <img src="https://x-peps.com/btn-chart-gold.png" alt="Finance Portal">
-    <span><span class="bt">PEPTOPIA HEALTH, LLC</span><br><span class="bs">Finance Portal</span></span>
+    <span><span class="bt">PEPTOPIA</span><br><span class="bs">Finance Portal</span></span>
   </a>
   <button class="ic" id="finIndexBtn" aria-label="Finance index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
   <a class="ic" href="https://x-peps.com/investments/ai-rotation-report.html" aria-label="AI Rotation Report"><img src="https://x-peps.com/investments/ai-rotation-icon.png" alt="AI Rotation"></a>
-  <a class="ic" href="https://x-peps.com/investments/" aria-label="Finance home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
   <button class="ic" onclick="window.print()" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
   <button class="ic" id="themeBtn" aria-label="Toggle theme" style="font-size:20px;line-height:38px;width:38px;text-align:center">🌙</button>
   <div class="fin-index-panel" id="finIndexPanel" hidden>

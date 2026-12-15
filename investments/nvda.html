@@ -40,7 +40,7 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,rgba(255,255,255
 button.chip{cursor:pointer;font-family:'DM Sans',sans-serif}
 /* hero band */
 .hero{border-radius:20px;padding:16px 18px 14px;color:#12240F;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#B9FBC0 0%,#7DE08A 34%,#2BFF5C 62%,#19C37D 100%);
+  background:linear-gradient(135deg,#E2F5EC 0%,#C9EEDD 34%,#B0E6D2 62%,#9ADCC4 100%);
   box-shadow:var(--shadow)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 42%);pointer-events:none}
 .hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:relative;z-index:1}
@@ -99,7 +99,7 @@ html[data-theme="dark"] .chip.tint-mint{background-color:rgba(64,224,208,.14)}
 .hero-graphic{height:clamp(28px,6vw,64px);width:auto;aspect-ratio:1;border-radius:22%;border:1px solid rgba(255,255,255,.65);
   box-shadow:0 2px 8px rgba(11,46,18,.28);object-fit:cover;background:#0B2E12}
 .coach{border-radius:16px;padding:14px 16px;color:#241533;box-shadow:var(--shadow);
-  background:linear-gradient(140deg,#FFE9A8,#FBD38D 55%,#F6AD55)}
+  background:linear-gradient(140deg,#E4F5EE,#D3EEE2 55%,#C2E7D8)}
 .coach h2{font-size:17px;font-weight:800;margin-bottom:5px}
 .coach p{font-size:15.5px;line-height:1.5;font-weight:500}
 /* ===== POSTER CHART + DECISION STRIP (added Nov 30, 2026 — David's order: advisory at top, wide 1-year chart) ===== */
@@ -111,7 +111,9 @@ html[data-theme="dark"] .trow button.chip.on{background-color:rgba(94,177,255,.2
 .pread{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px;min-height:19px}
 .decide .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:7px 0 6px}
 @media(max-width:640px){.decide .dgrid{grid-template-columns:1fr 1fr}}
-.decide .dstat{background:rgba(255,255,255,.5);border-radius:12px;padding:8px 10px}
+.decide .dstat{background:rgba(255,255,255,.62);border-radius:12px;padding:8px 10px}
+.decide .dstat.warn{background:linear-gradient(150deg,#FFF6D9,#FFEEC4)}
+.decide .dstat.warn .dk{color:#8A6414}
 .decide .dv{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;line-height:1.12;color:#241533}
 .decide .dk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B4E1F;margin-top:2px}
 .decide p{margin-top:3px}
@@ -185,9 +187,9 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
     <h2>🎯 Decision Strip — The Call (updated mid-day)</h2>
     <div class="dgrid">
       <div class="dstat"><div class="dv">$122.28</div><div class="dk">NVDA Tue Dec 15, ~9:40 a.m. ET · -1.1% vs Mon close $123.62 · intraday range $122.02–$123.57 · Monday&rsquo;s close was the lowest since May 2025, −48% from the Oct. record</div></div>
-      <div class="dstat"><div class="dv">ADDS SUSPENDED</div><div class="dk">The $139.32 add line is RETIRED — no buying while the licence fight is live, and no NVDA limit buys are active. The old ladder is off.</div></div>
+      <div class="dstat warn"><div class="dv">ADDS SUSPENDED</div><div class="dk">The $139.32 add line is RETIRED — no buying while the licence fight is live, and no NVDA limit buys are active. The old ladder is off.</div></div>
       <div class="dstat"><div class="dv">$145 repair gate</div><div class="dk">Re-entry needs BOTH: Thursday&rsquo;s Lutnick testimony behind us with the licence question answered, AND a full-session close back above $145 (+18.6% from here). $155.38 stays the fuller repair level above it. Neither condition is met.</div></div>
-      <div class="dstat"><div class="dv">BRAKE WATCH · licence order</div><div class="dk">The senators&rsquo; letter is a request, not an order — the brake has NOT fired. If Commerce actually revokes or suspends licences, that is a brake event: reassess trimming then.</div></div>
+      <div class="dstat warn"><div class="dv">BRAKE WATCH · licence order</div><div class="dk">The senators&rsquo; letter is a request, not an order — the brake has NOT fired. If Commerce actually revokes or suspends licences, that is a brake event: reassess trimming then.</div></div>
     </div>
     <p><strong>Your position:</strong> 166.281 shares at a $144.85 average — worth $20,333 at $122.28, down $3,753 (-15.6%). <strong>HOLD all of it</strong> — do not sell into a 19-month low ahead of tonight&rsquo;s Trump–Xi dinner, which could reverse this story either way. <strong>What changed since this morning&rsquo;s poster:</strong> Reuters reported Nvidia itself has suspended China shipments of four export-compliant chips and cancelled December RTX Pro 5500 shipments, leaving a $35B+ Chinese order book with no delivery date, while Bank of America cut its target $280 &rarr; $180 on management and financial-reporting scrutiny. Every trade remains your own call and your own tap — if the $124.50 GTC limit from Dec. 14 is still live, it no longer matches this stance.</p>
   </section>

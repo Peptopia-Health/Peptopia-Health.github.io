@@ -30,7 +30,7 @@ html[data-theme="dark"] .chip{background:linear-gradient(180deg,rgba(255,255,255
 button.chip{cursor:pointer;font-family:'DM Sans',sans-serif}
 /* hero band */
 .hero{border-radius:20px;padding:16px 18px 14px;color:#12240F;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#B9FBC0 0%,#7DE08A 34%,#2BFF5C 62%,#19C37D 100%);
+  background:linear-gradient(135deg,#E2F5EC 0%,#C9EEDD 34%,#B0E6D2 62%,#9ADCC4 100%);
   box-shadow:var(--shadow)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 42%);pointer-events:none}
 .hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:relative;z-index:1}
@@ -89,7 +89,7 @@ html[data-theme="dark"] .chip.tint-mint{background-color:rgba(64,224,208,.14)}
 .hero-graphic{height:clamp(28px,6vw,64px);width:auto;aspect-ratio:1;border-radius:22%;border:1px solid rgba(255,255,255,.65);
   box-shadow:0 2px 8px rgba(11,46,18,.28);object-fit:cover;background:#0B2E12}
 .coach{border-radius:16px;padding:14px 16px;color:#241533;box-shadow:var(--shadow);
-  background:linear-gradient(140deg,#FFE9A8,#FBD38D 55%,#F6AD55)}
+  background:linear-gradient(140deg,#E4F5EE,#D3EEE2 55%,#C2E7D8)}
 .coach h2{font-size:17px;font-weight:800;margin-bottom:5px}
 .coach p{font-size:15.5px;line-height:1.5;font-weight:500}
 /* ===== POSTER CHART + DECISION STRIP (added Nov 30, 2026 — David's order: advisory at top, wide 1-year chart) ===== */
@@ -101,7 +101,9 @@ html[data-theme="dark"] .trow button.chip.on{background-color:rgba(94,177,255,.2
 .pread{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px;min-height:19px}
 .decide .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:7px 0 6px}
 @media(max-width:640px){.decide .dgrid{grid-template-columns:1fr 1fr}}
-.decide .dstat{background:rgba(255,255,255,.5);border-radius:12px;padding:8px 10px}
+.decide .dstat{background:rgba(255,255,255,.62);border-radius:12px;padding:8px 10px}
+.decide .dstat.warn{background:linear-gradient(150deg,#FFF6D9,#FFEEC4)}
+.decide .dstat.warn .dk{color:#8A6414}
 .decide .dv{font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;line-height:1.12;color:#241533}
 .decide .dk{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B4E1F;margin-top:2px}
 .decide p{margin-top:3px}
@@ -155,7 +157,7 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
     <div class="dgrid">
       <div class="dstat"><div class="dv">$147.29</div><div class="dk">SPCX Tue Dec 15 at 9:33 AM ET · +0.23% vs Mon close $146.95 · today open $146.93 · range $145.81–$148.17 so far</div></div>
       <div class="dstat"><div class="dv">$37.29 away</div><div class="dk">Above your $110 limit line · needs a 25% fall to reach it</div></div>
-      <div class="dstat"><div class="dv">$135</div><div class="dk">Walk-away · above this price the answer is no — it is $12.29 above it now</div></div>
+      <div class="dstat warn"><div class="dv">$135</div><div class="dk">Walk-away · above this price the answer is no — it is $12.29 above it now</div></div>
       <div class="dstat"><div class="dv">Dec 8 · Released</div><div class="dk">Lock-up RELEASED Dec 8 · ~798M shares sellable and absorbed · next index trade Dec 18, then ~1.06B shares of releases with no scheduled index bid until June 2027</div></div>
     </div>
     <p><strong>When to get in:</strong> only at your $110 limit — $30,000 buys ≈ 273 shares there. <strong>What funds it:</strong> the rotation pool, and it is complete — Novo Nordisk sold Dec 1 ($20,420) and FXAIX sold Dec 7 bring the pool to ≈ $46,321, fully covering the $30,000 reserve. <strong>What Tuesday changed so far:</strong> Monday closed $146.95 (+1.51%) for a fifth straight gain, and SpaceX made Flight 16 official for Sunday Dec 20 — a first-ever double catch of booster and ship — while analysts piled in (TD Cowen strong-buy initiation, Wells Fargo $240, Goldman $245). Against that, Grok lawsuits were consolidated into 20 cases heading to Arkansas. The SPCX entry stays limit-only at $110. Above the $135 walk-away — where the early print sits — the answer is no. This is Fidelity play money under your aggressive mandate; the TSP stays the safe core. Every trade is your own call and your own tap.</p>

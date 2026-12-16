@@ -1389,7 +1389,7 @@ function gbSubmit(){
   var jobs=gbFiles.map(function(f,i){return gbReadPhoto(f).then(function(d){return {name:f.name||('photo-'+(i+1)+'.jpg'), data:d};});});
   Promise.all(jobs).then(function(photos){
     var payload={access_key:'c3378175-a412-4313-bf5b-12fae9f925f3', subject:'Guide Build Request: '+fn+' — '+topic,
-      name:'David (Admin Portal)', replyto:'davidbcarroll@gmail.com', portal_key:'potions-57',
+      name:'David (Admin Portal)', replyto:'peptopia@x-peps.com', portal_key:'potions-57',
       build_function:fn, topic:topic, notes:notes||'(none)', source:'admin-portal',
       command:(gbMode==='onepage'?'One-Page Guide (Aglaonema format): ':'Guide: ')+topic,
       file_manifest: photos.length? photos.map(function(x){return x.name;}).join(', ') : 'no photos'};

@@ -119,13 +119,13 @@
         .hidden { display: none !important; }
         .quiz-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; overflow-y: auto; display: flex; flex-direction: column; cursor: pointer; }
         .quiz-header { 
-            max-width: 860px; width: 100%; margin: 0 auto;
+            max-width: 1200px; width: 100%; margin: 0 auto;
             padding: 0.75rem 1.5rem; background: var(--header-bg); color: #fff; 
             display: flex; justify-content: space-between; align-items: center; 
             position: sticky; top: 0; z-index: 2001; border: 2.5px solid var(--accent); border-radius: 0 0 1.25rem 1.25rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        .quiz-body { max-width: 860px; margin: 1.5rem auto; width: 100%; padding: 0 1.5rem; flex-grow: 1; cursor: default; }
+        .quiz-body { max-width: 1200px; margin: 1.5rem auto; width: 100%; padding: 0 1.5rem; flex-grow: 1; cursor: default; }
         .q-card { background: var(--surface); border: 2px solid var(--border); border-radius: 1.5rem; padding: 2.5rem; box-shadow: 0 15px 40px rgba(0,0,0,0.15); transition: border-color 0.3s; }
         .q-text { font-size: 1.75rem; font-weight: 800; margin-bottom: 2rem; color: var(--text); line-height: 1.4; }
 
@@ -430,15 +430,16 @@ img, video { max-width: 100%; height: auto; }
             
             <!-- Title Section -->
             <header class="peptopia-hdr">
-    <a class="hdr-brand" href="https://x-peps.com/mental-health/">
-      <img class="hdr-logo" src="https://x-peps.com/btn-mental-health-holo.png" alt="Mental Health">
+    <a class="hdr-brand" href="https://x-peps.com/guides/">
+      <img class="hdr-logo" src="/btn-corrections-holo.png" alt="Peptopia Health">
       <span class="hdr-wordmark">
-        <span class="hdr-name">MENTAL HEALTH</span><br>
-        <span class="hdr-tag">Mental Health</span>
+        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-tag">Corrections Nursing</span>
       </span>
     </a>
     <div class="hdr-actions">
-      <a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
+      
+            
             <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button class="peptopia-iconbtn hdr-theme-btn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
     </div>
@@ -1070,7 +1071,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </style>
 <div class="pgt-stack" id="pgtStack">
   <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
-  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-purple-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
   <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
 </div>
 <div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
@@ -1098,9 +1099,9 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
     var links=document.querySelectorAll('.index ol a[href^="#"]');
     for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
     if(!items.length){
-      var hs=document.querySelectorAll('h2');
+      var hs=document.querySelectorAll('h2, h3, h1');
       for(var j=0;j<hs.length;j++){
-        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        var hd=hs[j]; if(hd.closest&&hd.closest('.pgt-pop')) continue; var id=hd.id||(hd.closest?((hd.closest('[id]')||{}).id||''):((hd.parentElement&&hd.parentElement.id)||'')); if(!id){ id='pgt-sec-'+j; try{hd.id=id;}catch(e){} }
         if(!id) continue;
         var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
         if(!txt||txt.length<3) continue;

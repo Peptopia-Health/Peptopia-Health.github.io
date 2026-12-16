@@ -7,54 +7,86 @@
 <link rel="icon" type="image/png" href="/admin-portal/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/admin-portal/apple-touch-icon.png">
 <title>Vendor Research</title>
-<meta property="og:image" content="https://x-peps.com/og-runner.png">
+<meta property="og:title" content="Vendor Research">
+<meta property="og:description" content="What changed at each vendor through November 9, 2026: newest drops, current prices, published lab numbers, community record, and what still cannot be verified.">
+<meta property="og:image" content="https://x-peps.com/admin-portal/og-vendor-review-research-11-09-26.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="315">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://x-peps.com/og-runner.png">
+<meta name="twitter:image" content="https://x-peps.com/admin-portal/og-vendor-review-research-11-09-26.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
+    --fs-body:1rem; --fs-small:.8125rem;
     --bg:#e9edfb; --bg2:#f4efe2; --card:#ffffff; --ink:#1a1f1a; --muted:#5a665a; --line:#ddd6c2;
     --forest:#1e4d3b; --forest-tint:#e3efe7; --amber:#8a5a12; --amber-tint:#fdf0d3; --leaf:#2f6b2f; --leaf-tint:#e6f2df;
-    --cobalt:#0070d0; --tangerine:#f06000; --gold:#b99700; --red:#b42318; --red-tint:#fdecea;
+    --cobalt:#0070d0; --tangerine:#f06000; --head:#f06000; --gold:#b99700; --red:#b42318; --red-tint:#fdecea;
     --confirmed:#166534; --confirmed-bg:#dcfce7; --single:#92400e; --single-bg:#fef3c7; --claim:#6d28d9; --claim-bg:#ede9fe; --missing:#991b1b; --missing-bg:#fee2e2;
     --radius:14px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#121511; --bg2:#1a1e19; --card:#1e241e; --ink:#eef2ea; --muted:#a8b3a3; --line:#343d33;
-      --forest-tint:#1e3329; --amber-tint:#3a2e12; --leaf-tint:#24381f; --red-tint:#3a1a17;
-      --confirmed-bg:#14351f; --single-bg:#3a2f0f; --claim-bg:#2e2148; --missing-bg:#3d1a1a;
-    }
+  html.dark{
+    --bg:#121511; --bg2:#1a1e19; --card:#1e241e; --ink:#eef2ea; --muted:#a8b3a3; --line:#343d33;
+    --forest-tint:#1e3329; --amber-tint:#3a2e12; --leaf-tint:#24381f; --red-tint:#3a1a17;
+    --confirmed-bg:#14351f; --single-bg:#3a2f0f; --claim-bg:#2e2148; --missing-bg:#3d1a1a;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;line-height:1.55}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Segoe UI',Arial,sans-serif;line-height:1.55;font-size:var(--fs-body)}
   a{color:var(--cobalt);text-decoration-thickness:1px;text-underline-offset:2px;word-break:break-word}
   .wrap{max-width:1200px;margin:0 auto;padding:0 18px 56px}
-  /* header */
-  .top{padding:28px 0 8px}
-  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);font-weight:700}
-  @media(prefers-color-scheme:dark){.kicker{color:#8fd0a8}}
-  h1{font-family:Iowan Old Style,Palatino,Palatino Linotype,Georgia,serif;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:10px 0 10px;letter-spacing:-.02em}
-  .lede{font-size:17px;color:var(--muted);max-width:68ch;margin:0}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-  .pill{font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 11px}
+  /* standard header (HEADER_STANDARD construction) */
+  .peptopia-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:10px 2px 8px;position:relative;z-index:50}
+  .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 10px 2px rgba(236,72,153,.55),0 0 26px 8px rgba(236,72,153,.18)}
+  .peptopia-wordmark{display:flex;flex-direction:column;font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;line-height:1.15;letter-spacing:.14em;color:#1e1b4b;white-space:nowrap}
+  html.dark .peptopia-wordmark{color:#f1f5f9}
+  .peptopia-tagline{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#5B6B82;text-transform:uppercase}
+  html.dark .peptopia-tagline{color:#94a3b8}
+  .peptopia-nav{display:flex;align-items:center;gap:.55rem}
+  .peptopia-iconbtn{width:38px;height:38px;flex:none;border-radius:50%;background:none;border:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;text-decoration:none}
+  .peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+  .peptopia-iconbtn:active{transform:translateY(2px)}
+  .peptopia-theme-toggle .pp-sun{display:none}
+  html.dark .peptopia-theme-toggle .pp-sun{display:block}
+  html.dark .peptopia-theme-toggle .pp-moon{display:none}
+  @media (max-width:640px){
+    .peptopia-hdr{gap:8px;padding:10px 0 6px}
+    .peptopia-brand{gap:8px}
+    .peptopia-logo{width:38px;height:38px}
+    .peptopia-iconbtn{width:34px;height:34px}
+    .peptopia-iconbtn img{width:34px;height:34px}
+  }
+  @media (max-width:400px){
+    .peptopia-logo{width:34px;height:34px}
+    .peptopia-iconbtn{width:32px;height:32px}
+    .peptopia-iconbtn img{width:32px;height:32px}
+  }
+  /* title block */
+  .top{padding:6px 0 4px}
+  .kicker{font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);font-weight:700}
+  html.dark .kicker{color:#8fd0a8}
+  h1{font-family:'Outfit',sans-serif;font-weight:800;color:var(--head);font-size:clamp(26px,5vw,40px);line-height:1.08;margin:6px 0 6px;letter-spacing:-.01em}
+  .lede{font-size:16.5px;color:var(--muted);max-width:68ch;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .pill{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px;line-height:1.5}
   .pill strong{color:var(--ink)}
   /* notice */
-  .notice{margin:20px 0 0;border:1px solid var(--line);border-left:5px solid var(--tangerine);background:var(--card);border-radius:10px;padding:14px 16px}
-  .notice h2{margin:0 0 4px;font-size:15px}
+  .notice{margin:12px 0 0;border:1px solid var(--line);border-left:5px solid var(--tangerine);background:var(--card);border-radius:10px;padding:12px 14px}
+  .notice h2{font-family:'Outfit',sans-serif;font-weight:700;margin:0 0 4px;font-size:15px}
   .notice p{margin:0;color:var(--muted);font-size:14.5px}
-  /* nav tabs */
-  .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-  .tab{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-  .tab:active{transform:translateY(1px);box-shadow:none}
-  .tab[aria-selected="true"]{background:var(--forest);color:#fff;border-color:var(--forest)}
-  @media(prefers-color-scheme:dark){.tab[aria-selected="true"]{background:#2a6b52}}
+  /* nav tabs — slim raised push pills, 26px ceiling */
+  .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .tab{appearance:none;border:1.5px solid #c9c2a8;background:linear-gradient(180deg,#ffffff 0%,#eef2e4 55%,#dde6cd 100%);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;line-height:1.15;padding:3px 12px;height:24px;border-radius:999px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(30,77,59,.18),0 2px 0 rgba(30,40,25,.25)}
+  html.dark .tab{background:linear-gradient(180deg,#2c352c 0%,#232a23 55%,#1b211b 100%);border-color:#46523f;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.45)}
+  .tab:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(30,40,25,.28)}
+  .tab[aria-selected="true"]{background:linear-gradient(180deg,#ff8a3d 0%,#f06000 60%,#e05500 100%);color:#241533;border-color:#b34a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(120,45,0,.35),0 2px 0 rgba(90,35,0,.35)}
+  html.dark .tab[aria-selected="true"]{background:linear-gradient(180deg,#ff8a3d 0%,#f06000 60%,#e05500 100%);color:#241533;border-color:#b34a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(120,45,0,.35),0 2px 0 rgba(90,35,0,.35)}
   .tab:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
-  h2.section{font-family:Iowan Old Style,Palatino,Georgia,serif;font-size:26px;margin:36px 0 6px;letter-spacing:-.01em}
-  h3{font-size:17px;margin:22px 0 8px}
+  h2.section{font-family:'Outfit',sans-serif;font-weight:800;color:var(--head);font-size:24px;margin:20px 0 6px;letter-spacing:-.01em}
+  h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:17px;margin:22px 0 8px}
   p{margin:8px 0}
   .sub{color:var(--muted);font-size:14.5px;max-width:72ch}
   /* badges */
@@ -63,10 +95,10 @@
   .b-single{background:var(--single-bg);color:var(--single)}
   .b-claim{background:var(--claim-bg);color:var(--claim)}
   .b-miss{background:var(--missing-bg);color:var(--missing)}
-  @media(prefers-color-scheme:dark){.b-conf{color:#86efac}.b-single{color:#fcd34d}.b-claim{color:#c4b5fd}.b-miss{color:#fca5a5}}
+  html.dark .b-conf{color:#86efac} html.dark .b-single{color:#fcd34d} html.dark .b-claim{color:#c4b5fd} html.dark .b-miss{color:#fca5a5}
   .src{font-size:12.5px;color:var(--muted)}
   /* compare table -> cards */
-  .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
   @media(max-width:760px){.compare{grid-template-columns:1fr}}
   .vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
   .vcard.wc{border-top:5px solid var(--forest)} .vcard.dte{border-top:5px solid #c47a12} .vcard.tl{border-top:5px solid #4a9a3a}
@@ -77,11 +109,11 @@
   .vcard dd{margin:1px 0 0;font-size:14.5px}
   /* vendor panels */
   .panel{display:none} .panel.active{display:block}
-  .panel-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px}
-  .panel-head h2{font-family:Iowan Old Style,Palatino,Georgia,serif;font-size:28px;margin:0;line-height:1.1}
+  .panel-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+  .panel-head h2{font-family:'Outfit',sans-serif;font-weight:800;color:var(--head);font-size:26px;margin:0;line-height:1.1}
   .panel-head p{color:var(--muted);margin:4px 0 0;max-width:58ch;font-size:14.5px}
   .score{ text-align:right;min-width:150px}
-  .score .big{font-size:28px;font-weight:800;line-height:1}
+  .score .big{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;line-height:1}
   .score .lab{font-size:12px;color:var(--muted)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:760px){.grid2{grid-template-columns:1fr}}
@@ -97,7 +129,7 @@
   .callout.warn{background:var(--amber-tint);border:1px solid #e6c87a}
   .callout.bad{background:var(--red-tint);border:1px solid #e8a09a}
   .callout.good{background:var(--forest-tint);border:1px solid #9ec7ae}
-  @media(prefers-color-scheme:dark){.callout.warn,.callout.bad,.callout.good{border-color:var(--line)}}
+  html.dark .callout.warn, html.dark .callout.bad, html.dark .callout.good{border-color:var(--line)}
   details{margin-top:12px} summary{cursor:pointer;font-weight:700;font-size:14.5px}
   /* checklist */
   .checklist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
@@ -107,14 +139,64 @@
   .change{border:1px dashed var(--line);background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px}
   .change ol{margin:8px 0 0 20px;padding:0} .change li{margin:10px 0;font-size:14.5px}
   .tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
-  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+  footer{margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
   footer ol{font-size:12.5px;color:var(--muted);margin:8px 0 0 18px;padding:0} footer li{margin:5px 0}
   .small{font-size:13px;color:var(--muted)}
-  @media print{ .tabs{position:static} .panel{display:block !important} body{background:#fff} }
+  /* version footer strip */
+  .peptopia-ftr{max-width:1200px;margin:16px auto 0;border-top:1px solid var(--line);padding-top:10px;text-align:center;color:var(--muted);font-size:12.5px}
+</style>
+
+<style id="pgt-trio-style">
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none !important}
+.pgt-pop{position:fixed;inset:0;background:rgba(10,20,14,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#fff;color:#1c2a21;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',system-ui,sans-serif}
+html.dark .pgt-card{background:#16241b;color:#e8f2ea}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media print{.pgt-stack,.pgt-pop{display:none !important}}
+</style>
+<style id="vendor-review-responsive-print-standard">
+/* ===== STANDING STANDARD: responsive (mobile + desktop) + print — always last, always wins ===== */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  .compare,.grid2{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@media print{
+  @page{size:letter portrait;margin:.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-hdr .peptopia-nav,.tabs{display:none !important}
+  .panel{display:block !important}
+  .box,.vcard,.change,.notice,.panel-head{break-inside:avoid}
+  tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header class="peptopia-hdr">
+  <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
+    <img class="peptopia-logo" src="https://x-peps.com/admin-portal/apple-touch-icon.png" alt="Peptopia">
+    <span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">ADMIN PORTAL</span></span>
+  </a>
+  <nav class="peptopia-nav" aria-label="Page">
+    <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print this page" aria-label="Print this page"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+  </nav>
+</header>
   <header class="top">
     <div class="kicker">Content update only — no design changes</div>
     <h1>Vendor review research:<br>DTE, WildCraft &amp; Tree Leaf</h1>
@@ -142,7 +224,7 @@
 
   <!-- COMPARE / ALL -->
   <section id="panel-all" class="panel active" aria-label="Comparison">
-    <h2 class="section">At a glance</h2>
+    <h2 class="section" id="sec-at-a-glance">At a glance</h2>
     <p class="sub">All three are small-batch, drop-model U.S. vendors. The sharp split is lab transparency and maturity — not catalog size.</p>
     <div class="compare">
       <article class="vcard wc">
@@ -426,7 +508,7 @@
 
   <!-- OPEN + CHANGE LIST -->
   <section id="panel-open" class="panel" aria-label="Open questions and change list">
-    <h2 class="section">Could not verify — keep these as open questions</h2>
+    <h2 class="section" id="sec-could-not-verify">Could not verify — keep these as open questions</h2>
     <div class="box"><ul>
       <li><strong>WildCraft:</strong> #1020-specific COA PDF and per-strain #1020 mitragynine numbers (promised pre-release; not located Nov 9). Whether a Batch #1019 exists. Page-2/3 shop items beyond index listings (age-gate overlay interrupted pagination; index category pages were used instead).</li>
       <li><strong>DTE:</strong> Whether the promised Oct 29 update / “all 15 new strains” announcement and Leaf Hunters Reserve sampler actually posted Oct 29–Nov 9. Mothman Red 2.0’s own 125 g price. Whether $79 → $69 clearance is a price cut vs. a separate new line (homepage wording: “NEW LINE!”).</li>
@@ -435,7 +517,7 @@
       <li><strong>Your purchases — resolved:</strong> Your recent purchases &amp; deliveries are now included in each vendor panel above, from your canonical purchase record (reconciled Nov 6, 2026) and tracked shipment records. Two statuses are time-stamped to the research date and will need a fresh check before a guide republishes: WCHC-21254 was in transit (shipped Nov 6), and the DTE Oct 30 shipment was at USPS “acceptance pending” since Nov 2 with Drew’s Nov 6 “packed and handed over” reply — monitor tracking only, per your standing instruction.</li>
     </ul></div>
 
-    <h2 class="section">Template / build-script change list — queued, not applied</h2>
+    <h2 class="section" id="sec-template-change-list">Template / build-script change list — queued, not applied</h2>
     <p class="sub">You asked for no design changes in this round. These are recorded for the <strong>next</strong> round of updates, exactly as you flagged them — with a daily briefing reminder to add to the list if needed.</p>
     <div class="change"><ol>
       <li><strong>Pain cross outline</strong> <span class="tag">Nov 9 · Queued</span><br>The neon-green cross was a great step forward but hard to see because of its color. Fix that worked: a <strong>black border around the cross shape itself — not the container it sits on</strong> — and suddenly it’s much easier to see. Goes into the picker standard for every kratom guide.</li>
@@ -477,6 +559,7 @@
     </ol>
     <p class="small">Research snapshot fixed at build time — Nov 9, 2026 findings. Prices, stock, and drops will have moved since; re-check the vendor sites before republishing a guide.</p>
   </footer>
+  <div class="peptopia-ftr">Version 2026.12.15 · Created November 9, 2026</div>
 </div>
 <script>
 (function(){
@@ -490,5 +573,65 @@
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-tab'));});});
 })();
 </script>
+<script>
+(function(){var b=document.getElementById('themeBtn');if(!b)return;b.addEventListener('click',function(){var el=document.documentElement;var d=el.classList.toggle('dark');el.setAttribute('data-theme',d?'dark':'light');});})();
+</script>
+<!-- ===== PGT FLOATING TRIO v1 (item 3 standard: return + index + up, bottom-right) ===== -->
+<!-- ===== FLOATING TRIO — STANDARD (Dec 7, 2026, §67) ===== -->
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Guide index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var ret=document.getElementById('pgtReturn'), up=document.getElementById('pgtUp'),
+      pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'), pos=null, built=false;
+  if(!ret||!up||!pop) return;
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(a){ pos=window.scrollY||window.pageYOffset||0; ret.hidden=false; }
+  },true);
+  ret.addEventListener('click',function(){ if(pos!==null) window.scrollTo({top:pos,behavior:'smooth'}); });
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  function onScroll(){ up.hidden=(window.scrollY||window.pageYOffset||0)<400; }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  function build(){
+    if(built) return; built=true;
+    var seen={}, items=[];
+    var links=document.querySelectorAll('.index ol a[href^="#"]');
+    for(var i=0;i<links.length;i++){ var lh=links[i].getAttribute('href'); if(seen[lh]) continue; seen[lh]=1; items.push({href:lh,text:links[i].textContent.trim()}); }
+    if(!items.length){
+      var hs=document.querySelectorAll('h2');
+      for(var j=0;j<hs.length;j++){
+        var hd=hs[j], id=hd.id||(hd.parentElement&&hd.parentElement.id);
+        if(!id) continue;
+        var txt=(hd.textContent||'').trim().replace(/\s+/g,' ');
+        if(!txt||txt.length<3) continue;
+        var hh='#'+id; if(seen[hh]) continue; seen[hh]=1; items.push({href:hh,text:txt});
+        if(items.length>=40) break;
+      }
+    }
+    for(var k=0;k<items.length;k++){
+      if(!items[k].text) continue;
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.setAttribute('href',items[k].href); a.textContent=items[k].text;
+      a.addEventListener('click',function(){ pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    }
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(ev){ if(ev.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') pop.classList.remove('open'); });
+})();
+</script>
+<!-- ===== /FLOATING TRIO ===== -->
 </body>
 </html>

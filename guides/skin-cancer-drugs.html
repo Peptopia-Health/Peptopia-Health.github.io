@@ -180,7 +180,29 @@ footer .note{display:inline-block;background:var(--surface);border:1px solid var
         <span class="chip chip-orange">Targeted · BRAF blocker</span>
       </div>
       <p>For melanoma with a <strong>BRAF mutation</strong>. The faulty BRAF protein sends a constant “grow” signal down the chain; dabrafenib blocks it at the source. Taken by mouth as one half of a two-drug pair.</p>
-    </section>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 112" role="img" aria-label="Diagram: the mutated BRAF protein sends a constant grow signal; dabrafenib blocks it at the source, so the signal stops">
+        <circle cx="70" cy="50" r="34" fill="#F06000" opacity="0.14"/>
+        <circle cx="70" cy="50" r="34" fill="none" stroke="#F06000" stroke-width="2.5"/>
+        <text x="70" y="55" text-anchor="middle" class="svg-label" font-size="15" fill="#F06000">BRAF</text>
+        <circle cx="110" cy="15" r="11" fill="#FF073A"/>
+        <text x="110" y="20" text-anchor="middle" class="svg-label" font-size="12" fill="#ffffff">!</text>
+        <text x="70" y="104" text-anchor="middle" class="svg-small" font-size="11" fill="#FF073A" font-weight="700">MUTATED</text>
+        <path d="M112,32 q17,-10 34,0 t34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <path d="M112,50 q17,-10 34,0 t34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <path d="M112,68 q17,-10 34,0 t34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <rect x="260" y="18" width="16" height="64" rx="8" fill="#FF073A"/>
+        <text x="268" y="57" text-anchor="middle" class="svg-label" font-size="15" fill="#ffffff">✕</text>
+        <text x="268" y="104" text-anchor="middle" class="svg-small" font-size="11.5" fill="#F06000" font-weight="700">DABRAFENIB</text>
+        <line x1="290" y1="32" x2="356" y2="32" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <line x1="290" y1="50" x2="356" y2="50" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <line x1="290" y1="68" x2="356" y2="68" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <rect x="372" y="31" width="138" height="38" rx="19" fill="#64748b" opacity="0.25"/>
+        <text x="441" y="54" text-anchor="middle" class="svg-label" font-size="12.5" fill="#64748b">SIGNAL STOPPED</text>
+      </svg>
+      <figcaption>The mutated BRAF protein never switches off — it sends “grow” non-stop. Dabrafenib blocks it at the source.</figcaption>
+    </figure>
+  </section>
     <section class="drug">
       <div class="drug-head">
         <span class="drug-name" style="color:var(--teal)">Trametinib</span>
@@ -188,7 +210,27 @@ footer .note{display:inline-block;background:var(--surface);border:1px solid var
         <span class="chip chip-teal">Targeted · MEK blocker</span>
       </div>
       <p>The other half of the pair. It blocks <strong>MEK</strong>, the next step down the same growth-signal chain, so the pair shuts the signal down at two points. Taken by mouth, together with dabrafenib.</p>
-    </section>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 112" role="img" aria-label="Diagram: the growth signal arrives from BRAF; trametinib blocks the MEK relay, the next step down, so the signal stops">
+        <text x="64" y="14" text-anchor="middle" class="svg-small" font-size="11" fill="#F06000" font-weight="700">FROM BRAF</text>
+        <path d="M8,32 q17,-10 34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <path d="M8,50 q17,-10 34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <path d="M8,68 q17,-10 34,0 t34,0 t34,0" fill="none" stroke="#F06000" stroke-width="3"/>
+        <circle cx="185" cy="50" r="34" fill="#0F766E" opacity="0.14"/>
+        <circle cx="185" cy="50" r="34" fill="none" stroke="#0F766E" stroke-width="2.5"/>
+        <text x="185" y="55" text-anchor="middle" class="svg-label" font-size="15" fill="#0F766E">MEK</text>
+        <rect x="238" y="18" width="16" height="64" rx="8" fill="#FF073A"/>
+        <text x="246" y="57" text-anchor="middle" class="svg-label" font-size="15" fill="#ffffff">✕</text>
+        <text x="246" y="104" text-anchor="middle" class="svg-small" font-size="11.5" fill="#0F766E" font-weight="700">TRAMETINIB</text>
+        <line x1="268" y1="32" x2="356" y2="32" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <line x1="268" y1="50" x2="356" y2="50" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <line x1="268" y1="68" x2="356" y2="68" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 5"/>
+        <rect x="372" y="31" width="138" height="38" rx="19" fill="#64748b" opacity="0.25"/>
+        <text x="441" y="54" text-anchor="middle" class="svg-label" font-size="12.5" fill="#64748b">SIGNAL STOPPED</text>
+      </svg>
+      <figcaption>MEK is the next step down the same chain. Trametinib blocks it there, so the pair shuts the signal down at two points.</figcaption>
+    </figure>
+  </section>
   </div>
 
   <figure class="diagram" style="margin-top:12px">
@@ -212,6 +254,25 @@ footer .note{display:inline-block;background:var(--surface);border:1px solid var
   <section class="context">
     <h2>When drugs are — and aren't — the treatment</h2>
     <p>Surgery is the treatment for most skin cancer. These medicines enter when the cancer is advanced: spread beyond the skin, returned after surgery, or too large to remove completely. Keytruda works on any advanced melanoma; the dabrafenib + trametinib pair works only when the melanoma carries a BRAF mutation, so the tumor is tested for BRAF first.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 156" role="img" aria-label="Diagram: skin cancer found early is treated with surgery; advanced skin cancer is treated with these medicines, and the targeted pair first needs a BRAF test">
+        <rect x="16" y="6" width="238" height="64" rx="12" fill="#e6f5f2" stroke="#0F766E" stroke-width="2"/>
+        <text x="135" y="32" text-anchor="middle" class="svg-label" font-size="14" fill="#0F766E">FOUND EARLY</text>
+        <text x="135" y="52" text-anchor="middle" class="svg-small" font-size="12" fill="#334155">Surgery usually cures it</text>
+        <line x1="260" y1="38" x2="292" y2="38" stroke="#94a3b8" stroke-width="3"/>
+        <polygon points="292,31 306,38 292,45" fill="#94a3b8"/>
+        <rect x="312" y="6" width="232" height="64" rx="12" fill="#fff0e6" stroke="#F06000" stroke-width="2"/>
+        <text x="428" y="28" text-anchor="middle" class="svg-label" font-size="14" fill="#F06000">ADVANCED</text>
+        <text x="428" y="46" text-anchor="middle" class="svg-small" font-size="11.5" fill="#334155">Spread or returned after surgery,</text>
+        <text x="428" y="61" text-anchor="middle" class="svg-small" font-size="11.5" fill="#334155">or too large to remove completely</text>
+        <line x1="280" y1="74" x2="280" y2="82" stroke="#94a3b8" stroke-width="3"/>
+        <polygon points="274,82 286,82 280,92" fill="#94a3b8"/>
+        <rect x="16" y="92" width="528" height="58" rx="12" fill="#efeafd" stroke="#6C4FE0" stroke-width="2"/>
+        <text x="280" y="114" text-anchor="middle" class="svg-label" font-size="13.5" fill="#6C4FE0">FIRST, TEST THE TUMOR FOR BRAF</text>
+        <text x="280" y="133" text-anchor="middle" class="svg-small" font-size="11.5" fill="#334155">The pair works only in BRAF-mutant melanoma · Keytruda works on any advanced melanoma</text>
+      </svg>
+      <figcaption>Most skin cancer stops at surgery. These medicines are for advanced disease — and the pair needs a BRAF mutation first.</figcaption>
+    </figure>
   </section>
 
   <details class="sources">

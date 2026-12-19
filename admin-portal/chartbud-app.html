@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChartBud App</title>
+<title>Scribe App</title>
 <meta property="og:image" content="https://x-peps.com/admin-portal/og-chartbud-app.jpg">
 <meta property="og:image:width" content="733">
 <meta property="og:image:height" content="153">
@@ -60,7 +60,7 @@ html.dark .rnttp-foot .fl{color:#5eead4}
 <body>
 <div class="wrap">
 <header class="rnttp-hdr">
-  <a class="rnttp-brand" href="/admin-portal/RNTTP_index.html" aria-label="RNTTP index"><img src="https://x-peps.com/btn-chartbud-holo.png" alt="ChartBud" style="width:46px;height:46px;border-radius:50%"><span><span class="rnttp-word">PEPTOPIA HEALTH, LLC</span><br><span class="rnttp-tag">RNTTP &middot; ChartBud</span></span></a>
+  <a class="rnttp-brand" href="/admin-portal/RNTTP_index.html" aria-label="RNTTP index"><img src="https://x-peps.com/btn-chartbud-holo.png" alt="Scribe" style="width:46px;height:46px;border-radius:50%"><span><span class="rnttp-word">PEPTOPIA HEALTH, LLC</span><br><span class="rnttp-tag">RNTTP &middot; Scribe</span></span></a>
   <nav class="rnttp-nav no-print">
     <a class="rnttp-iconbtn" href="https://x-peps.com/admin-portal/nursing-education.html" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
     <a class="peptopia-iconbtn" href="https://x-peps.com/site-map/site-tree.html" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a><button class="rnttp-iconbtn" id="printBtn" title="Print" aria-label="Print">&#128424;</button>
@@ -70,13 +70,13 @@ html.dark .rnttp-foot .fl{color:#5eead4}
 
 <section class="hero">
   <div class="kicker">App 2 of 3 &middot; Ambient Charting &middot; Working App</div>
-  <h1>ChartBud</h1>
-  <p class="sub">Record at the bedside or dictate at the station. ChartBud captures the audio, transcribes live where the browser supports it, cleans the text, and formats it into the chart type you choose. Every note is a draft &mdash; only the nurse signs, and nothing files itself.</p>
+  <h1>Scribe</h1>
+  <p class="sub">Record at the bedside or dictate at the station. Scribe captures the audio, transcribes live where the browser supports it, cleans the text, and formats it into the chart type you choose. Every note is a draft &mdash; only the nurse signs, and nothing files itself.</p>
 </section>
 
 <div class="card consent">
   <strong>Consent &amp; privacy &mdash; read before recording:</strong>
-  <label style="display:block;margin-top:6px"><input type="checkbox" id="consentBox"> I have told the patient (and anyone else in the room) that this encounter is being recorded for charting, and the patient has consented. Recording can be stopped at any time on request. Audio stays on this device until I export it &mdash; ChartBud sends nothing to a server.</label>
+  <label style="display:block;margin-top:6px"><input type="checkbox" id="consentBox"> I have told the patient (and anyone else in the room) that this encounter is being recorded for charting, and the patient has consented. Recording can be stopped at any time on request. Audio stays on this device until I export it &mdash; Scribe sends nothing to a server.</label>
 </div>
 
 <div class="card">
@@ -140,7 +140,7 @@ html.dark .rnttp-foot .fl{color:#5eead4}
   <h2>Guardrails</h2>
   <ul>
     <li><strong>Nothing files unsigned.</strong> Every output is a draft until the nurse reviews, corrects, and signs it in the EHR.</li>
-    <li><strong>The nurse is the author.</strong> ChartBud drafts; the nurse owns every word that enters the record.</li>
+    <li><strong>The nurse is the author.</strong> Scribe drafts; the nurse owns every word that enters the record.</li>
     <li><strong>Patients know.</strong> Capture is announced, consented, and stoppable at any moment.</li>
     <li><strong>On-device only.</strong> This page records and transcribes in your browser and uploads nothing.</li>
   </ul>
@@ -240,7 +240,7 @@ function ts(){return new Date().toISOString().slice(0,10);}
 $("dlAudio").addEventListener("click",function(){if(audioBlob)dl(audioUrl,"chartbud-audio-"+ts()+".webm");});
 $("dlNote").addEventListener("click",function(){var b=new Blob([$("chartNote").textContent],{type:"text/plain"});dl(URL.createObjectURL(b),"chartbud-chart-note-"+ts()+".txt");});
 $("copyNote").addEventListener("click",async function(){try{await navigator.clipboard.writeText($("chartNote").textContent);$("exportMsg").textContent="Chart note copied to clipboard \u2014 paste into the EHR and sign there.";}catch(e){$("exportMsg").textContent="Clipboard blocked by the browser \u2014 use Download chart note instead.";}});
-$("dlDocLegacy").addEventListener("click",function(){var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>ChartBud Corrected Text</title></head><body style='font-family:Calibri,sans-serif'><h2>ChartBud \u2014 Corrected Text</h2><p>"+stamp()+"</p><p>"+($("cleanText").value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")+"</p><p><i>Draft \u2014 review, correct, and sign in the EHR.</i></p></body></html>";var b=new Blob(["\ufeff",html],{type:"application/msword"});dl(URL.createObjectURL(b),"chartbud-corrected-text-"+ts()+".doc");});
+$("dlDocLegacy").addEventListener("click",function(){var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>Scribe Corrected Text</title></head><body style='font-family:Calibri,sans-serif'><h2>Scribe \u2014 Corrected Text</h2><p>"+stamp()+"</p><p>"+($("cleanText").value||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")+"</p><p><i>Draft \u2014 review, correct, and sign in the EHR.</i></p></body></html>";var b=new Blob(["\ufeff",html],{type:"application/msword"});dl(URL.createObjectURL(b),"chartbud-corrected-text-"+ts()+".doc");});
 // minimal stored-zip .docx builder
 var CRC_TABLE=null;function crc32(u8){if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
 function zipStore(files){var enc=new TextEncoder();var parts=[],central=[],off=0;
@@ -254,7 +254,7 @@ function zipStore(files){var enc=new TextEncoder();var parts=[],central=[],off=0
  return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 $("dlDoc").addEventListener("click",function(){var paras=($("cleanText").value||"").split(/\n+/).map(function(p){return "<w:p><w:r><w:t xml:space='preserve'>"+esc(p)+"</w:t></w:r></w:p>";}).join("");
- var doc="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body><w:p><w:r><w:b/><w:t>ChartBud \u2014 Corrected Text</w:t></w:r></w:p><w:p><w:r><w:t>"+esc(stamp())+"</w:t></w:r></w:p>"+paras+"<w:p><w:r><w:i/><w:t>Draft \u2014 review, correct, and sign in the EHR.</w:t></w:r></w:p></w:body></w:document>";
+ var doc="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'><w:body><w:p><w:r><w:b/><w:t>Scribe \u2014 Corrected Text</w:t></w:r></w:p><w:p><w:r><w:t>"+esc(stamp())+"</w:t></w:r></w:p>"+paras+"<w:p><w:r><w:i/><w:t>Draft \u2014 review, correct, and sign in the EHR.</w:t></w:r></w:p></w:body></w:document>";
  var ct="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/word/document.xml' ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'/></Types>";
  var rels="<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='word/document.xml'/></Relationships>";
  var blob=zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc}]);

@@ -175,38 +175,7 @@ html.dark .callout{background:rgba(20,83,45,.25)}
 .secmenu a:hover{background:rgba(132,204,22,.18)}
 @media print{.jumpnav,.secmenu{display:none!important}}
 </style>
-<style id="ginkgo-responsive-print-standard">
-html,body{overflow-x:clip}
-@media(max-width:640px){
-  .grid.g2{grid-template-columns:1fr}
-  table{font-size:.84rem}
-  .idcard td.k{white-space:normal}
-}
-html:not(.dark) .person .prole{color:#166534}
-html.dark section a{color:#22c55e}
-html.dark footer a{color:#22c55e}
-html.dark section a:visited{color:#16a34a}
-html.dark .tl-when{color:#22c55e}
-html.dark .chain .cnode small{color:#cfe0d2}
-html.dark p[style*="color:#6b7a6e"]{color:#ccd8c8!important}
-html.dark #sec-meet svg text{fill:#4ade80}
-html.dark #famTree text[fill="#166534"]{fill:#4ade80}
-@media print{
-  @page{size:Letter;margin:.5in}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html{font-size:10pt}
-  html.dark{--cream:#f0fdf4;--paper:#fbfef7;--ink:#060f09;--ink2:#4d5c4a;--card:#FFFFFF;--line:#86efac;--bark:#2f3a2c}
-  body{background:#fff}
-  section{break-inside:auto}
-  .person,.callout,.qa,.photo,.stat,table,.tl-row,.chain,.bigplay,figure{break-inside:avoid}
-  tr{break-inside:avoid}
-  thead{display:table-header-group}
-  h2,h3,h4{break-after:avoid}
-  img:not(.pthumb){max-width:100%!important;max-height:3.2in!important;width:auto!important;height:auto!important}
-  svg{max-width:100%!important;height:auto!important;max-height:4.4in!important}
-  .jumpnav,.clip,.narrate,.secmenu,#mappop,#lightbox,audio,button{display:none!important}
-}
-</style>
+
 <style id="green-dark-fix">html.dark h1{background:linear-gradient(92deg,#4ade80 5%,#22c55e 55%,#a3e635 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}</style>
 <style>.banner,header.site{max-width:1060px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}</style><style id="gd-cluster-standard">.hdr-clamp .gd-tools{position:absolute!important;top:4px;right:10px}.hdr-clamp>div:first-child{padding-right:152px!important}.gd-tools{position:fixed;top:12px;right:12px;z-index:9999;display:flex;gap:8px}.peptopia-iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(15,23,42,.12);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}.gd-tools button.peptopia-iconbtn{background:#fff;border:1px solid rgba(15,23,42,.12);font-size:0;padding:0}.gd-tools .pp-sun{display:none}html.dark .gd-tools .pp-sun{display:block}html.dark .gd-tools .pp-moon{display:none}html[data-theme="dark"] .gd-tools .pp-sun{display:block}html[data-theme="dark"] .gd-tools .pp-moon{display:none}.gd-tools .peptopia-iconbtn{background:none;border:none;box-shadow:0 10px 16px rgba(15,23,42,.28),0 3px 5px rgba(15,23,42,.22)}.gd-tools .peptopia-iconbtn img{filter:none}@media print{.gd-tools{display:none!important}}</style>
 <style id="titleband-fullwidth-fix">
@@ -873,5 +842,37 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 })();
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
+<style id="ginkgo-responsive-print-standard">
+html,body{overflow-x:clip}
+@media(max-width:640px){
+  .grid.g2{grid-template-columns:1fr}
+  table{font-size:.84rem}
+  .idcard td.k{white-space:normal}
+}
+html:not(.dark) .person .prole{color:#166534}
+html.dark section a{color:#22c55e}
+html.dark footer a{color:#22c55e}
+html.dark section a:visited{color:#16a34a}
+html.dark .tl-when{color:#22c55e}
+html.dark .chain .cnode small{color:#cfe0d2}
+html.dark p[style*="color:#6b7a6e"]{color:#ccd8c8!important}
+html.dark #sec-meet svg text{fill:#4ade80}
+html.dark #famTree text[fill="#166534"]{fill:#4ade80}
+@media print{
+  @page{size:Letter;margin:.5in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:10pt}
+  html.dark{--cream:#f0fdf4;--paper:#fbfef7;--ink:#060f09;--ink2:#4d5c4a;--card:#FFFFFF;--line:#86efac;--bark:#2f3a2c}
+  body{background:#fff}
+  section{break-inside:auto}
+  .person,.callout,.qa,.photo,.stat,table,.tl-row,.chain,.bigplay,figure{break-inside:avoid}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  h2,h3,h4{break-after:avoid}
+  img:not(.pthumb){max-width:100%!important;max-height:3.2in!important;width:auto!important;height:auto!important}
+  svg{max-width:100%!important;height:auto!important;max-height:4.4in!important}
+  .jumpnav,.clip,.narrate,.secmenu,#mappop,#lightbox,audio,button{display:none!important}
+}
+</style>
 </body>
 </html>

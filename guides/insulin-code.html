@@ -189,18 +189,18 @@ img, video { max-width: 100%; height: auto; }
     <a class="hdr-brand" href="https://x-peps.com/guides/">
       <img class="hdr-logo" src="/btn-corrections-holo.png" alt="Peptopia Health">
       <span class="hdr-wordmark">
-        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-name">PEPTOPIA</span><br>
         <span class="hdr-tag">Corrections Nursing</span>
       </span>
     </a>
     <div class="hdr-actions">
-      <a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
-            <a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+      <button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+            
             <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button class="peptopia-iconbtn hdr-theme-btn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
     </div>
   </header>
-    <script>(function(){try{var s=localStorage.getItem('corr-hdr-theme');if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('corr-hdr-theme',d?'dark':'light')}catch(e){}}</script>
+    <script>(function(){try{var s=localStoragenull;if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage0}catch(e){}}</script>
     <!-- Sliding Scale Block -->
         <section class="bg-white border-2 border-orange-200 rounded-xl p-6 shadow-sm">
             <h3 class="text-lg font-black uppercase text-orange-700 mb-2">Novolin R Sliding Scale</h3>
@@ -354,6 +354,32 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+<style id="insulin-code-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
 </body>
 </html>
 

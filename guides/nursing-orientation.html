@@ -193,13 +193,13 @@ html.dark .cat-label{border-right:2px solid rgba(255,255,255,0.05)}
 /* === QUIZ OVERLAY === */
 .quiz-overlay{position:fixed;inset:0;background:var(--bg);z-index:2000;overflow-y:auto;display:flex;flex-direction:column;cursor:pointer}
 .quiz-header{
-  max-width:720px;width:100%;margin:0 auto;
+  max-width:1200px;width:100%;margin:0 auto;
   padding:.75rem 1.5rem;background:var(--header-bg);color:#fff;
   display:flex;justify-content:space-between;align-items:center;
   position:sticky;top:0;z-index:2001;border:2.5px solid var(--accent);border-radius:0 0 1.25rem 1.25rem;
   box-shadow:0 10px 30px rgba(0,0,0,0.3);
 }
-.quiz-body{max-width:720px;margin:1.5rem auto;width:100%;padding:0 1.5rem;flex-grow:1;cursor:default}
+.quiz-body{max-width:1200px;margin:1.5rem auto;width:100%;padding:0 1.5rem;flex-grow:1;cursor:default}
 .quiz-badge-btn{background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);padding:.4rem 1rem;border-radius:2rem;font-size:.8rem;font-weight:800;color:white;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
 .quiz-badge-btn:hover{background:white;color:var(--header-bg);transform:translateY(-2px)}
 .theme-toggle-btn{background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);border-radius:.75rem;padding:.35rem .6rem;cursor:pointer;font-size:1.2rem;transition:all .2s}
@@ -317,14 +317,14 @@ img,svg{max-width:100%}
     <a class="hdr-brand" href="https://x-peps.com/guides/">
       <img class="hdr-logo" src="/btn-corrections-holo.png" alt="Peptopia Health">
       <span class="hdr-wordmark">
-        <span class="hdr-name">PEPTOPIA HEALTH, LLC</span><br>
+        <span class="hdr-name">PEPTOPIA</span><br>
         <span class="hdr-tag">Corrections Nursing</span>
       </span>
     </a>
     <div class="hdr-actions">
       <button class="hdr-quiz-btn" onclick="startQuiz(event)">Quiz</button>
-      <a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Index" aria-label="Index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></a>
-            <a class="peptopia-iconbtn" href="https://x-peps.com/guides/" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
+      <button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+            
             <button class="peptopia-iconbtn" onclick="window.print()" aria-label="Print this guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button class="peptopia-iconbtn hdr-theme-btn" onclick="toggleTheme(event)" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
     </div>
@@ -1179,5 +1179,31 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<script>(function(){var b=document.getElementById('idxPopBtn');if(b){b.addEventListener('click',function(){var i=document.getElementById('pgtIndex');if(i)i.click();});}})();</script>
+<style id="nursing-orientation-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
 </body>
 </html>

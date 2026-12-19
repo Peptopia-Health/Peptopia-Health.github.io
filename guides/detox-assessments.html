@@ -204,7 +204,7 @@ img, video { max-width: 100%; height: auto; }
       <button class="peptopia-iconbtn hdr-theme-btn" type="button" onclick="corrHdrTheme()" aria-label="Toggle light and dark theme"><img class="icon-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="icon-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
     </div>
   </header>
-    <script>(function(){try{var s=localStorage.getItem('corr-hdr-theme');if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('corr-hdr-theme',d?'dark':'light')}catch(e){}}</script>
+    <script>(function(){try{var s=localStoragenull;if(s==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();function corrHdrTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage0}catch(e){}}</script>
     <div class="text-center space-y-4">
       <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Detox Assessments</h1>
       <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Select the appropriate clinical assessment tool to view guidelines, scoring interpretations, and protocols.</p>
@@ -335,6 +335,31 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style id="detox-assessments-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
 </body>
 </html>
 

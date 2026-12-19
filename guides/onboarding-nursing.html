@@ -77,12 +77,12 @@
         .hidden { display: none !important; }
         .quiz-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; overflow-y: auto; display: flex; flex-direction: column; }
         .quiz-header { 
-            max-width: 900px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem; 
+            max-width: 1200px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem; 
             background: var(--header-bg); color: #fff; display: flex; justify-content: space-between; 
             align-items: center; position: sticky; top: 0; z-index: 2001; border-radius: 0 0 1.5rem 1.5rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-        .quiz-body { max-width: 900px; margin: 2rem auto; width: 100%; padding: 0 1.5rem; flex-grow: 1; }
+        .quiz-body { max-width: 1200px; margin: 2rem auto; width: 100%; padding: 0 1.5rem; flex-grow: 1; }
         .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2.5rem; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
         .q-text { font-size: 1.65rem; font-weight: 800; margin-bottom: 2rem; color: var(--text); line-height: 1.3; }
 
@@ -789,6 +789,31 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style id="onboarding-nursing-responsive-print-standard">
+/* Standing responsive + print standard — must stay LAST in <head> */
+body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+table{max-width:100%}
+@media (max-width:640px){
+  body{overflow-x:clip}
+  .grid,.cards,.card-grid,.stat-grid,.statgrid,.mech-grid-3,.mechanism-grid-3,.storage-grid{grid-template-columns:1fr}
+  .tagline,.band-sub{white-space:normal}
+  table{font-size:12px}
+  th,td{padding:8px 9px}
+}
+@media print{
+  @page{size:Letter;margin:0.6in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .peptopia-nav,.peptopia-ftr-icons,.gd-tools,#topBtn{display:none!important}
+  .card,.statcard,.info-box,.mech-card,.stat-card,.step-item,.callout,figure,blockquote,pre{break-inside:avoid}
+  tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+}
+</style>
 </body>
 </html>
 <!-- republish 2026-11-24: force Pages CDN refresh -->

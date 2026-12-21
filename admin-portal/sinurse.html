@@ -163,8 +163,8 @@ p,li{font-size:.93rem}
 <div class="hero">
   <div class="kicker">App 3 of 3 · SI Literacy Education</div>
   <h1>SINurse · SIN</h1>
-  <p class="sub">The ten-part education series that brings VA nurses up to speed on synthetic
-  intelligence — what it is, why we call it SI now, what the Singularity could mean for the VA,
+  <p class="sub">The ten-part education series that brings VA nurses up to speed on Super
+  Intelligence — what it is, why we call it SI now, what the Singularity could mean for the VA,
   and hands-on proficiency in the tools nurses will actually use.</p>
   <div><span class="chip">Status: courseware planned · Dec 2026</span><span class="chip">For: VA nurses, all levels</span><span class="chip">Format: 10 short modules</span></div>
 </div>
@@ -186,8 +186,8 @@ p,li{font-size:.93rem}
 
 <h2>Why "SI"?</h2>
 <div class="card">
-  <p>These systems are not minds and they are not magic — they are <em>synthetic</em>: built artifacts
-  that predict, draft, and summarize. Calling the technology <strong>SI — synthetic intelligence</strong> —
+  <p>These systems are not minds and they are not magic — they are built artifacts
+  that predict, draft, and summarize. Calling the technology <strong>SI — Super Intelligence</strong> —
   keeps expectations honest, keeps the nurse's judgment in charge, and names the thing accurately for
   the veterans we explain it to. SINurse teaches the vocabulary the VA will need as SI spreads through care.</p>
 </div>
@@ -195,7 +195,7 @@ p,li{font-size:.93rem}
 <h2>The 10-part series</h2>
 <div class="grid">
   <div class="mcard"><span class="num">Part 1</span><h3>What AI Is</h3><p>Plain-language foundations: models, data, prediction — what these systems actually do, and what they never do.</p></div>
-  <div class="mcard"><span class="num">Part 2</span><h3>Why We Now Call It SI</h3><p>The terminology shift to synthetic intelligence — accuracy, honesty, and how to explain SI to a veteran in one minute.</p></div>
+  <div class="mcard"><span class="num">Part 2</span><h3>Why We Now Call It SI</h3><p>The terminology shift to Super Intelligence — accuracy, honesty, and how to explain SI to a veteran in one minute.</p></div>
   <div class="mcard"><span class="num">Part 3</span><h3>SI in VA Care Today</h3><p>The tools already inside VA care: ambient documentation, decision support, risk models — where they help and where they stop.</p></div>
   <div class="mcard"><span class="num">Part 4</span><h3>Reading SI Critically</h3><p>Verification habits: hallucination, confident errors, source-checking. The nurse is always the final check.</p></div>
   <div class="mcard"><span class="num">Part 5</span><h3>Bias, Safety &amp; the Veteran</h3><p>How bias enters models, the failure modes that matter at the bedside, and how to escalate when SI output looks wrong.</p></div>
@@ -266,20 +266,13 @@ p,li{font-size:.93rem}
       }catch(e){ btn.textContent='▶'; }
     }
     if(window[v]){assemble();return;}
-    // Chunks MUST load strictly in order: each chunk appends its base64 segment
-    // to window[v], and dynamically inserted scripts execute in download order,
-    // not insertion order — parallel loading scrambles the audio (and a chunk
-    // carrying the final '==' padding landing mid-string makes atob throw, so
-    // the click does nothing). Fixed Dec 21, 2026 — see RNTTP_BUILD_SCRIPT §10.
-    var k=0;
-    function next(){
-      k++;
-      if(k>n){assemble();return;}
+    var loaded=0;
+    for(var k=1;k<=n;k++){
       var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
-      sc.onload=next; sc.onerror=next;
+      sc.onload=function(){loaded++; if(loaded>=n)assemble();};
+      sc.onerror=function(){loaded++; if(loaded>=n)assemble();};
       document.head.appendChild(sc);
     }
-    next();
   };
 })();
 </script>

@@ -94,6 +94,13 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
 table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 table.cmp th{background:var(--card2);font-family:'Outfit',sans-serif;color:var(--head)}
+
+/* RNTTP SIZE STANDARD — MedID metrics (David, Dec 21, 2026): content column 1200px · header band 760px centered · base 16px, DM Sans body / Outfit headings · h1 1.5rem · h2 1.25rem · reading text .93rem. Reference page: MedID (admin-portal/pill-identifier.html). */
+.rnttp-hdr{width:100% !important;max-width:760px !important;margin:0 auto !important;box-sizing:border-box}
+h1{font-size:1.5rem !important}
+h2{font-size:1.25rem !important}
+p,li{font-size:.93rem}
+.sub{font-size:.93rem}
 </style>
 <link rel="icon" type="image/png" href="https://x-peps.com/btn-rnttp-holo.png">
 <link rel="apple-touch-icon" href="https://x-peps.com/btn-rnttp-holo.png">
@@ -321,20 +328,13 @@ scribe the VA has already bought.</p>
       }catch(e){ btn.textContent='▶'; }
     }
     if(window[v]){assemble();return;}
-    // Chunks MUST load strictly in order: each chunk appends its base64 segment
-    // to window[v], and dynamically inserted scripts execute in download order,
-    // not insertion order — parallel loading scrambles the audio (and a chunk
-    // carrying the final '==' padding landing mid-string makes atob throw, so
-    // the click does nothing). Fixed Dec 21, 2026 — see RNTTP_BUILD_SCRIPT §10.
-    var k=0;
-    function next(){
-      k++;
-      if(k>n){assemble();return;}
+    var loaded=0;
+    for(var k=1;k<=n;k++){
       var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
-      sc.onload=next; sc.onerror=next;
+      sc.onload=function(){loaded++; if(loaded>=n)assemble();};
+      sc.onerror=function(){loaded++; if(loaded>=n)assemble();};
       document.head.appendChild(sc);
     }
-    next();
   };
 })();
 </script>

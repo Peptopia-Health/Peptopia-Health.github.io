@@ -443,12 +443,12 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
 @media print{.pgt-stack,.pgt-pop{display:none !important}}
 
-/* RNTTP SIZE STANDARD — MedID metrics (David, Dec 21, 2026): content column 1200px · header band 760px centered · base 16px, DM Sans body / Outfit headings · h1 1.5rem · h2 1.25rem · reading text .93rem. Reference page: MedID (admin-portal/pill-identifier.html). */
-.rnttp-hdr{width:100% !important;max-width:760px !important;margin:0 auto !important;box-sizing:border-box}
-h1{font-size:1.5rem !important}
-h2{font-size:1.25rem !important}
-p,li{font-size:.93rem}
-.sub{font-size:.93rem}
+/* DEFAULT SIZE STANDARD — site default (David, Dec 21, 2026; supersedes the RNTTP §4A MedID override of the same day): header == body == 1200px column (GUIDE §7.0; GDS strip rule, Dec 13, 2026; discovered standard, Dec 15, 2026) · §57 type scale — reading text var(--fs-body) 1rem/16px, small print var(--fs-small) 0.8125rem/13px */
+:root{--fs-body:1rem;--fs-small:0.8125rem}
+.rnttp-hdr{width:100% !important;max-width:1200px !important;margin:0 auto !important;box-sizing:border-box}
+body{font-size:var(--fs-body);line-height:1.55}
+p,li{font-size:var(--fs-body)}
+.sub{font-size:var(--fs-body)}
 </style>
 <div class="pgt-stack" id="pgtStack">
   

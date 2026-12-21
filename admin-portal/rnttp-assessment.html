@@ -95,12 +95,12 @@ table.cmp{width:100%;border-collapse:collapse;font-size:.92rem}
 table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 table.cmp th{background:var(--card2);font-family:'Outfit',sans-serif;color:var(--head)}
 
-/* RNTTP SIZE STANDARD — MedID metrics (David, Dec 21, 2026): content column 1200px · header band 760px centered · base 16px, DM Sans body / Outfit headings · h1 1.5rem · h2 1.25rem · reading text .93rem. Reference page: MedID (admin-portal/pill-identifier.html). */
-.rnttp-hdr{width:100% !important;max-width:760px !important;margin:0 auto !important;box-sizing:border-box}
-h1{font-size:1.5rem !important}
-h2{font-size:1.25rem !important}
-p,li{font-size:.93rem}
-.sub{font-size:.93rem}
+/* DEFAULT SIZE STANDARD — site default (David, Dec 21, 2026; supersedes the RNTTP §4A MedID override of the same day): header == body == 1200px column (GUIDE §7.0; GDS strip rule, Dec 13, 2026; discovered standard, Dec 15, 2026) · §57 type scale — reading text var(--fs-body) 1rem/16px, small print var(--fs-small) 0.8125rem/13px */
+:root{--fs-body:1rem;--fs-small:0.8125rem}
+.rnttp-hdr{width:100% !important;max-width:1200px !important;margin:0 auto !important;box-sizing:border-box}
+body{font-size:var(--fs-body);line-height:1.55}
+p,li{font-size:var(--fs-body)}
+.sub{font-size:var(--fs-body)}
 </style>
 <link rel="icon" type="image/png" href="https://x-peps.com/btn-rnttp-holo.png">
 <link rel="apple-touch-icon" href="https://x-peps.com/btn-rnttp-holo.png">

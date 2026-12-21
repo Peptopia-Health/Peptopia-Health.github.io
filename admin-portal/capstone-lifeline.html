@@ -408,13 +408,20 @@ img,svg{max-width:100%}
       }catch(e){ btn.textContent='▶'; }
     }
     if(window[v]){assemble();return;}
-    var loaded=0;
-    for(var k=1;k<=n;k++){
+    // Chunks MUST load strictly in order: each chunk appends its base64 segment
+    // to window[v], and dynamically inserted scripts execute in download order,
+    // not insertion order — parallel loading scrambles the audio (and a chunk
+    // carrying the final '==' padding landing mid-string makes atob throw, so
+    // the click does nothing). Fixed Dec 21, 2026 — see RNTTP_BUILD_SCRIPT §10.
+    var k=0;
+    function next(){
+      k++;
+      if(k>n){assemble();return;}
       var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
-      sc.onload=function(){loaded++; if(loaded>=n)assemble();};
-      sc.onerror=function(){loaded++; if(loaded>=n)assemble();};
+      sc.onload=next; sc.onerror=next;
       document.head.appendChild(sc);
     }
+    next();
   };
 })();
 </script>

@@ -135,14 +135,14 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
 }
 
 /* ---------- standard two-row header (Dec 15, 2026 — Workstream B) ---------- */
-.peptopia-hdr{background:var(--hdr);border-radius:14px;max-width:var(--hdrw);margin:0 auto;padding:8px 18px}
+.peptopia-hdr{background:var(--hdr);border-radius:14px;max-width:var(--hdrw);margin:0 auto;padding:5px 18px}
 .peptopia-hdr .hdr-row{display:flex;align-items:center;gap:12px}
 .peptopia-brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;text-decoration:none;color:inherit}
 .peptopia-logo{width:38px;height:38px;border-radius:50%;display:block;flex:none}
 .peptopia-wordmark{font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.14em;line-height:1.1}
 .peptopia-tagline{font-family:'Outfit',sans-serif;font-size:.48rem;font-weight:600;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 .hdr-tools{display:flex;gap:10px;align-items:center;flex:none;margin-left:auto}
-.page-nav{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:6px;padding-top:6px;border-top:1.5px solid var(--line)}
+
 .pagehead{max-width:var(--hdrw);margin:14px auto 0;padding:0 4px}
 .pagehead h1{font-size:1.65rem;font-weight:800;line-height:1.1;color:#F06000}
 .pagehead .sub{color:var(--muted);font-size:.92rem;font-weight:500;margin-top:3px}
@@ -169,24 +169,18 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
     <div class="hdr-tools">
       <div class="hcell">
         <button class="hbtn" id="printBtn" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-        <div class="hlbl">Print</div>
+        
       </div>
       <div class="hcell">
-        <button class="hbtn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"><img id="themeIco" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Toggle dark mode"></button>
-        <div class="hlbl">Theme</div>
+      <button class="hbtn" id="enlargeBtn" title="Enlarge the diagram" aria-label="Enlarge the diagram"><img src="https://x-peps.com/btn-enlarge-holo.png" alt="Enlarge"></button>
+      
+    </div>
+      <div class="hcell">
+        <button class="hbtn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"><img id="themeIco" src="https://x-peps.com/btn-moon-holo.png" alt="Toggle dark mode"></button>
+        
       </div>
     </div>
   </div>
-  <nav class="page-nav" aria-label="Page">
-    <div class="hcell">
-      <button class="hbtn" id="sitetreeBtn" title="Site Tree — back to top" aria-label="Site Tree — back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><img src="https://x-peps.com/btn-sitetree-holo.png" alt="Site Tree"></button>
-      <div class="hlbl">Site Tree</div>
-    </div>
-    <div class="hcell">
-      <button class="hbtn" id="enlargeBtn" title="Enlarge the diagram" aria-label="Enlarge the diagram"><img src="https://x-peps.com/btn-enlarge-holo.png" alt="Enlarge"></button>
-      <div class="hlbl">Enlarge</div>
-    </div>
-  </nav>
 </header>
 <section class="pagehead">
   <h1>Site Tree — x-peps.com</h1>
@@ -705,7 +699,7 @@ footer.site{color:var(--muted);font-size:.78rem;text-align:center;margin-top:14p
   var themeIco=document.getElementById('themeIco');
   themeBtn.addEventListener('click',function(){
     var dark=root.classList.toggle('dark');
-    themeIco.src=dark?'https://x-peps.com/X-Peps/btn-sun.png?v=3':'https://x-peps.com/X-Peps/btn-moon.png?v=3';
+    themeIco.src=dark?'https://x-peps.com/btn-sun-holo.png':'https://x-peps.com/btn-moon-holo.png';
   });
   /* print: expand every collapsed list first so the full tree prints */
   var opened=[];

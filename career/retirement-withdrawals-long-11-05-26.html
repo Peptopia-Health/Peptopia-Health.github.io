@@ -88,6 +88,11 @@ tr:last-child td{border-bottom:none}
 tr.tot td{font-weight:700;background:var(--cobalt-pale);border-top:2px solid var(--cobalt)}
 .tbl-wrap.v tr.tot td{background:var(--violet-pale);border-top-color:var(--violet)}
 tr.bridge td{color:var(--sub);font-style:italic}
+tr.bal-yr td{font-family:"Outfit",sans-serif;font-weight:700;text-align:left;background:var(--cobalt-pale);border-bottom:2px solid var(--cobalt)}
+.tbl-wrap.v tr.bal-yr td{background:var(--violet-pale);border-bottom-color:var(--violet)}
+tr.depleted td{background:var(--green-pale);font-weight:700}
+.bal td{padding-top:2px;padding-bottom:2px}
+
 tr.retire-start td{border-top:3px solid var(--orange);font-weight:700}
 .tbl-cap{font-size:var(--fs-small);color:var(--sub);margin:-4px 0 12px}
 .fig{text-align:center;margin:6px 0 4px}
@@ -138,7 +143,7 @@ body.dark .note h3{color:#FDBA74}
 <h1>Retirement Withdrawals — The Long Guide</h1>
 <p class="intro">Year by year, source by source — from your saved numbers.</p>
 <p class="intro2">Both ways to finish — work to 62 or work to 67 — with every year of income laid out from the records already on file.</p>
-<div class="chips"><a class="chip" href="#work62">If You Work to 62</a><a class="chip v" href="#work67">If You Work to 67</a><a class="chip o" href="#compare">Side by Side</a><a class="chip g" href="#need">What You Need</a><a class="chip o" href="#watch">Watch Items</a></div>
+<div class="chips"><a class="chip" href="#work62">If You Work to 62</a><a class="chip v" href="#work67">If You Work to 67</a><a class="chip o" href="#compare">Side by Side</a><a class="chip g" href="#need">What You Need</a><a class="chip" href="#balances-monthly">Balances by Month</a><a class="chip o" href="#watch">Watch Items</a></div>
 </header>
 
 <div class="verdict"><h3>✅ The Verdict: Sufficient — Either Way</h3>
@@ -328,6 +333,598 @@ body.dark .note h3{color:#FDBA74}
 <tr><td>70</td><td>2039</td><td>$35,569</td><td>$202,562</td><td>$16,880</td></tr>
 </tbody></table></div>
 <p class="tbl-cap">The standing projection totals for every anchor age, with the saved pension split for each. The 62 and 67 rows are the two scenarios detailed in this guide. * Contingent estimate — see Watch Items.</p></div>
+</section>
+
+
+<section id="balances-monthly">
+<div class="band-wrap"><div class="band green"><h2>Balances by Month — Zero Growth</h2><p class="bsub">What is left in each account</p></div></div>
+
+<div class="card"><h3>How these schedules are built</h3>
+<p>Every balance below assumes <strong>zero growth</strong> — the same basis as the rest of this guide. Balances fall by withdrawals only; nothing is earned, and there are no cost-of-living increases. Starting balances are the Nov 2, 2026 figures on file: <strong>Fidelity $693,690 · TSP $534,298 · NWFCU $8,321</strong>.</p>
+<p>The portfolio draw comes out of the two sources this guide names — <strong>your TSP and Fidelity accounts</strong>. NWFCU is not named as a draw source, so it holds at $8,321 in every row. The guide specifies no per-account draw order, so each month's draw is split between Fidelity and TSP <strong>in proportion to their starting balances — 56.5% Fidelity, 43.5% TSP</strong>: on the 62 path about $3,143 a month from Fidelity and $2,421 from TSP; on the 67 path about $4,352 from Fidelity and $3,352 from TSP. The schedules follow the scenario tables' calendar-year convention — draws start January 2031 on the 62 path and January 2036 on the 67 path, and run through December 2054 (age 85). Balances are end-of-month, rounded to the nearest dollar; the last draw from the accounts is the partial remainder.</p></div>
+
+<div class="stat-row">
+<div class="stat"><div class="big">May 2049</div><div class="lbl">62 path — Fidelity + TSP reach $0 (age 80)</div></div>
+<div class="stat b"><div class="big">Apr 2049</div><div class="lbl">67 path — Fidelity + TSP reach $0 (age 80)</div></div>
+<div class="stat g"><div class="big">$8,321</div><div class="lbl">still on file at 85 on both paths — the untouched NWFCU balance</div></div>
+</div>
+
+<div class="card"><h3>What the schedules show</h3>
+<p>On the <strong>62 path</strong>, the two draw accounts hold $1,227,988 against $1,602,600 of portfolio withdrawals in the scenario table. At zero growth they reach $0 in <strong>May 2049</strong> — the last $374,612 of tabled draws (June 2049 through December 2054) has no account balance behind it. Income does not stop: pension + Social Security keep paying <strong>$52,055 a year — $4,338 a month</strong>, still <strong>1.6×</strong> the live-as-now need of $2,725 a month.</p>
+<p>On the <strong>67 path</strong>, the same accounts face $1,756,341 of tabled draws. They reach $0 in <strong>April 2049</strong> — $528,353 of tabled draws (May 2049 through December 2054) is uncovered at zero growth. From there pension + Social Security pay <strong>$72,469 a year — $6,039 a month</strong>, <strong>2.2×</strong> the live-as-now need. Zero growth is the deliberate worst case in this guide — it is the cushion test, not a forecast.</p></div>
+
+<h3 style="font-family:'Outfit',sans-serif;color:var(--orange-deep);margin:14px 0 6px">Work to 62 — $5,565 a month from the accounts</h3>
+<div class="tbl-wrap"><table class="bal">
+<thead><tr><th>Month</th><th>Drawn</th><th>Fidelity — Left</th><th>TSP — Left</th><th>NWFCU</th><th>All Accounts — Left</th></tr></thead>
+<tbody>
+<tr class="bal-yr"><td colspan="6">2031 — age 62</td></tr>
+<tr><td>Jan 2031</td><td>$5,565</td><td>$690,547</td><td>$531,877</td><td>$8,321</td><td>$1,230,745</td></tr>
+<tr><td>Feb 2031</td><td>$5,565</td><td>$687,403</td><td>$529,456</td><td>$8,321</td><td>$1,225,180</td></tr>
+<tr><td>Mar 2031</td><td>$5,565</td><td>$684,260</td><td>$527,035</td><td>$8,321</td><td>$1,219,616</td></tr>
+<tr><td>Apr 2031</td><td>$5,565</td><td>$681,116</td><td>$524,613</td><td>$8,321</td><td>$1,214,050</td></tr>
+<tr><td>May 2031</td><td>$5,565</td><td>$677,973</td><td>$522,192</td><td>$8,321</td><td>$1,208,486</td></tr>
+<tr><td>Jun 2031</td><td>$5,565</td><td>$674,829</td><td>$519,771</td><td>$8,321</td><td>$1,202,921</td></tr>
+<tr><td>Jul 2031</td><td>$5,565</td><td>$671,686</td><td>$517,350</td><td>$8,321</td><td>$1,197,357</td></tr>
+<tr><td>Aug 2031</td><td>$5,565</td><td>$668,543</td><td>$514,929</td><td>$8,321</td><td>$1,191,793</td></tr>
+<tr><td>Sep 2031</td><td>$5,565</td><td>$665,399</td><td>$512,508</td><td>$8,321</td><td>$1,186,228</td></tr>
+<tr><td>Oct 2031</td><td>$5,565</td><td>$662,256</td><td>$510,086</td><td>$8,321</td><td>$1,180,663</td></tr>
+<tr><td>Nov 2031</td><td>$5,565</td><td>$659,112</td><td>$507,665</td><td>$8,321</td><td>$1,175,098</td></tr>
+<tr><td>Dec 2031</td><td>$5,565</td><td>$655,969</td><td>$505,244</td><td>$8,321</td><td>$1,169,534</td></tr>
+<tr class="bal-yr"><td colspan="6">2032 — age 63</td></tr>
+<tr><td>Jan 2032</td><td>$5,565</td><td>$652,825</td><td>$502,823</td><td>$8,321</td><td>$1,163,969</td></tr>
+<tr><td>Feb 2032</td><td>$5,565</td><td>$649,682</td><td>$500,402</td><td>$8,321</td><td>$1,158,405</td></tr>
+<tr><td>Mar 2032</td><td>$5,565</td><td>$646,539</td><td>$497,981</td><td>$8,321</td><td>$1,152,841</td></tr>
+<tr><td>Apr 2032</td><td>$5,565</td><td>$643,395</td><td>$495,560</td><td>$8,321</td><td>$1,147,276</td></tr>
+<tr><td>May 2032</td><td>$5,565</td><td>$640,252</td><td>$493,138</td><td>$8,321</td><td>$1,141,711</td></tr>
+<tr><td>Jun 2032</td><td>$5,565</td><td>$637,108</td><td>$490,717</td><td>$8,321</td><td>$1,136,146</td></tr>
+<tr><td>Jul 2032</td><td>$5,565</td><td>$633,965</td><td>$488,296</td><td>$8,321</td><td>$1,130,582</td></tr>
+<tr><td>Aug 2032</td><td>$5,565</td><td>$630,821</td><td>$485,875</td><td>$8,321</td><td>$1,125,017</td></tr>
+<tr><td>Sep 2032</td><td>$5,565</td><td>$627,678</td><td>$483,454</td><td>$8,321</td><td>$1,119,453</td></tr>
+<tr><td>Oct 2032</td><td>$5,565</td><td>$624,535</td><td>$481,033</td><td>$8,321</td><td>$1,113,889</td></tr>
+<tr><td>Nov 2032</td><td>$5,565</td><td>$621,391</td><td>$478,612</td><td>$8,321</td><td>$1,108,324</td></tr>
+<tr><td>Dec 2032</td><td>$5,565</td><td>$618,248</td><td>$476,190</td><td>$8,321</td><td>$1,102,759</td></tr>
+<tr class="bal-yr"><td colspan="6">2033 — age 64</td></tr>
+<tr><td>Jan 2033</td><td>$5,565</td><td>$615,104</td><td>$473,769</td><td>$8,321</td><td>$1,097,194</td></tr>
+<tr><td>Feb 2033</td><td>$5,565</td><td>$611,961</td><td>$471,348</td><td>$8,321</td><td>$1,091,630</td></tr>
+<tr><td>Mar 2033</td><td>$5,565</td><td>$608,817</td><td>$468,927</td><td>$8,321</td><td>$1,086,065</td></tr>
+<tr><td>Apr 2033</td><td>$5,565</td><td>$605,674</td><td>$466,506</td><td>$8,321</td><td>$1,080,501</td></tr>
+<tr><td>May 2033</td><td>$5,565</td><td>$602,530</td><td>$464,085</td><td>$8,321</td><td>$1,074,936</td></tr>
+<tr><td>Jun 2033</td><td>$5,565</td><td>$599,387</td><td>$461,663</td><td>$8,321</td><td>$1,069,371</td></tr>
+<tr><td>Jul 2033</td><td>$5,565</td><td>$596,244</td><td>$459,242</td><td>$8,321</td><td>$1,063,807</td></tr>
+<tr><td>Aug 2033</td><td>$5,565</td><td>$593,100</td><td>$456,821</td><td>$8,321</td><td>$1,058,242</td></tr>
+<tr><td>Sep 2033</td><td>$5,565</td><td>$589,957</td><td>$454,400</td><td>$8,321</td><td>$1,052,678</td></tr>
+<tr><td>Oct 2033</td><td>$5,565</td><td>$586,813</td><td>$451,979</td><td>$8,321</td><td>$1,047,113</td></tr>
+<tr><td>Nov 2033</td><td>$5,565</td><td>$583,670</td><td>$449,558</td><td>$8,321</td><td>$1,041,549</td></tr>
+<tr><td>Dec 2033</td><td>$5,565</td><td>$580,526</td><td>$447,137</td><td>$8,321</td><td>$1,035,984</td></tr>
+<tr class="bal-yr"><td colspan="6">2034 — age 65</td></tr>
+<tr><td>Jan 2034</td><td>$5,565</td><td>$577,383</td><td>$444,715</td><td>$8,321</td><td>$1,030,419</td></tr>
+<tr><td>Feb 2034</td><td>$5,565</td><td>$574,240</td><td>$442,294</td><td>$8,321</td><td>$1,024,855</td></tr>
+<tr><td>Mar 2034</td><td>$5,565</td><td>$571,096</td><td>$439,873</td><td>$8,321</td><td>$1,019,290</td></tr>
+<tr><td>Apr 2034</td><td>$5,565</td><td>$567,953</td><td>$437,452</td><td>$8,321</td><td>$1,013,726</td></tr>
+<tr><td>May 2034</td><td>$5,565</td><td>$564,809</td><td>$435,031</td><td>$8,321</td><td>$1,008,161</td></tr>
+<tr><td>Jun 2034</td><td>$5,565</td><td>$561,666</td><td>$432,610</td><td>$8,321</td><td>$1,002,597</td></tr>
+<tr><td>Jul 2034</td><td>$5,565</td><td>$558,522</td><td>$430,188</td><td>$8,321</td><td>$997,031</td></tr>
+<tr><td>Aug 2034</td><td>$5,565</td><td>$555,379</td><td>$427,767</td><td>$8,321</td><td>$991,467</td></tr>
+<tr><td>Sep 2034</td><td>$5,565</td><td>$552,236</td><td>$425,346</td><td>$8,321</td><td>$985,903</td></tr>
+<tr><td>Oct 2034</td><td>$5,565</td><td>$549,092</td><td>$422,925</td><td>$8,321</td><td>$980,338</td></tr>
+<tr><td>Nov 2034</td><td>$5,565</td><td>$545,949</td><td>$420,504</td><td>$8,321</td><td>$974,774</td></tr>
+<tr><td>Dec 2034</td><td>$5,565</td><td>$542,805</td><td>$418,083</td><td>$8,321</td><td>$969,209</td></tr>
+<tr class="bal-yr"><td colspan="6">2035 — age 66</td></tr>
+<tr><td>Jan 2035</td><td>$5,565</td><td>$539,662</td><td>$415,662</td><td>$8,321</td><td>$963,645</td></tr>
+<tr><td>Feb 2035</td><td>$5,565</td><td>$536,518</td><td>$413,240</td><td>$8,321</td><td>$958,079</td></tr>
+<tr><td>Mar 2035</td><td>$5,565</td><td>$533,375</td><td>$410,819</td><td>$8,321</td><td>$952,515</td></tr>
+<tr><td>Apr 2035</td><td>$5,565</td><td>$530,232</td><td>$408,398</td><td>$8,321</td><td>$946,951</td></tr>
+<tr><td>May 2035</td><td>$5,565</td><td>$527,088</td><td>$405,977</td><td>$8,321</td><td>$941,386</td></tr>
+<tr><td>Jun 2035</td><td>$5,565</td><td>$523,945</td><td>$403,556</td><td>$8,321</td><td>$935,822</td></tr>
+<tr><td>Jul 2035</td><td>$5,565</td><td>$520,801</td><td>$401,135</td><td>$8,321</td><td>$930,257</td></tr>
+<tr><td>Aug 2035</td><td>$5,565</td><td>$517,658</td><td>$398,713</td><td>$8,321</td><td>$924,692</td></tr>
+<tr><td>Sep 2035</td><td>$5,565</td><td>$514,514</td><td>$396,292</td><td>$8,321</td><td>$919,127</td></tr>
+<tr><td>Oct 2035</td><td>$5,565</td><td>$511,371</td><td>$393,871</td><td>$8,321</td><td>$913,563</td></tr>
+<tr><td>Nov 2035</td><td>$5,565</td><td>$508,228</td><td>$391,450</td><td>$8,321</td><td>$907,999</td></tr>
+<tr><td>Dec 2035</td><td>$5,565</td><td>$505,084</td><td>$389,029</td><td>$8,321</td><td>$902,434</td></tr>
+<tr class="bal-yr"><td colspan="6">2036 — age 67</td></tr>
+<tr><td>Jan 2036</td><td>$5,565</td><td>$501,941</td><td>$386,608</td><td>$8,321</td><td>$896,870</td></tr>
+<tr><td>Feb 2036</td><td>$5,565</td><td>$498,797</td><td>$384,187</td><td>$8,321</td><td>$891,305</td></tr>
+<tr><td>Mar 2036</td><td>$5,565</td><td>$495,654</td><td>$381,765</td><td>$8,321</td><td>$885,740</td></tr>
+<tr><td>Apr 2036</td><td>$5,565</td><td>$492,510</td><td>$379,344</td><td>$8,321</td><td>$880,175</td></tr>
+<tr><td>May 2036</td><td>$5,565</td><td>$489,367</td><td>$376,923</td><td>$8,321</td><td>$874,611</td></tr>
+<tr><td>Jun 2036</td><td>$5,565</td><td>$486,224</td><td>$374,502</td><td>$8,321</td><td>$869,047</td></tr>
+<tr><td>Jul 2036</td><td>$5,565</td><td>$483,080</td><td>$372,081</td><td>$8,321</td><td>$863,482</td></tr>
+<tr><td>Aug 2036</td><td>$5,565</td><td>$479,937</td><td>$369,660</td><td>$8,321</td><td>$857,918</td></tr>
+<tr><td>Sep 2036</td><td>$5,565</td><td>$476,793</td><td>$367,239</td><td>$8,321</td><td>$852,353</td></tr>
+<tr><td>Oct 2036</td><td>$5,565</td><td>$473,650</td><td>$364,817</td><td>$8,321</td><td>$846,788</td></tr>
+<tr><td>Nov 2036</td><td>$5,565</td><td>$470,506</td><td>$362,396</td><td>$8,321</td><td>$841,223</td></tr>
+<tr><td>Dec 2036</td><td>$5,565</td><td>$467,363</td><td>$359,975</td><td>$8,321</td><td>$835,659</td></tr>
+<tr class="bal-yr"><td colspan="6">2037 — age 68</td></tr>
+<tr><td>Jan 2037</td><td>$5,565</td><td>$464,220</td><td>$357,554</td><td>$8,321</td><td>$830,095</td></tr>
+<tr><td>Feb 2037</td><td>$5,565</td><td>$461,076</td><td>$355,133</td><td>$8,321</td><td>$824,530</td></tr>
+<tr><td>Mar 2037</td><td>$5,565</td><td>$457,933</td><td>$352,712</td><td>$8,321</td><td>$818,966</td></tr>
+<tr><td>Apr 2037</td><td>$5,565</td><td>$454,789</td><td>$350,290</td><td>$8,321</td><td>$813,400</td></tr>
+<tr><td>May 2037</td><td>$5,565</td><td>$451,646</td><td>$347,869</td><td>$8,321</td><td>$807,836</td></tr>
+<tr><td>Jun 2037</td><td>$5,565</td><td>$448,502</td><td>$345,448</td><td>$8,321</td><td>$802,271</td></tr>
+<tr><td>Jul 2037</td><td>$5,565</td><td>$445,359</td><td>$343,027</td><td>$8,321</td><td>$796,707</td></tr>
+<tr><td>Aug 2037</td><td>$5,565</td><td>$442,216</td><td>$340,606</td><td>$8,321</td><td>$791,143</td></tr>
+<tr><td>Sep 2037</td><td>$5,565</td><td>$439,072</td><td>$338,185</td><td>$8,321</td><td>$785,578</td></tr>
+<tr><td>Oct 2037</td><td>$5,565</td><td>$435,929</td><td>$335,764</td><td>$8,321</td><td>$780,014</td></tr>
+<tr><td>Nov 2037</td><td>$5,565</td><td>$432,785</td><td>$333,342</td><td>$8,321</td><td>$774,448</td></tr>
+<tr><td>Dec 2037</td><td>$5,565</td><td>$429,642</td><td>$330,921</td><td>$8,321</td><td>$768,884</td></tr>
+<tr class="bal-yr"><td colspan="6">2038 — age 69</td></tr>
+<tr><td>Jan 2038</td><td>$5,565</td><td>$426,498</td><td>$328,500</td><td>$8,321</td><td>$763,319</td></tr>
+<tr><td>Feb 2038</td><td>$5,565</td><td>$423,355</td><td>$326,079</td><td>$8,321</td><td>$757,755</td></tr>
+<tr><td>Mar 2038</td><td>$5,565</td><td>$420,211</td><td>$323,658</td><td>$8,321</td><td>$752,190</td></tr>
+<tr><td>Apr 2038</td><td>$5,565</td><td>$417,068</td><td>$321,237</td><td>$8,321</td><td>$746,626</td></tr>
+<tr><td>May 2038</td><td>$5,565</td><td>$413,925</td><td>$318,815</td><td>$8,321</td><td>$741,061</td></tr>
+<tr><td>Jun 2038</td><td>$5,565</td><td>$410,781</td><td>$316,394</td><td>$8,321</td><td>$735,496</td></tr>
+<tr><td>Jul 2038</td><td>$5,565</td><td>$407,638</td><td>$313,973</td><td>$8,321</td><td>$729,932</td></tr>
+<tr><td>Aug 2038</td><td>$5,565</td><td>$404,494</td><td>$311,552</td><td>$8,321</td><td>$724,367</td></tr>
+<tr><td>Sep 2038</td><td>$5,565</td><td>$401,351</td><td>$309,131</td><td>$8,321</td><td>$718,803</td></tr>
+<tr><td>Oct 2038</td><td>$5,565</td><td>$398,207</td><td>$306,710</td><td>$8,321</td><td>$713,238</td></tr>
+<tr><td>Nov 2038</td><td>$5,565</td><td>$395,064</td><td>$304,289</td><td>$8,321</td><td>$707,674</td></tr>
+<tr><td>Dec 2038</td><td>$5,565</td><td>$391,921</td><td>$301,867</td><td>$8,321</td><td>$702,109</td></tr>
+<tr class="bal-yr"><td colspan="6">2039 — age 70</td></tr>
+<tr><td>Jan 2039</td><td>$5,565</td><td>$388,777</td><td>$299,446</td><td>$8,321</td><td>$696,544</td></tr>
+<tr><td>Feb 2039</td><td>$5,565</td><td>$385,634</td><td>$297,025</td><td>$8,321</td><td>$690,980</td></tr>
+<tr><td>Mar 2039</td><td>$5,565</td><td>$382,490</td><td>$294,604</td><td>$8,321</td><td>$685,415</td></tr>
+<tr><td>Apr 2039</td><td>$5,565</td><td>$379,347</td><td>$292,183</td><td>$8,321</td><td>$679,851</td></tr>
+<tr><td>May 2039</td><td>$5,565</td><td>$376,203</td><td>$289,762</td><td>$8,321</td><td>$674,286</td></tr>
+<tr><td>Jun 2039</td><td>$5,565</td><td>$373,060</td><td>$287,340</td><td>$8,321</td><td>$668,721</td></tr>
+<tr><td>Jul 2039</td><td>$5,565</td><td>$369,917</td><td>$284,919</td><td>$8,321</td><td>$663,157</td></tr>
+<tr><td>Aug 2039</td><td>$5,565</td><td>$366,773</td><td>$282,498</td><td>$8,321</td><td>$657,592</td></tr>
+<tr><td>Sep 2039</td><td>$5,565</td><td>$363,630</td><td>$280,077</td><td>$8,321</td><td>$652,028</td></tr>
+<tr><td>Oct 2039</td><td>$5,565</td><td>$360,486</td><td>$277,656</td><td>$8,321</td><td>$646,463</td></tr>
+<tr><td>Nov 2039</td><td>$5,565</td><td>$357,343</td><td>$275,235</td><td>$8,321</td><td>$640,899</td></tr>
+<tr><td>Dec 2039</td><td>$5,565</td><td>$354,199</td><td>$272,814</td><td>$8,321</td><td>$635,334</td></tr>
+<tr class="bal-yr"><td colspan="6">2040 — age 71</td></tr>
+<tr><td>Jan 2040</td><td>$5,565</td><td>$351,056</td><td>$270,392</td><td>$8,321</td><td>$629,769</td></tr>
+<tr><td>Feb 2040</td><td>$5,565</td><td>$347,913</td><td>$267,971</td><td>$8,321</td><td>$624,205</td></tr>
+<tr><td>Mar 2040</td><td>$5,565</td><td>$344,769</td><td>$265,550</td><td>$8,321</td><td>$618,640</td></tr>
+<tr><td>Apr 2040</td><td>$5,565</td><td>$341,626</td><td>$263,129</td><td>$8,321</td><td>$613,076</td></tr>
+<tr><td>May 2040</td><td>$5,565</td><td>$338,482</td><td>$260,708</td><td>$8,321</td><td>$607,511</td></tr>
+<tr><td>Jun 2040</td><td>$5,565</td><td>$335,339</td><td>$258,287</td><td>$8,321</td><td>$601,947</td></tr>
+<tr><td>Jul 2040</td><td>$5,565</td><td>$332,195</td><td>$255,866</td><td>$8,321</td><td>$596,382</td></tr>
+<tr><td>Aug 2040</td><td>$5,565</td><td>$329,052</td><td>$253,444</td><td>$8,321</td><td>$590,817</td></tr>
+<tr><td>Sep 2040</td><td>$5,565</td><td>$325,909</td><td>$251,023</td><td>$8,321</td><td>$585,253</td></tr>
+<tr><td>Oct 2040</td><td>$5,565</td><td>$322,765</td><td>$248,602</td><td>$8,321</td><td>$579,688</td></tr>
+<tr><td>Nov 2040</td><td>$5,565</td><td>$319,622</td><td>$246,181</td><td>$8,321</td><td>$574,124</td></tr>
+<tr><td>Dec 2040</td><td>$5,565</td><td>$316,478</td><td>$243,760</td><td>$8,321</td><td>$568,559</td></tr>
+<tr class="bal-yr"><td colspan="6">2041 — age 72</td></tr>
+<tr><td>Jan 2041</td><td>$5,565</td><td>$313,335</td><td>$241,339</td><td>$8,321</td><td>$562,995</td></tr>
+<tr><td>Feb 2041</td><td>$5,565</td><td>$310,191</td><td>$238,917</td><td>$8,321</td><td>$557,429</td></tr>
+<tr><td>Mar 2041</td><td>$5,565</td><td>$307,048</td><td>$236,496</td><td>$8,321</td><td>$551,865</td></tr>
+<tr><td>Apr 2041</td><td>$5,565</td><td>$303,905</td><td>$234,075</td><td>$8,321</td><td>$546,301</td></tr>
+<tr><td>May 2041</td><td>$5,565</td><td>$300,761</td><td>$231,654</td><td>$8,321</td><td>$540,736</td></tr>
+<tr><td>Jun 2041</td><td>$5,565</td><td>$297,618</td><td>$229,233</td><td>$8,321</td><td>$535,172</td></tr>
+<tr><td>Jul 2041</td><td>$5,565</td><td>$294,474</td><td>$226,812</td><td>$8,321</td><td>$529,607</td></tr>
+<tr><td>Aug 2041</td><td>$5,565</td><td>$291,331</td><td>$224,391</td><td>$8,321</td><td>$524,043</td></tr>
+<tr><td>Sep 2041</td><td>$5,565</td><td>$288,187</td><td>$221,969</td><td>$8,321</td><td>$518,477</td></tr>
+<tr><td>Oct 2041</td><td>$5,565</td><td>$285,044</td><td>$219,548</td><td>$8,321</td><td>$512,913</td></tr>
+<tr><td>Nov 2041</td><td>$5,565</td><td>$281,901</td><td>$217,127</td><td>$8,321</td><td>$507,349</td></tr>
+<tr><td>Dec 2041</td><td>$5,565</td><td>$278,757</td><td>$214,706</td><td>$8,321</td><td>$501,784</td></tr>
+<tr class="bal-yr"><td colspan="6">2042 — age 73</td></tr>
+<tr><td>Jan 2042</td><td>$5,565</td><td>$275,614</td><td>$212,285</td><td>$8,321</td><td>$496,220</td></tr>
+<tr><td>Feb 2042</td><td>$5,565</td><td>$272,470</td><td>$209,864</td><td>$8,321</td><td>$490,655</td></tr>
+<tr><td>Mar 2042</td><td>$5,565</td><td>$269,327</td><td>$207,442</td><td>$8,321</td><td>$485,090</td></tr>
+<tr><td>Apr 2042</td><td>$5,565</td><td>$266,183</td><td>$205,021</td><td>$8,321</td><td>$479,525</td></tr>
+<tr><td>May 2042</td><td>$5,565</td><td>$263,040</td><td>$202,600</td><td>$8,321</td><td>$473,961</td></tr>
+<tr><td>Jun 2042</td><td>$5,565</td><td>$259,896</td><td>$200,179</td><td>$8,321</td><td>$468,396</td></tr>
+<tr><td>Jul 2042</td><td>$5,565</td><td>$256,753</td><td>$197,758</td><td>$8,321</td><td>$462,832</td></tr>
+<tr><td>Aug 2042</td><td>$5,565</td><td>$253,610</td><td>$195,337</td><td>$8,321</td><td>$457,268</td></tr>
+<tr><td>Sep 2042</td><td>$5,565</td><td>$250,466</td><td>$192,916</td><td>$8,321</td><td>$451,703</td></tr>
+<tr><td>Oct 2042</td><td>$5,565</td><td>$247,323</td><td>$190,494</td><td>$8,321</td><td>$446,138</td></tr>
+<tr><td>Nov 2042</td><td>$5,565</td><td>$244,179</td><td>$188,073</td><td>$8,321</td><td>$440,573</td></tr>
+<tr><td>Dec 2042</td><td>$5,565</td><td>$241,036</td><td>$185,652</td><td>$8,321</td><td>$435,009</td></tr>
+<tr class="bal-yr"><td colspan="6">2043 — age 74</td></tr>
+<tr><td>Jan 2043</td><td>$5,565</td><td>$237,892</td><td>$183,231</td><td>$8,321</td><td>$429,444</td></tr>
+<tr><td>Feb 2043</td><td>$5,565</td><td>$234,749</td><td>$180,810</td><td>$8,321</td><td>$423,880</td></tr>
+<tr><td>Mar 2043</td><td>$5,565</td><td>$231,606</td><td>$178,389</td><td>$8,321</td><td>$418,316</td></tr>
+<tr><td>Apr 2043</td><td>$5,565</td><td>$228,462</td><td>$175,967</td><td>$8,321</td><td>$412,750</td></tr>
+<tr><td>May 2043</td><td>$5,565</td><td>$225,319</td><td>$173,546</td><td>$8,321</td><td>$407,186</td></tr>
+<tr><td>Jun 2043</td><td>$5,565</td><td>$222,175</td><td>$171,125</td><td>$8,321</td><td>$401,621</td></tr>
+<tr><td>Jul 2043</td><td>$5,565</td><td>$219,032</td><td>$168,704</td><td>$8,321</td><td>$396,057</td></tr>
+<tr><td>Aug 2043</td><td>$5,565</td><td>$215,888</td><td>$166,283</td><td>$8,321</td><td>$390,492</td></tr>
+<tr><td>Sep 2043</td><td>$5,565</td><td>$212,745</td><td>$163,862</td><td>$8,321</td><td>$384,928</td></tr>
+<tr><td>Oct 2043</td><td>$5,565</td><td>$209,602</td><td>$161,441</td><td>$8,321</td><td>$379,364</td></tr>
+<tr><td>Nov 2043</td><td>$5,565</td><td>$206,458</td><td>$159,019</td><td>$8,321</td><td>$373,798</td></tr>
+<tr><td>Dec 2043</td><td>$5,565</td><td>$203,315</td><td>$156,598</td><td>$8,321</td><td>$368,234</td></tr>
+<tr class="bal-yr"><td colspan="6">2044 — age 75</td></tr>
+<tr><td>Jan 2044</td><td>$5,565</td><td>$200,171</td><td>$154,177</td><td>$8,321</td><td>$362,669</td></tr>
+<tr><td>Feb 2044</td><td>$5,565</td><td>$197,028</td><td>$151,756</td><td>$8,321</td><td>$357,105</td></tr>
+<tr><td>Mar 2044</td><td>$5,565</td><td>$193,884</td><td>$149,335</td><td>$8,321</td><td>$351,540</td></tr>
+<tr><td>Apr 2044</td><td>$5,565</td><td>$190,741</td><td>$146,914</td><td>$8,321</td><td>$345,976</td></tr>
+<tr><td>May 2044</td><td>$5,565</td><td>$187,598</td><td>$144,493</td><td>$8,321</td><td>$340,412</td></tr>
+<tr><td>Jun 2044</td><td>$5,565</td><td>$184,454</td><td>$142,071</td><td>$8,321</td><td>$334,846</td></tr>
+<tr><td>Jul 2044</td><td>$5,565</td><td>$181,311</td><td>$139,650</td><td>$8,321</td><td>$329,282</td></tr>
+<tr><td>Aug 2044</td><td>$5,565</td><td>$178,167</td><td>$137,229</td><td>$8,321</td><td>$323,717</td></tr>
+<tr><td>Sep 2044</td><td>$5,565</td><td>$175,024</td><td>$134,808</td><td>$8,321</td><td>$318,153</td></tr>
+<tr><td>Oct 2044</td><td>$5,565</td><td>$171,880</td><td>$132,387</td><td>$8,321</td><td>$312,588</td></tr>
+<tr><td>Nov 2044</td><td>$5,565</td><td>$168,737</td><td>$129,966</td><td>$8,321</td><td>$307,024</td></tr>
+<tr><td>Dec 2044</td><td>$5,565</td><td>$165,594</td><td>$127,544</td><td>$8,321</td><td>$301,459</td></tr>
+<tr class="bal-yr"><td colspan="6">2045 — age 76</td></tr>
+<tr><td>Jan 2045</td><td>$5,565</td><td>$162,450</td><td>$125,123</td><td>$8,321</td><td>$295,894</td></tr>
+<tr><td>Feb 2045</td><td>$5,565</td><td>$159,307</td><td>$122,702</td><td>$8,321</td><td>$290,330</td></tr>
+<tr><td>Mar 2045</td><td>$5,565</td><td>$156,163</td><td>$120,281</td><td>$8,321</td><td>$284,765</td></tr>
+<tr><td>Apr 2045</td><td>$5,565</td><td>$153,020</td><td>$117,860</td><td>$8,321</td><td>$279,201</td></tr>
+<tr><td>May 2045</td><td>$5,565</td><td>$149,876</td><td>$115,439</td><td>$8,321</td><td>$273,636</td></tr>
+<tr><td>Jun 2045</td><td>$5,565</td><td>$146,733</td><td>$113,018</td><td>$8,321</td><td>$268,072</td></tr>
+<tr><td>Jul 2045</td><td>$5,565</td><td>$143,590</td><td>$110,596</td><td>$8,321</td><td>$262,507</td></tr>
+<tr><td>Aug 2045</td><td>$5,565</td><td>$140,446</td><td>$108,175</td><td>$8,321</td><td>$256,942</td></tr>
+<tr><td>Sep 2045</td><td>$5,565</td><td>$137,303</td><td>$105,754</td><td>$8,321</td><td>$251,378</td></tr>
+<tr><td>Oct 2045</td><td>$5,565</td><td>$134,159</td><td>$103,333</td><td>$8,321</td><td>$245,813</td></tr>
+<tr><td>Nov 2045</td><td>$5,565</td><td>$131,016</td><td>$100,912</td><td>$8,321</td><td>$240,249</td></tr>
+<tr><td>Dec 2045</td><td>$5,565</td><td>$127,872</td><td>$98,491</td><td>$8,321</td><td>$234,684</td></tr>
+<tr class="bal-yr"><td colspan="6">2046 — age 77</td></tr>
+<tr><td>Jan 2046</td><td>$5,565</td><td>$124,729</td><td>$96,069</td><td>$8,321</td><td>$229,119</td></tr>
+<tr><td>Feb 2046</td><td>$5,565</td><td>$121,586</td><td>$93,648</td><td>$8,321</td><td>$223,555</td></tr>
+<tr><td>Mar 2046</td><td>$5,565</td><td>$118,442</td><td>$91,227</td><td>$8,321</td><td>$217,990</td></tr>
+<tr><td>Apr 2046</td><td>$5,565</td><td>$115,299</td><td>$88,806</td><td>$8,321</td><td>$212,426</td></tr>
+<tr><td>May 2046</td><td>$5,565</td><td>$112,155</td><td>$86,385</td><td>$8,321</td><td>$206,861</td></tr>
+<tr><td>Jun 2046</td><td>$5,565</td><td>$109,012</td><td>$83,964</td><td>$8,321</td><td>$201,297</td></tr>
+<tr><td>Jul 2046</td><td>$5,565</td><td>$105,868</td><td>$81,543</td><td>$8,321</td><td>$195,732</td></tr>
+<tr><td>Aug 2046</td><td>$5,565</td><td>$102,725</td><td>$79,121</td><td>$8,321</td><td>$190,167</td></tr>
+<tr><td>Sep 2046</td><td>$5,565</td><td>$99,582</td><td>$76,700</td><td>$8,321</td><td>$184,603</td></tr>
+<tr><td>Oct 2046</td><td>$5,565</td><td>$96,438</td><td>$74,279</td><td>$8,321</td><td>$179,038</td></tr>
+<tr><td>Nov 2046</td><td>$5,565</td><td>$93,295</td><td>$71,858</td><td>$8,321</td><td>$173,474</td></tr>
+<tr><td>Dec 2046</td><td>$5,565</td><td>$90,151</td><td>$69,437</td><td>$8,321</td><td>$167,909</td></tr>
+<tr class="bal-yr"><td colspan="6">2047 — age 78</td></tr>
+<tr><td>Jan 2047</td><td>$5,565</td><td>$87,008</td><td>$67,016</td><td>$8,321</td><td>$162,345</td></tr>
+<tr><td>Feb 2047</td><td>$5,565</td><td>$83,864</td><td>$64,594</td><td>$8,321</td><td>$156,779</td></tr>
+<tr><td>Mar 2047</td><td>$5,565</td><td>$80,721</td><td>$62,173</td><td>$8,321</td><td>$151,215</td></tr>
+<tr><td>Apr 2047</td><td>$5,565</td><td>$77,577</td><td>$59,752</td><td>$8,321</td><td>$145,650</td></tr>
+<tr><td>May 2047</td><td>$5,565</td><td>$74,434</td><td>$57,331</td><td>$8,321</td><td>$140,086</td></tr>
+<tr><td>Jun 2047</td><td>$5,565</td><td>$71,291</td><td>$54,910</td><td>$8,321</td><td>$134,522</td></tr>
+<tr><td>Jul 2047</td><td>$5,565</td><td>$68,147</td><td>$52,489</td><td>$8,321</td><td>$128,957</td></tr>
+<tr><td>Aug 2047</td><td>$5,565</td><td>$65,004</td><td>$50,068</td><td>$8,321</td><td>$123,393</td></tr>
+<tr><td>Sep 2047</td><td>$5,565</td><td>$61,860</td><td>$47,646</td><td>$8,321</td><td>$117,827</td></tr>
+<tr><td>Oct 2047</td><td>$5,565</td><td>$58,717</td><td>$45,225</td><td>$8,321</td><td>$112,263</td></tr>
+<tr><td>Nov 2047</td><td>$5,565</td><td>$55,573</td><td>$42,804</td><td>$8,321</td><td>$106,698</td></tr>
+<tr><td>Dec 2047</td><td>$5,565</td><td>$52,430</td><td>$40,383</td><td>$8,321</td><td>$101,134</td></tr>
+<tr class="bal-yr"><td colspan="6">2048 — age 79</td></tr>
+<tr><td>Jan 2048</td><td>$5,565</td><td>$49,287</td><td>$37,962</td><td>$8,321</td><td>$95,570</td></tr>
+<tr><td>Feb 2048</td><td>$5,565</td><td>$46,143</td><td>$35,541</td><td>$8,321</td><td>$90,005</td></tr>
+<tr><td>Mar 2048</td><td>$5,565</td><td>$43,000</td><td>$33,120</td><td>$8,321</td><td>$84,441</td></tr>
+<tr><td>Apr 2048</td><td>$5,565</td><td>$39,856</td><td>$30,698</td><td>$8,321</td><td>$78,875</td></tr>
+<tr><td>May 2048</td><td>$5,565</td><td>$36,713</td><td>$28,277</td><td>$8,321</td><td>$73,311</td></tr>
+<tr><td>Jun 2048</td><td>$5,565</td><td>$33,569</td><td>$25,856</td><td>$8,321</td><td>$67,746</td></tr>
+<tr><td>Jul 2048</td><td>$5,565</td><td>$30,426</td><td>$23,435</td><td>$8,321</td><td>$62,182</td></tr>
+<tr><td>Aug 2048</td><td>$5,565</td><td>$27,283</td><td>$21,014</td><td>$8,321</td><td>$56,618</td></tr>
+<tr><td>Sep 2048</td><td>$5,565</td><td>$24,139</td><td>$18,593</td><td>$8,321</td><td>$51,053</td></tr>
+<tr><td>Oct 2048</td><td>$5,565</td><td>$20,996</td><td>$16,171</td><td>$8,321</td><td>$45,488</td></tr>
+<tr><td>Nov 2048</td><td>$5,565</td><td>$17,852</td><td>$13,750</td><td>$8,321</td><td>$39,923</td></tr>
+<tr><td>Dec 2048</td><td>$5,565</td><td>$14,709</td><td>$11,329</td><td>$8,321</td><td>$34,359</td></tr>
+<tr class="bal-yr"><td colspan="6">2049 — age 80</td></tr>
+<tr><td>Jan 2049</td><td>$5,565</td><td>$11,565</td><td>$8,908</td><td>$8,321</td><td>$28,794</td></tr>
+<tr><td>Feb 2049</td><td>$5,565</td><td>$8,422</td><td>$6,487</td><td>$8,321</td><td>$23,230</td></tr>
+<tr><td>Mar 2049</td><td>$5,565</td><td>$5,279</td><td>$4,066</td><td>$8,321</td><td>$17,666</td></tr>
+<tr><td>Apr 2049</td><td>$5,565</td><td>$2,135</td><td>$1,645</td><td>$8,321</td><td>$12,101</td></tr>
+<tr class="depleted"><td>May 2049</td><td>$3,780</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2050 — age 81</td></tr>
+<tr><td>Jan 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2051 — age 82</td></tr>
+<tr><td>Jan 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2052 — age 83</td></tr>
+<tr><td>Jan 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2053 — age 84</td></tr>
+<tr><td>Jan 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2054 — age 85</td></tr>
+<tr><td>Jan 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">End-of-month balances at zero growth. The green row is the month the draw accounts reach $0 — May 2049, on a partial final draw of $3,780. After it, the draw is $0 and pension + Social Security carry the income.</p>
+
+<h3 style="font-family:'Outfit',sans-serif;color:var(--orange-deep);margin:14px 0 6px">Work to 67 — $7,703 a month from the accounts</h3>
+<div class="tbl-wrap v"><table class="bal">
+<thead><tr><th>Month</th><th>Drawn</th><th>Fidelity — Left</th><th>TSP — Left</th><th>NWFCU</th><th>All Accounts — Left</th></tr></thead>
+<tbody>
+<tr class="bal-yr"><td colspan="6">2036 — age 67</td></tr>
+<tr><td>Jan 2036</td><td>$7,703</td><td>$689,338</td><td>$530,946</td><td>$8,321</td><td>$1,228,605</td></tr>
+<tr><td>Feb 2036</td><td>$7,703</td><td>$684,987</td><td>$527,595</td><td>$8,321</td><td>$1,220,903</td></tr>
+<tr><td>Mar 2036</td><td>$7,703</td><td>$680,635</td><td>$524,243</td><td>$8,321</td><td>$1,213,199</td></tr>
+<tr><td>Apr 2036</td><td>$7,703</td><td>$676,284</td><td>$520,891</td><td>$8,321</td><td>$1,205,496</td></tr>
+<tr><td>May 2036</td><td>$7,703</td><td>$671,932</td><td>$517,540</td><td>$8,321</td><td>$1,197,793</td></tr>
+<tr><td>Jun 2036</td><td>$7,703</td><td>$667,581</td><td>$514,188</td><td>$8,321</td><td>$1,190,090</td></tr>
+<tr><td>Jul 2036</td><td>$7,703</td><td>$663,229</td><td>$510,836</td><td>$8,321</td><td>$1,182,386</td></tr>
+<tr><td>Aug 2036</td><td>$7,703</td><td>$658,877</td><td>$507,485</td><td>$8,321</td><td>$1,174,683</td></tr>
+<tr><td>Sep 2036</td><td>$7,703</td><td>$654,526</td><td>$504,133</td><td>$8,321</td><td>$1,166,980</td></tr>
+<tr><td>Oct 2036</td><td>$7,703</td><td>$650,174</td><td>$500,781</td><td>$8,321</td><td>$1,159,276</td></tr>
+<tr><td>Nov 2036</td><td>$7,703</td><td>$645,823</td><td>$497,429</td><td>$8,321</td><td>$1,151,573</td></tr>
+<tr><td>Dec 2036</td><td>$7,703</td><td>$641,471</td><td>$494,078</td><td>$8,321</td><td>$1,143,870</td></tr>
+<tr class="bal-yr"><td colspan="6">2037 — age 68</td></tr>
+<tr><td>Jan 2037</td><td>$7,703</td><td>$637,120</td><td>$490,726</td><td>$8,321</td><td>$1,136,167</td></tr>
+<tr><td>Feb 2037</td><td>$7,703</td><td>$632,768</td><td>$487,374</td><td>$8,321</td><td>$1,128,463</td></tr>
+<tr><td>Mar 2037</td><td>$7,703</td><td>$628,417</td><td>$484,023</td><td>$8,321</td><td>$1,120,761</td></tr>
+<tr><td>Apr 2037</td><td>$7,703</td><td>$624,065</td><td>$480,671</td><td>$8,321</td><td>$1,113,057</td></tr>
+<tr><td>May 2037</td><td>$7,703</td><td>$619,713</td><td>$477,319</td><td>$8,321</td><td>$1,105,353</td></tr>
+<tr><td>Jun 2037</td><td>$7,703</td><td>$615,362</td><td>$473,968</td><td>$8,321</td><td>$1,097,651</td></tr>
+<tr><td>Jul 2037</td><td>$7,703</td><td>$611,010</td><td>$470,616</td><td>$8,321</td><td>$1,089,947</td></tr>
+<tr><td>Aug 2037</td><td>$7,703</td><td>$606,659</td><td>$467,264</td><td>$8,321</td><td>$1,082,244</td></tr>
+<tr><td>Sep 2037</td><td>$7,703</td><td>$602,307</td><td>$463,913</td><td>$8,321</td><td>$1,074,541</td></tr>
+<tr><td>Oct 2037</td><td>$7,703</td><td>$597,956</td><td>$460,561</td><td>$8,321</td><td>$1,066,838</td></tr>
+<tr><td>Nov 2037</td><td>$7,703</td><td>$593,604</td><td>$457,209</td><td>$8,321</td><td>$1,059,134</td></tr>
+<tr><td>Dec 2037</td><td>$7,703</td><td>$589,252</td><td>$453,858</td><td>$8,321</td><td>$1,051,431</td></tr>
+<tr class="bal-yr"><td colspan="6">2038 — age 69</td></tr>
+<tr><td>Jan 2038</td><td>$7,703</td><td>$584,901</td><td>$450,506</td><td>$8,321</td><td>$1,043,728</td></tr>
+<tr><td>Feb 2038</td><td>$7,703</td><td>$580,549</td><td>$447,154</td><td>$8,321</td><td>$1,036,024</td></tr>
+<tr><td>Mar 2038</td><td>$7,703</td><td>$576,198</td><td>$443,802</td><td>$8,321</td><td>$1,028,321</td></tr>
+<tr><td>Apr 2038</td><td>$7,703</td><td>$571,846</td><td>$440,451</td><td>$8,321</td><td>$1,020,618</td></tr>
+<tr><td>May 2038</td><td>$7,703</td><td>$567,495</td><td>$437,099</td><td>$8,321</td><td>$1,012,915</td></tr>
+<tr><td>Jun 2038</td><td>$7,703</td><td>$563,143</td><td>$433,747</td><td>$8,321</td><td>$1,005,211</td></tr>
+<tr><td>Jul 2038</td><td>$7,703</td><td>$558,792</td><td>$430,396</td><td>$8,321</td><td>$997,509</td></tr>
+<tr><td>Aug 2038</td><td>$7,703</td><td>$554,440</td><td>$427,044</td><td>$8,321</td><td>$989,805</td></tr>
+<tr><td>Sep 2038</td><td>$7,703</td><td>$550,088</td><td>$423,692</td><td>$8,321</td><td>$982,101</td></tr>
+<tr><td>Oct 2038</td><td>$7,703</td><td>$545,737</td><td>$420,341</td><td>$8,321</td><td>$974,399</td></tr>
+<tr><td>Nov 2038</td><td>$7,703</td><td>$541,385</td><td>$416,989</td><td>$8,321</td><td>$966,695</td></tr>
+<tr><td>Dec 2038</td><td>$7,703</td><td>$537,034</td><td>$413,637</td><td>$8,321</td><td>$958,992</td></tr>
+<tr class="bal-yr"><td colspan="6">2039 — age 70</td></tr>
+<tr><td>Jan 2039</td><td>$7,703</td><td>$532,682</td><td>$410,286</td><td>$8,321</td><td>$951,289</td></tr>
+<tr><td>Feb 2039</td><td>$7,703</td><td>$528,331</td><td>$406,934</td><td>$8,321</td><td>$943,586</td></tr>
+<tr><td>Mar 2039</td><td>$7,703</td><td>$523,979</td><td>$403,582</td><td>$8,321</td><td>$935,882</td></tr>
+<tr><td>Apr 2039</td><td>$7,703</td><td>$519,627</td><td>$400,231</td><td>$8,321</td><td>$928,179</td></tr>
+<tr><td>May 2039</td><td>$7,703</td><td>$515,276</td><td>$396,879</td><td>$8,321</td><td>$920,476</td></tr>
+<tr><td>Jun 2039</td><td>$7,703</td><td>$510,924</td><td>$393,527</td><td>$8,321</td><td>$912,772</td></tr>
+<tr><td>Jul 2039</td><td>$7,703</td><td>$506,573</td><td>$390,175</td><td>$8,321</td><td>$905,069</td></tr>
+<tr><td>Aug 2039</td><td>$7,703</td><td>$502,221</td><td>$386,824</td><td>$8,321</td><td>$897,366</td></tr>
+<tr><td>Sep 2039</td><td>$7,703</td><td>$497,870</td><td>$383,472</td><td>$8,321</td><td>$889,663</td></tr>
+<tr><td>Oct 2039</td><td>$7,703</td><td>$493,518</td><td>$380,120</td><td>$8,321</td><td>$881,959</td></tr>
+<tr><td>Nov 2039</td><td>$7,703</td><td>$489,167</td><td>$376,769</td><td>$8,321</td><td>$874,257</td></tr>
+<tr><td>Dec 2039</td><td>$7,703</td><td>$484,815</td><td>$373,417</td><td>$8,321</td><td>$866,553</td></tr>
+<tr class="bal-yr"><td colspan="6">2040 — age 71</td></tr>
+<tr><td>Jan 2040</td><td>$7,703</td><td>$480,463</td><td>$370,065</td><td>$8,321</td><td>$858,849</td></tr>
+<tr><td>Feb 2040</td><td>$7,703</td><td>$476,112</td><td>$366,714</td><td>$8,321</td><td>$851,147</td></tr>
+<tr><td>Mar 2040</td><td>$7,703</td><td>$471,760</td><td>$363,362</td><td>$8,321</td><td>$843,443</td></tr>
+<tr><td>Apr 2040</td><td>$7,703</td><td>$467,409</td><td>$360,010</td><td>$8,321</td><td>$835,740</td></tr>
+<tr><td>May 2040</td><td>$7,703</td><td>$463,057</td><td>$356,659</td><td>$8,321</td><td>$828,037</td></tr>
+<tr><td>Jun 2040</td><td>$7,703</td><td>$458,706</td><td>$353,307</td><td>$8,321</td><td>$820,334</td></tr>
+<tr><td>Jul 2040</td><td>$7,703</td><td>$454,354</td><td>$349,955</td><td>$8,321</td><td>$812,630</td></tr>
+<tr><td>Aug 2040</td><td>$7,703</td><td>$450,002</td><td>$346,604</td><td>$8,321</td><td>$804,927</td></tr>
+<tr><td>Sep 2040</td><td>$7,703</td><td>$445,651</td><td>$343,252</td><td>$8,321</td><td>$797,224</td></tr>
+<tr><td>Oct 2040</td><td>$7,703</td><td>$441,299</td><td>$339,900</td><td>$8,321</td><td>$789,520</td></tr>
+<tr><td>Nov 2040</td><td>$7,703</td><td>$436,948</td><td>$336,548</td><td>$8,321</td><td>$781,817</td></tr>
+<tr><td>Dec 2040</td><td>$7,703</td><td>$432,596</td><td>$333,197</td><td>$8,321</td><td>$774,114</td></tr>
+<tr class="bal-yr"><td colspan="6">2041 — age 72</td></tr>
+<tr><td>Jan 2041</td><td>$7,703</td><td>$428,245</td><td>$329,845</td><td>$8,321</td><td>$766,411</td></tr>
+<tr><td>Feb 2041</td><td>$7,703</td><td>$423,893</td><td>$326,493</td><td>$8,321</td><td>$758,707</td></tr>
+<tr><td>Mar 2041</td><td>$7,703</td><td>$419,542</td><td>$323,142</td><td>$8,321</td><td>$751,005</td></tr>
+<tr><td>Apr 2041</td><td>$7,703</td><td>$415,190</td><td>$319,790</td><td>$8,321</td><td>$743,301</td></tr>
+<tr><td>May 2041</td><td>$7,703</td><td>$410,838</td><td>$316,438</td><td>$8,321</td><td>$735,597</td></tr>
+<tr><td>Jun 2041</td><td>$7,703</td><td>$406,487</td><td>$313,087</td><td>$8,321</td><td>$727,895</td></tr>
+<tr><td>Jul 2041</td><td>$7,703</td><td>$402,135</td><td>$309,735</td><td>$8,321</td><td>$720,191</td></tr>
+<tr><td>Aug 2041</td><td>$7,703</td><td>$397,784</td><td>$306,383</td><td>$8,321</td><td>$712,488</td></tr>
+<tr><td>Sep 2041</td><td>$7,703</td><td>$393,432</td><td>$303,032</td><td>$8,321</td><td>$704,785</td></tr>
+<tr><td>Oct 2041</td><td>$7,703</td><td>$389,081</td><td>$299,680</td><td>$8,321</td><td>$697,082</td></tr>
+<tr><td>Nov 2041</td><td>$7,703</td><td>$384,729</td><td>$296,328</td><td>$8,321</td><td>$689,378</td></tr>
+<tr><td>Dec 2041</td><td>$7,703</td><td>$380,377</td><td>$292,977</td><td>$8,321</td><td>$681,675</td></tr>
+<tr class="bal-yr"><td colspan="6">2042 — age 73</td></tr>
+<tr><td>Jan 2042</td><td>$7,703</td><td>$376,026</td><td>$289,625</td><td>$8,321</td><td>$673,972</td></tr>
+<tr><td>Feb 2042</td><td>$7,703</td><td>$371,674</td><td>$286,273</td><td>$8,321</td><td>$666,268</td></tr>
+<tr><td>Mar 2042</td><td>$7,703</td><td>$367,323</td><td>$282,921</td><td>$8,321</td><td>$658,565</td></tr>
+<tr><td>Apr 2042</td><td>$7,703</td><td>$362,971</td><td>$279,570</td><td>$8,321</td><td>$650,862</td></tr>
+<tr><td>May 2042</td><td>$7,703</td><td>$358,620</td><td>$276,218</td><td>$8,321</td><td>$643,159</td></tr>
+<tr><td>Jun 2042</td><td>$7,703</td><td>$354,268</td><td>$272,866</td><td>$8,321</td><td>$635,455</td></tr>
+<tr><td>Jul 2042</td><td>$7,703</td><td>$349,917</td><td>$269,515</td><td>$8,321</td><td>$627,753</td></tr>
+<tr><td>Aug 2042</td><td>$7,703</td><td>$345,565</td><td>$266,163</td><td>$8,321</td><td>$620,049</td></tr>
+<tr><td>Sep 2042</td><td>$7,703</td><td>$341,213</td><td>$262,811</td><td>$8,321</td><td>$612,345</td></tr>
+<tr><td>Oct 2042</td><td>$7,703</td><td>$336,862</td><td>$259,460</td><td>$8,321</td><td>$604,643</td></tr>
+<tr><td>Nov 2042</td><td>$7,703</td><td>$332,510</td><td>$256,108</td><td>$8,321</td><td>$596,939</td></tr>
+<tr><td>Dec 2042</td><td>$7,703</td><td>$328,159</td><td>$252,756</td><td>$8,321</td><td>$589,236</td></tr>
+<tr class="bal-yr"><td colspan="6">2043 — age 74</td></tr>
+<tr><td>Jan 2043</td><td>$7,703</td><td>$323,807</td><td>$249,405</td><td>$8,321</td><td>$581,533</td></tr>
+<tr><td>Feb 2043</td><td>$7,703</td><td>$319,456</td><td>$246,053</td><td>$8,321</td><td>$573,830</td></tr>
+<tr><td>Mar 2043</td><td>$7,703</td><td>$315,104</td><td>$242,701</td><td>$8,321</td><td>$566,126</td></tr>
+<tr><td>Apr 2043</td><td>$7,703</td><td>$310,752</td><td>$239,350</td><td>$8,321</td><td>$558,423</td></tr>
+<tr><td>May 2043</td><td>$7,703</td><td>$306,401</td><td>$235,998</td><td>$8,321</td><td>$550,720</td></tr>
+<tr><td>Jun 2043</td><td>$7,703</td><td>$302,049</td><td>$232,646</td><td>$8,321</td><td>$543,016</td></tr>
+<tr><td>Jul 2043</td><td>$7,703</td><td>$297,698</td><td>$229,295</td><td>$8,321</td><td>$535,314</td></tr>
+<tr><td>Aug 2043</td><td>$7,703</td><td>$293,346</td><td>$225,943</td><td>$8,321</td><td>$527,610</td></tr>
+<tr><td>Sep 2043</td><td>$7,703</td><td>$288,995</td><td>$222,591</td><td>$8,321</td><td>$519,907</td></tr>
+<tr><td>Oct 2043</td><td>$7,703</td><td>$284,643</td><td>$219,239</td><td>$8,321</td><td>$512,203</td></tr>
+<tr><td>Nov 2043</td><td>$7,703</td><td>$280,291</td><td>$215,888</td><td>$8,321</td><td>$504,500</td></tr>
+<tr><td>Dec 2043</td><td>$7,703</td><td>$275,940</td><td>$212,536</td><td>$8,321</td><td>$496,797</td></tr>
+<tr class="bal-yr"><td colspan="6">2044 — age 75</td></tr>
+<tr><td>Jan 2044</td><td>$7,703</td><td>$271,588</td><td>$209,184</td><td>$8,321</td><td>$489,093</td></tr>
+<tr><td>Feb 2044</td><td>$7,703</td><td>$267,237</td><td>$205,833</td><td>$8,321</td><td>$481,391</td></tr>
+<tr><td>Mar 2044</td><td>$7,703</td><td>$262,885</td><td>$202,481</td><td>$8,321</td><td>$473,687</td></tr>
+<tr><td>Apr 2044</td><td>$7,703</td><td>$258,534</td><td>$199,129</td><td>$8,321</td><td>$465,984</td></tr>
+<tr><td>May 2044</td><td>$7,703</td><td>$254,182</td><td>$195,778</td><td>$8,321</td><td>$458,281</td></tr>
+<tr><td>Jun 2044</td><td>$7,703</td><td>$249,831</td><td>$192,426</td><td>$8,321</td><td>$450,578</td></tr>
+<tr><td>Jul 2044</td><td>$7,703</td><td>$245,479</td><td>$189,074</td><td>$8,321</td><td>$442,874</td></tr>
+<tr><td>Aug 2044</td><td>$7,703</td><td>$241,127</td><td>$185,723</td><td>$8,321</td><td>$435,171</td></tr>
+<tr><td>Sep 2044</td><td>$7,703</td><td>$236,776</td><td>$182,371</td><td>$8,321</td><td>$427,468</td></tr>
+<tr><td>Oct 2044</td><td>$7,703</td><td>$232,424</td><td>$179,019</td><td>$8,321</td><td>$419,764</td></tr>
+<tr><td>Nov 2044</td><td>$7,703</td><td>$228,073</td><td>$175,668</td><td>$8,321</td><td>$412,062</td></tr>
+<tr><td>Dec 2044</td><td>$7,703</td><td>$223,721</td><td>$172,316</td><td>$8,321</td><td>$404,358</td></tr>
+<tr class="bal-yr"><td colspan="6">2045 — age 76</td></tr>
+<tr><td>Jan 2045</td><td>$7,703</td><td>$219,370</td><td>$168,964</td><td>$8,321</td><td>$396,655</td></tr>
+<tr><td>Feb 2045</td><td>$7,703</td><td>$215,018</td><td>$165,612</td><td>$8,321</td><td>$388,951</td></tr>
+<tr><td>Mar 2045</td><td>$7,703</td><td>$210,666</td><td>$162,261</td><td>$8,321</td><td>$381,248</td></tr>
+<tr><td>Apr 2045</td><td>$7,703</td><td>$206,315</td><td>$158,909</td><td>$8,321</td><td>$373,545</td></tr>
+<tr><td>May 2045</td><td>$7,703</td><td>$201,963</td><td>$155,557</td><td>$8,321</td><td>$365,841</td></tr>
+<tr><td>Jun 2045</td><td>$7,703</td><td>$197,612</td><td>$152,206</td><td>$8,321</td><td>$358,139</td></tr>
+<tr><td>Jul 2045</td><td>$7,703</td><td>$193,260</td><td>$148,854</td><td>$8,321</td><td>$350,435</td></tr>
+<tr><td>Aug 2045</td><td>$7,703</td><td>$188,909</td><td>$145,502</td><td>$8,321</td><td>$342,732</td></tr>
+<tr><td>Sep 2045</td><td>$7,703</td><td>$184,557</td><td>$142,151</td><td>$8,321</td><td>$335,029</td></tr>
+<tr><td>Oct 2045</td><td>$7,703</td><td>$180,206</td><td>$138,799</td><td>$8,321</td><td>$327,326</td></tr>
+<tr><td>Nov 2045</td><td>$7,703</td><td>$175,854</td><td>$135,447</td><td>$8,321</td><td>$319,622</td></tr>
+<tr><td>Dec 2045</td><td>$7,703</td><td>$171,502</td><td>$132,096</td><td>$8,321</td><td>$311,919</td></tr>
+<tr class="bal-yr"><td colspan="6">2046 — age 77</td></tr>
+<tr><td>Jan 2046</td><td>$7,703</td><td>$167,151</td><td>$128,744</td><td>$8,321</td><td>$304,216</td></tr>
+<tr><td>Feb 2046</td><td>$7,703</td><td>$162,799</td><td>$125,392</td><td>$8,321</td><td>$296,512</td></tr>
+<tr><td>Mar 2046</td><td>$7,703</td><td>$158,448</td><td>$122,041</td><td>$8,321</td><td>$288,810</td></tr>
+<tr><td>Apr 2046</td><td>$7,703</td><td>$154,096</td><td>$118,689</td><td>$8,321</td><td>$281,106</td></tr>
+<tr><td>May 2046</td><td>$7,703</td><td>$149,745</td><td>$115,337</td><td>$8,321</td><td>$273,403</td></tr>
+<tr><td>Jun 2046</td><td>$7,703</td><td>$145,393</td><td>$111,985</td><td>$8,321</td><td>$265,699</td></tr>
+<tr><td>Jul 2046</td><td>$7,703</td><td>$141,041</td><td>$108,634</td><td>$8,321</td><td>$257,996</td></tr>
+<tr><td>Aug 2046</td><td>$7,703</td><td>$136,690</td><td>$105,282</td><td>$8,321</td><td>$250,293</td></tr>
+<tr><td>Sep 2046</td><td>$7,703</td><td>$132,338</td><td>$101,930</td><td>$8,321</td><td>$242,589</td></tr>
+<tr><td>Oct 2046</td><td>$7,703</td><td>$127,987</td><td>$98,579</td><td>$8,321</td><td>$234,887</td></tr>
+<tr><td>Nov 2046</td><td>$7,703</td><td>$123,635</td><td>$95,227</td><td>$8,321</td><td>$227,183</td></tr>
+<tr><td>Dec 2046</td><td>$7,703</td><td>$119,284</td><td>$91,875</td><td>$8,321</td><td>$219,480</td></tr>
+<tr class="bal-yr"><td colspan="6">2047 — age 78</td></tr>
+<tr><td>Jan 2047</td><td>$7,703</td><td>$114,932</td><td>$88,524</td><td>$8,321</td><td>$211,777</td></tr>
+<tr><td>Feb 2047</td><td>$7,703</td><td>$110,581</td><td>$85,172</td><td>$8,321</td><td>$204,074</td></tr>
+<tr><td>Mar 2047</td><td>$7,703</td><td>$106,229</td><td>$81,820</td><td>$8,321</td><td>$196,370</td></tr>
+<tr><td>Apr 2047</td><td>$7,703</td><td>$101,877</td><td>$78,469</td><td>$8,321</td><td>$188,667</td></tr>
+<tr><td>May 2047</td><td>$7,703</td><td>$97,526</td><td>$75,117</td><td>$8,321</td><td>$180,964</td></tr>
+<tr><td>Jun 2047</td><td>$7,703</td><td>$93,174</td><td>$71,765</td><td>$8,321</td><td>$173,260</td></tr>
+<tr><td>Jul 2047</td><td>$7,703</td><td>$88,823</td><td>$68,414</td><td>$8,321</td><td>$165,558</td></tr>
+<tr><td>Aug 2047</td><td>$7,703</td><td>$84,471</td><td>$65,062</td><td>$8,321</td><td>$157,854</td></tr>
+<tr><td>Sep 2047</td><td>$7,703</td><td>$80,120</td><td>$61,710</td><td>$8,321</td><td>$150,151</td></tr>
+<tr><td>Oct 2047</td><td>$7,703</td><td>$75,768</td><td>$58,358</td><td>$8,321</td><td>$142,447</td></tr>
+<tr><td>Nov 2047</td><td>$7,703</td><td>$71,416</td><td>$55,007</td><td>$8,321</td><td>$134,744</td></tr>
+<tr><td>Dec 2047</td><td>$7,703</td><td>$67,065</td><td>$51,655</td><td>$8,321</td><td>$127,041</td></tr>
+<tr class="bal-yr"><td colspan="6">2048 — age 79</td></tr>
+<tr><td>Jan 2048</td><td>$7,703</td><td>$62,713</td><td>$48,303</td><td>$8,321</td><td>$119,337</td></tr>
+<tr><td>Feb 2048</td><td>$7,703</td><td>$58,362</td><td>$44,952</td><td>$8,321</td><td>$111,635</td></tr>
+<tr><td>Mar 2048</td><td>$7,703</td><td>$54,010</td><td>$41,600</td><td>$8,321</td><td>$103,931</td></tr>
+<tr><td>Apr 2048</td><td>$7,703</td><td>$49,659</td><td>$38,248</td><td>$8,321</td><td>$96,228</td></tr>
+<tr><td>May 2048</td><td>$7,703</td><td>$45,307</td><td>$34,897</td><td>$8,321</td><td>$88,525</td></tr>
+<tr><td>Jun 2048</td><td>$7,703</td><td>$40,956</td><td>$31,545</td><td>$8,321</td><td>$80,822</td></tr>
+<tr><td>Jul 2048</td><td>$7,703</td><td>$36,604</td><td>$28,193</td><td>$8,321</td><td>$73,118</td></tr>
+<tr><td>Aug 2048</td><td>$7,703</td><td>$32,252</td><td>$24,842</td><td>$8,321</td><td>$65,415</td></tr>
+<tr><td>Sep 2048</td><td>$7,703</td><td>$27,901</td><td>$21,490</td><td>$8,321</td><td>$57,712</td></tr>
+<tr><td>Oct 2048</td><td>$7,703</td><td>$23,549</td><td>$18,138</td><td>$8,321</td><td>$50,008</td></tr>
+<tr><td>Nov 2048</td><td>$7,703</td><td>$19,198</td><td>$14,787</td><td>$8,321</td><td>$42,306</td></tr>
+<tr><td>Dec 2048</td><td>$7,703</td><td>$14,846</td><td>$11,435</td><td>$8,321</td><td>$34,602</td></tr>
+<tr class="bal-yr"><td colspan="6">2049 — age 80</td></tr>
+<tr><td>Jan 2049</td><td>$7,703</td><td>$10,495</td><td>$8,083</td><td>$8,321</td><td>$26,899</td></tr>
+<tr><td>Feb 2049</td><td>$7,703</td><td>$6,143</td><td>$4,731</td><td>$8,321</td><td>$19,195</td></tr>
+<tr><td>Mar 2049</td><td>$7,703</td><td>$1,791</td><td>$1,380</td><td>$8,321</td><td>$11,492</td></tr>
+<tr class="depleted"><td>Apr 2049</td><td>$3,171</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2049</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2050 — age 81</td></tr>
+<tr><td>Jan 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2050</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2051 — age 82</td></tr>
+<tr><td>Jan 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2051</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2052 — age 83</td></tr>
+<tr><td>Jan 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2052</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2053 — age 84</td></tr>
+<tr><td>Jan 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2053</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr class="bal-yr"><td colspan="6">2054 — age 85</td></tr>
+<tr><td>Jan 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Feb 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Mar 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Apr 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>May 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jun 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Jul 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Aug 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Sep 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Oct 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Nov 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+<tr><td>Dec 2054</td><td>$0</td><td>$0</td><td>$0</td><td>$8,321</td><td>$8,321</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">End-of-month balances at zero growth. The green row is the month the draw accounts reach $0 — April 2049, on a partial final draw of $3,171. After it, the draw is $0 and pension + Social Security carry the income.</p>
 </section>
 
 <section id="need">

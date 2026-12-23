@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Board — Peptopia Admin</title>
+<link rel="icon" type="image/png" href="/admin-portal/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/admin-portal/apple-touch-icon.png">
+<meta property="og:image" content="https://x-peps.com/X-Peps/IMG_3345.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --uw:100%; --fs-body:1rem; --fs-small:.8125rem;
+    --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
+    --line:#E7E3F2; --head:#BE4B00; --shadow:0 2px 10px rgba(36,21,51,.07);
+    --font-head:'Outfit',sans-serif;
+    --chipbg:#EFEAFB; --chipink:#4C1D95;
+    --clockbg:#FDE8E8; --clockink:#9B1C1C;
+    --mockbg:#FEF3C7; --mockink:#92400E; --mockline:#F59E0B;
+  }
+  html.dark{
+    --hdr:#1E1830;--bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
+    --line:#3A2F5C; --head:#FF8A3D; --shadow:0 2px 12px rgba(0,0,0,.45);
+    --chipbg:#2E2350; --chipink:#D8CCFF;
+    --clockbg:#4A1F1F; --clockink:#FCA5A5;
+    --mockbg:#3A2A08; --mockink:#FCD34D; --mockline:#B45309;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:var(--fs-body)}
+  .wrap{max-width:1200px;width:100%;margin:0 auto;padding:16px 18px 34px}
+  .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto;padding:8px 14px}
+  .peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .peptopia-logo{width:44px;height:44px;border-radius:50%;display:block}
+  .peptopia-wordmark{font-family:var(--font-head);font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:var(--head)}
+  .peptopia-nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .peptopia-iconbtn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0}
+  .peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+  html:not(.dark) .peptopia-theme-toggle .pp-sun{display:none}
+  html.dark .peptopia-theme-toggle .pp-moon{display:none}
+  .mockstrip{margin:14px 0 0;background:var(--mockbg);color:var(--mockink);border:2px dashed var(--mockline);border-radius:12px;padding:9px 14px;font-family:var(--font-head);font-weight:700;font-size:.9rem;text-align:center;letter-spacing:.04em}
+  h1{font-family:var(--font-head);font-weight:800;color:var(--head);font-size:1.6rem;margin:18px 0 4px}
+  .note{color:var(--muted);margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px}
+  .cardtop{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  .num{font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:#fff;background:#7C3AED;border-radius:50%;width:30px;height:30px;flex:0 0 30px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .card h2{font-family:var(--font-head);font-weight:700;font-size:1.12rem;flex:1 1 200px;line-height:1.3}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .chip{font-family:var(--font-head);font-weight:700;font-size:var(--fs-small);letter-spacing:.05em;background:var(--chipbg);color:var(--chipink);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .chip.clock{background:var(--clockbg);color:var(--clockink)}
+  .row{margin:5px 0}
+  .row .lab{font-family:var(--font-head);font-weight:700}
+  .wait{color:var(--ink)}
+  /* ===== Decision controls (mockup interaction) ===== */
+  .decide{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .dbtn{font-family:var(--font-head);font-weight:700;font-size:.85rem;min-height:26px;padding:3px 18px;border-radius:999px;border:1px solid rgba(36,21,51,.14);cursor:pointer;color:#241533;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 3px rgba(36,21,51,.12)}
+  .dbtn.approve{background:linear-gradient(180deg,#D9F6DF,#A7E8B5)}
+  .dbtn.reject{background:linear-gradient(180deg,#FDE3E3,#FBCACA)}
+  .dbtn.changes{background:linear-gradient(180deg,#EDE9FE,#D8CCFF)}
+  .dbtn.sel{color:#fff;box-shadow:0 0 0 2px rgba(36,21,51,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+  .dbtn.approve.sel{background:linear-gradient(180deg,#22C55E,#15803D)}
+  .dbtn.reject.sel{background:linear-gradient(180deg,#EF4444,#B91C1C)}
+  .dbtn.changes.sel{background:linear-gradient(180deg,#8B5CF6,#6D28D9)}
+  html.dark .dbtn{border-color:rgba(255,255,255,.18);color:#1B1428}
+  html.dark .dbtn.sel{color:#fff}
+  .changebox{display:none;margin-top:10px}
+  .changebox.open{display:block}
+  .changebox textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.45;resize:vertical}
+  .choice-line{display:none;margin-top:10px;font-family:var(--font-head);font-weight:700;font-size:var(--fs-small);letter-spacing:.04em}
+  .choice-line.show{display:block}
+  .choice-line.approve{color:#15803D}.choice-line.reject{color:#B91C1C}.choice-line.changes{color:#6D28D9}
+  html.dark .choice-line.approve{color:#4ADE80}html.dark .choice-line.reject{color:#F87171}html.dark .choice-line.changes{color:#C4B5FD}
+  /* ===== Send bar + composed-message panel ===== */
+  #portalRoot .wrap{padding-bottom:128px}
+  #sendbar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 14px rgba(36,21,51,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  #sendbar .inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  #sendCount{font-family:var(--font-head);font-weight:700;font-size:var(--fs-small);color:var(--muted);flex:1}
+  #sendBtn{font-family:var(--font-head);font-weight:800;font-size:.95rem;color:#fff;background:linear-gradient(180deg,#8B5CF6,#6D28D9);border:1px solid rgba(36,21,51,.2);border-radius:999px;min-height:38px;padding:6px 24px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 6px rgba(109,40,217,.35)}
+  #sendPanel{display:none;position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--card);border-top:2px solid #7C3AED;box-shadow:0 -6px 24px rgba(36,21,51,.25);padding:14px;max-height:72vh;overflow:auto}
+  #sendPanel.open{display:block}
+  #sendPanel .inner{max-width:1200px;margin:0 auto}
+  #sendPanel h3{font-family:var(--font-head);font-weight:800;color:var(--head);font-size:1.05rem;margin:0 0 8px}
+  #sendText{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.95rem;line-height:1.5;resize:vertical}
+  #sendPanel .prow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pbtn{font-family:var(--font-head);font-weight:700;font-size:.85rem;min-height:26px;padding:3px 18px;border-radius:999px;border:1px solid rgba(36,21,51,.14);cursor:pointer;color:#241533;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+  .pbtn.copy{background:linear-gradient(180deg,#D9F6DF,#A7E8B5)}
+  .pbtn.close{background:linear-gradient(180deg,#F1EFFA,#E2DEF2)}
+  @media print{.decide,#sendbar,#sendPanel,.changebox,.choice-line{display:none!important}}
+  /* ===== Gate (author number, same pattern as the portal index) ===== */
+  #gate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+  #gate .box{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);max-width:360px;width:100%;padding:28px 24px;text-align:center}
+  #gate img{width:72px;height:72px;border-radius:50%}
+  #gate h1{font-family:var(--font-head);font-weight:800;color:var(--head);font-size:1.3rem;margin:14px 0 4px}
+  #gate p{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+  #gate input{width:120px;font-size:1.3rem;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:var(--font-head);font-weight:700;letter-spacing:.2em}
+  #gate button{display:block;margin:14px auto 0;background:#7C3AED;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-family:var(--font-head);font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px}
+  #gateErr{color:#DC2626;font-size:.85rem;min-height:1.2em;margin-top:10px}
+  html.dark #gateErr{color:#F87171}
+  #portalRoot{display:none}
+  #portalRoot.unlocked{display:block}
+  @media print{
+    #gate{display:none}
+    #portalRoot{display:block}
+    .peptopia-nav{display:none}
+    .card{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <img src="/admin-portal/apple-touch-icon.png" alt="">
+    <h1>Peptopia Health</h1>
+    <p>Private archive. Enter the author number to continue.</p>
+    <input id="gateInput" type="password" inputmode="numeric" autocomplete="off" aria-label="Author number">
+    <button id="gateBtn" type="button">Enter</button>
+    <div id="gateErr"></div>
+  </div>
+</div>
+<noscript><p style="text-align:center;padding:20px">This page needs JavaScript for the author-number gate.</p></noscript>
+
+<div id="portalRoot">
+<div class="wrap">
+  <header class="peptopia-hdr">
+    <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
+      <img class="peptopia-logo" src="/admin-portal/apple-touch-icon.png" alt="">
+      <span class="peptopia-wordmark">OPEN BOARD</span>
+    </a>
+    <nav class="peptopia-nav">
+      <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+      <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun.png?v=3" alt="Light theme"></button>
+    </nav>
+  </header>
+
+  <h1>Open Board</h1>
+  <p class="note">Everything still open, in one list — what it is, what it&rsquo;s waiting on, and any clock on it. 6 open items &middot; 4 waiting on you &middot; 1 in progress &middot; 1 on the sweep. Updated Dec 23, 2026.</p>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">1</span>
+      <h2>Carla Escanilla — shipment decision</h2>
+      <span class="chips"><span class="chip">YOUR CALL</span><span class="chip clock">CLOCK: DEC 30</span></span>
+    </div>
+    <p class="row">Her kit is ready to go. Her $395 payment is bank-scheduled, deliver by Dec 30 — but it has <strong>not cleared</strong>.</p>
+    <p class="row wait"><span class="lab">Waiting on:</span> your call — hold the shipment until the $395 clears (your ship gate), or override the gate and ship now.</p>
+    <div class="decide" data-decide>
+      <button type="button" class="dbtn approve" data-act="approve">Approve</button>
+      <button type="button" class="dbtn reject" data-act="reject">Reject</button>
+      <button type="button" class="dbtn changes" data-act="changes">Changes</button>
+    </div>
+    <div class="changebox"><textarea aria-label="Type your changes for this item" placeholder="Type the changes you want here&hellip;"></textarea></div>
+    <p class="choice-line" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">2</span>
+      <h2>SINurse Part 2</h2>
+      <span class="chips"><span class="chip">YOUR CALL</span></span>
+    </div>
+    <p class="row">Part 1 was published Dec 22. Part 2 is not built yet.</p>
+    <p class="row wait"><span class="lab">Waiting on:</span> you reading Part 1 and approving it.</p>
+    <div class="decide" data-decide>
+      <button type="button" class="dbtn approve" data-act="approve">Approve</button>
+      <button type="button" class="dbtn reject" data-act="reject">Reject</button>
+      <button type="button" class="dbtn changes" data-act="changes">Changes</button>
+    </div>
+    <div class="changebox"><textarea aria-label="Type your changes for this item" placeholder="Type the changes you want here&hellip;"></textarea></div>
+    <p class="choice-line" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">3</span>
+      <h2>Email page pink backdrop</h2>
+      <span class="chips"><span class="chip">YOUR CALL</span></span>
+    </div>
+    <p class="row">The X-Peps email page still carries the pink radial backdrop behind its logo.</p>
+    <p class="row wait"><span class="lab">Waiting on:</span> your word — remove it or leave it.</p>
+    <div class="decide" data-decide>
+      <button type="button" class="dbtn approve" data-act="approve">Approve</button>
+      <button type="button" class="dbtn reject" data-act="reject">Reject</button>
+      <button type="button" class="dbtn changes" data-act="changes">Changes</button>
+    </div>
+    <div class="changebox"><textarea aria-label="Type your changes for this item" placeholder="Type the changes you want here&hellip;"></textarea></div>
+    <p class="choice-line" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">4</span>
+      <h2>MedID — checker failures</h2>
+      <span class="chips"><span class="chip">YOUR CALL</span></span>
+    </div>
+    <p class="row">6 older checker failures on each MedID page, untouched: print-standard block &times;3, theme persistence, v20 print icon, v20 missing stack.</p>
+    <p class="row wait"><span class="lab">Waiting on:</span> your ruling on how to handle them.</p>
+    <div class="decide" data-decide>
+      <button type="button" class="dbtn approve" data-act="approve">Approve</button>
+      <button type="button" class="dbtn reject" data-act="reject">Reject</button>
+      <button type="button" class="dbtn changes" data-act="changes">Changes</button>
+    </div>
+    <div class="changebox"><textarea aria-label="Type your changes for this item" placeholder="Type the changes you want here&hellip;"></textarea></div>
+    <p class="choice-line" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">5</span>
+      <h2>&ldquo;Build here.&rdquo; blocks</h2>
+      <span class="chips"><span class="chip">IN PROGRESS</span></span>
+    </div>
+    <p class="row">Removal ordered Dec 23: the placeholder blocks are coming off the three marble guides — Hamilton Bottle, Galaxy Marble, and Mint Swirl Marble — and moving to the site authoring page.</p>
+    <p class="row wait"><span class="lab">Status:</span> in progress — blocks coming off the guides, moving to the authoring page. This card comes off when the move is verified.</p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <span class="num">6</span>
+      <h2>Shipments — 8 packages</h2>
+      <span class="chips"><span class="chip">SCHEDULED SWEEP</span></span>
+    </div>
+    <p class="row">8 packages can&rsquo;t be refreshed — no newer carrier email, and the carrier pages won&rsquo;t load for a text check: Tree Leaf &times;4, Soap Korner, Jane Snell, Cathleen Zippay, Nancy Banner.</p>
+    <p class="row wait"><span class="lab">Waiting on:</span> the scheduled browser sweep, or new carrier updates.</p>
+  </section>
+
+  <section class="card">
+    <div class="cardtop">
+      <h2>How this board updates</h2>
+    </div>
+    <p class="row">Muse keeps this board. When you rule on something in chat, it lands here; when an item is finished, it comes off.</p>
+    <p class="row">You never have to edit this page yourself.</p>
+  </section>
+
+  <div id="sendbar">
+    <div class="inner">
+      <span id="sendCount">No decisions marked yet</span>
+      <button type="button" id="sendBtn">Send to Muse</button>
+    </div>
+  </div>
+  <div id="sendPanel" role="dialog" aria-label="Your decisions, ready to send">
+    <div class="inner">
+      <h3>Your decisions — ready to send</h3>
+      <textarea id="sendText" readonly aria-label="Your decisions, as one message"></textarea>
+      <div class="prow">
+        <button type="button" class="pbtn copy" id="copyBtn">Copy</button>
+        <button type="button" class="pbtn close" id="panelClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  (function(){try{if(localStorage.getItem('peptopia-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();
+  function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('peptopia-theme',d?'dark':'light');}catch(e){}}
+  (function(){
+    var gate=document.getElementById('gate'),root=document.getElementById('portalRoot'),
+        input=document.getElementById('gateInput'),btn=document.getElementById('gateBtn'),
+        err=document.getElementById('gateErr');
+    function unlock(){gate.style.display='none';root.classList.add('unlocked');}
+    function cookieGet(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;}
+    function cookieSet(n,v,days){var exp=new Date(Date.now()+days*864e5).toUTCString();document.cookie=n+'='+encodeURIComponent(v)+'; expires='+exp+'; path=/; SameSite=Lax';}
+    var unlocked=false;
+    try{unlocked=sessionStorage.getItem('admin_portal_unlocked')==='1';}catch(e){}
+    if(cookieGet('peptopia_admin_week')==='1'){unlocked=true;}
+    if(unlocked){unlock();}
+    function tryGate(){
+      if(input.value.trim()==='57'){
+        try{sessionStorage.setItem('admin_portal_unlocked','1');}catch(e){}
+        cookieSet('peptopia_admin_week','1',7);
+        unlock();
+      }else{err.textContent='That number is not the author number. Try again.';input.value='';input.focus();}
+    }
+    btn.addEventListener('click',tryGate);
+    input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){tryGate();}});
+  })();
+</script>
+<script>
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('section.card')).filter(function(c){return c.querySelector('[data-decide]');});
+    var state={}, countEl=document.getElementById('sendCount');
+    function titleOf(c){var h=c.querySelector('h2');return h?h.textContent.trim():'';}
+    function numOf(c){var n=c.querySelector('.num');return n?n.textContent.trim():'';}
+    function refreshCount(){
+      var n=Object.keys(state).filter(function(k){return state[k].choice;}).length;
+      countEl.textContent=n===0?'No decisions marked yet':(n+(n===1?' decision':' decisions')+' marked');
+    }
+    cards.forEach(function(card,idx){
+      var btns=card.querySelectorAll('.dbtn'), box=card.querySelector('.changebox'),
+          ta=card.querySelector('.changebox textarea'), line=card.querySelector('.choice-line');
+      state[idx]={choice:null,text:''};
+      function render(){
+        var st=state[idx];
+        btns.forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-act')===st.choice);});
+        box.classList.toggle('open',st.choice==='changes');
+        if(st.choice){
+          line.className='choice-line show '+st.choice;
+          line.textContent=st.choice==='approve'?'You marked: Approve':st.choice==='reject'?'You marked: Reject':'You marked: Changes';
+        }else{line.className='choice-line';line.textContent='';}
+        refreshCount();
+      }
+      btns.forEach(function(b){b.addEventListener('click',function(){
+        var act=b.getAttribute('data-act'), st=state[idx];
+        st.choice=(st.choice===act)?null:act;
+        render();
+        if(st.choice==='changes'){ta.focus();}
+      });});
+      ta.addEventListener('input',function(){state[idx].text=ta.value;});
+    });
+    var panel=document.getElementById('sendPanel'), sendText=document.getElementById('sendText');
+    document.getElementById('sendBtn').addEventListener('click',function(){
+      var lines=[];
+      cards.forEach(function(card,idx){
+        var st=state[idx]; if(!st||!st.choice)return;
+        var head=(numOf(card)?numOf(card)+'. ':'')+titleOf(card);
+        if(st.choice==='approve')lines.push(head+' — Approve');
+        else if(st.choice==='reject')lines.push(head+' — Reject');
+        else lines.push(head+' — Changes: '+(st.text.trim()||'(no text typed)'));
+      });
+      sendText.value=lines.length?('Open Board decisions:\n\n'+lines.join('\n')):'No decisions marked yet — tap Approve, Reject, or Changes on a card first.';
+      panel.classList.add('open');
+    });
+    document.getElementById('panelClose').addEventListener('click',function(){panel.classList.remove('open');});
+    var copyBtn=document.getElementById('copyBtn');
+    copyBtn.addEventListener('click',function(){
+      sendText.select();
+      function done(){copyBtn.textContent='Copied';setTimeout(function(){copyBtn.textContent='Copy';},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(sendText.value).then(done,function(){try{document.execCommand('copy');}catch(e){}done();});}
+      else{try{document.execCommand('copy');}catch(e){}done();}
+    });
+    refreshCount();
+  })();
+</script>
+</body>
+</html>

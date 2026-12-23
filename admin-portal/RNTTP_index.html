@@ -210,7 +210,7 @@ p,li{font-size:var(--fs-body)}
 <div class="mission-box" style="border:2px solid #12b5b0;border-radius:14px;padding:14px 16px;margin:0 0 16px;background:rgba(18,181,176,.10)"><p style="margin:0;font-size:1.02rem;line-height:1.5"><strong><em>Scribe, MedID, and SINurse are the three critical components of the RNTTP project — built to introduce, teach, and empower nurses to put Super Intelligence to work in the care of our Veterans.</em></strong></p></div>
 <h2>Start Here</h2>
 <div class="grid">
-<a class="pcard" href="/admin-portal/rnttp.html"><div class="pk">The Story</div><div class="pt">The Path — SI at the VA</div><p>The descriptive page: where the VA is, what SI already does in health care, and the path this project takes through the year.</p></a><a class="pcard" href="/admin-portal/capstone-lifeline.html"><div class="pk">Lifecycle</div><div class="pt">Project Lifecycle</div><p>The five phases — Foundation, Evidence, Proposal, Build, Delivery — and where the project stands in each.</p></a><a class="pcard" href="/briefings/capstone-briefing-11-19-26.html"><div class="pk">Audio</div><div class="pt">Kickoff Briefing</div><p>The project foundation in audio, November 19, 2026: the diagnosis, the three final tools, the guardrails, the lifeline. About nine minutes.</p></a><a class="pcard" href="/admin-portal/rnttp-ebp-project.html"><div class="pk">Evidence</div><div class="pt">EBP Project</div><p>The evidence-based practice project: question, evidence, and the plan to carry it into practice.</p></a><a class="pcard" href="/admin-portal/capstone-vertical-launch.html"><div class="pk">Research Sighting</div><div class="pt">The Vertical Launch</div><p>AI turns to leaf chemistry — a research sighting logged during the Foundation phase.</p></a><a class="pcard" href="/admin-portal/rnttp-assessment.html"><div class="pk">Dec 10, 2026</div><div class="pt">Tool Assessment</div><p>The three final tools — Scribe, MedID, and SINurse — evaluated against what the VA and the market already have, with the evidence, in writing and in audio.</p></a>
+<a class="pcard" href="/admin-portal/rnttp.html"><div class="pk">The Story</div><div class="pt">The Path — SI at the VA</div><p>The descriptive page: where the VA is, what SI already does in health care, and the path this project takes through the year.</p></a><a class="pcard" href="/admin-portal/capstone-lifeline.html"><div class="pk">Lifecycle</div><div class="pt">Project Lifecycle</div><p>The five phases — Foundation, Evidence, Proposal, Build, Delivery — and where the project stands in each.</p></a><a class="pcard" href="/briefings/capstone-briefing-11-19-26.html"><div class="pk">Audio</div><div class="pt">Kickoff Briefing</div><p>The project foundation in audio, November 19, 2026: the diagnosis, the three final tools, the guardrails, the lifecycle. About nine minutes.</p></a><a class="pcard" href="/admin-portal/rnttp-ebp-project.html"><div class="pk">Evidence</div><div class="pt">EBP Project</div><p>The evidence-based practice project: question, evidence, and the plan to carry it into practice.</p></a><a class="pcard" href="/admin-portal/capstone-vertical-launch.html"><div class="pk">Research Sighting</div><div class="pt">The Vertical Launch</div><p>AI turns to leaf chemistry — a research sighting logged during the Foundation phase.</p></a><a class="pcard" href="/admin-portal/rnttp-assessment.html"><div class="pk">Dec 10, 2026</div><div class="pt">Tool Assessment</div><p>The three final tools — Scribe, MedID, and SINurse — evaluated against what the VA and the market already have, with the evidence, in writing and in audio.</p></a>
 </div>
 
 <h2>The Three Apps</h2>
@@ -261,7 +261,7 @@ p,li{font-size:var(--fs-body)}
 <div class="ms-tl">
 <div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="1" aria-label="Open week 1 homework"></button><div class="ms-dates">11/1 – 11/7</div><div class="ms-acc"><div>RNTTP enrollment began</div><div>Unit orientation started</div><div>Documentation friction spotted</div></div></div>
 <div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="2" aria-label="Open week 2 homework"></button><div class="ms-dates">11/8 – 11/14</div><div class="ms-acc"><div>Pill Identifier launched</div><div>Portable MedID built</div><div>Med-pass workflow set</div></div></div>
-<div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="3" aria-label="Open week 3 homework"></button><div class="ms-dates">11/15 – 11/21</div><div class="ms-acc"><div>Kickoff briefing delivered</div><div>Project lifeline published</div><div>Pain Points Log opened</div></div></div>
+<div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="3" aria-label="Open week 3 homework"></button><div class="ms-dates">11/15 – 11/21</div><div class="ms-acc"><div>Kickoff briefing delivered</div><div>Project lifecycle published</div><div>Pain Points Log opened</div></div></div>
 <div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="4" aria-label="Open week 4 homework"></button><div class="ms-dates">11/22 – 11/28</div><div class="ms-acc"><div>VA landscape researched</div><div>Med Companion built</div><div>Electric Cyan chosen</div></div></div>
 <div class="ms-stop"><button type="button" class="ms-dot hw-dot" data-week="5" aria-label="Open week 5 homework"></button><div class="ms-dates">11/29 – 12/5</div><div class="ms-acc"><div>EBP outline compiled</div><div>RNTTP page published</div><div>MedBuddy went portable</div></div></div>
 </div>
@@ -360,7 +360,7 @@ p,li{font-size:var(--fs-body)}
 (function(){
   if(window.__rnttpStd)return; window.__rnttpStd=1;
   function openPop(id){var p=document.getElementById(id);if(p)p.classList.add('open');}
-  function closePops(){if(window.__rnttpStop){window.__rnttpStop();}document.querySelectorAll('.rnttp-pop').forEach(function(p){p.classList.remove('open');});}
+  function closePops(){document.querySelectorAll('.rnttp-pop').forEach(function(p){p.classList.remove('open');});}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-rpop]'); if(b){openPop(b.getAttribute('data-rpop'));return;}
     if(e.target.classList&&e.target.classList.contains('rnttp-pop')){closePops();return;}
@@ -378,40 +378,16 @@ p,li{font-size:var(--fs-body)}
   window.__rnttpPlay=function(btn){
     var pat=btn.getAttribute('data-chunks'), n=parseInt(btn.getAttribute('data-n'),10), v=btn.getAttribute('data-var');
     var aud=document.getElementById('rnttpPopAudio'); if(!aud)return;
+    btn.textContent='…';
     function assemble(){
-      window.__rnttpLoading=false;
-      if(window.__rnttpCur!==btn){btn.textContent='▶';return;}
       try{
         var b64=window[v]||''; var bin=atob(b64); var bytes=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        if(aud.__blobUrl){try{URL.revokeObjectURL(aud.__blobUrl);}catch(_){}}
-        aud.__blobUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-        aud.src=aud.__blobUrl;
-        aud.play().catch(function(){}); btn.textContent='❚❚';
+        aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+        aud.play().catch(function(){}); btn.textContent='▶';
       }catch(e){ btn.textContent='▶'; }
     }
-    // TOGGLE LAW (Dec 23, 2026 — see RNTTP_BUILD_SCRIPT §10): this button is a
-    // true play/pause toggle for its own track. Clicking the current track
-    // pauses or resumes it — it must NEVER restart the track, re-enter the
-    // loader, or assemble a partial base64 string. The pre-fix player
-    // restarted on every click and nothing on the page ever called pause(),
-    // so the audio could not be stopped at all (David, Dec 23, 2026:
-    // "clicked pause and it would not stop playing"); a second click landing
-    // while chunks were still loading also assembled a partial string,
-    // which played as distorted audio.
-    if(window.__rnttpCur===btn){
-      if(window.__rnttpLoading){return;}
-      if(aud.paused){aud.play().catch(function(){});}else{aud.pause();}
-      return;
-    }
-    // Switching tracks: stop the current one and reset every play button.
-    try{aud.pause();}catch(_){}
-    document.querySelectorAll('.rnttp-play').forEach(function(b){b.textContent='▶';});
-    window.__rnttpCur=btn;
-    if(window[v+'_done']){assemble();return;}
-    if(window[v+'_loading']){btn.textContent='…';return;}
-    btn.textContent='…';
-    window.__rnttpLoading=true; window[v+'_loading']=true;
+    if(window[v]){assemble();return;}
     // Chunks MUST load strictly in order: each chunk appends its base64 segment
     // to window[v], and dynamically inserted scripts execute in download order,
     // not insertion order — parallel loading scrambles the audio (and a chunk
@@ -420,23 +396,13 @@ p,li{font-size:var(--fs-body)}
     var k=0;
     function next(){
       k++;
-      if(k>n){window[v+'_done']=true;window[v+'_loading']=false;assemble();return;}
+      if(k>n){assemble();return;}
       var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
       sc.onload=next; sc.onerror=next;
       document.head.appendChild(sc);
     }
     next();
   };
-  // Keep the current track's button glyph in sync with the shared audio
-  // element (native controls, end of track), and give popup-close a stop:
-  // closing the popup must pause the audio, never leave it playing hidden.
-  (function(){
-    var aud=document.getElementById('rnttpPopAudio'); if(!aud)return;
-    function sync(){var b=window.__rnttpCur; if(b&&!window.__rnttpLoading){b.textContent=aud.paused?'▶':'❚❚';}}
-    aud.addEventListener('play',sync); aud.addEventListener('pause',sync);
-    aud.addEventListener('ended',function(){var b=window.__rnttpCur; if(b){b.textContent='▶';}});
-    window.__rnttpStop=function(){try{aud.pause();}catch(_){} var b=window.__rnttpCur; if(b){b.textContent='▶';} window.__rnttpCur=null; window.__rnttpLoading=false;};
-  })();
 })();
 </script>
 

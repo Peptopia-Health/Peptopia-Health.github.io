@@ -52,7 +52,7 @@ body{
   color:var(--text);
   font-family:'DM Sans',sans-serif;
   line-height:1.75;
-  font-size:1.05rem;
+  font-size:1rem;
   transition:background 0.3s,color 0.3s;
 }
 body::before{
@@ -357,6 +357,83 @@ img,svg{max-width:100%}
     </div>
   </div>
 
+<!-- ===== TV SCREEN + QUIZ POPUP (Dec 3 v.2 list for this page, applied Dec 23, 2026) ===== -->
+<style>
+/* Quiz now opens as a centered popup (page stays open behind it), red-X bead to close */
+.quiz-overlay{inset:auto !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:88vh;border-radius:18px;border:2px solid var(--accent);box-shadow:0 0 0 100vmax rgba(8,12,24,.58),0 24px 60px rgba(0,0,0,.45)}
+.quiz-overlay .quiz-header{max-width:100%}
+.no-tv{margin:14px auto 4px;max-width:1200px;background:linear-gradient(180deg,#82653F,#5F4630 55%,#4A3520);border:1.5px solid #382818;border-radius:18px;box-shadow:0 14px 34px rgba(2,6,23,.35);padding:0;overflow:hidden}
+.no-tv-top{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;background:linear-gradient(180deg,rgba(255,240,210,.17),rgba(0,0,0,.15));border-bottom:2px solid rgba(0,0,0,.38)}
+.no-tv-btn{width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.no-tv-btn img{width:38px;height:38px;display:block;border-radius:50%}
+.no-tv-dial{width:76px;height:76px;margin-left:auto;margin-right:6px;border-radius:50%;border:2px solid rgba(30,20,10,.9);cursor:pointer;background:repeating-conic-gradient(from -90deg, rgba(255,240,210,.8) 0deg 2deg, transparent 2deg 30deg),radial-gradient(circle at 35% 30%, #A5824F, #6D5233 72%, #4C3823);box-shadow:0 4px 8px rgba(0,0,0,.42)}
+.no-tv-mid{display:flex;align-items:stretch}
+.no-tv-side{flex:0 0 14px;background:linear-gradient(90deg,rgba(0,0,0,.30),rgba(255,240,210,.10) 55%,rgba(0,0,0,.30))}
+.no-tv-screen{flex:1 1 auto;min-width:0;aspect-ratio:4/3;max-height:70vh;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#F3ECDA,#E8DCC0);border-radius:14px;margin:8px 0;padding:14px 16px;position:relative}
+html.dark .no-tv-screen{background:linear-gradient(180deg,#3B372E,#2D2A23)}
+.no-tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg, rgba(43,32,16,.055) 0 1px, transparent 1px 3px)}
+.no-tv-chans{display:flex;flex-wrap:wrap;gap:8px}
+.no-tv-chan{font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;border:1.5px solid #B45309;border-radius:999px;padding:5px 12px;background:rgba(255,251,235,.7);color:#7C2D12;cursor:pointer}
+html.dark .no-tv-chan{background:rgba(0,0,0,.3);color:#FCD34D}
+.no-tv-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.no-tv-x{margin-left:auto;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.no-tv-x img{width:32px;height:32px;display:block;border-radius:50%}
+.no-tv-now{font-family:'Outfit',sans-serif;font-weight:800;color:#7C2D12}
+html.dark .no-tv-now{color:#FCD34D}
+.no-tv-bottom{height:14px;background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(255,240,210,.10));border-top:2px solid rgba(0,0,0,.38)}
+</style>
+<div class="no-tv" id="noTv">
+  <div class="no-tv-top">
+    <button type="button" class="no-tv-btn" id="noTvChBtn" title="Sections" aria-label="Show the section channels"><img src="https://x-peps.com/btn-book-holo.png" alt=""></button>
+    <button type="button" class="no-tv-btn" id="noTvQuizBtn" title="Quiz" aria-label="Open the quiz"><img src="https://x-peps.com/btn-quiz-holo.png" alt="" onerror="this.src='https://x-peps.com/btn-book-holo.png'"></button>
+    <button type="button" class="no-tv-dial" id="noTvDial" title="Channel dial — next section" aria-label="Turn the channel dial"></button>
+  </div>
+  <div class="no-tv-mid">
+    <div class="no-tv-side" aria-hidden="true"></div>
+    <div class="no-tv-screen" id="noTvScreen"></div>
+    <div class="no-tv-side" aria-hidden="true"></div>
+  </div>
+  <div class="no-tv-bottom" aria-hidden="true"></div>
+</div>
+<script>
+(function(){
+  var screen=document.getElementById('noTvScreen'); if(!screen) return;
+  var links=[].slice.call(document.querySelectorAll('.badge-row a.badge'));
+  var cur=-1;
+  function showChannels(){
+    cur=-1; screen.innerHTML='';
+    var h=document.createElement('div'); h.className='no-tv-head';
+    h.innerHTML='<span class="no-tv-now">Pick a section — it plays here on the TV.</span>'; screen.appendChild(h);
+    var wrap=document.createElement('div'); wrap.className='no-tv-chans';
+    links.forEach(function(a,i){
+      var b=document.createElement('button'); b.type='button'; b.className='no-tv-chan'; b.textContent=(i+1)+' · '+a.textContent.trim();
+      b.addEventListener('click',function(){ showSection(i); }); wrap.appendChild(b);
+    });
+    screen.appendChild(wrap); screen.scrollTop=0;
+  }
+  function showSection(i){
+    var a=links[i]; if(!a) return; cur=i;
+    var hdr=document.querySelector(a.getAttribute('href')); if(!hdr) return;
+    screen.innerHTML='';
+    var h=document.createElement('div'); h.className='no-tv-head';
+    var now=document.createElement('span'); now.className='no-tv-now'; now.textContent='CH '+(i+1)+' · '+a.textContent.trim(); h.appendChild(now);
+    var x=document.createElement('button'); x.type='button'; x.className='no-tv-x'; x.setAttribute('aria-label','Back to the channel list');
+    x.innerHTML='<img src="https://x-peps.com/btn-close-holo.png" alt="">';
+    x.addEventListener('click',showChannels); h.appendChild(x); screen.appendChild(h);
+    var el=hdr;
+    while(el && !el.classList.contains('section-hdr')) el=el.nextElementSibling;
+    if(el){ screen.appendChild(el.cloneNode(true)); el=el.nextElementSibling; }
+    while(el && !el.classList.contains('section-hdr')){ screen.appendChild(el.cloneNode(true)); el=el.nextElementSibling; }
+    screen.scrollTop=0;
+  }
+  document.getElementById('noTvChBtn').addEventListener('click',showChannels);
+  document.getElementById('noTvDial').addEventListener('click',function(){ showSection(((cur+1)%links.length+links.length)%links.length); });
+  var qb=document.getElementById('noTvQuizBtn');
+  qb.addEventListener('click',function(){ var q=document.querySelector('.hdr-quiz-btn'); if(q) q.click(); });
+  showChannels();
+})();
+</script>
+<!-- ===== /TV SCREEN + QUIZ POPUP ===== -->
 <!-- SECTION 1 -->
   <div id="sec-1" class="section-hdr sh-cyan"><span class="sec-num">1</span> <span>Learning Objectives</span><a href="#" class="top-btn">↑</a></div>
   <table class="compare-table">
@@ -690,7 +767,7 @@ img,svg{max-width:100%}
 <!-- QUIZ OVERLAY -->
 <div id="view-quiz" class="quiz-overlay hidden">
   <header class="quiz-header">
-    <button class="exit-btn" onclick="exitQuiz(event)">❌ Exit</button>
+    <button class="exit-btn" onclick="exitQuiz(event)"><img src="https://x-peps.com/btn-close-holo.png" alt="" width="26" height="26" style="border-radius:50%;vertical-align:-7px"> Exit</button>
     <div id="q-count-display" style="font-weight:900; font-size:1.1rem; letter-spacing: 1px;">Question 1 / 100</div>
     <div style="display: flex; align-items: center; gap: 1rem;">
       <div id="score-circle" class="score-indicator-circle" style="font-weight:800;">0%</div>
@@ -708,7 +785,7 @@ img,svg{max-width:100%}
 <!-- ROBUST RESULTS OVERLAY -->
 <div id="view-results" class="quiz-overlay hidden">
   <header class="quiz-header">
-    <button class="exit-btn" onclick="exitQuiz(event)">❌ Exit</button>
+    <button class="exit-btn" onclick="exitQuiz(event)"><img src="https://x-peps.com/btn-close-holo.png" alt="" width="26" height="26" style="border-radius:50%;vertical-align:-7px"> Exit</button>
     <div style="flex:1; text-align:center; font-weight:900; font-size:1.2rem; text-transform:uppercase; letter-spacing: 1px;">🌙 Safety Profiling</div>
     <button class="theme-toggle-btn" onclick="toggleTheme(event)">☀️</button>
   </header>

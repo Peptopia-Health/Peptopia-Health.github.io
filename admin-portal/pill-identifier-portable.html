@@ -69,12 +69,9 @@
   html.dark .identifybtn{background:linear-gradient(145deg,#14532D,#166534 60%,#14532D);color:#DCFCE7;border-color:#22C55E}
   .identifybtn:active{transform:translateY(2px)}
   .identifybtn:disabled{opacity:.55;cursor:default}
-  .resetbtn{padding:5px 16px;border-radius:12px;cursor:pointer;border:2px solid var(--border);
-    font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--t1);background:linear-gradient(145deg,#FFFFFF,#EDF1F7);
-    box-shadow:inset 0 2px 3px rgba(255,255,255,.5),inset 0 -3px 5px rgba(0,0,0,.12),0 3px 7px rgba(15,23,42,.12);
-    transition:transform .07s ease}
+  .resetbtn{display:inline-flex;align-items:center;justify-content:center;width:144px;height:26px;padding:2px 8px;border-radius:999px;cursor:pointer;border:2px solid #00E065;font-family:var(--font-head);font-weight:700;font-size:.92rem;line-height:1;color:#063F1E;background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 5px rgba(0,80,40,.25),0 3px 7px rgba(0,120,60,.30);transition:transform .07s ease;white-space:nowrap}
   .resetbtn:active{transform:translateY(2px)}
-  html.dark .resetbtn{background:linear-gradient(145deg,#334155,#1E293B)}
+  html.dark .resetbtn{background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);color:#063F1E}
   .status{min-height:1.15em;margin:5px 2px 0;font-size:.9rem;color:var(--t2);text-align:center}
   .flowcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 2px}
   .fcard{border:2px solid var(--border);border-radius:14px;padding:8px 8px 9px;text-align:center;cursor:pointer;
@@ -183,17 +180,14 @@
   .blurnote.show{display:block}
   .scanbox{display:none;margin:8px 0 0;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--card-sub)}
   .scanbox.show{display:block}
-  .scanbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:5px 10px;border-radius:12px;cursor:pointer;
-    font-family:var(--font-head);font-weight:700;font-size:1rem;color:#0B2C4D;
-    background:linear-gradient(145deg,#EAF3FF,#CDE4FF 60%,#A9CFFF);border:2px solid #2B6CB0;
-    box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(11,44,77,.15),0 4px 9px rgba(11,44,77,.20);transition:transform .07s ease}
-  html.dark .scanbtn{background:linear-gradient(145deg,#173A5E,#14304F 60%,#0E2A4A);color:#DCEBFF;border-color:#3E7CB1}
+  .scanbtn{display:inline-flex;align-items:center;justify-content:center;width:144px;height:26px;padding:2px 8px;border-radius:999px;cursor:pointer;border:2px solid #00E065;font-family:var(--font-head);font-weight:700;font-size:.92rem;line-height:1;color:#063F1E;background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 5px rgba(0,80,40,.25),0 3px 7px rgba(0,120,60,.30);transition:transform .07s ease;white-space:nowrap}
+  html.dark .scanbtn{background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);color:#063F1E;border-color:#00E065}
   .scanbtn:active{transform:translateY(2px)}
   #scanVideo{display:none;width:100%;max-height:240px;border-radius:10px;margin:10px 0 0;background:#000}
   .ndcrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}
   #ndcInput{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--t1);font-family:var(--font-body);font-size:.95rem}
-  .ndcbtn{padding:5px 14px;border-radius:10px;cursor:pointer;border:2px solid #2B6CB0;font-family:var(--font-head);font-weight:700;font-size:.95rem;color:#0B2C4D;background:linear-gradient(145deg,#EAF3FF,#CDE4FF 60%,#A9CFFF)}
-  html.dark .ndcbtn{background:linear-gradient(145deg,#173A5E,#14304F);color:#DCEBFF}
+  .ndcbtn{display:inline-flex;align-items:center;justify-content:center;width:144px;height:26px;padding:2px 8px;border-radius:999px;cursor:pointer;border:2px solid #00E065;font-family:var(--font-head);font-weight:700;font-size:.92rem;line-height:1;color:#063F1E;background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 5px rgba(0,80,40,.25),0 3px 7px rgba(0,120,60,.30);transition:transform .07s ease;white-space:nowrap}
+  html.dark .ndcbtn{background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C853);color:#063F1E}
   .scanmsg{min-height:1.2em;margin:7px 2px 0;font-size:.87rem;color:var(--t2);text-align:center}
   .listenbtn{margin:10px 0 2px;padding:6px 16px;border-radius:11px;cursor:pointer;border:2px solid #7C5CD6;
     font-family:var(--font-head);font-weight:700;font-size:.98rem;color:#241533;
@@ -366,7 +360,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 
       <div class="statusrow">
         <p class="status" id="status"></p>
-        <button type="button" class="resetbtn" id="resetBtn">↺ Reset</button>
+        <button type="button" class="resetbtn" id="resetBtn">Reset</button>
       </div>
 
       <div id="results" aria-live="polite"></div>
@@ -384,11 +378,11 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <p class="blurnote" id="blurNote">⚠️ This photo looks blurry — a sharper photo makes a clearer record.</p>
 
       <div class="scanbox show" id="scanBox">
-        <button type="button" class="scanbtn" id="scanBtn">📷 Scan barcode</button>
+        <button type="button" class="scanbtn" id="scanBtn">Scan Barcode</button>
         <video id="scanVideo" playsinline muted></video>
         <div class="ndcrow">
           <input id="ndcInput" type="text" inputmode="numeric" placeholder="NDC number" autocomplete="off" aria-label="NDC number">
-          <button type="button" class="ndcbtn" id="ndcBtn">Look up NDC</button>
+          <button type="button" class="ndcbtn" id="ndcBtn">Look Up NDC</button>
         </div>
         <p class="scanmsg" id="scanMsg"></p>
       </div>
@@ -1078,7 +1072,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       if (scanControls) { try { scanControls.stop(); } catch(e){} scanControls = null; }
       scanning = false;
       scanVideo.style.display = 'none';
-      scanBtn.textContent = '📷 Scan barcode';
+      scanBtn.textContent = 'Scan Barcode';
     }
     scanBtn.addEventListener('click', function(){
       if (scanning) { stopScan(); return; }
@@ -1091,7 +1085,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
         if (!scanReader) scanReader = new ZXingBrowser.BrowserMultiFormatReader();
         scanning = true;
         scanVideo.style.display = 'block';
-        scanBtn.textContent = '⏹ Stop scanning';
+        scanBtn.textContent = 'Stop scanning';
         scanReader.decodeFromVideoDevice(null, scanVideo, function(result, err, controls){
           if (controls) scanControls = controls;
           if (result) {
@@ -1111,7 +1105,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
         }).catch(function(){
           scanning = false;
           scanVideo.style.display = 'none';
-          scanBtn.textContent = '📷 Scan barcode';
+          scanBtn.textContent = 'Scan Barcode';
           scanMsg.textContent = 'Camera unavailable or permission denied — type the NDC digits under the barcode instead.';
         });
       } catch(e) {

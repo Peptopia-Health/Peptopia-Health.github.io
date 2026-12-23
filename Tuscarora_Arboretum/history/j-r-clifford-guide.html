@@ -146,7 +146,7 @@
 <p class="tagline">Martinsburg, West Virginia &middot; November 2026</p>
 
 <div class="card verdict">
-<h2>The Man, in Brief</h2>
+<h2 id="the-man-in-brief">The Man, in Brief</h2>
 <p>John Robert Clifford of Martinsburg was <span class="hl">the first African American admitted to practice law in West Virginia (1887)</span>. From his home base in Martinsburg he published the <a href="https://www.loc.gov/collections/chronicling-america/?dl=page&amp;fa=number_page:0000000001%7Cnumber_lccn:sn83025146&amp;sb=date&amp;st=gallery" target="_blank" rel="noopener"><em>Pioneer Press</em></a> for 35 years, won the 1898 <a href="https://www.jrclifford.org/the-carrie-williams-case" target="_blank" rel="noopener"><em>Carrie Williams</em></a> case — in which the state Supreme Court held that discrimination &ldquo;because of color alone&rdquo; is unconstitutional — and <span class="hl">co-founded the <a href="https://www.wvencyclopedia.org/entries/1615" target="_blank" rel="noopener">Niagara Movement</a></span>, the forerunner of the NAACP. Teacher, editor, soldier, lawyer: for more than fifty years he was one of the most consequential citizens of the city along Tuscarora Creek.</p>
 </div>
 
@@ -187,7 +187,7 @@
 <h2 id="later">🕊️ 7 &middot; Later Years, Honors &amp; Arlington <a class="backlink" href="#timeline">&uarr; Timeline</a></h2>
 <p>Clifford practiced law in Martinsburg until his death on <strong>October 6, 1933</strong>, at 85 — at the time, the most senior lawyer still active in West Virginia. He was first buried at Mount Hope Cemetery in Berkeley County; in <strong>1954</strong> his remains were re-interred at <strong>Arlington National Cemetery</strong> in recognition of his Union Army service. A West Virginia historical marker honoring him stands on West Martin Street, near the Sumner School site. In <strong>2009</strong> the U.S. Postal Service placed him among the twelve Civil Rights Pioneers on its commemorative stamp series.</p>
 
-<h2>📊 8 &middot; The Confidence Table — Facts &amp; Inferences</h2>
+<h2 id="8-middot-the-confidence-table-facts-amp-inferenc">📊 8 &middot; The Confidence Table — Facts &amp; Inferences</h2>
 <table>
 <tr><th>Claim</th><th>Status</th></tr>
 <tr><td>John Robert &ldquo;J. R.&rdquo; Clifford, born September 13, 1848, died October 6, 1933, in Martinsburg</td><td class="est">ESTABLISHED</td></tr>
@@ -202,7 +202,7 @@
 <tr><td>Re-interred at Arlington National Cemetery in 1954; honored on the USPS Civil Rights Pioneers stamps, 2009</td><td class="est">ESTABLISHED</td></tr>
 </table>
 
-<h2>📚 Sources</h2>
+<h2 id="sources">📚 Sources</h2>
 <ul class="src">
 <li><a href="https://www.wvencyclopedia.org/entries/1263" target="_blank" rel="noopener">e-WV, The West Virginia Encyclopedia — &ldquo;J. R. Clifford&rdquo;</a> — birth and death dates, Sumner School, the bar, the <em>Williams</em> holding, Niagara, Arlington</li>
 <li><a href="https://archive.wvculture.org/History/timetrl/ttsept.html" target="_blank" rel="noopener">WV Archives &amp; History, Time Trail</a> — the <em>Pioneer Press</em>, the 1887 bar examination, the paper&rsquo;s 1917 end</li>
@@ -328,6 +328,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="j-r-clifford-guide-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -353,5 +354,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

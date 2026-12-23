@@ -1113,6 +1113,13 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 html,body{overflow-x:clip}
 body{flex-direction:column !important;align-items:center !important;justify-content:flex-start !important}
 .rnttp-hdr{width:100% !important;max-width:760px !important;box-sizing:border-box}
+
+/* DEFAULT SIZE STANDARD — site default (David, Dec 21, 2026; supersedes the RNTTP §4A MedID override of the same day): header == body == 1200px column (GUIDE §7.0; GDS strip rule, Dec 13, 2026; discovered standard, Dec 15, 2026) · §57 type scale — reading text var(--fs-body) 1rem/16px, small print var(--fs-small) 0.8125rem/13px */
+:root{--fs-body:1rem;--fs-small:0.8125rem}
+.rnttp-hdr{width:100% !important;max-width:1200px !important;margin:0 auto !important;box-sizing:border-box}
+body{font-size:var(--fs-body);line-height:1.55}
+p,li{font-size:var(--fs-body)}
+.sub{font-size:var(--fs-body)}
 </style>
 
 <div class="rnttp-trio">

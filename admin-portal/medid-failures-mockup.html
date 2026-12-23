@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedID — The 6 Checker Flags, in Plain Words</title>
+<link rel="icon" type="image/png" href="https://x-peps.com/btn-medid-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-medid-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eceef8; --card:#ffffff; --ink:#17323b; --muted:#4c5f68;
+    --band1:#a9e7db; --band2:#79cabd; --line:#d8dee9;
+    --orange:#F06000; --teal:#0b6e5d;
+    --chip-paper:#fdf0d5; --chip-paper-ink:#7a5200;
+    --chip-none:#e4f5ec; --chip-none-ink:#0b6e3a;
+    --chip-see:#ffe3d1; --chip-see-ink:#8f3c00;
+  }
+  html[data-theme="dark"]{
+    --bg:#10151d; --card:#1b2431; --ink:#e8eef4; --muted:#a9b8c2;
+    --band1:#14534a; --band2:#0d3f37; --line:#33465a;
+    --chip-paper:#4a3a12; --chip-paper-ink:#ffd97a;
+    --chip-none:#123f27; --chip-none-ink:#7ae2a8;
+    --chip-see:#4d2708; --chip-see-ink:#ffb27a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+  header.band{margin:14px auto 0;max-width:1200px;border-radius:20px;
+    background:linear-gradient(180deg,var(--band1),var(--band2));
+    display:flex;align-items:center;gap:12px;padding:10px 14px}
+  header.band .bead{width:52px;height:52px;border-radius:50%;flex:none}
+  header.band h1{font-family:"Outfit",sans-serif;font-weight:800;font-size:22px;
+    margin:0;line-height:1.15;color:#0d2b33}
+  html[data-theme="dark"] header.band h1{color:#eafffa}
+  header.band .sub{font-size:13px;color:#0d2b33;opacity:.85;margin:2px 0 0}
+  html[data-theme="dark"] header.band .sub{color:#eafffa}
+  .hbtns{margin-left:auto;display:flex;gap:10px;flex:none}
+  .hbtns button{background:none;border:0;padding:0;cursor:pointer}
+  .hbtns img{width:46px;height:46px;border-radius:50%;display:block}
+  .mocktag{display:inline-block;margin:14px 0 0;background:var(--orange);color:#fff;
+    font-family:"Outfit",sans-serif;font-weight:700;font-size:13px;
+    padding:4px 12px;border-radius:999px;letter-spacing:.04em}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 20px;margin-top:12px}
+  .intro p{margin:0 0 10px}
+  .intro p:last-child{margin-bottom:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px 20px;margin-top:16px}
+  .card h2{font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;
+    margin:0 0 4px;line-height:1.25}
+  .card h2 .num{color:var(--orange)}
+  .tech{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .row{display:flex;gap:10px;margin-top:8px}
+  .row .k{font-family:"Outfit",sans-serif;font-weight:700;flex:0 0 118px;font-size:15px}
+  .row .v{flex:1}
+  .row p{margin:0}
+  .chip{display:inline-block;font-family:"Outfit",sans-serif;font-weight:700;
+    font-size:13px;padding:3px 12px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .chip.paper{background:var(--chip-paper);color:var(--chip-paper-ink)}
+  .chip.none{background:var(--chip-none);color:var(--chip-none-ink)}
+  .chip.see{background:var(--chip-see);color:var(--chip-see-ink)}
+  figure{margin:14px 0 4px;text-align:center}
+  figure img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+  figure img.shot{width:320px}
+  figure img.wide{width:560px}
+  figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  .duo{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .duo figure{margin:0}
+  .duo img{width:200px}
+  .beadzoom{width:110px;height:110px;border-radius:50%;vertical-align:middle}
+  .bottom{background:var(--card);border:2px solid var(--orange);border-radius:18px;
+    padding:18px 20px;margin-top:20px}
+  .bottom h2{font-family:"Outfit",sans-serif;font-weight:800;font-size:20px;margin:0 0 8px}
+  .bottom p{margin:0 0 8px}
+  .fine{font-size:13px;color:var(--muted);margin-top:16px}
+  footer{font-size:13px;color:var(--muted);text-align:center;margin-top:26px}
+  @media (max-width:640px){
+    .row{flex-direction:column;gap:2px}
+    .row .k{flex:none}
+    header.band h1{font-size:19px}
+  }
+  @page{size:Letter;margin:.5in}
+  @media print{
+    body{background:#fff}
+    .hbtns,.mocktag{display:none}
+    .card,.intro,.bottom{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header class="band">
+  <img class="bead" src="https://x-peps.com/btn-medid-holo.png" alt="MedID bead">
+  <div>
+    <h1>MedID — The 6 Checker Flags, in Plain Words</h1>
+    <p class="sub">What the checker is flagging, what you would actually see, and what fixing each one changes.</p>
+  </div>
+  <div class="hbtns">
+    <button type="button" onclick="window.print()" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+    <button type="button" id="themeBtn" title="Light / dark" aria-label="Light / dark"><img id="themeImg" src="https://x-peps.com/btn-moon-holo.png" alt="Theme"></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <span class="mocktag">MOCKUP — FOR YOUR REVIEW, NOT LINKED ANYWHERE</span>
+
+  <div class="intro">
+    <p><b>First: MedID is not broken.</b> It identifies pills exactly as it should, and you use it every shift. The “checker” is the automatic inspector that runs over every page before it ships, making sure each page is built the standard way.</p>
+    <p>MedID was built a little earlier than some of those standards, so the checker flags <b>6 things</b> where MedID does the job its own way instead of the shared way. The <b>same 6 flags</b> are on both MedID pages — the regular one and the portable one. Here is each flag, honestly: what it is, whether you would ever see it, and what fixing it changes.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">1 of 6</span> — Printing: no page-setup line <span class="chip paper">Only shows up on paper</span></h2>
+    <p class="tech">The checker calls it: “no @page rule.”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>Every page is supposed to carry one small line telling the printer: “US Letter paper, standard margins.” MedID doesn’t carry it.</p></div></div>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>Nothing on screen, ever. Only on a printout — with no instruction from the page, the browser picks its own margins, so a MedID printout can come out laid out a little differently from the other pages’ printouts.</p></div></div>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>Add the one standard line. MedID printouts get the same page setup as everything else. The screen doesn’t change at all.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2 of 6</span> — Printing: colors not locked in <span class="chip paper">Only shows up on paper</span></h2>
+    <p class="tech">The checker calls it: “no print-color-adjust:exact.”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>Browsers like to save ink by dropping background colors when printing — unless the page tells them “print the colors exactly as you see them.” MedID doesn’t tell them.</p></div></div>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>Nothing on screen. On paper, the colored panels and beads can print pale or disappear entirely — unless you tick “Background graphics” in the print box yourself.</p></div></div>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>Add the line, and colors print the way they look on screen, with no print-box fiddling.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3 of 6</span> — The shared safety block is missing <span class="chip none">You’d never notice</span></h2>
+    <p class="tech">The checker calls it: “missing the responsive-print-standard style block.”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>Every page is supposed to end with one shared block of code — a safety net that keeps panels in a single column on a narrow phone, stops any sideways sliding, and carries the two print lines from flags 1 and 2. MedID was built before that block existed and never got it.</p></div></div>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>Nothing today. MedID was re-fitted to the standard size on December 22, so it looks and behaves right. This is the belt-and-suspenders piece that’s missing, not a visible defect.</p></div></div>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>One paste at the end of the page — and it fixes flags 1 and 2 at the same time, because the block carries those two print lines inside it.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4 of 6</span> — MedID remembers dark mode <span class="chip see">You’d notice this</span></h2>
+    <p class="tech">The checker calls it: “theme read/written via storage — theme must be visit-only (§8.3).”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>Tap the moon on MedID and it saves your choice — so next visit it opens dark again. The site rule says the light/dark choice should last only for that visit: every page opens in light mode, every time, and the moon works just while you’re there.</p></div></div>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>This one you can actually see. The picture below is MedID reopening in dark mode because it remembered — no other page on the site does that.</p></div></div>
+    <figure>
+      <img class="shot" src="medid-flags-img/medid-dark.png" alt="MedID reopening in dark mode because it remembered the choice">
+      <figcaption>MedID reopening in dark mode — it remembered yesterday’s tap on the moon.</figcaption>
+    </figure>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>Delete the few lines that save the choice. MedID opens light on every visit, like the rest of the site; the moon still switches it while you’re on the page.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">5 of 6</span> — A second printer button hides in the results <span class="chip paper">Easy to miss</span></h2>
+    <p class="tech">The checker calls it: “v20 gate (b) — the print icon appears in the body; header icons live in the header only.”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>The printer bead belongs in the header — that’s the one at the top of this shot of MedID, second from the right. But after MedID identifies a pill, the results box grows its <i>own</i> little “print the results” button, built with the same printer bead a second time. The rule says: header beads live in the header only, never copied into the body of a page.</p></div></div>
+    <figure>
+      <img class="wide" src="medid-flags-img/crop-medid-header.png" alt="MedID header strip with the printer bead second from the right">
+      <figcaption>MedID’s header. The printer bead (second from right) is the correct one — it stays either way.</figcaption>
+    </figure>
+    <figure>
+      <img class="beadzoom" src="https://x-peps.com/btn-print-holo.png" alt="The printer bead">
+      <figcaption>The same printer bead is used again inside the results box — that second use is the flag.</figcaption>
+    </figure>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>Only if you look: an extra small printer button at the top of the results after an identification. Printing itself works fine either way — the header printer button prints the page.</p></div></div>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>The results button loses the bead copy (or the button goes, since the header already prints). Nothing about identifying pills changes.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">6 of 6</span> — The floating buttons are home-made, not the standard set <span class="chip none">You’d never notice</span></h2>
+    <p class="tech">The checker calls it: “v20 gate (g) — no .pgt-stack floating stack.”</p>
+    <div class="row"><div class="k">What it is</div><div class="v"><p>Most pages carry a standard set of three floating beads at the bottom right — book (index), up arrow, back arrow — all built from one shared piece of code, so a fix ever only happens in one place. MedID has the same three beads in the same spot, but built its own way, inside its own code.</p></div></div>
+    <div class="row"><div class="k">What you see</div><div class="v"><p>Nothing — and here’s the proof. Left: MedID’s own floating beads. Right: the standard set on the EBP Project page. Same beads, same corner.</p></div></div>
+    <div class="duo">
+      <figure>
+        <img src="medid-flags-img/crop-medid-trio.png" alt="MedID's own floating beads: book, up arrow, back arrow">
+        <figcaption>MedID — its own set</figcaption>
+      </figure>
+      <figure>
+        <img src="medid-flags-img/crop-ebp-trio.png" alt="The standard floating beads on the EBP Project page">
+        <figcaption>EBP Project page — the standard set</figcaption>
+      </figure>
+    </div>
+    <div class="row"><div class="k">If we fix it</div><div class="v"><p>Swap MedID’s home-made set for the shared standard set. It looks identical — it just stops being a one-off.</p></div></div>
+  </div>
+
+  <div class="bottom">
+    <h2>The bottom line</h2>
+    <p>None of the 6 flags stops MedID from working, and none of them is something a patient-safety eye would catch — 3 are print-and-plumbing, 1 is the dark-mode memory, 1 is a duplicated printer bead, and 1 is a button set built the home-made way.</p>
+    <p>Fixing all 6 is one tidy-up job: flags 1–3 are a single paste, flag 4 is deleting a few lines, flag 5 is a small button change, flag 6 is swapping in the shared button set. Your call: fix all, fix some, or leave MedID exactly as it is.</p>
+    <p class="fine">One footnote: the checker also lists 5 <i>warnings</i> per page (for example, a missing share-card tag, and a repeated button name it calls benign). Warnings don’t fail a page — only the 6 flags above do.</p>
+  </div>
+
+  <footer>Version 2026.12.23 · Created December 23, 2026 · Mockup for review — MedID itself was not changed.</footer>
+</div>
+
+<script>
+  (function(){
+    var b=document.getElementById('themeBtn'), img=document.getElementById('themeImg');
+    b.addEventListener('click',function(){
+      var dark=document.documentElement.getAttribute('data-theme')!=='dark';
+      document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+      img.src=dark?'https://x-peps.com/btn-sun-holo.png':'https://x-peps.com/btn-moon-holo.png';
+    });
+  })();
+</script>
+</body>
+</html>

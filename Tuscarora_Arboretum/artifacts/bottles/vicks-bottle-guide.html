@@ -162,7 +162,7 @@
 <p>Identification &amp; History Guide for a small cobalt-blue glass bottle embossed <strong>VICKS</strong> down its body, documented in <strong>Martinsburg, West Virginia, on December 21, 2026</strong>. It is a retail bottle for <strong>Vicks Nose and Throat Drops</strong> — the preparation the <a href="https://www.ncpedia.org/vick-chemical-company" target="_blank" rel="noopener">Vick Chemical Company</a> of Greensboro, North Carolina, launched in October 1931 and soon sold under the trademark <strong>Va-tro-nol</strong>. The bottle carries its maker&rsquo;s name in the glass itself; its paper label, which carried the product&rsquo;s name, is long gone.</p>
 
 <div class="card verdict">
-<h2>The Bottle, in Brief</h2>
+<h2 id="the-bottle-in-brief">The Bottle, in Brief</h2>
 <p>A small machine-made bottle of deep <strong>cobalt blue</strong> glass — <span class="hl">about 3&#8531; inches tall</span>, in the size class of the documented retail drops bottle — with the word <strong>VICKS</strong> embossed in tall letters down its body and a rough, weathered cork standing in its neck. It held Vicks nose drops: the liquid preparation introduced in <strong>1931</strong> as Vicks Nose and Throat Drops and marketed from about 1934 as <strong>Va-tro-nol</strong>. The cobalt form is documented from the 1930s into the 1940s, so the bottle is read as <span class="hl">c. 1931 to the late 1940s — most probably 1930s to early 1940s</span>.</p>
 <p>Two honest cautions ride with it. The glassworks that blew it is <strong>not established</strong> — Baltimore&rsquo;s Maryland Glass Corporation made most of America&rsquo;s cobalt bottles of the era and is the leading candidate, labeled INFERENCE where it appears. And the cork, for all its aged character, is almost certainly <strong>not the closure the bottle was sold with</strong>: every documented complete package of this product was closed with a metal cap and a dropper (&sect;7).</p>
 </div>
@@ -239,7 +239,7 @@
 </table>
 
 <details class="srcdrop">
-<summary><h2 style="display:inline">📚 Sources</h2></summary>
+<summary><h2 style="display:inline" id="sources">📚 Sources</h2></summary>
 <p><a href="https://americanhistory.si.edu/collections/object/nmah_688446" target="_blank" rel="noopener">Vicks Va-Tro-Nol, 1938 package — Smithsonian, National Museum of American History</a><br>
 <a href="https://www.si.edu/object/vicks-va-tro-nol:nmah_688472" target="_blank" rel="noopener">Vicks Va-Tro-Nol, the smaller retail size — Smithsonian</a><br>
 <a href="https://www.ncpedia.org/vick-chemical-company" target="_blank" rel="noopener">Vick Chemical Company — NCpedia</a><br>
@@ -496,6 +496,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="hamilton-bottle-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 html,body{overflow-x:clip}
@@ -519,5 +520,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

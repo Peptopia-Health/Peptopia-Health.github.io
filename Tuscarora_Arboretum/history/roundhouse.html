@@ -190,7 +190,7 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 </div><figcaption>The B&amp;O West Roundhouse, Martinsburg.</figcaption></figure>
 </div>
 <div class="artifact-body">
-<div class="ttl-row"><h2>The Roundhouse &amp; the Great Strike</h2><a class="btn push b-purple" href="roundhouse-guide.html"><i class="fa-solid fa-book-open"></i> GUIDE</a></div>
+<div class="ttl-row"><h2 id="the-roundhouse-amp-the-great-strike">The Roundhouse &amp; the Great Strike</h2><a class="btn push b-purple" href="roundhouse-guide.html"><i class="fa-solid fa-book-open"></i> GUIDE</a></div>
 <p class="artifact-meta">Built 1866 · Martinsburg, West Virginia</p>
 <p class="blurb">Along the banks of Tuscarora Creek stands a sixteen-sided brick dome that made American history twice. The <a href="https://www.nps.gov/places/the-baltimore-and-ohio-railroad-martinsburg-shops.htm">Baltimore and Ohio Railroad</a> reached Martinsburg in 1842 and made the town its central repair point between Baltimore and Cumberland. After Confederate troops under Stonewall Jackson burned the first shops in the Civil War, the B&amp;O rebuilt in 1866 — raising the West Roundhouse, its soaring dome carried on a cast-iron frame designed by Albert Fink. It is the oldest fully covered roundhouse in the United States. In July 1877, when the B&amp;O announced another 10 percent wage cut, the men of these shops stopped work, shut the locomotives inside the roundhouse, and declared that no train would leave Martinsburg. The <a href="https://www.britannica.com/topic/Great-Railroad-Strike-of-1877">Great Railroad Strike of 1877</a> — America’s first nationwide labor uprising — had begun.</p>
 </div>
@@ -313,6 +313,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="roundhouse-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -338,5 +339,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

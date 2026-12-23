@@ -172,7 +172,7 @@
 </div><figcaption>The West Roundhouse as it stands today, restored. Photo by APK via Wikimedia Commons (CC BY 4.0).</figcaption></figure>
 
 <div class="card verdict">
-<h2>The Story, in Brief</h2>
+<h2 id="the-story-in-brief">The Story, in Brief</h2>
 <p>On the banks of Tuscarora Creek stands the <span class="hl">oldest fully covered roundhouse in the United States</span> — the <a href="https://www.nps.gov/places/the-baltimore-and-ohio-railroad-martinsburg-shops.htm" target="_blank" rel="noopener">Baltimore and Ohio Railroad</a>&rsquo;s West Roundhouse of 1866, a sixteen-sided brick dome carried on a cast-iron frame designed by Albert Fink. The shops around it were the B&amp;O&rsquo;s central repair point between Baltimore and Cumberland, and on <span class="hl">July 16, 1877, the men who worked here started the <a href="https://www.britannica.com/topic/Great-Railroad-Strike-of-1877" target="_blank" rel="noopener">Great Railroad Strike</a></span> — America&rsquo;s first nationwide labor uprising. Within days 100,000 men were out, from Baltimore to San Francisco. Burned in one war and rebuilt, then struck in another kind of war, the complex survives today as a National Historic Landmark — the most intact strike site in the nation.</p>
 </div>
 
@@ -213,7 +213,7 @@
 <h2 id="today">🏛️ 7 &middot; The Roundhouse Today <a class="backlink" href="#timeline">&uarr; Timeline</a></h2>
 <p>The complex served the railroad long after 1877 — as a locomotive service facility until about 1899, then in bridge and switch fabrication and car repairs. CSX, the B&amp;O&rsquo;s modern successor, closed the shops in <strong>1985</strong>; the East Roundhouse was lost to fire in 1990. In <strong>1999</strong> the Berkeley County Commission bought the 12.94-acre complex from CSX for $150,000, and in 2000 it passed to the <a href="https://www.roundhousewv.com/about-us" target="_blank" rel="noopener">Berkeley County Roundhouse Authority</a>, which has restored and redeveloped the site. In <strong>2003</strong> the B&amp;O Railroad Martinsburg Shops became <strong>West Virginia&rsquo;s 16th National Historic Landmark</strong>, and the West Roundhouse is also a National Historic Civil Engineering Landmark. Today the roundhouse hosts tours, public events, and private gatherings. <span class="hl">No other site where strike activity occurred remains as intact</span> — the Great Strike began at this very location, and the building where it began still stands on the banks of Tuscarora Creek.</p>
 
-<h2>📊 8 &middot; The Confidence Table — Facts &amp; Inferences</h2>
+<h2 id="8-middot-the-confidence-table-facts-amp-inferenc">📊 8 &middot; The Confidence Table — Facts &amp; Inferences</h2>
 <table>
 <tr><th>Claim</th><th>Status</th></tr>
 <tr><td>B&amp;O tracks reached Martinsburg on May 21, 1842</td><td class="est">ESTABLISHED</td></tr>
@@ -231,7 +231,7 @@
 <tr><td>The shops are a National Historic Landmark (2003) and the most intact surviving strike site</td><td class="est">ESTABLISHED</td></tr>
 </table>
 
-<h2>📚 Sources</h2>
+<h2 id="sources">📚 Sources</h2>
 <ul class="src">
 <li><a href="https://www.nps.gov/places/the-baltimore-and-ohio-railroad-martinsburg-shops.htm" target="_blank" rel="noopener">National Park Service — The Baltimore and Ohio Railroad Martinsburg Shops</a> — the 1842 arrival, the 1848 shops, the Civil War destruction, the 1866 complex, Albert Fink, and the first days of the Great Strike</li>
 <li><a href="https://www.wvencyclopedia.org/entries/1503" target="_blank" rel="noopener">e-WV, The West Virginia Encyclopedia — &ldquo;Martinsburg Roundhouse&rdquo;</a> — Fink&rsquo;s design, the 50-foot turntable and 16 bays, the strike&rsquo;s beginning, the landmark honors</li>
@@ -388,6 +388,7 @@ html.dark .pgt-card,body.dark .pgt-card,[data-theme="dark"] .pgt-card{background
 </script>
 <!-- ===== /PGT FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="roundhouse-guide-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 body{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
@@ -413,5 +414,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

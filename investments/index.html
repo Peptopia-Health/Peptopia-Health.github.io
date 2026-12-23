@@ -167,12 +167,14 @@ html.dark .fin-index-panel a:hover,html[data-theme="dark"] .fin-index-panel a:ho
 <div class="fin-index-panel" id="finIndexPanel" hidden>
 <a href="https://x-peps.com/investments/">Finance Portal</a>
 <a href="https://x-peps.com/investments/ai-rotation-report.html">AI Rotation Report</a>
+<a href="https://x-peps.com/investments/advice-log.html">Advice Log</a>
 <a href="https://x-peps.com/investments/rotation-plan.html">Rotation Plan</a>
 <a href="https://x-peps.com/investments/nvda.html">NVDA Poster</a>
 <a href="https://x-peps.com/investments/spacex.html">SpaceX (SPCX) Poster</a>
 <a href="https://x-peps.com/investments/apple.html">Apple Poster</a>
 <a href="https://x-peps.com/investments/chevron.html">Chevron Poster</a>
 <a href="https://x-peps.com/investments/lilly.html">Lilly Poster</a>
+<a href="https://x-peps.com/investments/novo.html">Novo Nordisk Poster</a>
 <a href="https://x-peps.com/retirement/mark-projection.html">Mark's Projection</a>
 </div>
 </header>
@@ -507,6 +509,11 @@ draw();
 </script>
 <script id="peptopia-banner-js">
 (function(){if(window.__ppThemeBound)return;window.__ppThemeBound=1;document.addEventListener('click',function(e){var b=e.target.closest('.peptopia-theme-toggle');if(!b)return;var h=document.documentElement;var dark=!(h.classList.contains('dark')||h.getAttribute('data-theme')==='dark');h.classList.toggle('dark',dark);h.setAttribute('data-theme',dark?'dark':'light');});})();
+</script>
+<div class="peptopia-vfoot">Version 2026.12.23 &middot; Created November 19, 2026</div>
+<script>
+function finIndexToggle(e){e.stopPropagation();var p=document.getElementById('finIndexPanel');if(!p)return;var open=p.hasAttribute('hidden');if(open){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded',open?'true':'false');}
+document.addEventListener('click',function(e){var p=document.getElementById('finIndexPanel');if(p&&!p.hasAttribute('hidden')&&!e.target.closest('.fin-index-panel')&&!e.target.closest('.fin-index-btn')){p.setAttribute('hidden','');var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded','false');}});
 </script>
 </body>
 </html>

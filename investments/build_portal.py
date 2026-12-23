@@ -494,12 +494,14 @@ html.dark .fin-index-panel a:hover,html[data-theme="dark"] .fin-index-panel a:ho
 <div class="fin-index-panel" id="finIndexPanel" hidden>
 <a href="https://x-peps.com/investments/">Finance Portal</a>
 <a href="https://x-peps.com/investments/ai-rotation-report.html">AI Rotation Report</a>
+<a href="https://x-peps.com/investments/advice-log.html">Advice Log</a>
 <a href="https://x-peps.com/investments/rotation-plan.html">Rotation Plan</a>
 <a href="https://x-peps.com/investments/nvda.html">NVDA Poster</a>
 <a href="https://x-peps.com/investments/spacex.html">SpaceX (SPCX) Poster</a>
 <a href="https://x-peps.com/investments/apple.html">Apple Poster</a>
 <a href="https://x-peps.com/investments/chevron.html">Chevron Poster</a>
 <a href="https://x-peps.com/investments/lilly.html">Lilly Poster</a>
+<a href="https://x-peps.com/investments/novo.html">Novo Nordisk Poster</a>
 <a href="https://x-peps.com/retirement/mark-projection.html">Mark's Projection</a>
 </div>
 </header>
@@ -805,7 +807,7 @@ html = html.replace('__ATH__', ATH_HTML)
 html = html.replace('src="nvda-header-graphic.webp"', f'src="data:image/webp;base64,{graphic_b64}"')
 
 # Finance standard (David, Dec 12, 2026): version footer + finance-index script ride every build.
-if 'finIndexToggle' in html and 'peptopia-vfoot' not in html:
+if 'finIndexToggle' in html and '<div class="peptopia-vfoot">' not in html:  # Dec 23, 2026 fix: was 'peptopia-vfoot' not in html — the template CSS always contains the class name, so the version footer + finIndexToggle script were NEVER injected (portal index button was dead). Check for the div, not the class.
     import datetime as _dt
     _v = _dt.date.today().strftime('%Y.%m.%d')
     html = html.replace('</body>', '<div class="peptopia-vfoot">Version ' + _v + ' &middot; Created November 19, 2026</div>\n'

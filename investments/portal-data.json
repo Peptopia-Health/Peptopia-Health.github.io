@@ -1,1 +1,424 @@
-{"fidelity_accounts": {"as_of": "Plaid read Nov 30, 2026 \u00b7 prices as of Nov 27 close", "note": "Crypto Roth is opened but unfunded and not linked to Plaid \u2014 opened, not yet funded, shown at $0.", "rows": [["Rollover IRA (\u20260973)", 538163.97], ["General Dynamics 401(k) (\u20261212)", 84797.85], ["Roth IRA (\u20269614)", 25230.54], ["Cash Management (\u20260108)", 6272.25], ["Cash Management (\u20268403)", 1019.7], ["Crypto Roth IRA", 0], ["Fidelity Rewards Visa (\u20262890)", 0]]}, "generated_note": "Detail data for the Finance Portal (investments/index.html via build_portal.py). Headline totals live in ~/workspace/finances/balances.json; this file carries the breakdowns. Sources noted per section.", "holdings": {"as_of": "Plaid holdings \u00b7 prices as of Nov 27, 2026 close \u00b7 share counts rounded", "groups": [{"name": "Rollover IRA \u2014 the rotation account", "rows": [["CVX", "Chevron", 1200, 253140, 76.6], ["AAPL", "Apple", 415, 147677, 123.4], ["AMZN", "Amazon", 100, 24443, 83.6], ["LLY", "Eli Lilly", 15, 20883, 56.2], ["FXAIX", "Fidelity 500 Index", 83, 20814, -7.1], ["ET", "Energy Transfer", 1018, 19148, 45.9], ["NVDA", "NVIDIA", 116, 17361, 5.7], ["AMGN", "Amgen", 20, 9385, 68.9]], "note": "Novo Nordisk exited Dec 1, 2026 \u2014 500 sh filled at $40.84 = $20,420, proceeds sitting in cash for the rotation pool."}, {"name": "Roth IRA \u2014 tax-free growth room", "rows": [["SLN", "Silence Therapeutics", 500, 10000, -5.2], ["NVDA", "NVIDIA", 50, 7465, -2.5], ["FSELX", "Fidelity Select Semiconductors", 157, 6925, -31.4]]}, {"name": "General Dynamics 401(k)", "note": "99.9% of this account sits in a single stock (GD). Quality name, real concentration \u2014 the plan-menu review is a December open item.", "rows": [["GD", "General Dynamics stock", 233, 83971, null], ["\u2014", "Small plan fund", 4, 107, null]]}]}, "key_dates": [["Wed \u00b7 Dec 23, 2026", "NVDA dividend pays \u2014 $0.25 / share"], ["Wed \u00b7 Dec 30, 2026", "VA payday"], ["Fri \u00b7 Jan 29, 2027", "Senate Banking wants Nvidia\u2019s board + GC to testify"]], "nwcu": {"as_of": "Plaid read Nov 30, 2026", "rows": [["Choice Checking (\u20261657)", 13748.31], ["Primary Savings (\u20260701)", 205.32]]}, "posters": {"spcx_as_of": "SPCX poster \u00b7 Thu Dec 17, 2026", "spcx_headline": "$149.59 mid-morning Thu \u00b7 +1.61% vs Wed close \u00b7 above the $140 limit \u2014 no entry"}, "retirement": {"rows": [["Social Security at 62", "$2,719 / mo"], ["At 67 \u2014 full retirement age", "$3,861 / mo"], ["At 70", "$4,788 / mo"], ["Guaranteed income from 62", "$4,069\u2013$4,447 / mo"], ["Health coverage", "Free for life \u00b7 spouse's retirement benefits"], ["The plan", "Retire at 57 holds \u2014 the TSP plus Social Security carry it; Fidelity is the upside"]], "source": "Retirement files \u00b7 SSA statement update Nov 24, 2026 \u00b7 retire-at-57 analysis"}, "rotation": {"mandate": "Fidelity is aggressive growth only \u2014 the money he can swing with. The TSP is the safe space: retirement security rests on the TSP plus Social Security, and it stays untouched. Winners stay untouched.", "nvda_stance": "HOLD all 166.281 shares. The $145 close gate was RETIRED by David on Dec 17 \u2014 it was set Dec 15 under the licence-revocation threat, and Lutnick\u2019s testimony removed that threat (127,000 H200 licences confirmed, no revocation). Re-entry timing and size are David\u2019s call. Muse\u2019s remaining notes: Micron reports after today\u2019s close, and $30,000 of the ~$40,000 FDRXX cash is the SPCX reserve.", "pool": [["Novo Nordisk exit \u2014 DONE Dec 1, 2026 (500 sh at $40.84)", 20420], ["FXAIX exit \u2014 duplicates the TSP C Fund", 20814], ["Rollover cash on hand", 5087], ["Wexford rollover, when it lands", 4149]], "pool_note": "Novo leg done \u2014 $20,420 filled Dec 1, 2026, sitting in cash. With the FXAIX exit the pool reaches \u2248 $46,300 (\u2248 $50,500 with Wexford) against the \u2248 $48,100 plan target. The FXAIX exit is the remaining pool-building leg \u2014 it tops the pool up past the $30,000 SPCX reserve.", "source": "Rotation_Plan_11-26-26.md \u00b7 Novo exit filled Dec 1, 2026 \u00b7 remaining pool figures at Nov 27, 2026 prices", "spcx_box": [["Reserve", "$30,000 \u00b7 from the rotation pool"], ["Limit line", "$140 / share \u2014 buy only at or below (raised from $110 on Dec 20, 2026)"], ["IPO price", "$135 \u00b7 reference only \u2014 no entry above the $140 limit"], ["Watch date", "Lock-up released Dec 8, 2026 \u2014 absorbed; no dip to the line"], ["Price \u00b7 Thu Dec 17", "$149.59 mid-morning \u2014 above the $140 limit, no entry"]], "steps": [{"status": "next", "text": "Wexford 401(k) \u2192 Fidelity Rollover IRA \u2014 your call to Empower (steps saved; already authorized Nov 22, no new code needed)"}, {"status": "done", "text": "Exit NVO in the Rollover IRA \u2014 DONE Dec 1, 2026 \u00b7 500 sh filled at $40.84 = $20,420 into the pool"}, {"status": "todo", "text": "Exit FXAIX in the Rollover IRA \u2192 rotation pool complete, sitting in cash"}, {"status": "todo", "text": "SPCX: watch the Dec 8 unlock \u2014 buy only at $140 or below (limit, raised from $110 on Dec 20, 2026), $30,000 total"}, {"status": "todo", "text": "Rocket Lab (RKLB) \u2248 $10,000, staged in 2\u20133 tranches once the pool settles"}, {"status": "todo", "text": "Third leg \u2248 $8,000: NVDA add or Samsara (IOT) starter \u2014 your open choice, decided with the December Fool rankings"}, {"status": "todo", "text": "Roth swap (SLN out \u2192 NVDA or IOT) and the GD 401(k) plan-menu review \u2014 December, no urgency"}], "wexford": [["Balance (Sep 30, 2026)", "$4,148.67 \u00b7 plan 95275-02 \u00b7 fully vested"], ["Move", "Direct rollover \u2192 Fidelity Rollover IRA (\u20260973)"], ["How", "You call Empower at 1-866-467-7756 \u00b7 call steps saved \u00b7 no withholding, no check to you"]]}, "tsp": {"as_of": "tsp.gov, verified Nov 19, 2026 \u00b7 balance dated Nov 18", "note": "The Nov 17, 2026 interfund transfer moved the whole S Fund into the C Fund. Future contributions still go S 50% / I 50%. The safe core \u2014 untouched by the rotation.", "rows": [["C Fund \u2014 61%", 312693.84], ["I Fund \u2014 39%", 201190.66], ["S Fund \u2014 0%", 0]], "total": 513884.5}, "watchlist": {"note": "Under the mandate, only the four Aggressive names are Fidelity candidates. The Moderate and Cautious names are fine companies \u2014 they are simply not candidates here. SPCX is not in the Top 10; the Fool's own writers say wait for the unlock dip.", "rows": [[1, "Rocket Lab", "RKLB", "Aggressive", true], [2, "Fortinet", "FTNT", "Moderate", false], [3, "Tesla", "TSLA", "Moderate", false], [4, "Garmin", "GRMN", "Cautious", false], [5, "Ascendis Pharma", "ASND", "Aggressive", true], [6, "Samsara", "IOT", "Aggressive", true], [7, "DoorDash", "DASH", "Moderate", false], [8, "McKesson", "MCK", "Cautious", false], [9, "Krystal Biotech", "KRYS", "Moderate", false], [10, "e.l.f. Beauty", "ELF", "Aggressive", true]], "source": "Motley Fool Stock Advisor Top 10 \u00b7 rankings Nov 25, 2026 \u00b7 aggressive-only filter applied for Fidelity"}}
+{
+ "fidelity_accounts": {
+  "as_of": "Fidelity Positions page \u00b7 Wed Dec 23, 2026 \u00b7 2:50 PM ET (intraday)",
+  "note": "Pulled from David's logged-in Fidelity, Dec 23, 2026. Fidelity total up $2,123.93 today (+0.33%); total gain +$245,033.72 (+67.62%). NVDA dividends received Dec 23: $5.03 (Rollover) + $2.15 (Roth). Cash Mgmt Individual (\u20268403) carries a pending \u2212$172.05 debit-card authorization dated Dec 30. 2026 IRA contributions: $100 in, $8,500 of $8,600 remaining. Crypto Roth is open but unfunded, shown at $0.",
+  "rows": [
+   [
+    "Rollover IRA (\u20260973)",
+    528360.31
+   ],
+   [
+    "GD 401(k) QACA (08093)",
+    88520.32
+   ],
+   [
+    "Roth IRA (\u20269614)",
+    24831.93
+   ],
+   [
+    "Cash Management TOD (\u20260108)",
+    7789.68
+   ],
+   [
+    "Cash Management (\u20268403)",
+    1121.93
+   ],
+   [
+    "Crypto Roth IRA",
+    0
+   ]
+  ]
+ },
+ "generated_note": "Detail data for the Finance Portal (investments/index.html via build_portal.py). Headline totals live in ~/workspace/finances/balances.json; this file carries the breakdowns. Sources noted per section.",
+ "holdings": {
+  "as_of": "Fidelity Positions page \u00b7 Wed Dec 23, 2026 \u00b7 intraday prices \u00b7 share counts rounded",
+  "groups": [
+   {
+    "name": "Rollover IRA \u2014 the rotation account",
+    "rows": [
+     [
+      "CVX",
+      "Chevron",
+      1210,
+      252040,
+      75.8
+     ],
+     [
+      "AAPL",
+      "Apple",
+      415,
+      142257,
+      115.2
+     ],
+     [
+      "AMZN",
+      "Amazon",
+      100,
+      27210,
+      104.4
+     ],
+     [
+      "LLY",
+      "Eli Lilly",
+      15,
+      20004,
+      49.6
+     ],
+     [
+      "ET",
+      "Energy Transfer",
+      1018,
+      19601,
+      49.4
+     ],
+     [
+      "NVDA",
+      "NVIDIA",
+      116,
+      16207,
+      -1.4
+     ],
+     [
+      "AMGN",
+      "Amgen",
+      20,
+      9520,
+      71.3
+     ]
+    ],
+    "note": "Cash: FDRXX $41,522 (7-day yield 3.86%) \u2014 $30,000 of it is the SPCX reserve. Novo Nordisk exited Dec 1, 2026 (500 sh at $40.84 = $20,420). FXAIX no longer appears in this account at the Dec 23 pull (was 83 sh at Nov 27). Also held: 5,000 Coherus CVRs, carried at no value."
+   },
+   {
+    "name": "Roth IRA \u2014 tax-free growth room",
+    "rows": [
+     [
+      "SLN",
+      "Silence Therapeutics",
+      500,
+      9935,
+      -5.8
+     ],
+     [
+      "FSELX",
+      "Fidelity Select Semiconductors",
+      182,
+      7407,
+      -26.7
+     ],
+     [
+      "NVDA",
+      "NVIDIA",
+      50,
+      6956,
+      -9.1
+     ]
+    ],
+    "note": "Cash: SPAXX $534. FSELX price shown is the prior day's close \u2014 it was not priced on Dec 23."
+   },
+   {
+    "name": "General Dynamics 401(k)",
+    "note": "99.9% of this account sits in a single stock (GD). Quality name, real concentration \u2014 the plan-menu review is a December open item.",
+    "rows": [
+     [
+      "GD",
+      "General Dynamics stock",
+      233,
+      88413,
+      null
+     ],
+     [
+      "\u2014",
+      "Stable Value fund",
+      4,
+      107,
+      null
+     ]
+    ]
+   },
+   {
+    "name": "Cash Management TOD (\u20260108)",
+    "rows": [
+     [
+      "CHRS",
+      "Coherus Oncology",
+      6500,
+      4065,
+      -82.2
+     ],
+     [
+      "ALT",
+      "Altimmune",
+      2500,
+      3664,
+      -76.8
+     ],
+     [
+      "GUTS",
+      "Fractyl Health",
+      32,
+      23,
+      null
+     ]
+    ],
+    "note": "Cash: SPAXX $38. Also held: 6,500 Coherus CVRs, carried at no value."
+   }
+  ]
+ },
+ "key_dates": [
+  [
+   "Wed \u00b7 Dec 30, 2026",
+   "VA payday"
+  ],
+  [
+   "Wed \u00b7 Dec 30, 2026",
+   "Pending debit-card authorization \u2212$172.05 lands \u00b7 Cash Mgmt (\u20268403)"
+  ],
+  [
+   "Fri \u00b7 Jan 29, 2027",
+   "Senate Banking wants Nvidia\u2019s board + GC to testify"
+  ]
+ ],
+ "nwcu": {
+  "as_of": "Plaid read Nov 30, 2026",
+  "rows": [
+   [
+    "Choice Checking (\u20261657)",
+    13748.31
+   ],
+   [
+    "Primary Savings (\u20260701)",
+    205.32
+   ]
+  ]
+ },
+ "posters": {
+  "spcx_as_of": "SPCX poster \u00b7 Thu Dec 17, 2026",
+  "spcx_headline": "$149.59 mid-morning Thu \u00b7 +1.61% vs Wed close \u00b7 above the $140 limit \u2014 no entry"
+ },
+ "retirement": {
+  "rows": [
+   [
+    "Social Security at 62",
+    "$2,719 / mo"
+   ],
+   [
+    "At 67 \u2014 full retirement age",
+    "$3,861 / mo"
+   ],
+   [
+    "At 70",
+    "$4,788 / mo"
+   ],
+   [
+    "Guaranteed income from 62",
+    "$4,069\u2013$4,447 / mo"
+   ],
+   [
+    "Health coverage",
+    "Free for life \u00b7 spouse's retirement benefits"
+   ],
+   [
+    "The plan",
+    "Retire at 57 holds \u2014 the TSP plus Social Security carry it; Fidelity is the upside"
+   ]
+  ],
+  "source": "Retirement files \u00b7 SSA statement update Nov 24, 2026 \u00b7 retire-at-57 analysis"
+ },
+ "rotation": {
+  "mandate": "Fidelity is aggressive growth only \u2014 the money he can swing with. The TSP is the safe space: retirement security rests on the TSP plus Social Security, and it stays untouched. Winners stay untouched.",
+  "nvda_stance": "HOLD all 166.496 shares (116.496 Rollover + 50 Roth; blended average cost $144.67, worth $23,163 at the Dec 23 pull). The $145 close gate was RETIRED by David on Dec 17 \u2014 it was set Dec 15 under the licence-revocation threat, and Lutnick\u2019s testimony removed that threat (127,000 H200 licences confirmed, no revocation). Re-entry timing and size are David\u2019s call. NVDA paid its dividend Dec 23 \u2014 $5.03 received in the Rollover, $2.15 in the Roth. The Rollover cash (FDRXX) stands at $41,522, and $30,000 of it is the SPCX reserve.",
+  "pool": [
+   [
+    "FDRXX cash on hand \u2014 Rollover IRA (Dec 23, 2026)",
+    41522
+   ]
+  ],
+  "pool_note": "The pool now sits as cash: FDRXX $41,522 in the Rollover IRA (Dec 23, 2026 pull), unchanged from Dec 15. Novo is out (Dec 1) and FXAIX no longer appears in the account (was 83 sh \u2248 $20,814 at Nov 27) \u2014 so the old \u2248 $46,300 build-up table no longer foots from the visible accounts; what is verifiable today is the $41,522 cash, which covers the $30,000 SPCX reserve with \u2248 $11,500 over.",
+  "source": "Rotation_Plan_11-26-26.md \u00b7 Novo exit filled Dec 1, 2026 \u00b7 balances refreshed from the Fidelity pull, Dec 23, 2026",
+  "spcx_box": [
+   [
+    "Reserve",
+    "$30,000 \u00b7 from the rotation pool"
+   ],
+   [
+    "Limit line",
+    "$140 / share \u2014 buy only at or below (raised from $110 on Dec 20, 2026)"
+   ],
+   [
+    "IPO price",
+    "$135 \u00b7 reference only \u2014 no entry above the $140 limit"
+   ],
+   [
+    "Watch date",
+    "Lock-up released Dec 8, 2026 \u2014 absorbed; no dip to the line"
+   ],
+   [
+    "Price \u00b7 Thu Dec 17",
+    "$149.59 mid-morning \u2014 above the $140 limit, no entry"
+   ]
+  ],
+  "steps": [
+   {
+    "status": "next",
+    "text": "Wexford 401(k) \u2192 Fidelity Rollover IRA \u2014 your call to Empower (steps saved; already authorized Nov 22, no new code needed)"
+   },
+   {
+    "status": "done",
+    "text": "Exit NVO in the Rollover IRA \u2014 DONE Dec 1, 2026 \u00b7 500 sh filled at $40.84 = $20,420 into the pool"
+   },
+   {
+    "status": "done",
+    "text": "Exit FXAIX in the Rollover IRA \u2014 position no longer held at the Dec 23, 2026 pull (was 83 sh at Nov 27); proceeds not separately traceable in the pull"
+   },
+   {
+    "status": "todo",
+    "text": "SPCX: watch the Dec 8 unlock \u2014 buy only at $140 or below (limit, raised from $110 on Dec 20, 2026), $30,000 total"
+   },
+   {
+    "status": "todo",
+    "text": "Rocket Lab (RKLB) \u2248 $10,000, staged in 2\u20133 tranches once the pool settles"
+   },
+   {
+    "status": "todo",
+    "text": "Third leg \u2248 $8,000: NVDA add or Samsara (IOT) starter \u2014 your open choice, decided with the December Fool rankings"
+   },
+   {
+    "status": "todo",
+    "text": "Roth swap (SLN out \u2192 NVDA or IOT) and the GD 401(k) plan-menu review \u2014 December, no urgency"
+   }
+  ],
+  "wexford": [
+   [
+    "Balance (Sep 30, 2026)",
+    "$4,148.67 \u00b7 plan 95275-02 \u00b7 fully vested"
+   ],
+   [
+    "Move",
+    "Direct rollover \u2192 Fidelity Rollover IRA (\u20260973)"
+   ],
+   [
+    "How",
+    "You call Empower at 1-866-467-7756 \u00b7 call steps saved \u00b7 no withholding, no check to you"
+   ]
+  ]
+ },
+ "strike": {
+  "as_of": "David's Strike app screenshot \u00b7 Dec 22, 2026",
+  "note": "Small NON-RETIREMENT holding \u2014 not counted in the portfolio total above, and not part of the retirement picture. Bitcoin is neither direct AI nor AI-adjacent, so the AI-exposure numbers are unchanged. BTC price shown in the app: $48,344.20. Also shown: $2,000 traded on Strike in December 2026. Strike only \u2014 never Coinbase (excluded permanently).",
+  "rows": [
+   [
+    "Bitcoin \u2014 4,213,574 sats (0.04213574 BTC)",
+    2037.02
+   ]
+  ],
+  "total": 2037.02
+ },
+ "tsp": {
+  "as_of": "tsp.gov, verified Nov 19, 2026 \u00b7 balance dated Nov 18",
+  "note": "The Nov 17, 2026 interfund transfer moved the whole S Fund into the C Fund. Future contributions still go S 50% / I 50%. The safe core \u2014 untouched by the rotation.",
+  "rows": [
+   [
+    "C Fund \u2014 61%",
+    312693.84
+   ],
+   [
+    "I Fund \u2014 39%",
+    201190.66
+   ],
+   [
+    "S Fund \u2014 0%",
+    0
+   ]
+  ],
+  "total": 513884.5
+ },
+ "watchlist": {
+  "note": "Under the mandate, only the four Aggressive names are Fidelity candidates. The Moderate and Cautious names are fine companies \u2014 they are simply not candidates here. SPCX is not in the Top 10; the Fool's own writers say wait for the unlock dip.",
+  "rows": [
+   [
+    1,
+    "Rocket Lab",
+    "RKLB",
+    "Aggressive",
+    true
+   ],
+   [
+    2,
+    "Fortinet",
+    "FTNT",
+    "Moderate",
+    false
+   ],
+   [
+    3,
+    "Tesla",
+    "TSLA",
+    "Moderate",
+    false
+   ],
+   [
+    4,
+    "Garmin",
+    "GRMN",
+    "Cautious",
+    false
+   ],
+   [
+    5,
+    "Ascendis Pharma",
+    "ASND",
+    "Aggressive",
+    true
+   ],
+   [
+    6,
+    "Samsara",
+    "IOT",
+    "Aggressive",
+    true
+   ],
+   [
+    7,
+    "DoorDash",
+    "DASH",
+    "Moderate",
+    false
+   ],
+   [
+    8,
+    "McKesson",
+    "MCK",
+    "Cautious",
+    false
+   ],
+   [
+    9,
+    "Krystal Biotech",
+    "KRYS",
+    "Moderate",
+    false
+   ],
+   [
+    10,
+    "e.l.f. Beauty",
+    "ELF",
+    "Aggressive",
+    true
+   ]
+  ],
+  "source": "Motley Fool Stock Advisor Top 10 \u00b7 rankings Nov 25, 2026 \u00b7 aggressive-only filter applied for Fidelity"
+ },
+ "ai_exposure": {
+  "as_of": "Fidelity pull \u00b7 Wed Dec 23, 2026 \u00b7 Fidelity accounts only \u2014 TSP excluded",
+  "direct_label": "Direct AI \u2014 NVDA (166.496 sh)",
+  "direct": 23162.93,
+  "direct_pct": "3.6% of Fidelity",
+  "adjacent_label": "AI-adjacent \u2014 AAPL + AMZN + FSELX",
+  "adjacent": 176874.35,
+  "adjacent_pct": "27.2% of Fidelity",
+  "combined_label": "Combined AI exposure",
+  "combined": 200037.28,
+  "combined_pct": "30.7% of Fidelity",
+  "note": "AI-MAX reporting pair (David, Dec 21, 2026): (1) raw direct AI = NVDA $23,163; (2) AI-adjacent = Apple $142,257 + Amazon $27,210 + the FSELX semiconductor fund $7,407 = $176,874. FSELX is carried at its prior-day price. Previous pair (Dec 22, on Dec 15 prices): direct $23,519 \u00b7 adjacent $173,530."
+ }
+}

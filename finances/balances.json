@@ -1,0 +1,220 @@
+{
+ "fidelity_as_of": "2026-12-23",
+ "fidelity_total": 650624.17,
+ "next_paycheck_amount": 1900,
+ "next_paycheck_date": "2026-12-30",
+ "notes": "Single source of truth for briefing balances. UPDATED Dec 23, 2026 (2:50 PM ET, intraday): full pull from David's logged-in Fidelity Positions page at his order \u2014 detail in fidelity_snapshot_2026_12_23. Fidelity = ALL Fidelity accounts summed: Rollover IRA $528,360.31 + GD 401(k) QACA $88,520.32 + Roth IRA $24,831.93 + Cash Mgmt TOD $7,789.68 + Cash Mgmt Individual $1,121.93 + Crypto Roth $0 = $650,624.17. Fidelity today +$2,123.93 (+0.33%); total G/L +$245,033.72 (+67.62%). NVDA now 166.496 sh total (was 166.281). FDRXX (Rollover cash) $41,522.10, unchanged from Dec 15; $30,000 of it is the SPCX reserve. FXAIX no longer appears in the Rollover (was 83 sh at Nov 27). NWFCU and TSP figures stand from their own last reads (Nov 30, 2026); the external-account figures Fidelity displays for NWFCU are stale (Jul 14, 2026) and were NOT used. Prior Nov 30, 2026 read: fresh Plaid read (institution prices as of Nov 27, 2026 close). Fidelity = ALL Fidelity accounts summed: Rollover IRA $538,163.97 + GD 401(k) $84,797.85 + Roth IRA $25,230.54 + cash management $6,272.25 + $1,019.70; Visa $0. NWFCU = Choice Checking $13,748.31 + Primary Savings $205.32. TSP via Plaid still needs reauth (ITEM_LOGIN_REQUIRED) \u2014 TSP figure stands from a live tsp.gov verification Nov 30, 2026 (balance dated Nov 30, 2026): $517,419.56. Prior TSP read: $513,884.50 dated Nov 18, 2026. Prior read Nov 26, 2026: Fidelity $650,266.76, NWFCU $12,982.92. Update this file whenever a fresher verified read lands.",
+ "nwcu_as_of": "2026-11-30",
+ "nwcu_total": 13953.63,
+ "strike_as_of": "2026-12-22",
+ "strike_btc_sats": 4213574,
+ "strike_btc_amount": 0.04213574,
+ "strike_btc_price": 48344.2,
+ "strike_btc_value": 2037.02,
+ "strike_note": "Bitcoin at Strike \u2014 SMALL NON-RETIREMENT holding, NOT part of the Fidelity/TSP/NWFCU retirement totals above. From David's Strike app screenshot, Dec 22, 2026 (6:19 PM ET): 4,213,574 sats (0.04213574 BTC) worth $2,037.02 at the BTC price shown, $48,344.20. Also shown: $2,000 traded on Strike in December 2026. Strike only \u2014 never Coinbase (excluded permanently, Oct 26, 2026). BTC is neither direct AI nor AI-adjacent; the AI-exposure basis is unchanged.",
+ "tsp_allocation": "C Fund 61% ($313,704.97) / I Fund 39% ($203,568.77) / S Fund ~0% ($145.82) \u2014 VERIFIED LIVE on tsp.gov Nov 30, 2026 (Investments page dated Nov 30, 2026). Vested balance equals total. Personal rate of return YTD 8.26% (gain $39,382.66, Jan 1\u2013Nov 30, 2026). Contributions YTD $1,124.16 (Traditional $562.08 + Match $449.68 + Auto 1% $112.40); election Traditional 3%, Roth 0%; next pay period $281.04 total. Future contribution allocation unchanged at S 50% / I 50%. Earlier history: the Nov 17, 2026 interfund transfer (confirmation 379443084) moved the S Fund into the C Fund (executed at $313,387.57).",
+ "tsp_as_of": "2026-11-30",
+ "tsp_total": 517419.56,
+ "fidelity_snapshot_2026_12_23": {
+  "as_of": "2026-12-23 14:50 ET \u2014 intraday, Fidelity Positions page, pulled from David's logged-in Fidelity at his order",
+  "all_accounts_total": 659011.17,
+  "fidelity_total": 650624.17,
+  "fidelity_today_change": "+$2,123.93 (+0.33%)",
+  "total_gain_loss": "+$245,033.72 (+67.62%)",
+  "accounts": {
+   "rollover_ira_0973": {
+    "total": 528360.31,
+    "positions": [
+     [
+      "CVX",
+      1210.044,
+      208.29,
+      252040.06,
+      118.47
+     ],
+     [
+      "AAPL",
+      415.313,
+      342.53,
+      142257.16,
+      159.2
+     ],
+     [
+      "FDRXX (cash, 7-day yield 3.86%)",
+      null,
+      null,
+      41522.1,
+      null
+     ],
+     [
+      "AMZN",
+      100,
+      272.1,
+      27210.0,
+      133.1
+     ],
+     [
+      "LLY",
+      15.018,
+      1331.98,
+      20003.67,
+      890.43
+     ],
+     [
+      "ET",
+      1017.956,
+      19.255,
+      19600.74,
+      12.89
+     ],
+     [
+      "NVDA",
+      116.496,
+      139.1201,
+      16206.93,
+      141.05
+     ],
+     [
+      "AMGN",
+      20.107,
+      473.45,
+      9519.65,
+      276.37
+     ],
+     [
+      "Coherus CVR",
+      5000,
+      null,
+      0,
+      null
+     ]
+    ]
+   },
+   "roth_ira_9614": {
+    "total": 24831.93,
+    "positions": [
+     [
+      "SLN",
+      500,
+      19.87,
+      9935.0,
+      21.1
+     ],
+     [
+      "FSELX (prior-day price \u2014 not priced Dec 23)",
+      181.995,
+      40.7,
+      7407.19,
+      55.5
+     ],
+     [
+      "NVDA",
+      50,
+      139.1201,
+      6956.0,
+      153.07
+     ],
+     [
+      "SPAXX (cash)",
+      null,
+      null,
+      533.74,
+      null
+     ]
+    ]
+   },
+   "gd_401k_qaca_08093": {
+    "total": 88520.32,
+    "positions": [
+     [
+      "GD Stock Fund",
+      233.078,
+      379.33,
+      88413.48,
+      92.97
+     ],
+     [
+      "Stable Value",
+      3.595,
+      null,
+      106.84,
+      null
+     ]
+    ]
+   },
+   "cash_mgmt_tod_0108": {
+    "total": 7789.68,
+    "positions": [
+     [
+      "CHRS",
+      6500,
+      0.6254,
+      4065.42,
+      3.51
+     ],
+     [
+      "ALT",
+      2500,
+      1.4655,
+      3663.75,
+      6.31
+     ],
+     [
+      "SPAXX (cash)",
+      null,
+      null,
+      37.72,
+      null
+     ],
+     [
+      "GUTS",
+      32,
+      null,
+      22.79,
+      null
+     ],
+     [
+      "Coherus CVR",
+      6500,
+      null,
+      0,
+      null
+     ]
+    ]
+   },
+   "cash_mgmt_individual_8403": {
+    "total": 1121.93,
+    "note": "FDIC sweep shown $1,293.98 with pending activity -$172.05 dated Dec 30, 'DEBIT CARD PURCHASE - OUTSTANDING AUTH' \u2014 recorded as shown."
+   },
+   "fidelity_crypto_roth_ira": {
+    "total": 0.0
+   }
+  },
+  "position_columns": "[symbol, shares, last price, market value, avg cost]",
+  "nvda_total": {
+   "shares": 166.496,
+   "value": 23162.93,
+   "note": "116.496 sh Rollover (avg $141.05) + 50 sh Roth (avg $153.07); blended avg cost $144.67; total cost $24,085.26. Share count was 166.281 before this pull (+0.215 sh, all in the Rollover) with total cost essentially unchanged \u2014 not explained by the dividends shown; flagged, not interpreted."
+  },
+  "nvda_dividends_received_2026_12_23": {
+   "rollover": 5.03,
+   "roth": 2.15,
+   "total": 7.18
+  },
+  "ira_contributions_2026": {
+   "contributed": 100,
+   "remaining": 8500,
+   "limit": 8600
+  },
+  "non_fidelity_as_shown_by_fidelity": {
+   "note": "External accounts as displayed inside Fidelity \u2014 STALE, dated Jul 14, 2026. NOT used for the NWFCU record (balances.json nwcu_* keys stand from their own reads).",
+   "choice_checking": 8183.0,
+   "primary_savings": 204.0
+  },
+  "ai_exposure_fidelity_only": {
+   "direct_ai_nvda": 23162.93,
+   "ai_adjacent_aapl_amzn_fselx": 176874.35,
+   "basis": "Fidelity accounts only, TSP excluded. Direct = NVDA. AI-adjacent = AAPL $142,257.16 + AMZN $27,210.00 + FSELX $7,407.19. Of the $650,624.17 Fidelity total: direct 3.6%, adjacent 27.2%."
+  }
+ }
+}

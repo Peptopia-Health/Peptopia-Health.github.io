@@ -160,7 +160,7 @@
 </div>
 
 <div class="card verdict">
-<h2>The Marble, in Brief</h2>
+<h2 id="the-marble-in-brief">The Marble, in Brief</h2>
 <p>A glass marble the color of shallow tropical water: <strong>opaque aqua glass</strong> — a rich teal-blue in its documentation portrait, paler in its second view — swirled over a <strong>milky white base</strong>, a thin white ribbon running through the color and a dark, wavy band where the two glasses meet, like the drop-off where a lagoon deepens. It carries <span class="hl">no maker&rsquo;s mark</span> — American machine-made marbles were not marked on the marble — and no seam, pole mark, or measurement has yet been recorded for it.</p>
 <p>So this guide does not pretend to a name and a year — and a deep re-examination of the identification, undertaken because the first reading was doubted, concluded that it honestly cannot. What the evidence supports is a <em>type</em>: an opaque swirl of the pattern West Virginia&rsquo;s swirl makers made by the million — one color over a white base. Which company, and which decade, remain open questions, weighed and labeled INFERENCE in &sect;5. An earlier version of this guide led with Vitro Agate on the strength of the color alone; the research recorded there shows why that lead was withdrawn.</p>
 </div>
@@ -225,7 +225,7 @@
 </table>
 
 <details class="srcdrop">
-<summary><h2 style="display:inline">📚 Sources</h2></summary>
+<summary><h2 style="display:inline" id="sources">📚 Sources</h2></summary>
 <p><a href="https://www.marblecollecting.com/marble-reference/online-marble-id-guide/vitro-agate-co/" target="_blank" rel="noopener">Marbles by Vitro Agate Company — Marble Collectors Society of America</a><br>
 <a href="https://www.marblecollecting.com/marble-reference/online-marble-id-guide/akro-agate-co/" target="_blank" rel="noopener">Marbles by Akro Agate Company — Marble Collectors Society of America</a><br>
 <a href="https://www.marblecollecting.com/marble-reference/online-marble-id-guide/other-u-s-companies/" target="_blank" rel="noopener">Other U.S. Companies (Champion Agate) — Marble Collectors Society of America</a><br>
@@ -460,6 +460,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="hamilton-bottle-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 html,body{overflow-x:clip}
@@ -483,5 +484,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

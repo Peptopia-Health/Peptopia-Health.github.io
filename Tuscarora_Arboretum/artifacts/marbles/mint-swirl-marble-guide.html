@@ -160,7 +160,7 @@
 </div>
 
 <div class="card verdict">
-<h2>The Marble, in Brief</h2>
+<h2 id="the-marble-in-brief">The Marble, in Brief</h2>
 <p>A glass marble in the soft colors of a spring morning: pale mint green swirled through milky white and cream, one band of warm amber at its edge, and dark speckles scattered across a frosted, matte skin. At its top, the swirl gathers into a single small dimple. It carries <span class="hl">no maker&rsquo;s mark that its documentation photograph can show</span>.</p>
 <p>So this guide does not pretend to a name and a year. What it can do — and does — is place the marble in its tradition: glass marbles handmade in Germany, then made by the million in America, in the machine age that made West Virginia, for a time, the marble capital of the world. Its glass belongs to the family collectors call <strong>slag</strong>, and its colors speak the language of the classic American makers — whether it rolled off a Clarksburg machine in the 1930s or was made later in the same tradition is labeled, carefully, as INFERENCE where it appears.</p></div>
 
@@ -214,7 +214,7 @@
 <tr><td>Akro Agate of Clarksburg as the maker</td><td class="inf">INFERENCE — the leading candidate by palette and place; unproven</td></tr>
 </table>
 
-<h2>📚 Sources</h2>
+<h2 id="sources">📚 Sources</h2>
 <p><a href="https://wvencprod.wvnet.edu/entries/161" target="_blank" rel="noopener">Akro Agate Company — e-WV: The West Virginia Encyclopedia</a><br>
 <a href="https://www.akroagate.com/index2.htm" target="_blank" rel="noopener">The History of Akro Agate — akroagate.com</a><br>
 <a href="https://marbleconnection.com/joemarbles/2Manufacturers%20History%20Pages/01Akro%20Agate/Akro%20Agate%20Company.html" target="_blank" rel="noopener">The Akro Agate Company — Marble Connection, manufacturer histories</a><br>
@@ -443,6 +443,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="hamilton-bottle-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 html,body{overflow-x:clip}
@@ -466,5 +467,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

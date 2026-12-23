@@ -341,7 +341,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       <p class="frametips" id="frameTips">Fill the frame · Plain background · Tap to focus on the imprint or label</p>
       <p class="blurnote" id="blurNote">⚠️ This photo looks blurry — a sharper photo makes a clearer record.</p>
 
-      <div class="scanbox show" id="scanBox">
+      <div class="scanbox" id="scanBox">
         <video id="scanVideo" playsinline muted></video>
         <p class="scanmsg" id="scanMsg"></p>
       </div>
@@ -415,11 +415,22 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       switchBubble.style.left = on.offsetLeft + 'px';
       switchBubble.style.width = on.offsetWidth + 'px';
     }
+    /* Scan box law (David, Dec 23, 2026): the scan box stays hidden unless
+       it has something to show - the live camera while scanning, or a scan
+       message. It never sits on the page as an empty container. (The
+       #results box already follows the same law via .show.) */
+    function syncScanBox(){
+      var sb = document.getElementById('scanBox');
+      if (!sb) return;
+      var msg = document.getElementById('scanMsg');
+      var has = (typeof scanning !== 'undefined' && scanning) || (msg && msg.textContent.trim() !== '');
+      sb.classList.toggle('show', !!has);
+    }
     function setMode(m){
       pillMode = m;
       switchBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === m); });
       moveBubble();
-      document.getElementById('scanBox').classList.toggle('show', m === 'packet');
+      syncScanBox();
       if (m !== 'packet' && typeof stopScan === 'function') stopScan();
     }
     switchBtns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
@@ -1041,14 +1052,17 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       scanning = false;
       scanVideo.style.display = 'none';
       scanBtn.textContent = 'Scan Barcode';
+      syncScanBox();
     }
     scanBtn.addEventListener('click', function(){
       if (scanning) { stopScan(); return; }
       if (!window.ZXingBrowser || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         scanMsg.textContent = 'Camera scanning is not available here — type the NDC digits under the barcode instead.';
+        syncScanBox();
         return;
       }
       scanMsg.textContent = 'Opening the camera…';
+      syncScanBox();
       try {
         if (!scanReader) scanReader = new ZXingBrowser.BrowserMultiFormatReader();
         scanning = true;
@@ -1069,17 +1083,20 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
             }
             var hit = identifyFromText(((ndcInput.value || '') + ' ' + raw).trim());
             scanMsg.textContent = hit ? '\u2705 Match found in the on-device reference set — see the result on screen.' : 'Not in the built-in set — searching online; see the result on screen.';
+            syncScanBox();
           }
         }).catch(function(){
           scanning = false;
           scanVideo.style.display = 'none';
           scanBtn.textContent = 'Scan Barcode';
           scanMsg.textContent = 'Camera unavailable or permission denied — type the NDC digits under the barcode instead.';
+          syncScanBox();
         });
       } catch(e) {
         scanning = false;
         scanVideo.style.display = 'none';
         scanMsg.textContent = 'Camera scanning is not available here — type the NDC digits under the barcode instead.';
+        syncScanBox();
       }
     });
 

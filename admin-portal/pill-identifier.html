@@ -104,6 +104,9 @@
     .fcard b{font-size:.82rem}
     .fcard .hint{font-size:.7rem}
   }
+  .stepsbox{margin:8px 0 0;padding:8px 14px;border-radius:12px;background:var(--card-sub);border:2px solid var(--border);color:var(--t2);font-size:.93rem}
+  .stepsbox p{margin:0 0 6px}
+  .stepsbox p:last-child{margin:0}
   .warnbox{margin:8px 0 0;padding:8px 14px;border-radius:12px;background:var(--warn-bg);border:2px solid var(--warn-bd);color:var(--warn-tx);text-align:center}
   .warnbox p{margin:0 0 6px;font-size:.92rem}
   .warnbox p:last-child{margin:0}
@@ -321,11 +324,11 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
         <h1>💊 Med ID</h1>
       </div>
 
-      <p class="intro">Select Packaging, or Medication if unpackaged.</p>
+      <p class="intro">Locate the box, packet, bottle or other container and select the &quot;Container&quot; label below. If only the med is available, and no container, then select &quot;Medication&quot; tab below.</p>
 
       <div class="switch" id="modeSwitch" role="group" aria-label="What are you photographing?">
         <span class="bubble" id="switchBubble"></span>
-        <button type="button" class="on" data-mode="packet">Packaging</button>
+        <button type="button" class="on" data-mode="packet">Container</button>
         <button type="button" data-mode="pill">Medication</button>
       </div>
 
@@ -387,6 +390,13 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 
       </div>
 
+      <div class="stepsbox">
+        <p><b>1.</b> Snap a pic of your choice—packet or med—and upload using the photo upload button below.</p>
+        <p><b>2.</b> Add any identifying information like letters, numbers, dose amount, etc. in the notes field.</p>
+        <p><b>3.</b> Click &quot;Identify&quot;.</p>
+        <p>The app will positively identify the medication and respond with the output here on screen. A link to the medication's manufacturer is indicated where available.</p>
+      </div>
+
       <div class="warnbox">
         <p>⚠️ <b>Warning: NEVER INCLUDE PATIENT INFO.</b></p>
         <p>🛡️ <b>Remember:</b> Med ID does not replace the MAR.</p>
@@ -431,7 +441,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
     var cardIdentify = document.getElementById('cardIdentify');
     var resultsEl = document.getElementById('results');
 
-    /* Sliding switch (Packaging / Medication): the bubble slides to the chosen option,
+    /* Sliding switch (Container / Medication): the bubble slides to the chosen option,
        which takes the Identify card's soft green + bold (spec items 4 + 7). */
     var switchBtns = Array.prototype.slice.call(document.querySelectorAll('#modeSwitch button'));
     var switchBubble = document.getElementById('switchBubble');
@@ -1131,7 +1141,7 @@ p,li{font-size:var(--fs-body)}
 (function(){
   if(window.__rnttpStd)return; window.__rnttpStd=1;
   function openPop(id){var p=document.getElementById(id);if(p)p.classList.add('open');}
-  function closePops(){if(window.__rnttpStop){window.__rnttpStop();}document.querySelectorAll('.rnttp-pop').forEach(function(p){p.classList.remove('open');});}
+  function closePops(){document.querySelectorAll('.rnttp-pop').forEach(function(p){p.classList.remove('open');});}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-rpop]'); if(b){openPop(b.getAttribute('data-rpop'));return;}
     if(e.target.classList&&e.target.classList.contains('rnttp-pop')){closePops();return;}
@@ -1149,40 +1159,16 @@ p,li{font-size:var(--fs-body)}
   window.__rnttpPlay=function(btn){
     var pat=btn.getAttribute('data-chunks'), n=parseInt(btn.getAttribute('data-n'),10), v=btn.getAttribute('data-var');
     var aud=document.getElementById('rnttpPopAudio'); if(!aud)return;
+    btn.textContent='…';
     function assemble(){
-      window.__rnttpLoading=false;
-      if(window.__rnttpCur!==btn){btn.textContent='▶';return;}
       try{
         var b64=window[v]||''; var bin=atob(b64); var bytes=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        if(aud.__blobUrl){try{URL.revokeObjectURL(aud.__blobUrl);}catch(_){}}
-        aud.__blobUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-        aud.src=aud.__blobUrl;
-        aud.play().catch(function(){}); btn.textContent='❚❚';
+        aud.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+        aud.play().catch(function(){}); btn.textContent='▶';
       }catch(e){ btn.textContent='▶'; }
     }
-    // TOGGLE LAW (Dec 23, 2026 — see RNTTP_BUILD_SCRIPT §10): this button is a
-    // true play/pause toggle for its own track. Clicking the current track
-    // pauses or resumes it — it must NEVER restart the track, re-enter the
-    // loader, or assemble a partial base64 string. The pre-fix player
-    // restarted on every click and nothing on the page ever called pause(),
-    // so the audio could not be stopped at all (David, Dec 23, 2026:
-    // "clicked pause and it would not stop playing"); a second click landing
-    // while chunks were still loading also assembled a partial string,
-    // which played as distorted audio.
-    if(window.__rnttpCur===btn){
-      if(window.__rnttpLoading){return;}
-      if(aud.paused){aud.play().catch(function(){});}else{aud.pause();}
-      return;
-    }
-    // Switching tracks: stop the current one and reset every play button.
-    try{aud.pause();}catch(_){}
-    document.querySelectorAll('.rnttp-play').forEach(function(b){b.textContent='▶';});
-    window.__rnttpCur=btn;
-    if(window[v+'_done']){assemble();return;}
-    if(window[v+'_loading']){btn.textContent='…';return;}
-    btn.textContent='…';
-    window.__rnttpLoading=true; window[v+'_loading']=true;
+    if(window[v]){assemble();return;}
     // Chunks MUST load strictly in order: each chunk appends its base64 segment
     // to window[v], and dynamically inserted scripts execute in download order,
     // not insertion order — parallel loading scrambles the audio (and a chunk
@@ -1191,23 +1177,13 @@ p,li{font-size:var(--fs-body)}
     var k=0;
     function next(){
       k++;
-      if(k>n){window[v+'_done']=true;window[v+'_loading']=false;assemble();return;}
+      if(k>n){assemble();return;}
       var sc=document.createElement('script'); sc.src=pat.replace('%d',k);
       sc.onload=next; sc.onerror=next;
       document.head.appendChild(sc);
     }
     next();
   };
-  // Keep the current track's button glyph in sync with the shared audio
-  // element (native controls, end of track), and give popup-close a stop:
-  // closing the popup must pause the audio, never leave it playing hidden.
-  (function(){
-    var aud=document.getElementById('rnttpPopAudio'); if(!aud)return;
-    function sync(){var b=window.__rnttpCur; if(b&&!window.__rnttpLoading){b.textContent=aud.paused?'▶':'❚❚';}}
-    aud.addEventListener('play',sync); aud.addEventListener('pause',sync);
-    aud.addEventListener('ended',function(){var b=window.__rnttpCur; if(b){b.textContent='▶';}});
-    window.__rnttpStop=function(){try{aud.pause();}catch(_){} var b=window.__rnttpCur; if(b){b.textContent='▶';} window.__rnttpCur=null; window.__rnttpLoading=false;};
-  })();
 })();
 </script>
 </body>

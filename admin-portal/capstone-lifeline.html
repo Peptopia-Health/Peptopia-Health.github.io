@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Capstone Lifeline</title>
+<title>Project Lifecycle</title>
 <meta property="og:image" content="https://x-peps.com/admin-portal/og-capstone-lifeline.jpg">
 <meta property="og:image:width" content="853">
 <meta property="og:image:height" content="153">
@@ -268,7 +268,7 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 <div class="ms-tl">
 <div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/1 – 11/7</div><div class="ms-acc"><div>RNTTP enrollment began</div><div>Unit orientation started</div><div>Documentation friction spotted</div></div></div>
 <div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/8 – 11/14</div><div class="ms-acc"><div>Pill Identifier launched</div><div>Portable MedID built</div><div>Med-pass workflow set</div></div></div>
-<div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/15 – 11/21</div><div class="ms-acc"><div>Kickoff briefing delivered</div><div>Project lifeline published</div><div>Pain Points Log opened</div></div></div>
+<div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/15 – 11/21</div><div class="ms-acc"><div>Kickoff briefing delivered</div><div>Project lifecycle published</div><div>Pain Points Log opened</div></div></div>
 <div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/22 – 11/28</div><div class="ms-acc"><div>VA landscape researched</div><div>Med Companion built</div><div>Electric Cyan chosen</div></div></div>
 <div class="ms-stop"><div class="ms-dot"></div><div class="ms-dates">11/29 – 12/5</div><div class="ms-acc"><div>EBP outline compiled</div><div>RNTTP page published</div><div>MedBuddy went portable</div></div></div>
 </div>
@@ -426,87 +426,5 @@ img,svg{max-width:100%}
 })();
 </script>
 <div class="verfoot" style="text-align:center;font-family:'DM Sans',sans-serif;font-size:.72rem;color:#8a9a97;margin:14px auto 4px">Version 2026.12.12 · Created December 12, 2026</div>
-<style>
-/* MONTH CYCLE — Dec 3 v.5 items 16-18 (Dec 23, 2026): 12 zodiac month circles, 6 + arrow + 6, click opens a larger popup circle, clicked circle turns bold bright green, red X / outside click closes and resets. */
-.mcyc{margin:18px auto 6px;max-width:1000px;text-align:center}
-.mcyc h2{font-family:'Outfit',sans-serif;font-weight:800;margin:0 0 4px}
-.mcyc .mcyc-sub{margin:0 0 12px;color:var(--t2,#475569);font-size:.9rem}
-.mcyc-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px}
-.mcyc-cell{width:104px;background:none;border:none;cursor:pointer;padding:4px 2px;font-family:inherit}
-.mcyc-cell img{width:76px;height:76px;border-radius:50%;display:block;margin:0 auto;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.mcyc-cell .mz{display:block;font-weight:700;font-size:.8rem;margin-top:5px;color:var(--t1,#1e1b4b)}
-.mcyc-cell .mn2{display:block;font-size:.78rem;color:var(--t2,#475569)}
-.mcyc-cell.mcyc-on img{box-shadow:0 0 0 4px #00c853,0 4px 10px rgba(0,0,0,.25)}
-.mcyc-cell.mcyc-on .mz,.mcyc-cell.mcyc-on .mn2{color:#00a844;font-weight:800}
-.mcyc-arrow{align-self:center;font-size:1.7rem;font-weight:800;color:#00a844;padding:0 2px}
-.mpop{position:fixed;inset:0;z-index:9500;display:none;align-items:flex-start;justify-content:center;background:rgba(4,10,24,.55);padding:5vh 12px 12px}
-.mpop.open{display:flex}
-.mpop-card{background:var(--card,#fff);color:var(--t1,#1e1b4b);border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:20px;border:2px solid #00c853;position:relative;text-align:center;font-family:'DM Sans',sans-serif}
-.mpop-card img.mpop-img{width:190px;height:190px;border-radius:50%;box-shadow:0 0 0 4px #00c853,0 10px 22px rgba(0,0,0,.35);margin:4px auto 8px;display:block}
-.mpop-card h3{font-family:'Outfit',sans-serif;font-weight:800;margin:0 30px 2px}
-.mpop-card .mpop-z{font-weight:700;color:#00a844;margin:0 0 10px}
-.mpop-card ul{text-align:left;margin:0 auto;max-width:420px;padding-left:20px;line-height:1.5}
-.mpop-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:none;background:#e11d48;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;line-height:1}
-</style>
-<div class="mpop" id="mpop" role="dialog" aria-modal="true" aria-label="Month goals">
-  <div class="mpop-card">
-    <button class="mpop-x" id="mpopX" type="button" aria-label="Close">&#10005;</button>
-    <img class="mpop-img" id="mpopImg" alt="">
-    <h3 id="mpopTitle"></h3>
-    <p class="mpop-z" id="mpopZ"></p>
-    <ul id="mpopList"></ul>
-  </div>
-</div>
-<script>
-(function(){
-  var months=[].slice.call(document.querySelectorAll('.ms-month'));
-  if(!months.length) return;
-  var sec=document.createElement('section');
-  sec.className='mcyc';
-  sec.innerHTML='<h2>The 12-Month Cycle</h2><p class="mcyc-sub">Tap a month circle for a larger view of that month&#8217;s goals.</p>';
-  var row=document.createElement('div'); row.className='mcyc-row';
-  var pop=document.getElementById('mpop'), pImg=document.getElementById('mpopImg'),
-      pTitle=document.getElementById('mpopTitle'), pZ=document.getElementById('mpopZ'),
-      pList=document.getElementById('mpopList'), active=null;
-  function closePop(){ pop.classList.remove('open'); if(active){active.classList.remove('mcyc-on'); active=null;} }
-  document.getElementById('mpopX').addEventListener('click', closePop);
-  pop.addEventListener('click', function(e){ if(e.target===pop) closePop(); });
-  months.forEach(function(m, i){
-    if(i===6){ var ar=document.createElement('div'); ar.className='mcyc-arrow'; ar.textContent='\u27A1'; ar.setAttribute('aria-hidden','true'); row.appendChild(ar); }
-    var img=m.querySelector('img');
-    var nameEl=m.querySelector('.mn');
-    var name=nameEl ? nameEl.textContent.trim() : ('Month '+(i+1));
-    var zod=img ? (img.getAttribute('alt')||'') : '';
-    var cell=document.createElement('button');
-    cell.type='button'; cell.className='mcyc-cell';
-    cell.setAttribute('aria-label', name+' \u2014 view goals');
-    if(img){ var c=img.cloneNode(); c.removeAttribute('id'); cell.appendChild(c); }
-    var z=document.createElement('span'); z.className='mz'; z.textContent=zod; cell.appendChild(z);
-    var n=document.createElement('span'); n.className='mn2'; n.textContent=name.replace(/ \d{4}$/,''); cell.appendChild(n);
-    cell.addEventListener('click', function(){
-      closePop();
-      active=cell; cell.classList.add('mcyc-on');
-      if(img) pImg.src=img.src;
-      pImg.alt=zod; pTitle.textContent=name; pZ.textContent=zod;
-      pList.innerHTML='';
-      var stops=[]; var sib=m.nextElementSibling;
-      while(sib && !sib.classList.contains('ms-month')){ if(sib.classList.contains('ms-stop')) stops.push(sib); sib.querySelectorAll('.ms-stop').forEach(function(x){stops.push(x);}); sib=sib.nextElementSibling; }
-      var any=false;
-      stops.forEach(function(s){
-        var dEl=s.querySelector('.ms-dates');
-        var lines=[];
-        s.querySelectorAll('.ms-acc div').forEach(function(d){ var t=d.textContent.replace(/\s+/g,' ').trim(); if(t && t.replace(/[\u00B7\s]/g,'').length>1) lines.push(t); });
-        if(lines.length){ var li=document.createElement('li'); li.textContent=(dEl?dEl.textContent.replace(/\s+/g,' ').trim()+' \u2014 ':'')+lines.join('; '); pList.appendChild(li); any=true; }
-      });
-      if(!any){ var li=document.createElement('li'); li.textContent='Goals for this month are added as the project reaches it.'; pList.appendChild(li); }
-      pop.classList.add('open');
-    });
-    row.appendChild(cell);
-  });
-  sec.appendChild(row);
-  months[0].parentNode.insertBefore(sec, months[0]);
-})();
-</script>
-
 </body>
 </html>

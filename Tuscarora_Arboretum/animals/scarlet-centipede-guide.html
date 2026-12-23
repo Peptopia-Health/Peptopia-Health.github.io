@@ -160,7 +160,7 @@
 </div>
 
 <div class="card verdict">
-<h2>The Centipede, in Brief</h2>
+<h2 id="the-centipede-in-brief">The Centipede, in Brief</h2>
 <p>A soil centipede the colour of a coal of fire: <strong>scarlet from head to tail</strong>, a supple ribbon of segments on dozens of pairs of short legs, photographed where it was found in the leaf litter along Tuscarora Creek on <strong>December 21, 2026</strong>. It has <span class="hl">no eyes at all</span> — it hunts by touch in the dark, a predator of worms, larvae, and snails, armed with venom claws built for prey far too small to trouble a person.</p>
 <p>Its genus is certain: <em>Strigamia</em>, the red soil centipedes — the body tapering toward the head, the unbroken scarlet, and the eastern woodland soil name it. Its species is weighed, not merely asserted, in &sect;5: the evidence points to <em>Strigamia bothriopus</em>, and this guide labels that an INFERENCE and shows exactly what would settle it. With its documentation, the centipede opens a new wing of the Arboretum as <strong>Animal No. 1</strong> — the first entry in the Animals collection.</p>
 </div>
@@ -226,7 +226,7 @@
 </table>
 
 <details class="srcdrop">
-<summary><h2 style="display:inline">📚 Sources</h2></summary>
+<summary><h2 style="display:inline" id="sources">📚 Sources</h2></summary>
 <p><a href="https://www.bugguide.net/node/view/97556" target="_blank" rel="noopener">Genus Strigamia — BugGuide (Iowa State University)</a><br>
 <a href="https://www.bugguide.net/node/view/905299" target="_blank" rel="noopener">Species Strigamia bothriopus — BugGuide (Iowa State University)</a><br>
 <a href="https://chilobase.biologia.unipd.it/searches/result_species/3124" target="_blank" rel="noopener">Strigamia bothriopus Wood, 1862 — ChiloBase (University of Padua)</a><br>
@@ -457,6 +457,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="hamilton-bottle-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 html,body{overflow-x:clip}
@@ -480,5 +481,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

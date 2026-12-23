@@ -160,7 +160,7 @@
 </div>
 
 <div class="card verdict">
-<h2>The Kinglet, in Brief</h2>
+<h2 id="the-kinglet-in-brief">The Kinglet, in Brief</h2>
 <p>On <strong>December 23, 2026</strong>, at Creekside in Martinsburg, a tiny lime-green songbird landed on a car&rsquo;s rear-view mirror, <span class="hl">crown feathers popped up like a little reddish-orange mop</span>, and squawked at the bird it saw there — itself. That hidden crown, raised only in excitement, names it: a male <strong>Ruby-crowned Kinglet</strong> (<em>Corthylio calendula</em>), one of the smallest songbirds in North America, and a common winter neighbour in West Virginia that most people never notice. With its documentation, the kinglet joins the Arboretum&rsquo;s Animals collection as <strong>Animal No. 2</strong>.</p>
 </div>
 
@@ -199,7 +199,7 @@
 <p>The one real confusion is its cousin, the <strong>Golden-crowned Kinglet</strong> — the same size, the same restless habits, and also a West Virginia winter bird. The faces separate them at a glance. The Golden-crowned wears its crown openly: a gold-to-orange <strong>stripe</strong> down the centre of the head, bordered by bold <strong>black-and-white face stripes</strong>. The Ruby-crowned&rsquo;s face is plain, its eye ring clean white, and its crown a hidden patch that shows only when raised. Striped face, golden stripe: the cousin. Plain face, sudden scarlet tuft: this bird.</p>
 
 <details class="srcdrop">
-<summary><h2 style="display:inline">📚 Sources</h2></summary>
+<summary><h2 style="display:inline" id="sources">📚 Sources</h2></summary>
 <p><a href="https://www.allaboutbirds.org/guide/Ruby-crowned_Kinglet" target="_blank" rel="noopener">Ruby-crowned Kinglet — All About Birds (Cornell Lab of Ornithology)</a><br>
 <a href="https://www.audubon.org/field-guide/bird/ruby-crowned-kinglet" target="_blank" rel="noopener">Ruby-crowned Kinglet — Audubon Field Guide</a><br>
 <a href="https://www.twoloonphotography.com/birding/birds/gnatcatchers-kinglets-and-allies/ruby-crowned-kinglet/" target="_blank" rel="noopener">Ruby-crowned Kinglet (photograph) — Jesse Hodges, Two Loon Photography</a><br>
@@ -426,6 +426,7 @@ html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 </script>
 <!-- ===== /FLOATING TRIO ===== -->
 
+<style>.va-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}.va-lb[hidden]{display:none}.va-lb img{max-width:80vw;max-height:80vh;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}img.va-lb-photo{cursor:zoom-in}</style>
 <style id="hamilton-bottle-responsive-print-standard">
 /* Standing responsive + print standard — must stay LAST in <head> */
 html,body{overflow-x:clip}
@@ -449,5 +450,8 @@ table{max-width:100%}
   p,li{orphans:3;widows:3}
 }
 </style>
+<!-- VA-FINISH-LB -->
+<div class="va-lb" id="vaLightbox" hidden><img id="vaLbImg" alt=""></div>
+<script>(function(){var lb=document.getElementById('vaLightbox'),im=document.getElementById('vaLbImg');if(!lb)return;function close(){lb.hidden=true;im.removeAttribute('src');}lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});document.querySelectorAll('img').forEach(function(p){var s=p.getAttribute('src')||'';if(p.closest('header,footer,nav'))return;if(/btn-|logo|apple-touch/i.test(s)||/icon|logo|bead|navicon/i.test(p.className||''))return;if(!/^data:image\/jpeg|\.jpe?g(\?|$)/i.test(s))return;p.classList.add('va-lb-photo');p.addEventListener('click',function(){im.src=s;lb.hidden=false;});});})();</script>
 </body>
 </html>

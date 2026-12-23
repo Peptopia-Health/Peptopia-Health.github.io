@@ -1186,14 +1186,20 @@ p,li{font-size:var(--fs-body)}
    DEFAULT SIZE STANDARD block and overrides its width clamps so David can
    review the narrow layout. Same content, same beads, same colors, same
    function — only the width changes: header clamped to the app column, the
-   three steps and the three action buttons stacked in the single column. */
+   three steps stacked in the single column.
+   V2 (David, Dec 23, 2026): the three green action buttons sit in ONE
+   horizontal row on one line (equal thirds, smaller text/padding so no
+   label wraps or truncates), and the red warning text is reduced with
+   nowrap so each warning statement fits on exactly one line. */
 :root{--medid-app-w:460px}
 .rnttp-hdr{max-width:var(--medid-app-w) !important;flex-wrap:wrap}
 .rnttp-nav{flex-wrap:wrap}
 .wrap{max-width:var(--medid-app-w)}
 .flowcards{grid-template-columns:1fr}
-.btnrow{grid-template-columns:1fr}
-.scanbtn,.ndcbtn,.resetbtn{width:100%}
+.btnrow{grid-template-columns:1fr 1fr 1fr}
+.scanbtn,.ndcbtn,.resetbtn{width:100%;font-size:.8rem;padding:2px 4px}
+.warnbox{padding:8px 10px}
+.warnbox p{font-size:.74rem;white-space:nowrap;letter-spacing:-.01em}
 .sheet,.sheet.wide{max-width:min(92vw,var(--medid-app-w))}
 .rnttp-popcard{max-width:min(92vw,var(--medid-app-w))}
 img,svg,video,table{max-width:100%}

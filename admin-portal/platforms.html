@@ -37,7 +37,7 @@
   h1{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(26px,5vw,38px);color:var(--head);line-height:1.12;margin:14px 0 2px}
   .sub{color:var(--muted);margin:0 0 14px}
   h2.sec{font-family:Outfit,sans-serif;font-weight:800;font-size:1.3rem;color:var(--head);margin:22px 0 10px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
   .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
   .ptitle{font-family:Outfit,sans-serif;font-weight:800;font-size:1.08rem;color:var(--head);text-decoration:none}
   .ptitle:hover{text-decoration:underline}
@@ -63,8 +63,7 @@
 <script>
   function toggleTheme(){var el=document.documentElement;var dark=el.classList.toggle('dark');try{localStorage.setItem('platforms-theme',dark?'dark':'light');}catch(e){}}
   (function(){try{if(localStorage.getItem('platforms-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
-  function setUW(){var w=document.querySelector('.wrap');if(!w)return;var cs=getComputedStyle(w);var cw=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(cw>0)document.documentElement.style.setProperty('--uw',cw+'px');}
-  window.addEventListener('load',setUW);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setUW);var uwT;window.addEventListener('resize',function(){clearTimeout(uwT);uwT=setTimeout(setUW,150);});
+  /* Dec 24, 2026: the old setUW() script was REMOVED — same defect as the Career page: it set --uw to the wrap's content-box width, which .wrap{width:var(--uw)} applied as border-box, shrinking the column by the padding on every load/resize. --uw stays at its static 100%. */
 </script>
 </head>
 <body>

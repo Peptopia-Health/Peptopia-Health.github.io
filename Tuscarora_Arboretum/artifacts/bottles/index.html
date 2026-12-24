@@ -62,7 +62,7 @@ a,.card{-webkit-tap-highlight-color:transparent}
 .ttl-row h2{margin:0;min-width:0}
 .ttl-row .btn{flex:none}
 .ttl-actions{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:760px){.ttl-row{flex-wrap:wrap}.ttl-actions{justify-content:flex-start}}
+@media(max-width:760px){.ttl-row{flex-wrap:wrap}.ttl-actions{position:absolute;top:14px;right:14px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:8px;z-index:6}.ttl-actions .btn{width:auto}}
 
 .artifact-meta{font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin:8px 0 12px}
 .artifact-body p.blurb{color:var(--t2);line-height:1.65}

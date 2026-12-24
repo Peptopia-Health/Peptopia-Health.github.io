@@ -172,3 +172,12 @@ html.dark .peptopia-theme-toggle .pp-moon,html[data-theme="dark"] .peptopia-them
   #themeBtn.peptopia-iconbtn{width:30px;height:30px}
   .peptopia-nav .btn.hdrbtn{font-size:.62rem;padding:0 7px;height:30px;letter-spacing:0;width:auto}
 }
+
+/* ===== SWEEP Dec 24, 2026: footer one-line, guide breadcrumb dark, caption one-line ===== */
+.peptopia-ftr .ftr-line{white-space:nowrap}
+@media (max-width:640px){.peptopia-ftr .ftr-line{white-space:normal}}
+.hdrbtn.b-red{background:linear-gradient(135deg,#B91C1C,#E01020);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html.dark .hdr-clamp>div:first-child{background:#141B2E!important;border-bottom-color:#26314D!important}
+html.dark .pod-bar{background:#141B2E!important;border-bottom-color:#26314D!important}
+.oneline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.oneline{white-space:normal;overflow:visible}}

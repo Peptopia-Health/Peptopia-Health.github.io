@@ -1271,22 +1271,6 @@ html.dark .ndcgobtn{background:linear-gradient(145deg,#5FF09B,#00E065 60%,#00C85
 .ndcgobtn:active{transform:translateY(2px)}
 .ndcinstr{white-space:pre-wrap}
 </style>
-<style id="medid-responsive-print-standard">
-/* Standing responsive + print standard — LAST style block in the document; wins every tie.
-   MedID app grids keep their approved phone layout (460px app exception, Dec 23, 2026);
-   the block carries the shared guards + print lines. */
-html,body{overflow-x:clip}
-img,svg,table{max-width:100%}
-@page{size:Letter;margin:0.6in 0.55in}
-*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-@media (max-width:640px){
-  .ndcrow{grid-template-columns:1fr}
-  .btnrow button{white-space:normal}
-}
-@media print{
-  .pgt-stack,.rnttp-trio{display:none !important}
-}
-</style>
 <style>
 /* RNTTP HEADER — ONE SINGLE LINE (David, Dec 24, 2026): brand bead + RNTTP + SI & Veteran Care + all beads on one nowrap row at every width. Beads sized down to fit; none removed. */
 .rnttp-hdr{flex-wrap:nowrap !important;justify-content:space-between}
@@ -1336,6 +1320,22 @@ img,svg,table{max-width:100%}
 .rnttp-nav{gap:3px}
 .rnttp-iconbtn{width:29px !important;height:29px !important}
 .rnttp-iconbtn img{width:29px !important;height:29px !important}
+}
+</style>
+<style id="medid-responsive-print-standard">
+/* Standing responsive + print standard — LAST style block in the document; wins every tie.
+   MedID app grids keep their approved phone layout (460px app exception, Dec 23, 2026);
+   the block carries the shared guards + print lines. */
+html,body{overflow-x:clip}
+img,svg,table{max-width:100%}
+@page{size:Letter;margin:0.6in 0.55in}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media (max-width:640px){
+  .ndcrow{grid-template-columns:1fr}
+  .btnrow button{white-space:normal}
+}
+@media print{
+  .pgt-stack,.rnttp-trio{display:none !important}
 }
 </style>
 </body>

@@ -97,11 +97,10 @@ p,li{font-size:var(--fs-body)}
   <nav class="rnttp-nav no-print">
     <button class="rnttp-iconbtn" id="printBtn" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
     <button class="rnttp-iconbtn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+      <a class="rnttp-iconbtn" href="https://x-peps.com/admin-portal/nursing-education.html" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
   </nav>
  </div>
- <div class="rnttp-strip no-print">
-  <a class="rnttp-iconbtn" href="https://x-peps.com/admin-portal/nursing-education.html" title="Home" aria-label="Home"><img src="https://x-peps.com/btn-home-holo.png" alt="Home"></a>
- </div>
+
 </header>
 
 <section class="hero">
@@ -296,5 +295,45 @@ $("dlDoc").addEventListener("click",function(){var paras=($("cleanText").value||
  var blob=zipStore([{name:"[Content_Types].xml",data:ct},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:doc}]);
  dl(URL.createObjectURL(blob),"chartbud-corrected-text-"+ts()+".docx");$("exportMsg").textContent="Word .docx downloaded (built on this device).";});
 </script>
+<style>
+/* RNTTP HEADER — ONE SINGLE LINE (David, Dec 24, 2026): brand bead + RNTTP + SI & Veteran Care + all beads on one nowrap row at every width. Beads sized down to fit; none removed. */
+.rnttp-hdr{flex-wrap:nowrap !important;justify-content:space-between}
+.rnttp-brand{flex:0 1 auto}
+.rnttp-brand br{display:none}
+.rnttp-brand>span{display:flex !important;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}
+.rnttp-word{display:inline-block !important}
+.rnttp-tag{display:inline-block !important;white-space:nowrap}
+.rnttp-nav{flex-wrap:nowrap !important;width:auto !important;justify-content:flex-end}
+@media(max-width:900px) and (min-width:641px){
+.rnttp-brand img{width:36px;height:36px}
+.rnttp-word{font-size:.95rem;letter-spacing:1.6px}
+.rnttp-tag{font-size:.6rem;letter-spacing:.4px}
+.rnttp-nav{gap:5px}
+.rnttp-iconbtn{width:32px;height:32px}
+.rnttp-iconbtn img{width:32px;height:32px}
+}
+@media(max-width:640px){
+.rnttp-hdr{gap:8px;padding:8px 10px}
+.rnttp-brand{gap:7px}
+.rnttp-brand img{width:32px !important;height:32px !important}
+.rnttp-brand>span{gap:6px}
+.rnttp-word{font-size:.88rem;letter-spacing:1.4px}
+.rnttp-tag{font-size:.52rem;letter-spacing:.3px}
+.rnttp-nav{gap:4px}
+.rnttp-iconbtn{width:26px !important;height:26px !important}
+.rnttp-iconbtn img{width:26px !important;height:26px !important}
+}
+@media(max-width:440px){
+.rnttp-hdr{gap:5px;padding:7px 7px}
+.rnttp-brand{gap:5px}
+.rnttp-brand img{width:25px !important;height:25px !important}
+.rnttp-brand>span{gap:4px}
+.rnttp-word{font-size:.74rem;letter-spacing:.8px}
+.rnttp-tag{font-size:.43rem;letter-spacing:0}
+.rnttp-nav{gap:2px}
+.rnttp-iconbtn{width:21px !important;height:21px !important}
+.rnttp-iconbtn img{width:21px !important;height:21px !important}
+}
+</style>
 </body>
 </html>

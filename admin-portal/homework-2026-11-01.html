@@ -236,4 +236,44 @@ p,li{font-size:var(--fs-body)}
 })();
 </script>
 <div class="verfoot" style="text-align:center;font-family:'DM Sans',sans-serif;font-size:.72rem;color:#8a9a97;margin:14px auto 4px">Version 2026.12.12 · Created December 12, 2026</div>
+<style>
+/* RNTTP HEADER — ONE SINGLE LINE (David, Dec 24, 2026): brand bead + RNTTP + SI & Veteran Care + all beads on one nowrap row at every width. Beads sized down to fit; none removed. */
+.rnttp-hdr{flex-wrap:nowrap !important;justify-content:space-between}
+.rnttp-brand{flex:0 1 auto}
+.rnttp-brand br{display:none}
+.rnttp-brand>span{display:flex !important;align-items:baseline;gap:8px;white-space:nowrap;min-width:0}
+.rnttp-word{display:inline-block !important}
+.rnttp-tag{display:inline-block !important;white-space:nowrap}
+.rnttp-nav{flex-wrap:nowrap !important;width:auto !important;justify-content:flex-end}
+@media(max-width:900px) and (min-width:641px){
+.rnttp-brand img{width:36px;height:36px}
+.rnttp-word{font-size:.95rem;letter-spacing:1.6px}
+.rnttp-tag{font-size:.6rem;letter-spacing:.4px}
+.rnttp-nav{gap:5px}
+.rnttp-iconbtn{width:32px;height:32px}
+.rnttp-iconbtn img{width:32px;height:32px}
+}
+@media(max-width:640px){
+.rnttp-hdr{gap:8px;padding:8px 10px}
+.rnttp-brand{gap:7px}
+.rnttp-brand img{width:32px !important;height:32px !important}
+.rnttp-brand>span{gap:6px}
+.rnttp-word{font-size:.88rem;letter-spacing:1.4px}
+.rnttp-tag{font-size:.52rem;letter-spacing:.3px}
+.rnttp-nav{gap:4px}
+.rnttp-iconbtn{width:26px !important;height:26px !important}
+.rnttp-iconbtn img{width:26px !important;height:26px !important}
+}
+@media(max-width:440px){
+.rnttp-hdr{gap:5px;padding:7px 7px}
+.rnttp-brand{gap:5px}
+.rnttp-brand img{width:25px !important;height:25px !important}
+.rnttp-brand>span{gap:4px}
+.rnttp-word{font-size:.74rem;letter-spacing:.8px}
+.rnttp-tag{font-size:.43rem;letter-spacing:0}
+.rnttp-nav{gap:2px}
+.rnttp-iconbtn{width:21px !important;height:21px !important}
+.rnttp-iconbtn img{width:21px !important;height:21px !important}
+}
+</style>
 </body></html>

@@ -37,18 +37,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-s
 img,svg{max-width:100%}
 a{color:var(--rose)}
 h1,h2,h3{font-family:'Outfit',sans-serif}
-.peptopia-hdr{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.peptopia-logo{width:44px;height:44px;border-radius:50%}
-.peptopia-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:2.5px;line-height:1.1;display:flex;flex-direction:column}
-.peptopia-tagline{font-size:.6rem;letter-spacing:2px;color:var(--org);font-weight:700}
-.peptopia-nav{margin-left:auto;display:flex;gap:8px;align-items:center}
-.peptopia-iconbtn{background:none;border:0;padding:0;cursor:pointer;width:38px;height:38px}
-.peptopia-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
+.fairlea-hdr{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.fairlea-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.fairlea-logo{width:44px;height:44px;border-radius:50%}
+.fairlea-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:2.5px;line-height:1.1;display:flex;flex-direction:column}
+.fairlea-tagline{font-size:.6rem;letter-spacing:2px;color:var(--org);font-weight:700}
+.fairlea-nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.fairlea-iconbtn{background:none;border:0;padding:0;cursor:pointer;width:38px;height:38px}
+.fairlea-iconbtn img{width:38px;height:38px;border-radius:50%;display:block}
 .pp-sun{display:none}
-.peptopia-iconbtn .pp-sun{display:none}
-html.dark .peptopia-iconbtn .pp-sun{display:block}
-html.dark .peptopia-iconbtn .pp-moon{display:none}
+.fairlea-iconbtn .pp-sun{display:none}
+html.dark .fairlea-iconbtn .pp-sun{display:block}
+html.dark .fairlea-iconbtn .pp-moon{display:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px 44px}
 .titlepage{text-align:center;padding:22px 0 4px}
 .kicker{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:3px;font-size:.8rem;color:var(--org);text-transform:uppercase}
@@ -110,8 +110,8 @@ footer.site{max-width:1200px;margin:0 auto;padding:14px 16px 26px;text-align:cen
 #pgtPop .index a{color:var(--ink)}
 @media print{
   @page{size:letter;margin:.5in}
-  .peptopia-nav,.pgt-stack,#pgtPop{display:none!important}
-  .peptopia-hdr{padding:2px 0}
+  .fairlea-nav,.pgt-stack,#pgtPop{display:none!important}
+  .fairlea-hdr{padding:2px 0}
   body{background:#fff}
   .wrap{max-width:100%;padding:0}
   .step,.plan,.home,form.order{break-inside:avoid}
@@ -119,15 +119,15 @@ footer.site{max-width:1200px;margin:0 auto;padding:14px 16px 26px;text-align:cen
 </style>
 </head>
 <body>
-<header class="peptopia-hdr">
-<a class="peptopia-brand" href="https://x-peps.com/floral.html">
-<img class="peptopia-logo" src="https://x-peps.com/btn-flower-holo.png" alt="Fairlea Flowers">
-<span class="peptopia-wordmark">PEPTOPIA<span class="peptopia-tagline">FAIRLEA<br>FLOWERS</span></span>
+<header class="fairlea-hdr">
+<a class="fairlea-brand" href="https://x-peps.com/floral.html">
+<img class="fairlea-logo" src="https://x-peps.com/btn-flower-holo.png" alt="Fairlea Flowers">
+<span class="fairlea-wordmark">FAIRLEA<span class="fairlea-tagline">FLOWERS</span></span>
 </a>
-<nav class="peptopia-nav" aria-label="Site">
-<button type="button" class="peptopia-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
-<button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
-<button type="button" id="themeBtn" class="peptopia-iconbtn peptopia-theme-toggle" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+<nav class="fairlea-nav" aria-label="Site">
+<button type="button" class="fairlea-iconbtn" id="idxPopBtn" title="Index" aria-label="Open the index"><img src="https://x-peps.com/btn-index-holo.png" alt="Index"></button>
+<button type="button" class="fairlea-iconbtn" onclick="window.print()" title="Print or save as PDF" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+<button type="button" id="themeBtn" class="fairlea-iconbtn fairlea-theme-toggle" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
 </nav>
 </header>
 <div class="wrap">

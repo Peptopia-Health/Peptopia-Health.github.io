@@ -178,8 +178,6 @@
   .fc.tr{top:6px;right:6px;border-left:none;border-bottom:none;border-radius:0 10px 0 0}
   .fc.bl{bottom:6px;left:6px;border-right:none;border-top:none;border-radius:0 0 0 10px}
   .fc.br{bottom:6px;right:6px;border-left:none;border-top:none;border-radius:0 0 10px 0}
-  .frametips{display:none;margin:6px 2px 0;font-size:.82rem;color:var(--t2);text-align:center}
-  .frametips.show{display:block}
   .blurnote{display:none;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#E6F7F5;border:2px solid #57B8AC;color:#0A4A44;font-size:.88rem}
   html.dark .blurnote{background:#0D2F2B;color:#A7E8E0;border-color:#1D7A6E}
   .blurnote.show{display:block}
@@ -341,7 +339,6 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
         <img id="preview" alt="Your photo preview">
         <span class="fc tl"></span><span class="fc tr"></span><span class="fc bl"></span><span class="fc br"></span>
       </div>
-      <p class="frametips" id="frameTips">Fill the frame · Plain background · Tap to focus on the imprint or label</p>
       <p class="blurnote" id="blurNote">⚠️ This photo looks blurry — a sharper photo makes a clearer record.</p>
 
       <div class="scanbox" id="scanBox">
@@ -462,7 +459,6 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
         preview.src = URL.createObjectURL(f);
         preview.style.display = 'block';
         frameWrap.classList.add('show');
-        frameTips.classList.add('show');
         hideRefPhoto();
         blurNote.classList.remove('show');
         statusEl.textContent = 'Photo ready — it stays on this device as your record (the app can’t read it). Type the drug name or NDC in Notes, then tap Identify Med.';
@@ -470,7 +466,6 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       } else {
         preview.style.display = 'none';
         frameWrap.classList.remove('show');
-        frameTips.classList.remove('show');
         blurNote.classList.remove('show');
         statusEl.textContent = '';
       }
@@ -514,7 +509,6 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
       camInput.value = '';
       preview.style.display = 'none';
       frameWrap.classList.remove('show');
-      frameTips.classList.remove('show');
       blurNote.classList.remove('show');
       notesEl.value = '';
       ndcInput.value = '';
@@ -972,7 +966,6 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 
     /* ===== Added: framing sharpness check, barcode/NDC, voice readout ===== */
     var frameWrap = document.getElementById('frameWrap');
-    var frameTips = document.getElementById('frameTips');
     var blurNote = document.getElementById('blurNote');
     var scanMsg = document.getElementById('scanMsg');
     var ndcInput = document.getElementById('ndcInput');

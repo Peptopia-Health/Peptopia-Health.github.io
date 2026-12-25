@@ -95,7 +95,57 @@
     .modal-ovl{align-items:flex-end;padding:0}
     .modal-card{max-width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:20px 16px 14px}
   }
-  @media print{#appsModal{display:none!important}}
+    /* My Schedule pop-up calendar (Dec 25, 2026) */
+  .sched-strip{display:flex;justify-content:center;margin:14px 0 0}
+  .sched-open{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:6px 20px 6px 8px;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left}
+  .sched-open img{width:44px;height:44px;border-radius:50%;display:block}
+  .sched-open .so-t{font-family:Outfit,sans-serif;font-weight:800;font-size:1.02rem;color:var(--head);line-height:1.15;display:block}
+  .sched-open .so-s{font-size:var(--fs-small);color:var(--muted);display:block;line-height:1.25}
+  .sched-card{max-width:780px}
+  .cal-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+  .cal-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--head);font-family:Outfit,sans-serif;font-weight:800;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .cal-nav:disabled{opacity:.35;cursor:default}
+  .cal-month{font-family:Outfit,sans-serif;font-weight:800;font-size:1.22rem;color:var(--head);flex:1;text-align:center}
+  .cal-panel{background:rgba(178,223,216,.38);border:1px solid var(--line);border-radius:16px;padding:10px}
+  html.dark .cal-panel{background:rgba(23,60,58,.5)}
+  .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .cal-dow{font-family:Outfit,sans-serif;font-weight:700;font-size:.78rem;color:var(--muted);text-align:center;margin-bottom:5px}
+  .cal-cell{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:78px;padding:5px 5px 6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .cal-cell .cd{font-family:Outfit,sans-serif;font-weight:700;font-size:.8rem;color:var(--muted)}
+  .cal-cell.out{opacity:.38}
+  .cal-cell.work{cursor:pointer;border-color:#E8A33D;text-align:left;font-family:inherit;color:var(--ink);width:100%}
+  .cal-cell.work:hover{border-color:var(--head)}
+  .cal-cell.work .cd{color:var(--head)}
+  .shift-chip{align-self:flex-start;background:#FFF0B8;color:#6B4E00;border-radius:7px;font-weight:700;font-size:.66rem;line-height:1.2;padding:2px 6px;white-space:nowrap}
+  html.dark .shift-chip{background:#5C4303;color:#FFE9A8}
+  .dbadges{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+  .dbadge{border:none;cursor:pointer;border-radius:999px;font-family:Outfit,sans-serif;font-weight:800;font-size:.62rem;line-height:1;padding:4px 7px;white-space:nowrap}
+  .db-night{background:#1E3A8A;color:#DBEAFE}
+  .db-weekend{background:#166534;color:#DCFCE7}
+  .db-weekendnight{background:#7C2D12;color:#FFEDD5}
+  .db-holiday{background:#991B1B;color:#FEE2E2}
+  .cal-note{font-size:var(--fs-small);color:var(--muted);margin:10px 2px 0}
+  .day-shift{font-weight:700;margin:0 0 4px}
+  .day-note{color:var(--muted);font-size:var(--fs-small);margin:0 0 10px}
+  .staff-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .staff-chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.9rem}
+  .staff-chip.me{border-color:#E8A33D;color:var(--head);font-weight:800}
+  .diff-list{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+  .diff-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink);font-family:inherit}
+  .diff-btn .dbadge{font-size:.78rem;padding:6px 10px}
+  .diff-btn .dt{font-family:Outfit,sans-serif;font-weight:800;color:var(--head)}
+  .diff-btn .ds{font-size:var(--fs-small);color:var(--muted);display:block}
+  .back-pill{margin:0 0 12px}
+  .diff-body p{margin:0 0 10px}
+  .diff-cite{font-size:var(--fs-small);color:var(--muted)}
+  @media (max-width:640px){
+    .cal-cell{min-height:64px;padding:4px 3px 5px}
+    .shift-chip{font-size:.56rem;padding:2px 4px}
+    .dbadge{font-size:.54rem;padding:3px 5px}
+    .cal-panel{padding:7px}
+    .cal-dow,.cal-grid{gap:3px}
+  }
+  @media print{#appsModal,#schedModal{display:none!important}}
 </style>
 <script>
   function toggleTheme(){var el=document.documentElement;var dark=el.classList.toggle('dark');try{localStorage.setItem('career-theme',dark?'dark':'light');}catch(e){}}
@@ -117,6 +167,13 @@
       <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon-holo.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun-holo.png?v=3" alt="Light theme"></button>
     </nav>
   </header>
+  <div class="sched-strip">
+    <button type="button" class="sched-open" id="schedOpen" aria-haspopup="dialog">
+      <img src="https://x-peps.com/btn-calendar-holo.png" alt="Schedule calendar">
+      <span><span class="so-t">My Schedule</span><span class="so-s">Posted schedule · Dec 27, 2026 – Feb 20, 2027 · tap to open the calendar</span></span>
+    </button>
+  </div>
+
 
   <h1>💼 Career</h1>
   <p class="sub">Career files, retirement pages, and the VA work tools — tap a title or a button to go.</p>
@@ -173,6 +230,125 @@
     </div>
   </div>
 </div>
+
+<div class="modal-ovl" id="schedModal" role="dialog" aria-modal="true" aria-label="My Schedule">
+  <div class="modal-card sched-card">
+    <button type="button" class="modal-x" id="schedX" aria-label="Close" title="Close"><img src="https://x-peps.com/btn-close-holo.png" alt="Close"></button>
+    <div id="schedView"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var SCHED = {"2026-12-28": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Brittany", "Carly", "Christina", "Diane", "Felicia", "James", "Janene", "Kingsford", "Priscilla", "Shanna", "Stacey", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2026-12-29": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Adrienne", "Carly", "Dericka", "Elizabeth", "Elsie", "Heather", "Janene", "Jo", "Kingsford", "Priscilla", "Shanna", "Stacey"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2027-01-01": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Brittany", "Christina", "Dericka", "Diane", "Heather", "Jo", "Justin", "Kingsford", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": true, "diffs": ["night", "holiday"], "note": "", "short": "11:30a\u201312a"}, "2027-01-02": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Carly", "Christina", "Elizabeth", "Heather", "Jo", "Kingsford", "Shanna", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "11:30a\u201312a"}, "2027-01-03": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Carly", "Christina", "Elizabeth", "Heather", "Janene", "Jo", "Kingsford", "Shanna"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "11:30a\u201312a"}, "2027-01-07": {"shift": "7:30 AM \u2013 8 PM", "raw": "0730-2000", "staff": ["Brittany", "Carly", "Elizabeth", "Heather", "James", "Janene", "Justin", "Kingsford", "Priscilla", "Shanna", "Stacey", "Taylor"], "night": true, "nightFullTour": false, "nightHours": 2.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "CLM class day", "short": "7:30a\u20138p"}, "2027-01-08": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Carly", "Christina", "Dericka", "James", "Justin", "Kingsford", "Michael", "Priscilla", "Samuel", "Stacey", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2027-01-11": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Dericka", "Diane", "Elizabeth", "Heather", "James", "Janene", "Jo", "Justin", "Kingsford", "Priscilla", "Shanna", "Stacey", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2027-01-12": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Carly", "Elizabeth", "Heather", "James", "Jo", "Justin", "Kingsford", "Priscilla", "Shanna", "Stacey", "Susan", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2027-01-13": {"shift": "3:30 PM \u2013 12 AM", "raw": "1530-2400", "staff": ["Ade", "Carly", "Dericka", "Elsie", "Felicia", "Heather", "James", "Michael", "Priscilla", "Samuel", "Shanna", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "3:30p\u201312a"}, "2027-01-16": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Carly", "Christina", "Elizabeth", "Heather", "Jo", "Kingsford", "Shanna", "Susan", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "11:30a\u201312a"}, "2027-01-17": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Carly", "Christina", "Elizabeth", "Heather", "Janene", "Jo", "Kingsford", "Shanna", "Susan"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "11:30a\u201312a"}, "2027-01-22": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Brittany", "Christina", "Dericka", "Elizabeth", "Felicia", "Heather", "Janene", "Justin", "Priscilla", "Stacey", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30a\u201312a"}, "2027-01-23": {"shift": "11:30 AM \u2013 12 AM", "raw": "1130-2400", "staff": ["Ablavi", "Ade", "Brittany", "Christina", "Dericka", "Diane", "Elsie", "Felicia", "Justin", "Michael", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 6.0, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "11:30a\u201312a"}, "2027-01-26": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Carly", "Dericka", "Diane", "Elizabeth", "Elsie", "Heather", "James", "Jo", "Justin", "Priscilla", "Stacey", "Susan", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-01-27": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Carly", "Dericka", "Elsie", "Felicia", "Heather", "James", "Jo", "Justin", "Michael", "Priscilla", "Stacey", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-01-28": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ablavi", "Ade", "Brittany", "Christina", "Elizabeth", "Elsie", "Felicia", "Heather", "Janene", "Kingsford", "Michael", "Priscilla", "Stacey", "Susan", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-01": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ablavi", "Carly", "Dericka", "Diane", "Elizabeth", "Elsie", "Felicia", "Heather", "James", "Janene", "Jo", "Justin", "Michael", "Priscilla", "Samuel", "Stacey", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-02": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Dericka", "Diane", "Elizabeth", "Elsie", "Felicia", "Heather", "James", "Michael", "Priscilla", "Samuel", "Shanna", "Stacey", "Susan", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-04": {"shift": "7:30 AM \u2013 4 PM", "raw": "0730-1600", "staff": ["Brittany", "Carly", "Janene", "Kingsford", "Stacey", "Susan", "Virginia"], "night": false, "nightFullTour": false, "nightHours": 0.0, "weekend": false, "holiday": false, "diffs": [], "note": "CLM class day", "short": "7:30a\u20134p"}, "2027-02-06": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Christina", "Dericka", "Diane", "Elsie", "Felicia", "Justin", "Michael", "Samuel"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "7:30p\u20138a"}, "2027-02-07": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Christina", "Dericka", "Diane", "Elizabeth", "Elsie", "Felicia", "Justin", "Michael", "Priscilla", "Samuel", "Stacey", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "7:30p\u20138a"}, "2027-02-09": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Carly", "Diane", "Elizabeth", "Elsie", "Heather", "James", "Jo", "Kingsford", "Priscilla", "Shanna", "Stacey", "Susan", "Taylor"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-10": {"shift": "11:30 PM \u2013 8 AM", "raw": "2330-0800", "staff": ["Brittany", "Dericka", "Elsie", "Felicia", "James", "Jo", "Michael", "Priscilla", "Samuel", "Shanna", "Stacey", "Susan", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 6.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "11:30p\u20138a"}, "2027-02-11": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Christina", "Dericka", "Elizabeth", "Elsie", "Felicia", "James", "Kingsford", "Michael", "Samuel", "Stacey", "Susan", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-15": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ablavi", "Ade", "Brittany", "Carly", "Diane", "Elsie", "Felicia", "Frank", "Heather", "James", "Jo", "Kingsford", "Michael", "Priscilla", "Samuel", "Stacey", "Susan", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": true, "diffs": ["night", "holiday"], "note": "", "short": "7:30p\u20138a"}, "2027-02-16": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Diane", "Elsie", "Felicia", "Frank", "James", "Kingsford", "Michael", "Samuel", "Stacey", "Susan", "Taylor", "Virginia"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": false, "holiday": false, "diffs": ["night"], "note": "", "short": "7:30p\u20138a"}, "2027-02-20": {"shift": "7:30 PM \u2013 8 AM", "raw": "1930-0800", "staff": ["Ade", "Brittany", "Christina", "Dericka", "Diane", "Elsie", "Felicia", "Justin", "Michael", "Samuel"], "night": true, "nightFullTour": true, "nightHours": 10.5, "weekend": true, "holiday": false, "diffs": ["night", "weekend", "weekendnight"], "note": "", "short": "7:30p\u20138a"}};
+  var MONTHS=[{y:2026,m:11,label:'December 2026'},{y:2027,m:0,label:'January 2027'},{y:2027,m:1,label:'February 2027'}];
+  var RANGE_MIN='2026-12-27', RANGE_MAX='2027-02-20';
+  var mi=0, view='cal', curDate=null, backTo='cal';
+  var ovl=document.getElementById('schedModal'), box=document.getElementById('schedView');
+  var DIFFS={
+    night:{cls:'db-night',badge:'$ 10%',name:'Night Differential — 10%',
+      body:'<p><strong>+10% of your hourly rate of basic pay</strong> for work between <strong>6 PM and 6 AM</strong>.</p><p>If at least 4 hours of a tour fall inside that window, the 10% covers <strong>every hour of the tour</strong>. With fewer than 4 hours in the window, it covers just the hours inside it.</p>',
+      cite:'38 U.S.C. \u00A7 7453(b) \u2014 Nurses: additional pay (night differential).'},
+    weekend:{cls:'db-weekend',badge:'$ 25%',name:'Weekend Premium — 25%',
+      body:'<p><strong>+25% of your hourly rate of basic pay</strong> for each hour of a tour that touches the weekend. The VA weekend window runs from <strong>midnight Friday to midnight Sunday</strong> \u2014 all of Saturday and all of Sunday.</p>',
+      cite:'38 U.S.C. \u00A7 7453(c) \u2014 Nurses: additional pay (weekend premium).'},
+    weekendnight:{cls:'db-weekendnight',badge:'$ 35%',name:'Weekend Night — 35% Combined',
+      body:'<p>Both premiums apply to this tour. Each one is figured separately on your basic pay and then <strong>added together</strong>: night 10% + weekend 25% = <strong>35% on top of basic pay</strong>. No premium is ever paid on top of another premium.</p>',
+      cite:'38 U.S.C. \u00A7 7453(g) \u2014 premiums computed separately on basic pay and added.'},
+    holiday:{cls:'db-holiday',badge:'$ 2\u00D7',name:'Holiday Pay — Double Time',
+      body:'<p>Work on a federal holiday is paid at <strong>double time</strong>: your hourly rate of basic pay, plus an equal amount again for every hour worked.</p>',
+      cite:'38 U.S.C. \u00A7 7453(d) \u2014 Nurses: additional pay (holiday pay).'}
+  };
+  function p2(n){return (n<10?'0':'')+n;}
+  function key(y,m,d){return y+'-'+p2(m+1)+'-'+p2(d);}
+  function parseK(k){var p=k.split('-');return {y:+p[0],m:+p[1]-1,d:+p[2]};}
+  var DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function longDate(k){var p=parseK(k);var dt=new Date(Date.UTC(p.y,p.m,p.d));return DOW[dt.getUTCDay()]+', '+MON[p.m]+' '+p.d+', '+p.y;}
+  function badges(k,rec){
+    var h='';
+    rec.diffs.forEach(function(df){var D=DIFFS[df];
+      h+='<button type="button" class="dbadge '+D.cls+'" data-diff="'+df+'" data-date="'+k+'" aria-label="'+D.name+'">'+D.badge+'</button>';});
+    return h;
+  }
+  function renderCal(){
+    view='cal';
+    var M=MONTHS[mi];
+    var first=new Date(Date.UTC(M.y,M.m,1)).getUTCDay();
+    var dim=new Date(Date.UTC(M.y,M.m+1,0)).getUTCDate();
+    var h='<h3 class="modal-title">My Schedule</h3><p class="modal-sub">Posted schedule \u00B7 Dec 27, 2026 \u2013 Feb 20, 2027 \u00B7 Martinsburg VA, Unit 6A</p>';
+    h+='<div class="cal-head"><button type="button" class="cal-nav" id="calPrev" '+(mi===0?'disabled':'')+' aria-label="Previous month">\u2039</button><div class="cal-month">'+M.label+'</div><button type="button" class="cal-nav" id="calNext" '+(mi===MONTHS.length-1?'disabled':'')+' aria-label="Next month">\u203A</button></div>';
+    h+='<div class="cal-panel"><div class="cal-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="cal-grid">';
+    for(var i=0;i<first;i++){h+='<div class="cal-cell out"></div>';}
+    for(var d=1;d<=dim;d++){
+      var k=key(M.y,M.m,d), rec=SCHED[k], inRange=(k>=RANGE_MIN&&k<=RANGE_MAX);
+      if(rec){
+        h+='<div class="cal-cell work" data-day="'+k+'" role="button" tabindex="0" aria-label="'+longDate(k)+', shift '+rec.shift+'"><span class="cd">'+d+'</span><span class="shift-chip">'+rec.short+'</span><span class="dbadges">'+badges(k,rec)+'</span></div>';
+      } else {
+        h+='<div class="cal-cell'+(inRange?'':' out')+'"><span class="cd">'+d+'</span></div>';
+      }
+    }
+    h+='</div></div>';
+    h+='<p class="cal-note">Tap a highlighted day to see who is on staff with you (first names only). The $ badges are the pay differentials that apply that day \u2014 tap one to read it. Differentials verified against 38 U.S.C. \u00A7 7453.</p>';
+    box.innerHTML=h;
+    var pv=document.getElementById('calPrev'), nx=document.getElementById('calNext');
+    if(pv)pv.addEventListener('click',function(){if(mi>0){mi--;renderCal();}});
+    if(nx)nx.addEventListener('click',function(){if(mi<MONTHS.length-1){mi++;renderCal();}});
+    box.querySelectorAll('[data-day]').forEach(function(el){el.addEventListener('click',function(){renderDay(el.getAttribute('data-day'));});el.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();renderDay(el.getAttribute('data-day'));}});});
+    wireBadges('cal');
+  }
+  function wireBadges(from){
+    box.querySelectorAll('[data-diff]').forEach(function(el){
+      el.addEventListener('click',function(ev){ev.stopPropagation();renderDiff(el.getAttribute('data-diff'),el.getAttribute('data-date'),from);});
+    });
+  }
+  function renderDay(k){
+    view='day'; curDate=k; var rec=SCHED[k];
+    var h='<div class="pillrow back-pill"><button type="button" class="pillbtn" id="dayBack">\u2039 Calendar</button></div>';
+    h+='<h3 class="modal-title">'+longDate(k)+'</h3>';
+    h+='<p class="day-shift">Your shift: '+rec.shift+'</p>';
+    if(rec.note)h+='<p class="day-note">'+rec.note+'</p>';
+    h+='<h4 style="font-family:Outfit,sans-serif;font-weight:800;color:var(--head);margin:8px 0 8px">On staff with you</h4><div class="staff-chips"><span class="staff-chip me">David</span>';
+    rec.staff.forEach(function(n){h+='<span class="staff-chip">'+n+'</span>';});
+    h+='</div>';
+    if(rec.diffs.length){
+      h+='<h4 style="font-family:Outfit,sans-serif;font-weight:800;color:var(--head);margin:4px 0 8px">Pay differentials this day</h4><div class="diff-list">';
+      rec.diffs.forEach(function(df){var D=DIFFS[df];
+        h+='<button type="button" class="diff-btn" data-diff="'+df+'" data-date="'+k+'"><span class="dbadge '+D.cls+'">'+D.badge+'</span><span><span class="dt">'+D.name+'</span><span class="ds">Tap to read how it works</span></span></button>';});
+      h+='</div>';
+    } else {
+      h+='<p class="day-note">No night, weekend, or holiday differential applies to this tour.</p>';
+    }
+    box.innerHTML=h;
+    document.getElementById('dayBack').addEventListener('click',renderCal);
+    wireBadges('day');
+  }
+  function diffApply(df,k){
+    var rec=SCHED[k]; if(!rec)return '';
+    if(df==='night'){
+      if(rec.nightFullTour)return '<p><strong>This tour:</strong> '+rec.nightHours+' of its hours fall between 6 PM and 6 AM \u2014 4 or more, so the 10% covers every hour of the tour.</p>';
+      return '<p><strong>This tour:</strong> only '+rec.nightHours+' hours ('+'6\u20138 PM) fall between 6 PM and 6 AM \u2014 under 4, so the 10% covers just those hours.</p>';
+    }
+    if(df==='weekend')return '<p><strong>This tour:</strong> part of it falls between midnight Friday and midnight Sunday, so the 25% covers every hour of the tour.</p>';
+    if(df==='weekendnight')return '<p><strong>This tour:</strong> it is both a night tour and a weekend tour, so you earn 10% + 25% = 35% over basic pay.</p>';
+    if(df==='holiday')return '<p><strong>This day:</strong> '+(k==='2027-01-01'?'New Year\u2019s Day':'Washington\u2019s Birthday (Presidents Day)')+' \u2014 a federal holiday you are scheduled to work.</p>';
+    return '';
+  }
+  function renderDiff(df,k,from){
+    view='diff'; backTo=from; curDate=k; var D=DIFFS[df];
+    var h='<div class="pillrow back-pill"><button type="button" class="pillbtn" id="diffBack">\u2039 Back</button></div>';
+    h+='<h3 class="modal-title">'+D.name+'</h3><p class="modal-sub">'+longDate(k)+' \u00B7 your shift '+SCHED[k].shift+'</p>';
+    h+='<div class="diff-body">'+D.body+diffApply(df,k)+'<p class="diff-cite">'+D.cite+'</p></div>';
+    box.innerHTML=h;
+    document.getElementById('diffBack').addEventListener('click',function(){if(backTo==='day'){renderDay(curDate);}else{renderCal();}});
+  }
+  function openSched(){renderCal();ovl.classList.add('open');}
+  function closeSched(){ovl.classList.remove('open');}
+  document.getElementById('schedOpen').addEventListener('click',openSched);
+  document.getElementById('schedX').addEventListener('click',closeSched);
+  ovl.addEventListener('click',function(ev){if(ev.target===ovl){closeSched();}});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeSched();}});
+})();
+</script>
 <script>
 (function(){
   var ovl=document.getElementById('appsModal');

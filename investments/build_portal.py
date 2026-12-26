@@ -291,7 +291,7 @@ _aiex = (kv(_ai['direct_label'], money(_ai['direct']) + ' · ' + _ai['direct_pct
          + kv(_ai['combined_label'], money(_ai['combined']) + ' · ' + _ai['combined_pct']))
 ROTATION = f'''  <h2 class="sec-h">The Rotation</h2>
   <div class="card"><h2>The Mandate</h2><p class="card-p">{esc(PD['rotation']['mandate'])}</p></div>
-  <div class="card"><h2>AI Exposure — The AI-MAX Pair</h2>{_aiex}<p class="card-note">{esc(_ai['note'])}</p><p class="card-note">{esc(_ai['as_of'])}.</p></div>
+  <div class="card"><h2>SI Exposure — The SI-MAX Pair</h2>{_aiex}<p class="card-note">{esc(_ai['note'])}</p><p class="card-note">{esc(_ai['as_of'])}.</p></div>
   <div class="grid2">
     <div class="card"><h2>Order of Operations</h2><ol class="steps">{_steps}</ol></div>
     <div class="card"><h2>The Rotation Pool</h2>{_pool}<p class="card-note">{esc(PD['rotation']['pool_note'])}</p></div>

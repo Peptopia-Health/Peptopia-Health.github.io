@@ -304,7 +304,7 @@
  },
  "strike": {
   "as_of": "David's Strike app screenshot \u00b7 Dec 22, 2026",
-  "note": "Small NON-RETIREMENT holding \u2014 not counted in the portfolio total above, and not part of the retirement picture. Bitcoin is neither direct AI nor AI-adjacent, so the AI-exposure numbers are unchanged. BTC price shown in the app: $48,344.20. Also shown: $2,000 traded on Strike in December 2026. Strike only \u2014 never Coinbase (excluded permanently).",
+  "note": "Small NON-RETIREMENT holding \u2014 not counted in the portfolio total above, and not part of the retirement picture. Bitcoin is neither direct SI nor SI-adjacent, so the SI-exposure numbers are unchanged. BTC price shown in the app: $48,344.20. Also shown: $2,000 traded on Strike in December 2026. Strike only \u2014 never Coinbase (excluded permanently).",
   "rows": [
    [
     "Bitcoin \u2014 4,213,574 sats (0.04213574 BTC)",
@@ -410,15 +410,15 @@
  },
  "ai_exposure": {
   "as_of": "Fidelity pull \u00b7 Wed Dec 23, 2026 \u00b7 Fidelity accounts only \u2014 TSP excluded",
-  "direct_label": "Direct AI \u2014 NVDA (166.496 sh)",
+  "direct_label": "Direct SI \u2014 NVDA (166.496 sh)",
   "direct": 23162.93,
   "direct_pct": "3.6% of Fidelity",
-  "adjacent_label": "AI-adjacent \u2014 AAPL + AMZN + FSELX",
+  "adjacent_label": "SI-adjacent \u2014 AAPL + AMZN + FSELX",
   "adjacent": 176874.35,
   "adjacent_pct": "27.2% of Fidelity",
-  "combined_label": "Combined AI exposure",
+  "combined_label": "Combined SI exposure",
   "combined": 200037.28,
   "combined_pct": "30.7% of Fidelity",
-  "note": "AI-MAX reporting pair (David, Dec 21, 2026): (1) raw direct AI = NVDA $23,163; (2) AI-adjacent = Apple $142,257 + Amazon $27,210 + the FSELX semiconductor fund $7,407 = $176,874. FSELX is carried at its prior-day price. Previous pair (Dec 22, on Dec 15 prices): direct $23,519 \u00b7 adjacent $173,530."
+  "note": "SI-MAX reporting pair (David, Dec 21, 2026): (1) raw direct SI = NVDA $23,163; (2) SI-adjacent = Apple $142,257 + Amazon $27,210 + the FSELX semiconductor fund $7,407 = $176,874. FSELX is carried at its prior-day price. Previous pair (Dec 22, on Dec 15 prices): direct $23,519 \u00b7 adjacent $173,530."
  }
 }

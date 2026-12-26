@@ -518,7 +518,7 @@ draw();
 <script id="peptopia-banner-js">
 (function(){if(window.__ppThemeBound)return;window.__ppThemeBound=1;document.addEventListener('click',function(e){var b=e.target.closest('.peptopia-theme-toggle');if(!b)return;var h=document.documentElement;var dark=!(h.classList.contains('dark')||h.getAttribute('data-theme')==='dark');h.classList.toggle('dark',dark);h.setAttribute('data-theme',dark?'dark':'light');});})();
 </script>
-<div class="peptopia-vfoot">Version 2026.12.25 &middot; Created November 19, 2026</div>
+<div class="peptopia-vfoot">Version 2026.12.26 &middot; Created November 19, 2026</div>
 <script>
 function finIndexToggle(e){e.stopPropagation();var p=document.getElementById('finIndexPanel');if(!p)return;var open=p.hasAttribute('hidden');if(open){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded',open?'true':'false');}
 document.addEventListener('click',function(e){var p=document.getElementById('finIndexPanel');if(p&&!p.hasAttribute('hidden')&&!e.target.closest('.fin-index-panel')&&!e.target.closest('.fin-index-btn')){p.setAttribute('hidden','');var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded','false');}});

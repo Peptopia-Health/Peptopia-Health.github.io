@@ -171,8 +171,8 @@ var names=[];var chain=Promise.resolve();
 fs.forEach(function(f,idx){chain=chain.then(function(){return readPhoto(f).then(function(d){if(d){payload['photo_'+(idx+1)+'_filename']=f.name;payload['photo_'+(idx+1)+'_jpeg_base64']=d;names.push(f.name);}});});});
 chain.then(function(){
 if(names.length){payload.photo_manifest=names.join(', ');}
-if(JSON.stringify(payload).length>9500000){submitBtn.disabled=false;setStatus('err','Those photos are too large to send this way. Please attach fewer photos, or email them with your topic to <a href="mailto:peptopia@x-peps.com">peptopia@x-peps.com</a>.');return null;}
-return fetch('https://formsubmit.co/ajax/peptopia@x-peps.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok){throw new Error('send failed');}return r.json();});
+if(JSON.stringify(payload).length>9500000){submitBtn.disabled=false;setStatus('err','Those photos are too large to send this way. Please attach fewer photos, or email them with your topic to <a href="mailto:davidbcarroll@gmail.com">davidbcarroll@gmail.com</a>.');return null;}
+return fetch('https://formsubmit.co/ajax/davidbcarroll@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok){throw new Error('send failed');}return r.json();});
 }).then(function(j){
 if(j===null){return;}
 submitBtn.disabled=false;
@@ -180,7 +180,7 @@ setStatus('ok','\u2728 <strong>Sent!</strong> Your build has been queued. It wil
 form.reset();photoNote.textContent=NOTE0;syncSel();
 }).catch(function(){
 submitBtn.disabled=false;
-setStatus('err','That didn\u2019t go through. Please try once more, or email the same details to <a href="mailto:peptopia@x-peps.com">peptopia@x-peps.com</a>.');
+setStatus('err','That didn\u2019t go through. Please try once more, or email the same details to <a href="mailto:davidbcarroll@gmail.com">davidbcarroll@gmail.com</a>.');
 });
 });
 })();

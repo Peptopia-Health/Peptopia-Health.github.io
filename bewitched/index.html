@@ -777,9 +777,9 @@ document.addEventListener("keydown", function(e){
     var cmd=(fn==='Guide'?'Guide: ':(fn+': '))+topic+(notes?'\nNotes: '+notes:'');
     var base={access_key:'c3378175-a412-4313-bf5b-12fae9f925f3', subject:'Guide Build Request: '+fn+' — '+topic, portal_key:KEY, source:'potions-direct-panel', build_function:fn, topic:topic, notes:notes, command:cmd};
     withFiles(files, base, function(payload){
-      if(JSON.stringify(payload).length>440000){ btn.disabled=false; setSt('err','Those files are too large to send this way. Please attach fewer files, or email them with your topic to peptopia@x-peps.com.'); return; }
+      if(JSON.stringify(payload).length>440000){ btn.disabled=false; setSt('err','Those files are too large to send this way. Please attach fewer files, or email them with your topic to davidbcarroll@gmail.com.'); return; }
       post(payload).then(function(){ btn.disabled=false; setSt('ok','✨ <strong>Sent!</strong> Your build request is queued. Muse starts it within the half hour — the finished guide and its audio story will arrive in your chat.'); document.getElementById('gbr-topic').value=''; document.getElementById('gbr-notes').value=''; files=[]; render(); })
-      .catch(function(){ btn.disabled=false; setSt('err','That didn’t go through. Please try once more, or email the same details to peptopia@x-peps.com.'); });
+      .catch(function(){ btn.disabled=false; setSt('err','That didn’t go through. Please try once more, or email the same details to davidbcarroll@gmail.com.'); });
     });
   });
   /* --- wire the spell scroll: add a Send button beside Copy --- */

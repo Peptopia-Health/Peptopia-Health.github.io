@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Portal</title>
+<meta property="og:title" content="Change Portal">
+<meta property="og:description" content="Every change tracker in one place — Change Log, Updates, Open Board and the VA Changes Review — plus the Icon Store, Image Directory and Audio Library.">
+<meta property="og:image" content="https://x-peps.com/admin-portal/og-change-portal.png">
+<meta property="og:image:width" content="466">
+<meta property="og:image:height" content="153">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-peps.com/admin-portal/og-change-portal.png">
+<link rel="icon" type="image/png" href="https://x-peps.com/btn-changeportal-holo.png">
+<link rel="apple-touch-icon" href="https://x-peps.com/btn-changeportal-holo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--uw:100%;--fs-body:1rem;--fs-small:0.8125rem;
+--pal-turq:#06B6D4;--pal-turq-deep:#0891B2;--pal-turq-deep2:#0E7490;--pal-turq-lt:#22D3EE;--pal-turq-pale:#DFF5F0;
+--bg:#DFF5F0;--card:#ffffff;--ink:#083344;--t1:#083344;--t2:#155E75;--line:#9ADCEA;--head:#083344;
+--band:linear-gradient(90deg,#0891B2,#06B6D4);--chip:#0E7490;--chip-t:#ffffff;--hover:#EFFCFF;--hdr:#b5e6ea;--hdrbar:linear-gradient(135deg,#0FB5D6,#0891B2)}
+html[data-theme="dark"]{--bg:#06222B;--card:#0A2E3A;--ink:#ECFEFF;--t1:#ECFEFF;--t2:#A5F3FC;--line:#155E75;--head:#ECFEFF;
+--band:linear-gradient(90deg,#0E7490,#0891B2);--chip:#06B6D4;--chip-t:#04222B;--hover:#0D3D4D;--hdr:#07303D;--hdrbar:linear-gradient(135deg,#0A3A4A,#07303D)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"DM Sans",sans-serif;font-size:var(--fs-body);line-height:1.55}
+main{max-width:1200px;margin:0 auto;padding:0 24px}
+.peptopia-hdr{background:var(--hdr);max-width:1200px;margin:10px auto 0;border-radius:14px;box-shadow:0 10px 24px rgba(8,145,178,.28)}
+.hdr-in{display:flex;align-items:center;flex-wrap:wrap;padding:5px 14px;gap:8px;background:var(--hdrbar);border-radius:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand a{display:block;line-height:0}
+.logo{width:46px;height:46px;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.wm{line-height:1.15}
+.w1{font-family:"Outfit",sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#ffffff;white-space:nowrap}
+.w2{font-size:.48rem;font-weight:600;letter-spacing:.3em;color:#CFFAFE;text-transform:uppercase;white-space:nowrap}
+.icons{margin-left:auto;display:flex;align-items:center;gap:.55rem}
+.peptopia-iconbtn{width:38px;height:38px;border:none;background:none;padding:0;cursor:pointer;border-radius:50%;display:block}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+#themeBtn .sun-i{display:none}
+html[data-theme="dark"] #themeBtn .moon-i{display:none}
+html[data-theme="dark"] #themeBtn .sun-i{display:block}
+.navstrip{display:flex;justify-content:center;align-items:center;gap:.55rem;padding:10px 0 2px}
+.navstrip a{display:block;line-height:0}
+.navstrip img{width:38px;height:38px;display:block;border-radius:50%;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.intro{margin:14px 0 4px;color:var(--t2);font-size:var(--fs-body)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:var(--fs-small);font-weight:700;color:var(--pal-turq-deep2);white-space:nowrap}
+html[data-theme="dark"] .stat{color:var(--pal-turq-lt)}
+.stat b{color:var(--ink);font-family:"Outfit",sans-serif}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 22px;box-shadow:0 6px 18px rgba(8,145,178,.12)}
+.day-h{margin:0;background:var(--band);color:#ffffff;font-family:"Outfit",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em;padding:9px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden}
+.day-h .cnt{margin-left:auto;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 12px;font-size:var(--fs-small);font-weight:700;flex:none}
+.rows{list-style:none;margin:0;padding:6px 0}
+.row{display:flex;align-items:center;gap:12px;padding:6px 18px;white-space:nowrap;overflow:hidden}
+.row:hover{background:var(--hover)}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--chip-t);font-family:"Outfit",sans-serif;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.ric{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;display:block}
+.noic{flex:none;width:26px}
+.ttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.lnk{flex:none;font-family:"Outfit",sans-serif;font-weight:700;font-size:.85rem;color:var(--pal-turq-deep);text-decoration:none;border:1.5px solid var(--pal-turq);border-radius:999px;padding:2px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(8,145,178,.25)}
+html[data-theme="dark"] .lnk{color:var(--pal-turq-lt)}
+.lnk:hover{background:var(--pal-turq);color:#ffffff}
+.lnk:active{transform:translateY(1px)}
+
+.sec-h{margin:22px 0 0;background:var(--band);color:#ffffff;font-family:"Outfit",sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em;padding:9px 18px;border-radius:12px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 24px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(8,145,178,.12);display:flex;flex-direction:column;gap:10px}
+.tcard-top{display:flex;align-items:center;gap:14px}
+.tcard-ico{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 8px 14px rgba(15,23,42,.30),0 2px 4px rgba(15,23,42,.25)}
+.tcard-t{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.25rem;color:var(--head);line-height:1.2}
+.tcard-t a{color:inherit;text-decoration:none}
+.tcard-p{margin:0;color:var(--t2);font-size:var(--fs-body)}
+.tcard .lnk{align-self:flex-start;margin-top:auto}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+.peptopia-ftr{max-width:1200px;margin:0 auto;padding:6px 24px 26px;color:var(--t2);font-size:var(--fs-small);text-align:center}
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none!important}
+.pgt-pop{position:fixed;inset:0;background:rgba(6,40,36,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',sans-serif}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;color:var(--head)}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+@media (max-width:640px){
+ .peptopia-iconbtn,.peptopia-iconbtn img{width:34px;height:34px}
+ .navstrip img{width:34px;height:34px}
+ .logo{width:38px;height:38px}
+ main{padding:0 12px}
+ .row{padding:6px 12px;gap:9px}
+ .ric,.noic{width:22px}.ric{height:22px}
+ .day-h{padding:9px 12px}
+}
+@media (max-width:400px){
+ .peptopia-iconbtn,.peptopia-iconbtn img{width:32px;height:32px}
+ .navstrip img{width:32px;height:32px}
+ .logo{width:34px;height:34px}
+}
+</style>
+<style id="change-portal-responsive-print-standard">
+/* Standing responsive + print standard — LAST style block in the document; wins every tie. */
+html,body{overflow-x:clip}
+img,svg,table{max-width:100%}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .dia2{grid-template-columns:1fr}
+  .card,.day{padding:0}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@page{size:Letter;margin:0.6in}
+@media print{
+  html{font-size:10pt}
+  body{background:#fff!important;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .peptopia-hdr .icons,.navstrip,.pgt-stack,.pgt-pop{display:none!important}
+  .day{break-inside:auto;box-shadow:none}
+  .row{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  p,li{orphans:3;widows:3}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<body>
+<header class="peptopia-hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <a href="https://x-peps.com/admin-portal/" aria-label="Admin Portal" title="Admin Portal"><img class="logo" src="https://x-peps.com/btn-changeportal-holo.png" alt="Peptopia"></a>
+      <div class="wm"><div class="w1">PEPTOPIA</div><div class="w2">Change Portal</div></div>
+    </div>
+    <div class="icons">
+      <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/updates.html" aria-label="Phone" title="Phone"><img src="https://x-peps.com/btn-phone-holo.png" alt="Phone"></a>
+      <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/change-portal.html" aria-label="Monitor" title="Monitor"><img src="https://x-peps.com/btn-monitor-holo.png" alt="Monitor"></a>
+      <button class="peptopia-iconbtn" type="button" onclick="window.print()" aria-label="Print" title="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
+      <button class="peptopia-iconbtn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme"><img class="moon-i" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="sun-i" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="navstrip">
+    <a href="https://x-peps.com/admin-portal/change-log.html" aria-label="Change Log" title="Change Log"><img src="https://x-peps.com/btn-changelog-holo.png" alt="Change Log"></a>
+    <a href="https://x-peps.com/admin-portal/updates.html" aria-label="Updates" title="Updates"><img src="https://x-peps.com/btn-timeline-holo.png" alt="Updates"></a>
+    <a href="https://x-peps.com/admin-portal/open-board.html" aria-label="Open Board" title="Open Board"><img src="https://x-peps.com/btn-boards-holo.png" alt="Open Board"></a>
+    <a href="https://x-peps.com/admin-portal/va-changes-review.html" aria-label="VA Changes Review" title="VA Changes Review"><img src="https://x-peps.com/btn-corrections-holo.png" alt="VA Changes Review"></a>
+  </div>
+  <p class="intro">Every change tracker in one place — plus the admin collections.</p>
+  <div class="stats"><span class="stat"><b>4</b> trackers</span><span class="stat"><b>3</b> collections</span></div>
+  <section class="psec" id="sec-trackers" data-label="Trackers"><h2 class="sec-h">Trackers</h2>
+  <div class="tgrid">
+<article class="tcard" id="tcard-1" data-label="Change Log"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-changelog-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/change-log.html">Change Log</a></div></div><p class="tcard-p">Open change requests in your exact words, oldest first — completed ones are removed; the full record stays in the ledger.</p><a class="lnk" href="https://x-peps.com/admin-portal/change-log.html">Open</a></article>
+<article class="tcard" id="tcard-2" data-label="Updates"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-timeline-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/updates.html">Updates</a></div></div><p class="tcard-p">Every file changed, day by day over the last 7 days — numbered first to last, one line each.</p><a class="lnk" href="https://x-peps.com/admin-portal/updates.html">Open</a></article>
+<article class="tcard" id="tcard-3" data-label="Open Board"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-boards-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/open-board.html">Open Board</a></div></div><p class="tcard-p">Everything still open in one list — what it is, what it is waiting on, and any clock on it.</p><a class="lnk" href="https://x-peps.com/admin-portal/open-board.html">Open</a></article>
+<article class="tcard" id="tcard-4" data-label="VA Changes Review"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-corrections-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/va-changes-review.html">VA Changes Review</a></div></div><p class="tcard-p">Every change list emailed from your VA address, checked item by item against the live pages.</p><a class="lnk" href="https://x-peps.com/admin-portal/va-changes-review.html">Open</a></article>
+  </div></section>
+  <section class="psec" id="sec-collections" data-label="Admin Collections"><h2 class="sec-h">Admin Collections</h2>
+  <div class="tgrid">
+<article class="tcard" id="tcard-5" data-label="Icon Store"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-iconstore-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/icon-store.html">Icon Store</a></div></div><p class="tcard-p">The Icon Store — every approved bead master in the collection, in one place.</p><a class="lnk" href="https://x-peps.com/admin-portal/icon-store.html">Open</a></article>
+<article class="tcard" id="tcard-6" data-label="Image Directory"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-camera-purple.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/image-directory.html">Image Directory</a></div></div><p class="tcard-p">The Image Directory — the site's images gathered into one gallery.</p><a class="lnk" href="https://x-peps.com/admin-portal/image-directory.html">Open</a></article>
+<article class="tcard" id="tcard-7" data-label="Audio Library"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-audio-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/">Audio Library</a></div></div><p class="tcard-p">All your saved audio — the library opens from the bead in the Admin Portal header.</p><a class="lnk" href="https://x-peps.com/admin-portal/">Open</a></article>
+  </div></section>
+</main>
+<footer class="peptopia-ftr">Change Portal — every tracker, one door.</footer>
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Page index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="" width="34" height="34"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var h=document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+});
+(function(){
+  var pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'),
+      up=document.getElementById('pgtUp'), ret=document.getElementById('pgtReturn'),
+      savedY=null;
+  function build(){
+    list.innerHTML='';
+    document.querySelectorAll('.day').forEach(function(sec){
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.href='#'+sec.id; a.textContent=sec.getAttribute('data-label');
+      a.addEventListener('click',function(){ savedY=window.scrollY; ret.hidden=false; pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    });
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(e){ if(e.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') pop.classList.remove('open'); });
+  window.addEventListener('scroll',function(){ up.hidden = window.scrollY < 320; },{passive:true});
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  ret.addEventListener('click',function(){ if(savedY!==null){ window.scrollTo(0,savedY); } ret.hidden=true; });
+})();
+</script>
+</body>
+</html>

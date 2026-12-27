@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VA Changes Review — Peptopia Admin</title>
+<meta property="og:title" content="VA Changes Review">
+<meta property="og:image" content="https://x-peps.com/admin-portal/og-va-changes-review.png">
+<meta property="og:image:width" content="466">
+<meta property="og:image:height" content="153">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://x-peps.com/admin-portal/og-va-changes-review.png">
 <link rel="icon" type="image/png" href="/admin-portal/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/admin-portal/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,21 +17,22 @@
 <style>
   :root{
     --uw:100%; --fs-body:1rem; --fs-small:.8125rem;
-    --hdr:#c9d4f6;--bg:#e9edfb; --card:#FFFFFF; --card2:#FBFAFF; --ink:#241533; --muted:#5A5470;
-    --line:#E7E3F2; --head:#BE4B00; --shadow:0 2px 10px rgba(36,21,51,.07);
+    --hdr:#b5e6ea;--hdrbar:linear-gradient(135deg,#0FB5D6,#0891B2);--bg:#DFF5F0; --card:#FFFFFF; --card2:#EFFCFF; --ink:#083344; --muted:#155E75;
+    --line:#9ADCEA; --head:#0E7490; --shadow:0 2px 10px rgba(8,51,68,.08);
     --font-head:'Outfit',sans-serif;
   }
   html.dark{
-    --hdr:#1E1830;--bg:#14101F; --card:#1E1830; --card2:#251D3D; --ink:#F2EEFA; --muted:#B4ABD2;
-    --line:#3A2F5C; --head:#FF8A3D; --shadow:0 2px 12px rgba(0,0,0,.45);
+    --hdr:#07303D;--hdrbar:linear-gradient(135deg,#0A3A4A,#07303D);--bg:#06222B; --card:#0A2E3A; --card2:#0D3D4D; --ink:#ECFEFF; --muted:#A5F3FC;
+    --line:#155E75; --head:#22D3EE; --shadow:0 2px 12px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:var(--fs-body)}
   .wrap{max-width:1200px;width:100%;margin:0 auto;padding:16px 18px 34px}
-  .peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
+  .peptopia-hdr{background:var(--hdr);border-radius:14px;max-width:1200px;margin:10px auto 0;padding:0;box-shadow:0 10px 24px rgba(8,145,178,.28)}
+  .hdr-in{background:var(--hdrbar);border-radius:14px;display:flex;align-items:center;gap:12px;padding:5px 14px}
   .peptopia-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
   .peptopia-logo{width:44px;height:44px;border-radius:50%;display:block}
-  .peptopia-wordmark{font-family:var(--font-head);font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:var(--head)}
+  .peptopia-wordmark{font-family:var(--font-head);font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:#FFFFFF}
   .peptopia-nav{margin-left:auto;display:flex;gap:8px;align-items:center}
   .peptopia-iconbtn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0}
   .peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
@@ -44,8 +51,8 @@
   .ilabel{font-weight:600}
   .iev{color:var(--muted);font-size:.95rem;margin:2px 0 0}
   .ilink{margin:2px 0 0;font-size:var(--fs-small)}
-  .ilink a{color:#7C3AED;font-weight:600}
-  html.dark .ilink a{color:#C4B5FD}
+  .ilink a{color:#0891B2;font-weight:600}
+  html.dark .ilink a{color:#22D3EE}
   .chip{flex:0 0 auto;font-family:var(--font-head);font-weight:700;font-size:.68rem;letter-spacing:.05em;padding:3px 9px;border-radius:999px;margin-top:3px;white-space:nowrap}
   .chip.done{background:#DCFCE7;color:#166534}
   .chip.notdone{background:#FEE2E2;color:#991B1B}
@@ -62,12 +69,48 @@
   #gate h1{font-family:var(--font-head);font-weight:800;color:var(--head);font-size:1.3rem;margin:14px 0 4px}
   #gate p{color:var(--muted);font-size:.92rem;margin:0 0 16px}
   #gate input{width:120px;font-size:1.3rem;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-family:var(--font-head);font-weight:700;letter-spacing:.2em}
-  #gate button{display:block;margin:14px auto 0;background:#7C3AED;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-family:var(--font-head);font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px}
+  #gate button{display:block;margin:14px auto 0;background:#0891B2;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-family:var(--font-head);font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px}
   #gateErr{color:#DC2626;font-size:.85rem;min-height:1.2em;margin-top:10px}
   html.dark #gateErr{color:#F87171}
   #portalRoot{display:none}
   #portalRoot.unlocked{display:block}
   @media print{ #gate{display:none} #portalRoot{display:block} }
+
+.pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
+.pgt-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;text-decoration:none;border:0;background:none}
+.pgt-btn img{width:46px;height:46px;display:block;border-radius:50%}
+.pgt-return[hidden],.pgt-up[hidden]{display:none!important}
+.pgt-pop{position:fixed;inset:0;background:rgba(6,40,36,.66);z-index:10050;display:none;align-items:center;justify-content:center;padding:16px}
+.pgt-pop.open{display:flex}
+.pgt-card{background:#ffffff;color:#083344;border:1px solid #9ADCEA;border-radius:14px;max-width:min(430px,94vw);width:100%;max-height:82vh;overflow:auto;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:'DM Sans',sans-serif}
+.pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.pgt-card ol{margin:0;padding-left:22px}
+.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card a{color:inherit;text-decoration:none;font-weight:600}
+.pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.pgt-x img{width:34px;height:34px;display:block;border-radius:50%}
+</style>
+
+<style id="va-changes-review-responsive-print-standard">
+/* Standing responsive + print standard — LAST style block in the document; wins every tie. */
+html,body{overflow-x:clip}
+img,svg,table{max-width:100%}
+@media (max-width:640px){
+  .grid,.tgrid,.cmd-grid,.cards{grid-template-columns:1fr}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
+@page{size:Letter;margin:0.6in}
+@media print{
+  html{font-size:10pt}
+  body{background:#fff!important;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .peptopia-hdr .icons,.peptopia-hdr .peptopia-nav,.navstrip,.pgt-stack,.pgt-pop,.gate{display:none!important}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  p,li{orphans:3;widows:3}
+  a{color:inherit;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -85,7 +128,7 @@
 
 <div id="portalRoot">
 <div class="wrap">
-  <header class="peptopia-hdr">
+  <header class="peptopia-hdr"><div class="hdr-in">
     <a class="peptopia-brand" href="https://x-peps.com/admin-portal/">
       <img class="peptopia-logo" src="/admin-portal/apple-touch-icon.png" alt="">
       <span class="peptopia-wordmark">VA CHANGES REVIEW</span>
@@ -93,8 +136,7 @@
     <nav class="peptopia-nav">
       <button type="button" class="peptopia-iconbtn" onclick="window.print()" title="Print" aria-label="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button type="button" class="peptopia-iconbtn peptopia-theme-toggle" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/X-Peps/btn-moon.png?v=3" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/X-Peps/btn-sun.png?v=3" alt="Light theme"></button>
-    </nav>
-  </header>
+    </nav></div></header>
 
   <h1>VA Changes Review</h1>
   <p class="note">Every change list you emailed from your VA address (David.Carroll8@va.gov), checked item by item against the live pages on Dec 23, 2026. Nothing here was taken from the ledger or from memory — each verdict comes from the live page itself. Where a list was emailed in several versions, the final version is the one audited. Items about how something looks, animates, or behaves when clicked are marked CAN’T VERIFY when the page’s own code can’t settle them.</p>
@@ -107,8 +149,7 @@
 </div>
 
 <script>
-  (function(){try{if(localStorage.getItem('peptopia-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();
-  function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('peptopia-theme',d?'dark':'light');}catch(e){}}
+  function toggleTheme(){document.documentElement.classList.toggle('dark');}
   (function(){
     var gate=document.getElementById('gate'),root=document.getElementById('portalRoot'),
         input=document.getElementById('gateInput'),btn=document.getElementById('gateBtn'),
@@ -130,6 +171,42 @@
     btn.addEventListener('click',tryGate);
     input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){tryGate();}});
   })();
+</script>
+
+<div class="pgt-stack" id="pgtStack">
+  <button type="button" class="pgt-btn pgt-return" id="pgtReturn" hidden title="Back to where you were" aria-label="Back to where you were"><img src="https://x-peps.com/btn-return-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-index" id="pgtIndex" title="Open the index" aria-label="Open the index"><img src="https://x-peps.com/btn-book-holo.png" alt="" width="46" height="46"></button>
+  <button type="button" class="pgt-btn pgt-up" id="pgtUp" hidden title="Back to top" aria-label="Back to top"><img src="https://x-peps.com/btn-up-holo.png" alt="" width="46" height="46"></button>
+</div>
+<div class="pgt-pop" id="pgtPop" role="dialog" aria-modal="true" aria-label="Page index">
+  <div class="pgt-card">
+    <h3>Index <button type="button" class="pgt-x" id="pgtX" aria-label="Close index"><img src="https://x-peps.com/btn-close-holo.png" alt="" width="34" height="34"></button></h3>
+    <ol id="pgtList"></ol>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('pgtPop'), list=document.getElementById('pgtList'),
+      up=document.getElementById('pgtUp'), ret=document.getElementById('pgtReturn'),
+      savedY=null;
+  function build(){
+    list.innerHTML='';
+    document.querySelectorAll('h2').forEach(function(h,i){
+      if(!h.id){ h.id='pgt-h2-'+i; }
+      var li=document.createElement('li'), a=document.createElement('a');
+      a.href='#'+h.id; a.textContent=h.textContent.trim();
+      a.addEventListener('click',function(){ savedY=window.scrollY; ret.hidden=false; pop.classList.remove('open'); });
+      li.appendChild(a); list.appendChild(li);
+    });
+  }
+  document.getElementById('pgtIndex').addEventListener('click',function(){ build(); pop.classList.add('open'); });
+  document.getElementById('pgtX').addEventListener('click',function(){ pop.classList.remove('open'); });
+  pop.addEventListener('click',function(e){ if(e.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') pop.classList.remove('open'); });
+  window.addEventListener('scroll',function(){ up.hidden = window.scrollY < 320; },{passive:true});
+  up.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  ret.addEventListener('click',function(){ if(savedY!==null){ window.scrollTo(0,savedY); } ret.hidden=true; });
+})();
 </script>
 </body>
 </html>

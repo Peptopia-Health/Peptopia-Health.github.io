@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Change Portal</title>
 <meta property="og:title" content="Change Portal">
-<meta property="og:description" content="Every change tracker in one place — Change Log, Updates, Open Board and the VA Changes Review — plus the Icon Store, Image Directory and Audio Library.">
+<meta property="og:description" content="Every change tracker in one place — Change Log, Updates, Open Board, VA Changes Review, Kratom Orders, Shipments, Spend, Inventory and the Advice Log — plus the Icon Store, Image Directory and Audio Library.">
 <meta property="og:image" content="https://x-peps.com/admin-portal/og-change-portal-v2.png">
 <meta property="og:image:width" content="466">
 <meta property="og:image:height" content="153">
@@ -72,7 +72,6 @@ html[data-theme="dark"] .lnk{color:var(--pal-turq-lt)}
 .tcard-t{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.25rem;color:var(--head);line-height:1.2}
 .tcard-t a{color:inherit;text-decoration:none}
 .tcard-p{margin:0;color:var(--t2);font-size:var(--fs-body)}
-.tcard .lnk{align-self:flex-start;margin-top:auto}
 @media (max-width:640px){.tgrid{grid-template-columns:1fr}}
 .peptopia-ftr{max-width:1200px;margin:0 auto;padding:6px 24px 26px;color:var(--t2);font-size:var(--fs-small);text-align:center}
 .pgt-stack{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:9990;align-items:center}
@@ -102,6 +101,18 @@ html[data-theme="dark"] .lnk{color:var(--pal-turq-lt)}
  .navstrip img{width:32px;height:32px}
  .logo{width:34px;height:34px}
 }
+
+/* HDR-SHELL — header width == body content width (David, Dec 27, 2026; GDS header-width rule) */
+.hdr-shell{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.peptopia-hdr{max-width:none;margin:10px 0 0}
+@media (max-width:640px){.hdr-shell{padding:0 12px}}
+
+/* Portal cards — flex shelf, orphan centers; whole-card links (GUIDE §52, David, Dec 27, 2026) */
+.tgrid{display:flex;flex-wrap:wrap;justify-content:center}
+.tcard{flex:0 1 calc(50% - 9px);min-width:0;text-decoration:none;color:inherit;cursor:pointer}
+.tcard:hover{border-color:var(--pal-turq)}
+.tcard-p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.tcard{flex-basis:100%}.tcard-p{white-space:normal}}
 </style>
 <style id="change-portal-responsive-print-standard">
 /* Standing responsive + print standard — LAST style block in the document; wins every tie. */
@@ -129,43 +140,45 @@ img,svg,table{max-width:100%}
 </style>
 </head>
 <body>
-
-<body>
-<header class="peptopia-hdr">
+<div class="hdr-shell"><header class="peptopia-hdr">
   <div class="hdr-in">
     <div class="brand">
       <a href="https://x-peps.com/admin-portal/" aria-label="Admin Portal" title="Admin Portal"><img class="logo" src="https://x-peps.com/btn-changeportal-holo.png" alt="Peptopia"></a>
       <div class="wm"><div class="w1">PEPTOPIA</div><div class="w2">Change Portal</div></div>
     </div>
     <div class="icons">
+      <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/change-log.html" aria-label="Change Log" title="Change Log"><img src="https://x-peps.com/btn-changelog-holo.png" alt="Change Log"></a>
+      <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/open-board.html" aria-label="Open Board" title="Open Board"><img src="https://x-peps.com/btn-boards-holo.png" alt="Open Board"></a>
+      <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/va-changes-review.html" aria-label="VA Changes Review" title="VA Changes Review"><img src="https://x-peps.com/btn-corrections-holo.png" alt="VA Changes Review"></a>
       <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/updates.html" aria-label="Phone" title="Phone"><img src="https://x-peps.com/btn-phone-holo.png" alt="Phone"></a>
       <a class="peptopia-iconbtn" href="https://x-peps.com/admin-portal/change-portal.html" aria-label="Monitor" title="Monitor"><img src="https://x-peps.com/btn-monitor-holo.png" alt="Monitor"></a>
       <button class="peptopia-iconbtn" type="button" onclick="window.print()" aria-label="Print" title="Print"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
       <button class="peptopia-iconbtn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme"><img class="moon-i" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="sun-i" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
     </div>
   </div>
-</header>
+</header></div>
 <main>
-  <div class="navstrip">
-    <a href="https://x-peps.com/admin-portal/change-log.html" aria-label="Change Log" title="Change Log"><img src="https://x-peps.com/btn-changelog-holo.png" alt="Change Log"></a>
-    <a href="https://x-peps.com/admin-portal/updates.html" aria-label="Updates" title="Updates"><img src="https://x-peps.com/btn-timeline-holo.png" alt="Updates"></a>
-    <a href="https://x-peps.com/admin-portal/open-board.html" aria-label="Open Board" title="Open Board"><img src="https://x-peps.com/btn-boards-holo.png" alt="Open Board"></a>
-    <a href="https://x-peps.com/admin-portal/va-changes-review.html" aria-label="VA Changes Review" title="VA Changes Review"><img src="https://x-peps.com/btn-corrections-holo.png" alt="VA Changes Review"></a>
-  </div>
   <p class="intro">Every change tracker in one place — plus the admin collections.</p>
-  <div class="stats"><span class="stat"><b>4</b> trackers</span><span class="stat"><b>3</b> collections</span></div>
+  <div class="stats"><span class="stat"><b>9</b> trackers</span><span class="stat"><b>3</b> collections</span></div>
   <section class="psec" id="sec-trackers" data-label="Trackers"><h2 class="sec-h">Trackers</h2>
   <div class="tgrid">
-<article class="tcard" id="tcard-1" data-label="Change Log"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-changelog-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/change-log.html">Change Log</a></div></div><p class="tcard-p">Open change requests in your exact words, oldest first — completed ones are removed; the full record stays in the ledger.</p><a class="lnk" href="https://x-peps.com/admin-portal/change-log.html">Open</a></article>
-<article class="tcard" id="tcard-2" data-label="Updates"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-timeline-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/updates.html">Updates</a></div></div><p class="tcard-p">Every file changed, day by day over the last 7 days — numbered first to last, one line each.</p><a class="lnk" href="https://x-peps.com/admin-portal/updates.html">Open</a></article>
-<article class="tcard" id="tcard-3" data-label="Open Board"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-boards-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/open-board.html">Open Board</a></div></div><p class="tcard-p">Everything still open in one list — what it is, what it is waiting on, and any clock on it.</p><a class="lnk" href="https://x-peps.com/admin-portal/open-board.html">Open</a></article>
-<article class="tcard" id="tcard-4" data-label="VA Changes Review"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-corrections-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/va-changes-review.html">VA Changes Review</a></div></div><p class="tcard-p">Every change list emailed from your VA address, checked item by item against the live pages.</p><a class="lnk" href="https://x-peps.com/admin-portal/va-changes-review.html">Open</a></article>
+<a class="tcard" id="tcard-1" data-label="Change Log" href="https://x-peps.com/admin-portal/change-log.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-changelog-holo.png" alt=""><div class="tcard-t">Change Log</div></div><p class="tcard-p">Change requests in your exact words, oldest first.</p></a>
+<a class="tcard" id="tcard-2" data-label="Updates" href="https://x-peps.com/admin-portal/updates.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-timeline-holo.png" alt=""><div class="tcard-t">Updates</div></div><p class="tcard-p">Every file changed, day by day, last 7 days.</p></a>
+<a class="tcard" id="tcard-3" data-label="Open Board" href="https://x-peps.com/admin-portal/open-board.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-boards-holo.png" alt=""><div class="tcard-t">Open Board</div></div><p class="tcard-p">Everything still open, what it waits on, its clock.</p></a>
+<a class="tcard" id="tcard-4" data-label="VA Changes Review" href="https://x-peps.com/admin-portal/va-changes-review.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-corrections-holo.png" alt=""><div class="tcard-t">VA Changes Review</div></div><p class="tcard-p">VA change lists checked against the live pages.</p></a>
+<a class="tcard" id="tcard-5" data-label="Kratom Orders" href="https://x-peps.com/admin-portal/kratom-orders.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-orders-holo.png" alt=""><div class="tcard-t">Kratom Orders</div></div><p class="tcard-p">Every kratom order on record, dated, newest first.</p></a>
+<a class="tcard" id="tcard-6" data-label="Shipments & Tracking" href="https://x-peps.com/X-Peps/aftership-shipments-report.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-cart-holo.png" alt=""><div class="tcard-t">Shipments & Tracking</div></div><p class="tcard-p">Every package tracked, with live status.</p></a>
+<a class="tcard" id="tcard-7" data-label="Kratom Spend" href="https://x-peps.com/admin-portal/kratom-spend.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-chart-gold.png" alt=""><div class="tcard-t">Kratom Spend</div></div><p class="tcard-p">Kratom spending by vendor, per kilo and order.</p></a>
+<a class="tcard" id="tcard-8" data-label="Kratom Inventory" href="https://x-peps.com/admin-portal/kratom-inventory.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-database-holo.png" alt=""><div class="tcard-t">Kratom Inventory</div></div><p class="tcard-p">Kratom on hand and incoming, by vendor.</p></a>
+<a class="tcard" id="tcard-9" data-label="Advice Log" href="https://x-peps.com/investments/advice-log.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-advice-log-holo.png" alt=""><div class="tcard-t">Advice Log</div></div><p class="tcard-p">Every investment call, on the record.</p></a>
+
   </div></section>
   <section class="psec" id="sec-collections" data-label="Admin Collections"><h2 class="sec-h">Admin Collections</h2>
   <div class="tgrid">
-<article class="tcard" id="tcard-5" data-label="Icon Store"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-iconstore-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/icon-store.html">Icon Store</a></div></div><p class="tcard-p">The Icon Store — every approved bead master in the collection, in one place.</p><a class="lnk" href="https://x-peps.com/admin-portal/icon-store.html">Open</a></article>
-<article class="tcard" id="tcard-6" data-label="Image Directory"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-camera-purple.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/image-directory.html">Image Directory</a></div></div><p class="tcard-p">The Image Directory — the site's images gathered into one gallery.</p><a class="lnk" href="https://x-peps.com/admin-portal/image-directory.html">Open</a></article>
-<article class="tcard" id="tcard-7" data-label="Audio Library"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-audio-holo.png" alt=""><div class="tcard-t"><a href="https://x-peps.com/admin-portal/">Audio Library</a></div></div><p class="tcard-p">All your saved audio — the library opens from the bead in the Admin Portal header.</p><a class="lnk" href="https://x-peps.com/admin-portal/">Open</a></article>
+<a class="tcard" id="tcard-10" data-label="Icon Store" href="https://x-peps.com/admin-portal/icon-store.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-iconstore-holo.png" alt=""><div class="tcard-t">Icon Store</div></div><p class="tcard-p">Every approved bead master in one place.</p></a>
+<a class="tcard" id="tcard-11" data-label="Image Directory" href="https://x-peps.com/admin-portal/image-directory.html" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-camera-purple.png" alt=""><div class="tcard-t">Image Directory</div></div><p class="tcard-p">The site's images in one gallery.</p></a>
+<a class="tcard" id="tcard-12" data-label="Audio Library" href="https://x-peps.com/admin-portal/" target="_blank" rel="noopener"><div class="tcard-top"><img class="tcard-ico" src="https://x-peps.com/btn-audio-holo.png" alt=""><div class="tcard-t">Audio Library</div></div><p class="tcard-p">Saved audio, opened from the Admin header bead.</p></a>
+
   </div></section>
 </main>
 <footer class="peptopia-ftr">Change Portal — every tracker, one door.</footer>

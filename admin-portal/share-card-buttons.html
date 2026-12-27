@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Card Buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 24px 16px 48px; background: #f4f4f4; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { margin: 0 0 28px; color: #555; font-size: 14px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; }
+  .band { padding: 18px 14px; margin: 0 0 10px; overflow-x: auto; }
+  .band.white { background: #ffffff; border: 1px solid #ddd; }
+  .band.dark { background: #16181d; }
+  .band .tag { display: block; font-size: 12px; margin-bottom: 10px; }
+  .band.white .tag { color: #777; }
+  .band.dark .tag { color: #aaa; }
+  .cardrow { display: flex; align-items: flex-start; justify-content: center; gap: 14px; }
+  .refwrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .refbar { width: 12px; height: 80px; border: 1px solid #888; background: repeating-linear-gradient(180deg, #9a9a9a 0 9px, #e4e4e4 9px 10px); }
+  .refwrap span { font-size: 10px; color: #888; }
+  img.card { display: block; max-width: none; }
+  .liverow { text-align: center; margin: 0 0 18px; }
+  .liverow:last-child { margin-bottom: 4px; }
+  .livelab { display: block; font-size: 12px; margin-top: 7px; }
+  .band.white .livelab { color: #777; }
+  .band.dark .livelab { color: #aaa; }
+  .livebtn { display: inline-flex; align-items: center; height: 80px; border-radius: 999px;
+    border: 1.5px solid rgba(15,23,42,.28);
+    background: linear-gradient(180deg, #F2FDFD 0%, #DBF3F5 48%, #BFE5EA 100%);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -4px 7px rgba(0,0,0,.34), 0 9px 18px rgba(15,23,42,.38), 0 2px 4px rgba(15,23,42,.35);
+    text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: background .15s ease, filter .15s ease, box-shadow .08s ease, transform .05s ease; }
+  .livebtn img { width: 66px; height: 66px; margin-left: 9px; max-width: none; }
+  .livebtn .t { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 52px; line-height: 1; color: #F06000; margin-left: 14px; }
+  .livebtn:hover { background: linear-gradient(180deg, #FFFFFF 0%, #E8F9FA 48%, #D2EFF3 100%); filter: brightness(1.05); }
+  .livebtn:active { transform: translateY(2px);
+    background: linear-gradient(180deg, #D9F0F2 0%, #C2E4E8 55%, #A9D6DC 100%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.6), inset 0 -2px 4px rgba(0,0,0,.32), 0 3px 7px rgba(15,23,42,.32); }
+</style>
+</head>
+<body>
+<h1>Share Card Buttons</h1>
+<p class="note">The five cards drawn in the admin glass-button shape. Each is shown at its true size; the striped bar beside each card is exactly 80 px tall.</p>
+
+<h2>Updates — shown at 300 × 80 · file 900 × 240</h2>
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-updates-btn.png" width="300" height="80" style="width:300px;height:80px;max-width:none" alt="Updates share card in the admin button shape, 300 by 80 pixels"></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-updates-btn.png" width="300" height="80" style="width:300px;height:80px;max-width:none" alt="Updates share card in the admin button shape, 300 by 80 pixels"></div>
+</div>
+
+<h2>Orders — shown at 270 × 80 · file 810 × 240</h2>
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-orders-btn.png" width="270" height="80" style="width:270px;height:80px;max-width:none" alt="Orders share card in the admin button shape, 270 by 80 pixels"></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-orders-btn.png" width="270" height="80" style="width:270px;height:80px;max-width:none" alt="Orders share card in the admin button shape, 270 by 80 pixels"></div>
+</div>
+
+<h2>Lucky — shown at 235 × 80 · file 705 × 240</h2>
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-lucky-btn.png" width="235" height="80" style="width:235px;height:80px;max-width:none" alt="Lucky share card in the admin button shape, 235 by 80 pixels"></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-lucky-btn.png" width="235" height="80" style="width:235px;height:80px;max-width:none" alt="Lucky share card in the admin button shape, 235 by 80 pixels"></div>
+</div>
+
+<h2>Serene — shown at 266 × 80 · file 798 × 240</h2>
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-serene-btn.png" width="266" height="80" style="width:266px;height:80px;max-width:none" alt="Serene share card in the admin button shape, 266 by 80 pixels"></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-serene-btn.png" width="266" height="80" style="width:266px;height:80px;max-width:none" alt="Serene share card in the admin button shape, 266 by 80 pixels"></div>
+</div>
+
+<h2>Legality — shown at 293 × 80 · file 879 × 240</h2>
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-legality-btn.png" width="293" height="80" style="width:293px;height:80px;max-width:none" alt="Legality share card in the admin button shape, 293 by 80 pixels"></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="cardrow"><div class="refwrap"><div class="refbar"></div><span>80 px</span></div><img class="card" src="mockup-legality-btn.png" width="293" height="80" style="width:293px;height:80px;max-width:none" alt="Legality share card in the admin button shape, 293 by 80 pixels"></div>
+</div>
+
+<h1 style="margin-top:44px">Live Buttons</h1>
+<p class="note">Press them — they move. These are real buttons, not pictures: the color lifts under a mouse or finger, and a press pushes the button down, the same as the admin buttons. Each one opens its page.</p>
+
+<div class="band white">
+  <span class="tag">On white</span>
+  <div class="liverow"><a class="livebtn" style="width:300px" href="https://x-peps.com/admin-portal/updates.html"><img src="../btn-timeline-holo.png" alt=""><span class="t">Updates</span></a><span class="livelab">Updates — 300 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:270px" href="https://x-peps.com/admin-portal/kratom-orders.html"><img src="../btn-orders-holo.png" alt=""><span class="t">Orders</span></a><span class="livelab">Orders — 270 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:235px" href="https://x-peps.com/X-Peps/lucky-herbals-strain-guide.html"><img src="../btn-book-holo.png" alt=""><span class="t">Lucky</span></a><span class="livelab">Lucky — 235 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:266px" href="https://x-peps.com/X-Peps/serene-kratom-strain-guide.html"><img src="../btn-book-holo.png" alt=""><span class="t">Serene</span></a><span class="livelab">Serene — 266 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:293px" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html"><img src="../X-Peps/btn-medcross-holo.png" alt=""><span class="t">Legality</span></a><span class="livelab">Legality — 293 × 80</span></div>
+</div>
+<div class="band dark">
+  <span class="tag">On dark</span>
+  <div class="liverow"><a class="livebtn" style="width:300px" href="https://x-peps.com/admin-portal/updates.html"><img src="../btn-timeline-holo.png" alt=""><span class="t">Updates</span></a><span class="livelab">Updates — 300 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:270px" href="https://x-peps.com/admin-portal/kratom-orders.html"><img src="../btn-orders-holo.png" alt=""><span class="t">Orders</span></a><span class="livelab">Orders — 270 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:235px" href="https://x-peps.com/X-Peps/lucky-herbals-strain-guide.html"><img src="../btn-book-holo.png" alt=""><span class="t">Lucky</span></a><span class="livelab">Lucky — 235 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:266px" href="https://x-peps.com/X-Peps/serene-kratom-strain-guide.html"><img src="../btn-book-holo.png" alt=""><span class="t">Serene</span></a><span class="livelab">Serene — 266 × 80</span></div>
+  <div class="liverow"><a class="livebtn" style="width:293px" href="https://x-peps.com/X-Peps/kratom-legality-by-state.html"><img src="../X-Peps/btn-medcross-holo.png" alt=""><span class="t">Legality</span></a><span class="livelab">Legality — 293 × 80</span></div>
+</div>
+
+<script>document.addEventListener('touchstart', function(){}, {passive:true});</script>
+</body>
+</html>

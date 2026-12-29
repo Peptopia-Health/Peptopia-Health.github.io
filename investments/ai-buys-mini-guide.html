@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Buys — Mini Guide No. 2 · December 28, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#BFE8E6;--paper:#ffffff;--ink:#12312e;--ink-soft:#40605c;--hdr:#BFE8E6;
+--line:#bcdcd9;--card:#f2faf9;--orange:#F06000;--green:#1e7a3c;--green-b:#2E9E63;
+--red:#c92a2a;--blue:#1c6fb8;--chip:#e6f4f2;--th-bg:#dff2f0}
+html[data-theme="dark"]{--bg:#0c1f1d;--paper:#142826;--ink:#e6f4f2;--ink-soft:#a5c4c0;
+--line:#27514d;--card:#183331;--chip:#1a3835;--th-bg:#1a3835;--hdr:#123a37}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.45;padding:0 10px 26px}
+h1,h2,h3,.outfit{font-family:'Outfit',sans-serif}
+.wrap{max-width:1060px;margin:0 auto}
+.hdr{max-width:1060px;margin:0 auto;background:var(--hdr);border-radius:0 0 16px 16px;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hdr .wm{font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:.14em;font-size:.85rem}
+.hdr .wm small{display:block;font-weight:600;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.hdr .sp{flex:1}
+.hdr .tag{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:2px solid rgba(18,49,46,.35);background:rgba(255,255,255,.4);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.theme-btn svg{width:19px;height:19px;stroke:#12312e;fill:none;stroke-width:2;stroke-linecap:round}
+.masthead{background:var(--paper);margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:16px 20px 12px;text-align:center}
+.kicker{font-family:'Outfit',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:2.2px;color:var(--orange);text-transform:uppercase}
+.masthead h1{font-size:clamp(28px,5.4vw,44px);font-weight:800;line-height:1.05;margin:6px 0 4px}
+.dateline{color:var(--ink-soft);font-size:13.5px}
+.rule{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:5px;margin:12px 0 0}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
+section h2{font-size:20px;font-weight:800;margin-bottom:2px}
+section h2 .no{color:var(--orange);margin-right:8px}
+.dek{color:var(--ink-soft);font-size:13.5px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat .v{font-family:'Outfit',sans-serif;font-weight:800;font-size:21px}
+.stat .l{font-size:12px;color:var(--ink-soft)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.bar-lab{flex:0 0 150px;font-weight:500}
+.bar-track{flex:1;background:var(--chip);border-radius:7px;height:17px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:7px}
+.bar-val{flex:0 0 205px;color:var(--ink-soft);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th{background:var(--th-bg);font-family:'Outfit',sans-serif;text-align:left;padding:6px 9px;border:1px solid var(--line)}
+td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+.pos{color:var(--green-b);font-weight:700}.neg{color:var(--red);font-weight:700}
+.callout{border-left:5px solid var(--green-b);background:var(--card);border-radius:0 12px 12px 0;padding:10px 13px;margin:10px 0;font-size:13.5px}
+.callout.warn{border-left-color:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.mini h3{font-size:15.5px;margin-bottom:4px}
+.mini p,.mini li{font-size:13px}
+ul.tight{margin:0 0 4px 17px}ul.tight li{margin:3px 0}
+.srcs{font-size:12.5px;color:var(--ink-soft)}
+.foot{color:var(--ink-soft);font-size:12px;text-align:center;margin-top:14px}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.bar-lab{flex-basis:104px}.bar-val{flex-basis:126px}}
+@page{size:Letter;margin:0.3in}
+@media print{
+  body{background:#fff;padding:0;font-size:11.5px;line-height:1.32;zoom:0.83}
+  .theme-btn{display:none}
+  .hdr{border:1px solid #bbb;border-radius:0;padding:6px 12px}
+  .masthead{margin-top:6px;padding:9px 14px 7px}
+  .masthead h1{font-size:25px}
+  .dateline{font-size:11.5px}
+  .rule{margin-top:7px}
+  section{break-inside:avoid;margin-top:7px;padding:8px 13px}
+  section h2{font-size:15.5px}
+  .dek{font-size:11px;margin-bottom:4px}
+  .stats{margin-top:6px;gap:7px}
+  .stat{padding:6px 8px}
+  .stat .v{font-size:16px}
+  .stat .l{font-size:10.5px}
+  .callout{padding:7px 10px;margin:6px 0;font-size:11.5px}
+  .bar-row{margin:3px 0;font-size:11px}
+  .bar-track{height:12px}
+  .bar-lab{flex-basis:118px}
+  .bar-val{flex-basis:250px;font-size:10.5px}
+  table{font-size:11.5px;margin:5px 0}
+  th,td{padding:4px 7px}
+  .mini{padding:7px 10px}
+  .mini h3{font-size:13px}
+  .mini p,.mini li{font-size:11px}
+  .srcs{font-size:10.5px}
+  .foot{margin-top:8px;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <span class="wm">PEPTOPIA<small>INVESTMENTS</small></span>
+  <span class="sp"></span>
+  <span class="tag">Mini Guide No. 2 — follows the AI Rotation Report</span>
+  <button class="theme-btn" aria-label="Toggle dark / light theme" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><svg viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2z"/></svg></button>
+</header>
+<div class="wrap">
+<div class="masthead">
+  <div class="kicker">Poster Collection Companion</div>
+  <h1>The December 28 AI Buys</h1>
+  <div class="dateline">Monday, December 28, 2026 · $41,147 deployed · NVDA · SPCX · ANT — measured against the Motley Fool Superscore chart</div>
+  <div class="rule"></div>
+</div>
+
+<section>
+  <h2><span class="no">1</span>What you bought</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">NVDA +71.815 sh</div><div class="l">$139.25 · $10,000 · now 238.096 sh, avg ≈ $143.16</div></div>
+    <div class="stat"><div class="v">SPCX 100 sh</div><div class="l">$155.88 · $15,588 · new position</div></div>
+    <div class="stat"><div class="v">ANT 100 sh</div><div class="l">$155.59 · $15,559 · new position, bought in full</div></div>
+  </div>
+  <div class="callout"><b>Exposure after the fills (Dec 28 basis):</b> (1) Raw direct SI ≈ <b>$48,714</b> — NVDA ≈ $33,155 + ANT $15,559. (2) SI-adjacent ≈ <b>$176,874</b> (Dec 23 basis, unchanged). Fidelity $657,245 is the risk book; TSP $512,713 untouched — the safety net did not move.</div>
+</section>
+
+<section>
+  <h2><span class="no">2</span>The chart — Fool Superscores</h2>
+  <p class="dek">Your screenshot is the Motley Fool scoreboard: Hidden Gems grades fundamentals and financial strength; Rule Breakers grades disruptive leadership. Scores run 0–100. A dash means that team has not scored the stock.</p>
+  <div class="bar-row"><span class="bar-lab">NVDA — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:99%;background:#2E9E63"></span></span><span class="bar-val">99 · Rule Breakers 90 · $141.85 · $3.40T · Moderate</span></div>
+  <div class="bar-row"><span class="bar-lab">LLY — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:89%;background:#2E9E63"></span></span><span class="bar-val">89 · Rule Breakers 97 · $1,346.24 · held already</span></div>
+  <div class="bar-row"><span class="bar-lab">ANT — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:84%;background:#e8a13a"></span></span><span class="bar-val">84 · Rule Breakers — · $154.16 · −1.84% on the day</span></div>
+  <div class="bar-row"><span class="bar-lab">SPCX — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:77%;background:#e8a13a"></span></span><span class="bar-val">77 · Rule Breakers — · $154.47 · lowest score of your three buys</span></div>
+  <div class="bar-row"><span class="bar-lab">CVX — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:72%;background:#8fb8b2"></span></span><span class="bar-val">72 · Rule Breakers 72 · $213.21 · +1.66% · maintenance holding</span></div>
+  <div class="bar-row"><span class="bar-lab">RKLB — Hidden Gems</span><span class="bar-track"><span class="bar-fill" style="width:71%;background:#8fb8b2"></span></span><span class="bar-val">71 · Rule Breakers 82 · $54.21 · −3.96% · Aggressive · not held</span></div>
+  <p class="dek" style="margin-top:8px">NVDA carries the highest combined score on the board (99 + 90 = 189). The Fool's own Dec 4, 2026 Superscore article had NVDA tied for first across thousands of stocks. LLY is second on your board — and you already own it.</p>
+</section>
+
+<section>
+  <h2><span class="no">3</span>Your fill vs. your line vs. the chart</h2>
+  <table>
+    <tr><th>Buy</th><th>Your line</th><th>Chart price</th><th>You paid</th><th>Read</th></tr>
+    <tr><td><b>NVDA</b></td><td>$143</td><td>$141.85</td><td><b>$139.25</b></td><td class="pos">Under both — best fill of the day</td></tr>
+    <tr><td><b>SPCX</b></td><td>$155</td><td>$154.47</td><td><b>$155.88</b></td><td class="neg">+$0.88 over your line (+0.6%)</td></tr>
+    <tr><td><b>ANT</b></td><td>$155</td><td>$154.16</td><td><b>$155.59</b></td><td class="neg">+$0.59 over your line (+0.4%)</td></tr>
+  </table>
+  <div class="callout warn"><b>Verdict:</b> the chart fully backs the NVDA add — top score on both Fool boards, and MarketBeat's 57-analyst consensus is Moderate Buy with a $247.19 average target; even the lowest target, $154, sits above your $139.25 fill. SPCX and ANT are conviction buys the chart only partly scores: one board each, and ANT was bought in full ahead of the January 5 lock-up unlock instead of split around it. That is your AI-max override to make — the lines were reference guides, and both fills landed within 1% of them.</div>
+</section>
+
+<section>
+  <h2><span class="no">4</span>What to watch</h2>
+  <div class="grid2">
+    <div class="mini"><h3>Dates</h3>
+      <ul class="tight">
+        <li><b>Jan 5, 2027</b> — ANT lock-up unlock (303M sh); further unlocks Jan 19 + Feb 2. Expect ANT volatility; a headline-free dip is your pattern, not a sell signal.</li>
+        <li><b>Daily</b> — NVDA + SPCX posters refresh each morning with the new positions.</li>
+      </ul>
+    </div>
+    <div class="mini"><h3>Thinking</h3>
+      <ul class="tight">
+        <li>Patience is the mandate: lines set in advance, dips at the lines are buy zones, no panic trims.</li>
+        <li>What changes the picture: a thesis break (export licence revoked, guidance cut), not a red day. ANT −1.84% and SPCX −0.44% on the chart are weather, not climate.</li>
+        <li>TSP stays the floor. Every dollar of risk taken today sits in Fidelity, where you said it belongs.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="srcs" style="margin-top:8px">Sources: your Motley Fool Superscore chart (screenshot, Dec 28, 2026); Motley Fool, “The Motley Fool Scored Thousands of Stocks Two Ways” (Dec 4, 2026); MarketBeat NVDA forecast page — consensus Moderate Buy, 57 analysts, avg target $247.19, low $154 (updated Dec 28, 2026); Fidelity fill alerts, Dec 28, 2026. Advice only — Muse never trades.</p>
+</section>
+<p class="foot">Mini Guide No. 2 · Companion to the NVDA + SPCX poster collection · December 28, 2026</p>
+</div>
+</body>
+</html>

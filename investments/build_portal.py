@@ -332,6 +332,14 @@ RETIRE = (
     + f'<p class="card-note">{esc(PD["retirement"]["source"])}.</p></div>'
 )
 
+# ===== AI BUYS MINI GUIDE LINK (David's order, Dec 29, 2026) =====
+# The poster-companion link row in the template below (NVDA poster · SPCX
+# poster · Advice Log) also carries a standing link to
+# ai-buys-mini-guide.html — "AI Buys — Mini Guide No. 2", the Dec 28, 2026
+# mini guide David viewed in chat and ordered onto the portal ("Include
+# with my portal."). The guide file is published alongside the portal at
+# investments/ai-buys-mini-guide.html; keep the link standing.
+
 # ===== BUY LINES (David's order, Dec 29, 2026) =====
 # The Buy Lines chart David had built in chat on Dec 28, 2026, made a standing
 # portal section at his order ("Add this to my finance portal as a new
@@ -621,6 +629,7 @@ __DATES__
 
   <a class="poster-link" href="nvda.html">📈 Today's NVDA Daily Poster <span>Open →</span></a>
   <a class="poster-link" href="spacex.html">🚀 SpaceX Watch — SPCX Poster <span>Open →</span></a>
+  <a class="poster-link" href="ai-buys-mini-guide.html">📘 AI Buys — Mini Guide No. 2 <span>Open →</span></a>
   <a class="poster-link" href="advice-log.html">📒 Investment Advice Log — Every Recommendation, Logged <span>Open →</span></a>
 
 __BUYLINES__

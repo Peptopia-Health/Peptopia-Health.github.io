@@ -6,7 +6,7 @@
 # 2. **UPPER-LEFT ICON RULE — PORTAL-LINK + NO HOME BUTTON (Dec 14, 2026, PERMANENT).** A page's upper-left brand icon links to the INDEX or PORTAL associated with that page's content — never the homepage (unless David names that page for it). Because the brand icon is already the way back, the header carries **NO separate home button/icon** — one home pointer only. **Recorded exception (Dec 12, 2026):** Research Guides keep their two-target setup — top-left brand icon → https://x-peps.com (home), and a home icon → the Research Guides (X-Peps) portal — because the two icons point at DIFFERENT targets and are not duplicates.
 # 3. **UNIVERSAL TOP SET (Nov 20, 2026; two-row restatement Dec 14, 2026).** Every page header's TOP row carries ONLY the default universal set: the brand icon (upper-left, per rule 2) + the **print** button + the **theme** toggle. Print and theme are ALWAYS present. **Poster exception (Nov 20, 2026):** the investment posters (NVDA/SPCX family) carry NO print button — David ordered it removed after a runaway print job; that exception applies to the posters only and is never silently extended to other pages.
 # 4. **TOPIC ICONS — SECOND ROW, CENTERED (Nov 21 + Dec 14, 2026, PERMANENT).** Page/topic-focused custom icons sit at the top of the page in a SECOND row below the header — the page-nav strip — CENTERED, in their own in-flow container before the content. They never crowd the top row, never live inside the title text, and are NEVER deleted or moved to make room; when a page grows, the strip grows. Each keeps its own link/function, and after a jump a return arrow (bottom-right) returns the reader to their recorded scroll point.
-# 5. **FAVICON RULE (Nov 27, 2026, PERMANENT).** Every page declares BOTH `rel="icon"` AND `rel="apple-touch-icon"` pointing at THAT PAGE'S OWN round transparent theme icon (the same bead family as its header brand icon). Never the generic site icon, never another page's or family's icon. `og:image` is a separate system (opaque share card, never an icon).
+# 5. **FAVICON RULE (Nov 27, 2026, PERMANENT).** Every page declares BOTH `rel="icon"` AND `rel="apple-touch-icon"` pointing at THAT PAGE'S OWN round transparent theme icon (the same bead family as its header brand icon). Never the generic site icon, never another page's or family's icon. `og:image` is a separate system — the share card — the admin glass button at 50 CSS px, which SHOWS this same page icon on the card (SHARE CARD BUTTON-50 STANDARD, Dec 27, 2026).
 # 6. **WORDMARK (Dec 14, 2026, PERMANENT).** The header wordmark is `PEPTOPIA` at .82rem / 800 / .14em, one line, nowrap, with the section tagline at .48rem / 600 / .3em uppercase beneath it. Never "PEPTOPIA HEALTH, LLC" in a header, and no bespoke per-family wordmark variants (no custom classes or px sizes).
 # 7. **STANDARD MASTERS — NO SUBSTITUTES.** Print is ALWAYS `btn-print-holo.png`; search is ALWAYS `btn-search-holo.png` (the universal search icon, Dec 14, 2026); cart is `btn-cart-holo.png`. Use the permanent masters from the Icon Masters store / your_files — never a flat or look-alike variant.
 # 8. **BLACK SQUARE RULE (Nov 11 + Nov 26, 2026, PERMANENT).** ZERO `filter:drop-shadow()` anywhere on an iPhone-facing page — iOS Safari paints a black square at the document's top-left. Depth comes from the artwork + round `box-shadow`. A fix is done only when the whole page greps to 0.
@@ -23,6 +23,13 @@ watch list · Key Dates · NVIDIA chart & position · Retirement picture.
 Data: Yahoo chart API JSON in /tmp (nvda-daily.json, nvda-1d.json, nvda-5d.json)
 for the NVDA chart; ~/workspace/finances/balances.json for headline balances;
 ~/workspace/investments/portal-data.json for breakdowns and plan content.
+
+MERGE LAW (Dec 24, 2026, PERMANENT): this builder regenerates ONLY its own
+template sections. Before writing, it splices every live <h2 class="sec-h">
+section it does not own (above all the Quiet-Day Watch section) in from the
+fresh live base ($PORTAL_BASE_FILE, else a guard.py begin fetch), byte-
+identical, and FAILS LOUDLY rather than drop one. See the MERGE LAW block at
+the end of this file. Never remove or bypass it.
 
 GRAPHICS-FIRST (David, Dec 6 + Dec 10, 2026, PERMANENT): every section of the
 poster carries a visual — hero graphic, decision-strip stat cells, the 1-year
@@ -291,7 +298,7 @@ _aiex = (kv(_ai['direct_label'], money(_ai['direct']) + ' · ' + _ai['direct_pct
          + kv(_ai['combined_label'], money(_ai['combined']) + ' · ' + _ai['combined_pct']))
 ROTATION = f'''  <h2 class="sec-h">The Rotation</h2>
   <div class="card"><h2>The Mandate</h2><p class="card-p">{esc(PD['rotation']['mandate'])}</p></div>
-  <div class="card"><h2>SI Exposure — The SI-MAX Pair</h2>{_aiex}<p class="card-note">{esc(_ai['note'])}</p><p class="card-note">{esc(_ai['as_of'])}.</p></div>
+  <div class="card"><h2>AI Exposure — The AI-MAX Pair</h2>{_aiex}<p class="card-note">{esc(_ai['note'])}</p><p class="card-note">{esc(_ai['as_of'])}.</p></div>
   <div class="grid2">
     <div class="card"><h2>Order of Operations</h2><ol class="steps">{_steps}</ol></div>
     <div class="card"><h2>The Rotation Pool</h2>{_pool}<p class="card-note">{esc(PD['rotation']['pool_note'])}</p></div>
@@ -323,6 +330,50 @@ RETIRE = (
     '  <h2 class="sec-h">Retirement — The Picture</h2>\n  <div class="card">'
     + ''.join(kv(k, esc(v)) for k, v in PD['retirement']['rows'])
     + f'<p class="card-note">{esc(PD["retirement"]["source"])}.</p></div>'
+)
+
+# ===== BUY LINES (David's order, Dec 29, 2026) =====
+# The Buy Lines chart David had built in chat on Dec 28, 2026, made a standing
+# portal section at his order ("Add this to my finance portal as a new
+# section. Update each time the page updates."). Every portal build runs
+# build_buy_lines.py first — it regenerates buy-lines-chart.png and
+# buy-lines-data.json from the recorded positions (David's reported fills,
+# held as data in build_buy_lines.py) at fresh closes — then this block
+# renders the chart + the cost-vs-current table from that JSON. If the
+# generator fails, the build FAILS LOUDLY: never publish a portal carrying a
+# stale Buy Lines section.
+import subprocess as _blsp
+_blr = _blsp.run(['python3', '/home/hatch/workspace/investments/build_buy_lines.py'],
+                 capture_output=True, text=True)
+if _blr.returncode != 0:
+    raise SystemExit('BUY LINES: build_buy_lines.py failed — refusing to '
+                     'publish a portal with a stale Buy Lines section. '
+                     + (_blr.stdout or '') + (_blr.stderr or ''))
+print(_blr.stdout.strip())
+BLD = json.load(open('/home/hatch/workspace/investments/buy-lines-data.json'))
+
+def _bl_money(v, dec=2):
+    return ('−$' if v < 0 else '$') + f'{abs(v):,.{dec}f}'
+
+def _bl_row(h):
+    gap = f"{_bl_money(h['diff'])} ({h['diff_pct']:+.1f}%)"
+    return (f"<tr><td><b>{esc(h['sym'])}</b> — {esc(h['name'])}</td>"
+            f"<td>{_bl_money(h['avg_cost'])}</td>"
+            f"<td>{_bl_money(h['current'])}</td><td>{gap}</td>"
+            f"<td>{_bl_money(h['pos_diff'], 0)}</td></tr>")
+
+BUYLINES = (
+    '  <h2 class="sec-h">Buy Lines — Cost vs Current Price</h2>\n'
+    '  <div class="card">'
+    '<a href="buy-lines-chart.png" target="_blank" rel="noopener" aria-label="Open the buy lines chart full size">'
+    '<img src="buy-lines-chart.png" alt="Buy lines chart — your average cost vs the current price for NVDA, SPCX and ANT" '
+    'style="width:100%;max-width:760px;display:block;margin:0 auto;border-radius:10px"></a>'
+    '<table class="pt" style="margin-top:12px;font-size:13px"><tr><th>Holding</th>'
+    '<th>Avg cost</th><th>Current</th><th>Gap / share</th><th>Position</th></tr>'
+    + ''.join(_bl_row(h) for h in BLD['holdings'])
+    + '</table>'
+    + f'<p class="card-note">Prices through {esc(BLD["as_of"])} · {esc(BLD["fills_note"])} · '
+      'This chart and table rebuild on every portal update — the positions change only when David reports new fills.</p></div>'
 )
 
 html = r'''<!DOCTYPE html>
@@ -572,6 +623,8 @@ __DATES__
   <a class="poster-link" href="spacex.html">🚀 SpaceX Watch — SPCX Poster <span>Open →</span></a>
   <a class="poster-link" href="advice-log.html">📒 Investment Advice Log — Every Recommendation, Logged <span>Open →</span></a>
 
+__BUYLINES__
+
 __RETIRE__
 
   <p class="foot">Finance Portal · Balances: Plaid read and tsp.gov, as dated in each section · NVDA chart data through the latest session · Research summary for your own portfolio — not financial advice.</p>
@@ -802,7 +855,7 @@ draw();
 import base64
 graphic_b64 = base64.b64encode(open('/home/hatch/workspace/investments/nvda-header-graphic.webp','rb').read()).decode()
 html = html.replace('__DATA__', DATA).replace('__TODAY__', today_str)
-html = (html.replace('__HERO__', HERO).replace('__POSTERS__', POSTERS).replace('__ACCOUNTS__', ACCOUNTS).replace('__HOLDINGS__', HOLDINGS).replace('__ROTATION__', ROTATION).replace('__WATCH__', WATCH).replace('__DATES__', DATES).replace('__RETIRE__', RETIRE))
+html = (html.replace('__HERO__', HERO).replace('__POSTERS__', POSTERS).replace('__ACCOUNTS__', ACCOUNTS).replace('__HOLDINGS__', HOLDINGS).replace('__ROTATION__', ROTATION).replace('__WATCH__', WATCH).replace('__DATES__', DATES).replace('__RETIRE__', RETIRE).replace('__BUYLINES__', BUYLINES))
 html = html.replace('__ATH__', ATH_HTML)
 html = html.replace('src="nvda-header-graphic.webp"', f'src="data:image/webp;base64,{graphic_b64}"')
 
@@ -814,5 +867,80 @@ if 'finIndexToggle' in html and '<div class="peptopia-vfoot">' not in html:  # D
         + "<script>\nfunction finIndexToggle(e){e.stopPropagation();var p=document.getElementById('finIndexPanel');if(!p)return;var open=p.hasAttribute('hidden');if(open){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded',open?'true':'false');}\ndocument.addEventListener('click',function(e){var p=document.getElementById('finIndexPanel');if(p&&!p.hasAttribute('hidden')&&!e.target.closest('.fin-index-panel')&&!e.target.closest('.fin-index-btn')){p.setAttribute('hidden','');var b=document.querySelector('.fin-index-btn');if(b)b.setAttribute('aria-expanded','false');}});\n</script>" + '\n</body>')
 OG153 = '<meta property="og:image" content="https://x-peps.com/investments/og-investments.jpg"><meta property="og:image:width" content="745"><meta property="og:image:height" content="153">'
 if 'og:image' not in html: html = html.replace('</head>', OG153 + '</head>', 1)
+
+# ── MERGE LAW — PRESERVE FOREIGN SECTIONS (Dec 24, 2026, PERMANENT) ─────────
+# This builder owns ONLY the sections in its template. Any <h2 class="sec-h">
+# section present in the LIVE page but NOT emitted by this template belongs to
+# another job (above all the Quiet-Day Watch section, owned by the
+# crwv-avgo-quiet-day-watch job) and is carried over BYTE-IDENTICAL at its
+# live position. The base is the fresh live page: $PORTAL_BASE_FILE when set
+# (the NVDA poster job passes its guard.py begin copy), otherwise this build
+# fetches it itself via guard.py begin. A build that cannot obtain the base,
+# or cannot preserve a foreign section, FAILS LOUDLY and writes nothing — it
+# never silently drops a section. (Root cause, Dec 24, 2026: the old
+# wholesale regeneration silently deleted the live Quiet-Day Watch section.)
+import os, re, subprocess, sys, tempfile
+
+def _h2_sections(page):
+    """[(heading, start, end)] per <h2 class="sec-h"> block; a block runs from
+    its <h2> to the next <h2 class="sec-h"> or to end of page."""
+    marks = [(m.group(1), m.start()) for m in
+             re.finditer(r'<h2 class="sec-h">([^<]+)</h2>', page)]
+    return [(h, s, marks[i + 1][1] if i + 1 < len(marks) else len(page))
+            for i, (h, s) in enumerate(marks)]
+
+_base_file = os.environ.get('PORTAL_BASE_FILE')
+if not _base_file:
+    _bd = tempfile.mkdtemp(prefix='portal-base-')
+    _base_file = os.path.join(_bd, 'index.html')
+    _r = subprocess.run([sys.executable,
+                         '/home/hatch/workspace/version-control/guard.py',
+                         'begin', '--repo', 'main', '--path',
+                         'investments/index.html', '--out', _base_file],
+                        capture_output=True, text=True)
+    if _r.returncode != 0:
+        raise SystemExit('MERGE LAW: could not fetch the fresh live base via '
+                         'guard.py begin — refusing to regenerate the portal '
+                         'wholesale. ' + (_r.stdout or '') + (_r.stderr or ''))
+_base_html = pathlib.Path(_base_file).read_text()
+_base_secs = _h2_sections(_base_html)
+_own = {h for h, _, _ in _h2_sections(html)}
+_base_order = [h for h, _, _ in _base_secs]
+for _h, _s, _e in _base_secs:
+    if _h in _own:
+        continue
+    _block = _base_html[_s:_e]
+    if _block in html:
+        continue
+    _anchor = None
+    for _later in _base_order[_base_order.index(_h) + 1:]:
+        if _later in _own:
+            _anchor = _later
+            break
+    if _anchor is not None:
+        _pos = html.find(f'<h2 class="sec-h">{_anchor}</h2>')
+        if _pos < 0:
+            raise SystemExit(f'MERGE LAW: anchor section {_anchor!r} not found '
+                             f'in the rebuilt page — refusing to drop foreign '
+                             f'section {_h!r}. Nothing written.')
+        html = html[:_pos] + _block + html[_pos:]
+    else:
+        _pos = html.rfind('</body>')
+        if _pos < 0:
+            raise SystemExit(f'MERGE LAW: no insertion point for foreign '
+                             f'section {_h!r} — refusing to drop it. Nothing written.')
+        html = html[:_pos] + _block + html[_pos:]
+    if _block not in html:
+        raise SystemExit(f'MERGE LAW: foreign section {_h!r} was not preserved '
+                         '— build aborted, nothing written.')
+    print(f'MERGE LAW: preserved foreign section {_h!r} '
+          f'({len(_block)} bytes, byte-identical from the live base)')
+if 'Quiet-Day Watch' in _base_html and 'Quiet-Day Watch' not in html:
+    raise SystemExit('MERGE LAW: the Quiet-Day Watch section is in the live '
+                     'page but missing from the build — aborted, nothing written.')
+if _base_html.count('advice-log.html') > html.count('advice-log.html'):
+    raise SystemExit('MERGE LAW: the build carries fewer advice-log.html links '
+                     'than the live page — aborted, nothing written.')
+
 OUT.write_text(html)
 print('wrote', OUT, len(html), 'bytes; last price', last_price, '; daily points', len(daily))

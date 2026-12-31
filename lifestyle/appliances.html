@@ -25,7 +25,7 @@ html{scroll-behavior:smooth}
 @media screen{html,body{overflow-x:clip}}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;line-height:1.6;display:flex;flex-direction:column;transition:background-color .35s ease,color .35s ease;font-size:var(--fs-body)}
 img,svg,video{max-width:100%}
-.peptopia-hdr{background:var(--hdr);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50;width:100%}
+.peptopia-hdr{box-sizing:border-box;background:var(--hdr);border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:5px 24px;position:relative;z-index:50;width:100%}
 .peptopia-brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .peptopia-logo{width:46px;height:46px;border-radius:50%;flex:none}
 .peptopia-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.14em;color:var(--t1);line-height:1.05}
@@ -37,11 +37,11 @@ img,svg,video{max-width:100%}
 .peptopia-theme-toggle .pp-sun{display:none}
 body.dark .peptopia-theme-toggle .pp-sun{display:block}
 body.dark .peptopia-theme-toggle .pp-moon{display:none}
-main{flex:1;width:100%}
-.page-head{max-width:1200px;margin:0 auto;padding:10px 24px 8px;width:100%;position:relative;z-index:1}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto}
+.page-head{box-sizing:border-box;max-width:1200px;margin:0 auto;padding:10px 24px 8px;width:100%;position:relative;z-index:1}
 .page-head h1{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;line-height:1.2;color:var(--accent)}
 .page-head p{color:var(--t2);max-width:72ch;margin-top:6px}
-.section{max-width:1200px;margin:0 auto;padding:0 24px 48px;width:100%;position:relative;z-index:1}
+.section{box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 24px 48px;width:100%;position:relative;z-index:1}
 .section-title{font-family:'Outfit',sans-serif;font-size:1.35rem;font-weight:700;padding-bottom:12px;margin-bottom:24px;border-bottom:1px solid var(--border);color:var(--t1)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,background .35s ease,border-color .35s ease;text-decoration:none;color:var(--t1)}
@@ -59,7 +59,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--sh-h)}
 .b-rasp{background:linear-gradient(135deg,#A4133C,var(--rasp));color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .b-soon{background:linear-gradient(135deg,#7A5A66,#A98A96);color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .btn.inert{cursor:default;opacity:.85}
-.peptopia-ftr{border-top:1px solid var(--border);margin-top:48px;padding:22px 24px;text-align:center;font-size:.8rem;line-height:1.6;color:var(--t3);position:relative;z-index:1}
+.peptopia-ftr{box-sizing:border-box;max-width:1200px;width:100%;border-top:1px solid var(--border);margin:48px auto 0;padding:22px 24px;text-align:center;font-size:.8rem;line-height:1.6;color:var(--t3);position:relative;z-index:1}
 .peptopia-ftr a{color:var(--accent);text-decoration:none}
 .recipe{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);padding:26px 28px;margin-bottom:28px;position:relative;overflow:hidden}
 .recipe::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--rasp)}

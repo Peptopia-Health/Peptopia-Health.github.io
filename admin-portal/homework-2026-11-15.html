@@ -73,6 +73,15 @@ html.dark .rnttp-foot .fl,html[data-theme="dark"] .rnttp-foot .fl{color:#5eead4}
 body{font-size:var(--fs-body);line-height:1.55}
 p,li{font-size:var(--fs-body)}
 .sub{font-size:var(--fs-body)}
+
+/* Icon Store bead sizing — RNTTP_BUILD_SCRIPT §4 item 8: the .peptopia-iconbtn element must carry its rule (added Jan 1, 2027; the element shipped Dec 31, 2026 without it and rendered at full 512px). Button tracks the brand icon, img tracks .rnttp-iconbtn img, in every band. */
+.peptopia-iconbtn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0;flex:none}
+.peptopia-iconbtn img{width:38px;height:38px;display:block;border-radius:50%}
+.peptopia-iconbtn svg{width:38px;height:38px;display:block}
+@media(max-width:900px) and (min-width:641px){.peptopia-iconbtn{width:36px;height:36px}.peptopia-iconbtn img{width:32px;height:32px}}
+@media(max-width:640px){.peptopia-iconbtn{width:32px !important;height:32px !important}.peptopia-iconbtn img{width:26px !important;height:26px !important}}
+@media(max-width:440px){.peptopia-iconbtn{width:25px !important;height:25px !important}.peptopia-iconbtn img{width:21px !important;height:21px !important}}
+@media(min-width:441px){.peptopia-iconbtn{width:34px !important;height:34px !important}.peptopia-iconbtn img{width:29px !important;height:29px !important}}
 </style>
 <link rel="icon" type="image/png" href="https://x-peps.com/btn-rnttp-holo.png">
 <link rel="apple-touch-icon" href="https://x-peps.com/btn-rnttp-holo.png">

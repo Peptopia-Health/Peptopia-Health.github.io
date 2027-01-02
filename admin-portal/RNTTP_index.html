@@ -79,6 +79,15 @@ html.dark .rnttp-popcard,html[data-theme="dark"] .rnttp-popcard{background:#0d2f
 .rnttp-popitem .t{font-weight:700;font-size:.98rem}
 .rnttp-popitem .s{font-size:.8rem;opacity:.75}
 .rnttp-popitem img.ic{width:40px;height:40px;border-radius:50%;flex:none}
+.rnttp-appsbox{margin:8px 0 8px 12px;padding:10px 12px 8px 14px;background:rgba(191,232,230,.45);border-left:4px solid #12b5b0;border-radius:0 14px 14px 0}
+html.dark .rnttp-appsbox,html[data-theme="dark"] .rnttp-appsbox{background:rgba(18,181,176,.14)}
+.rnttp-appshd{font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin:0 0 4px 8px}
+.rnttp-appslist{list-style:none;margin:0;padding:0}
+.rnttp-appslist li{position:relative}
+.rnttp-appslist li::before{content:"\2022";position:absolute;left:9px;top:8px;font-weight:800;color:var(--accent);z-index:1}
+.rnttp-appslist .rnttp-popitem{padding-left:24px}
+.rnttp-apptag{display:inline-block;font-family:'Outfit',sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.09em;padding:2px 7px;margin-left:8px;border-radius:999px;background:#0e9594;color:#fff;vertical-align:3px}
+html.dark .rnttp-apptag,html[data-theme="dark"] .rnttp-apptag{background:#2dd4bf;color:#05302b}
 .rnttp-play{width:40px;height:40px;border-radius:50%;border:none;background:#ffd21f;color:#4a3500;font-size:1rem;font-weight:800;cursor:pointer;flex:none;line-height:1}
 .rnttp-popcard audio{width:100%;margin:8px 0 4px}
 .rnttp-trio{position:fixed;right:12px;bottom:14px;z-index:8000;display:flex;flex-direction:column;gap:8px}
@@ -170,9 +179,15 @@ p,li{font-size:var(--fs-body)}
 <a class="rnttp-popitem" href="/briefings/capstone-briefing-11-19-26.html"><span><span class="t">Kickoff Briefing</span><br><span class="s">Audio · Nov 19, 2026</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/rnttp-ebp-project.html"><span><span class="t">EBP Project</span><br><span class="s">Evidence-based practice project</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/capstone-vertical-launch.html"><span><span class="t">The Vertical Launch</span><br><span class="s">Research sighting</span></span></a>
-<a class="rnttp-popitem" href="/admin-portal/pill-identifier.html"><span><span class="t">MedID</span><br><span class="s">App · medication identification</span></span></a> <a class="rnttp-popitem" href="/admin-portal/pill-identifier-portable.html"><span><span class="t">MedID · Portable</span><br><span class="s">App · medication identification, portable version</span></span></a>
-<a class="rnttp-popitem" href="/admin-portal/chartbud.html"><span><span class="t">Scribe</span><br><span class="s">App · ambient charting</span></span></a>
-<a class="rnttp-popitem" href="/admin-portal/sinurse.html"><span><span class="t">SINurse · SIN</span><br><span class="s">App · SI literacy education</span></span></a>
+<div class="rnttp-appsbox">
+<div class="rnttp-appshd">RN Apps</div>
+<ul class="rnttp-appslist">
+<li><a class="rnttp-popitem" href="/admin-portal/pill-identifier.html"><span><span class="t">MedID</span><span class="rnttp-apptag">APP</span><br><span class="s">App · medication identification</span></span></a></li>
+<li><a class="rnttp-popitem" href="/admin-portal/pill-identifier-portable.html"><span><span class="t">MedID · Portable</span><span class="rnttp-apptag">APP</span><br><span class="s">App · medication identification, portable version</span></span></a></li>
+<li><a class="rnttp-popitem" href="/admin-portal/chartbud.html"><span><span class="t">Scribe</span><span class="rnttp-apptag">APP</span><br><span class="s">App · ambient charting</span></span></a></li>
+<li><a class="rnttp-popitem" href="/admin-portal/sinurse.html"><span><span class="t">SINurse · SIN</span><span class="rnttp-apptag">APP</span><br><span class="s">App · SI literacy education</span></span></a></li>
+</ul>
+</div>
 <a class="rnttp-popitem" href="/admin-portal/medbuddy.html"><span><span class="t">MedBuddy</span><br><span class="s">Med ID companion · Pain Points Log</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/rnttp-assessment.html"><span><span class="t">Tool Assessment</span><br><span class="s">Dec 10, 2026 · which tools stand</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-01.html"><span><span class="t">Homework · Week 1</span><br><span class="s">Nov 1 – 7, 2026</span></span></a>

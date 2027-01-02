@@ -179,6 +179,9 @@ html.dark .mpop-card{background:#1E2228}
 .mpop-tools{display:flex;gap:8px;align-items:center;flex:none}
 .mpop-ico{background:none;border:0;padding:0;cursor:pointer;line-height:0;display:inline-flex}
 .mpop-ico img{width:38px;height:38px;border-radius:50%;display:block}
+/* POPUP AUDIO — the Clifford player bar in the popup header area (Jan 2, 2027): same .story-audio unit as the cards, static-positioned under the popup head; the bare btn-audio-holo bead it replaces was a defect (ARTIFACT_BUILD_SCRIPT sJ.53). */
+.mpop-audio{margin-top:12px}
+.mpop-audio .story-audio{position:relative;right:auto;bottom:auto;max-width:100%}
 .mpop .pp-sun{display:none}
 html.dark .mpop .pp-sun{display:block}
 html.dark .mpop .pp-moon{display:none}
@@ -202,7 +205,12 @@ html.dark .mpop-body h4{border-left-color:var(--pal-charcoal-lt,#6E7987)}
   body.pp-pop-rose main .page-head,body.pp-pop-rose main .section,body.pp-pop-chal main .page-head,body.pp-pop-chal main .section{display:none!important}
   body.pp-pop-rose #pop-rose,body.pp-pop-chal #pop-chal{display:block!important;position:static;background:none;padding:0;overflow:visible}
   .mpop-card{max-height:none;overflow:visible;box-shadow:none;border:1px solid #999;padding:14px 18px 10px}
-  .mpop-tools{display:none!important}
+  /* print is always light (David's B&W printer): pin the popup card + text to light colors even when the page is in dark mode */
+  .mpop-card{background:#fff!important;color:#0F172A!important}
+  .mpop-head h3,.mpop-body h4,.mpop-body p,.mpop-body li{color:#0F172A!important}
+  .mpop-sub,.mpop-ex figcaption{color:#475569!important}
+  .mpop-body h4{border-left-color:#454E57!important}
+  .mpop-tools,.mpop-audio{display:none!important}
   .mpop-head h3{font-size:1.2rem}
   .mpop-photo{padding:8px;margin:8px 0 2px}
   .mpop-photo img{max-height:118px}
@@ -319,10 +327,20 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <div class="mpop-head">
 <h3>Rose Quartz <span class="mpop-sub">· Mini Guide</span></h3>
 <div class="mpop-tools">
-<a class="mpop-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a>
 <button type="button" class="mpop-ico" data-printpop="pop-rose" title="Print this mini guide" aria-label="Print this mini guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
 <button type="button" class="mpop-ico" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
 <button type="button" class="iconbtn authx" data-close aria-label="Close"><img src="https://x-peps.com/btn-close-holo.png" alt=""></button>
+</div>
+</div>
+<div class="mpop-audio">
+<div class="story-audio">
+<span class="sa-label"><i class="fa-solid fa-headphones"></i> Identification</span>
+<button type="button" class="sa-btn sa-rewind" aria-label="Rewind to start" title="Rewind"><i class="fa-solid fa-backward-step"></i></button>
+<button type="button" class="sa-btn sa-main sa-toggle" aria-label="Play or pause" title="Play / pause"><i class="fa-solid fa-play"></i></button>
+<button type="button" class="sa-btn sa-stop" aria-label="Stop" title="Stop"><i class="fa-solid fa-stop"></i></button>
+<span class="sa-time">0:00 / 2:48</span>
+<span class="sa-prog"><span class="sa-fill"></span></span>
+<audio preload="metadata" src="audio/closeup-findings-2027-01-01.mp3"></audio>
 </div>
 </div>
 <div class="mpop-photo"><img src="img/rose-quartz.png" alt="Rose quartz"></div>
@@ -356,10 +374,20 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <div class="mpop-head">
 <h3>Chalcedony <span class="mpop-sub">· Mini Guide</span></h3>
 <div class="mpop-tools">
-<a class="mpop-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a>
 <button type="button" class="mpop-ico" data-printpop="pop-chal" title="Print this mini guide" aria-label="Print this mini guide"><img src="https://x-peps.com/btn-print-holo.png" alt="Print"></button>
 <button type="button" class="mpop-ico" onclick="toggleTheme()" title="Toggle light / dark" aria-label="Toggle theme"><img class="pp-moon" src="https://x-peps.com/btn-moon-holo.png" alt="Dark theme"><img class="pp-sun" src="https://x-peps.com/btn-sun-holo.png" alt="Light theme"></button>
 <button type="button" class="iconbtn authx" data-close aria-label="Close"><img src="https://x-peps.com/btn-close-holo.png" alt=""></button>
+</div>
+</div>
+<div class="mpop-audio">
+<div class="story-audio">
+<span class="sa-label"><i class="fa-solid fa-headphones"></i> Identification</span>
+<button type="button" class="sa-btn sa-rewind" aria-label="Rewind to start" title="Rewind"><i class="fa-solid fa-backward-step"></i></button>
+<button type="button" class="sa-btn sa-main sa-toggle" aria-label="Play or pause" title="Play / pause"><i class="fa-solid fa-play"></i></button>
+<button type="button" class="sa-btn sa-stop" aria-label="Stop" title="Stop"><i class="fa-solid fa-stop"></i></button>
+<span class="sa-time">0:00 / 2:48</span>
+<span class="sa-prog"><span class="sa-fill"></span></span>
+<audio preload="metadata" src="audio/closeup-findings-2027-01-01.mp3"></audio>
 </div>
 </div>
 <div class="mpop-photo"><img src="img/chalcedony.png" alt="Chalcedony"></div>
@@ -494,7 +522,7 @@ setStatus('err','That didn\u2019t go through. Please try once more, or email the
 <script>
 (function(){
 function openPop(id){var p=document.getElementById(id);if(!p)return;p.hidden=false;document.body.style.overflow='hidden';}
-function closePop(p){p.hidden=true;document.body.style.overflow='';}
+function closePop(p){p.hidden=true;document.body.style.overflow='';p.querySelectorAll('audio').forEach(function(a){a.pause();});}
 document.querySelectorAll('[data-pop]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();openPop(b.getAttribute('data-pop'));});});
 document.querySelectorAll('.mpop').forEach(function(p){
   p.addEventListener('click',function(e){if(e.target===p)closePop(p);});

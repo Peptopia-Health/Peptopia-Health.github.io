@@ -150,18 +150,25 @@ html.dark .tagate-err{color:#FCA5A5}
 <style id="minerals-css">
 /* MINERALS — charcoal family page furniture (cards + popup mini guides) */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,430px));justify-content:center;gap:22px}
-.mcard{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 20px 16px;box-shadow:var(--sh);overflow:hidden;cursor:pointer}
+.mcard{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 20px 16px;box-shadow:var(--sh);overflow:hidden}
 .mcard::before{content:"";position:absolute;top:0;left:0;right:0;height:6px}
-.mcard-photo{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(69,78,87,.12),rgba(69,78,87,.04));border-radius:12px;padding:14px;margin-bottom:14px}
+.mcard-photo{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(69,78,87,.12),rgba(69,78,87,.04));border-radius:12px;padding:14px;margin-bottom:14px}
 .mcard-photo img{max-height:190px;max-width:100%;width:auto}
 .mcard-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mcard-hdr h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.35rem;color:var(--t1)}
 .mcard-meta{color:var(--t2);font-size:.85rem;margin:5px 0 8px}
 .mcard-blurb{color:var(--t1);font-size:.95rem;line-height:1.55}
-.mcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-.audio-ico{display:inline-flex;line-height:0}
-.audio-ico img{width:38px;height:38px;border-radius:50%;display:block}
-.cue{background:none;border:0;color:#00A651;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;font-size:.95rem;padding:4px 0}
+/* CLIFFORD AUDIO PLAYER — the universal Tuscarora card audio style (from history/clifford.html): dark pill bar over the photo's bottom edge: label, rewind, play/pause, stop, time, progress. Bare audio icons on cards are a defect. */
+.story-audio{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:5px 9px 8px;border-radius:999px;background:rgba(12,10,6,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);color:#FFF7E8;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:3}
+.story-audio .sa-label{font-size:.66rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.story-audio .sa-label i{color:#F59E0B}
+.story-audio .sa-btn{appearance:none;border:0;background:transparent;color:#FFF7E8;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;padding:0;flex:0 0 auto}
+.story-audio .sa-btn:hover{background:rgba(255,255,255,.16)}
+.story-audio .sa-main{background:#F59E0B;color:#1A1206}
+.story-audio .sa-main:hover{background:#FBBF24}
+.story-audio .sa-time{font-size:.66rem;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.92}
+.story-audio .sa-prog{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.story-audio .sa-fill{display:block;height:100%;width:0;background:#F59E0B;border-radius:2px}
 .mpop{position:fixed;inset:0;z-index:1200;background:rgba(10,12,14,.66);display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;overflow-y:auto}
 .mpop[hidden]{display:none!important}
 .mpop-card{background:#FFFFFF;color:var(--t1);border-radius:18px;max-width:780px;width:100%;padding:22px 24px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:6px solid var(--pal-charcoal,#454E57)}
@@ -268,24 +275,36 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 <h2 class="section-title">The Collection</h2>
 <div class="mgrid">
 <article class="mcard ac-charcoal" data-card="pop-rose">
-<div class="mcard-photo"><img src="img/rose-quartz.png" alt="Rose quartz"></div>
+<div class="mcard-photo"><img src="img/rose-quartz.png" alt="Rose quartz">
+<div class="story-audio">
+<span class="sa-label"><i class="fa-solid fa-headphones"></i> Identification</span>
+<button type="button" class="sa-btn sa-rewind" aria-label="Rewind to start" title="Rewind"><i class="fa-solid fa-backward-step"></i></button>
+<button type="button" class="sa-btn sa-main sa-toggle" aria-label="Play or pause" title="Play / pause"><i class="fa-solid fa-play"></i></button>
+<button type="button" class="sa-btn sa-stop" aria-label="Stop" title="Stop"><i class="fa-solid fa-stop"></i></button>
+<span class="sa-time">0:00 / 2:48</span>
+<span class="sa-prog"><span class="sa-fill"></span></span>
+<audio preload="metadata" src="audio/closeup-findings-2027-01-01.mp3"></audio>
+</div>
+</div>
 <div class="mcard-hdr"><h2>Rose Quartz</h2><button type="button" class="btn b-charcoal" data-pop="pop-rose"><i class="fa-solid fa-book-open"></i> Guide</button></div>
 <div class="mcard-meta">Mineral No. 1 &middot; Quartz Family &middot; Documented January 1, 2027</div>
 <p class="mcard-blurb">A soft-pink quartz, colored from within. The pink lives in the body of the stone in uneven, cloudy wisps — deeper where the stone is thick, paler at its edges — the mark of natural fiber-inclusion color, never a dye.</p>
-<div class="mcard-foot">
-<a class="audio-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a>
-<button type="button" class="cue" data-pop="pop-rose">Open the Guide &rarr;</button>
-</div>
 </article>
 <article class="mcard ac-charcoal" data-card="pop-chal">
-<div class="mcard-photo"><img src="img/chalcedony.png" alt="Chalcedony"></div>
+<div class="mcard-photo"><img src="img/chalcedony.png" alt="Chalcedony">
+<div class="story-audio">
+<span class="sa-label"><i class="fa-solid fa-headphones"></i> Identification</span>
+<button type="button" class="sa-btn sa-rewind" aria-label="Rewind to start" title="Rewind"><i class="fa-solid fa-backward-step"></i></button>
+<button type="button" class="sa-btn sa-main sa-toggle" aria-label="Play or pause" title="Play / pause"><i class="fa-solid fa-play"></i></button>
+<button type="button" class="sa-btn sa-stop" aria-label="Stop" title="Stop"><i class="fa-solid fa-stop"></i></button>
+<span class="sa-time">0:00 / 2:48</span>
+<span class="sa-prog"><span class="sa-fill"></span></span>
+<audio preload="metadata" src="audio/closeup-findings-2027-01-01.mp3"></audio>
+</div>
+</div>
 <div class="mcard-hdr"><h2>Chalcedony</h2><button type="button" class="btn b-charcoal" data-pop="pop-chal"><i class="fa-solid fa-book-open"></i> Guide</button></div>
 <div class="mcard-meta">Mineral No. 2 &middot; Agate Family &middot; Documented January 1, 2027</div>
 <p class="mcard-blurb">A peach-to-honey chalcedony of the agate and carnelian family — translucent where the light sinks in, with a waxy luster, small weathering pits, and a dark patch of its original skin.</p>
-<div class="mcard-foot">
-<a class="audio-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a>
-<button type="button" class="cue" data-pop="pop-chal">Open the Guide &rarr;</button>
-</div>
 </article>
 </div>
 </section>
@@ -364,8 +383,6 @@ html.dark .peptopia-theme-toggle .pp-moon{display:none}
 </div>
 </div>
 </main>
-<div class="action-row"><span class="action-label">Rose Quartz</span><button type="button" class="btn push b-charcoal" data-pop="pop-rose"><i class="fa-solid fa-book-open"></i> GUIDE</button><a class="audio-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a></div>
-<div class="action-row"><span class="action-label">Chalcedony</span><button type="button" class="btn push b-charcoal" data-pop="pop-chal"><i class="fa-solid fa-book-open"></i> GUIDE</button><a class="audio-ico" href="audio/closeup-findings-2027-01-01.mp3" title="Listen — the identification audio" aria-label="Listen — the identification audio"><img src="https://x-peps.com/btn-audio-holo.png" alt="Listen"></a></div>
 <footer class="peptopia-ftr">
 <div class="ftr-line">&copy; 2026 Tuscarora Arboretum &bull; Martinsburg, West Virginia</div>
 </footer><script>
@@ -473,12 +490,27 @@ setStatus('err','That didn\u2019t go through. Please try once more, or email the
 function openPop(id){var p=document.getElementById(id);if(!p)return;p.hidden=false;document.body.style.overflow='hidden';}
 function closePop(p){p.hidden=true;document.body.style.overflow='';}
 document.querySelectorAll('[data-pop]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();openPop(b.getAttribute('data-pop'));});});
-document.querySelectorAll('.mcard').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;openPop(c.getAttribute('data-card'));});});
 document.querySelectorAll('.mpop').forEach(function(p){
   p.addEventListener('click',function(e){if(e.target===p)closePop(p);});
   p.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closePop(p);});});
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.mpop:not([hidden])').forEach(closePop);}});
+document.querySelectorAll('.story-audio').forEach(function(box){
+  var au=box.querySelector('audio'); if(!au) return;
+  var tgl=box.querySelector('.sa-toggle'), ic=tgl.querySelector('i'),
+      stp=box.querySelector('.sa-stop'), rw=box.querySelector('.sa-rewind'),
+      tm=box.querySelector('.sa-time'), fl=box.querySelector('.sa-fill');
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  function icon(){ ic.className = au.paused ? 'fa-solid fa-play' : 'fa-solid fa-pause'; }
+  function upd(){ var d=au.duration||168.4; tm.textContent=fmt(au.currentTime)+' / '+fmt(d); fl.style.width=(d?(au.currentTime/d*100):0)+'%'; }
+  tgl.addEventListener('click',function(ev){ ev.stopPropagation(); if(au.paused){document.querySelectorAll('.story-audio audio').forEach(function(o){if(o!==au)o.pause();}); au.play();}else{au.pause();} icon(); });
+  stp.addEventListener('click',function(ev){ ev.stopPropagation(); au.pause(); au.currentTime=0; icon(); upd(); });
+  rw.addEventListener('click',function(ev){ ev.stopPropagation(); au.currentTime=0; au.play(); icon(); });
+  au.addEventListener('timeupdate',upd); au.addEventListener('loadedmetadata',upd);
+  au.addEventListener('play',icon); au.addEventListener('pause',icon);
+  au.addEventListener('ended',function(){ icon(); upd(); });
+  if(au.readyState>=1) upd();
+});
 document.querySelectorAll('[data-printpop]').forEach(function(b){b.addEventListener('click',function(){
   var cls='pp-'+b.getAttribute('data-printpop');document.body.classList.add(cls);
   var done=function(){document.body.classList.remove(cls);window.removeEventListener('afterprint',done);};

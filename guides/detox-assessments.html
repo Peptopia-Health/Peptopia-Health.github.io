@@ -168,13 +168,13 @@ img, video { max-width: 100%; height: auto; }
 .text-center { text-align: center }
 .text-emerald-500 { color: rgb(16 185 129 / 1) }
 .text-left { text-align: left }
-.text-lg { font-size: 1.125rem; line-height: 1.75rem }
+.text-lg { font-size: 1rem; line-height: 1.75rem }
 .text-slate-400 { color: rgb(148 163 184 / 1) }
 .text-slate-500 { color: rgb(100 116 139 / 1) }
 .text-slate-600 { color: rgb(71 85 105 / 1) }
 .text-slate-800 { color: rgb(30 41 59 / 1) }
 .text-slate-900 { color: rgb(15 23 42 / 1) }
-.text-sm { font-size: 0.875rem; line-height: 1.25rem }
+.text-sm { font-size: 0.8125rem; line-height: 1.25rem }
 .tracking-tight { letter-spacing: -0.025em }
 .transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)) }
 .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms }
@@ -183,6 +183,11 @@ img, video { max-width: 100%; height: auto; }
 .w-full { width: 100% }
 @media (prefers-color-scheme: dark) { .dark\:bg-slate-900 { background-color: rgb(15 23 42 / 1) } .dark\:hover\:text-slate-200:hover { color: rgb(226 232 240 / 1) } .dark\:text-slate-100 { color: rgb(241 245 249 / 1) } .dark\:text-slate-400 { color: rgb(148 163 184 / 1) } .dark\:text-white { color: rgb(255 255 255 / 1) } }
 @media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) } .md\:p-8 { padding: 2rem } }
+</style>
+
+<style>
+/* ===== MH PORTAL STANDARD (David, Jan 1, 2027): reading text on the S57 scale. */
+body{font-size:var(--fs-body);line-height:1.55}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-4 md:p-8 min-h-screen flex flex-col items-center">
@@ -273,7 +278,7 @@ body>div.max-w-4xl{max-width:1200px}
 html.dark .pgt-card{background:#16241b;color:#e8f2ea}
 .pgt-card h3{margin:0 0 10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
 .pgt-card ol{margin:0;padding-left:22px}
-.pgt-card li{margin:7px 0;font-size:.95rem}
+.pgt-card li{margin:7px 0;font-size:var(--fs-body)}
 .pgt-card a{color:inherit;text-decoration:none;font-weight:600}
 .pgt-x{background:none;border:0;cursor:pointer;padding:0;line-height:0}
 .pgt-x img{width:34px;height:34px;display:block;border-radius:50%}

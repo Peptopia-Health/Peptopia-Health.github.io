@@ -86,6 +86,15 @@ html.dark .rnttp-appsbox,html[data-theme="dark"] .rnttp-appsbox{background:rgba(
 .rnttp-appslist li{position:relative}
 .rnttp-appslist li::before{content:"\2022";position:absolute;left:9px;top:8px;font-weight:800;color:var(--accent);z-index:1}
 .rnttp-appslist .rnttp-popitem{padding-left:24px}
+.rnttp-month{margin:2px 0}
+.rnttp-monthhd{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:none;background:none;border-radius:12px;cursor:pointer;color:inherit;font-family:'DM Sans',sans-serif;text-align:left}
+.rnttp-monthhd:hover{background:rgba(14,149,148,.12)}
+.rnttp-monthic{width:40px;height:40px;border-radius:50%;flex:none}
+.rnttp-monthnm{font-weight:700;font-size:.98rem}
+.rnttp-monthchev{margin-left:auto;flex:none;width:9px;height:9px;border-right:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);transition:transform .18s ease}
+.rnttp-month.open .rnttp-monthchev{transform:rotate(45deg)}
+.rnttp-monthbody{display:none;padding-left:18px}
+.rnttp-month.open .rnttp-monthbody{display:block}
 .rnttp-apptag{display:inline-block;font-family:'Outfit',sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.09em;padding:2px 7px;margin-left:8px;border-radius:999px;background:#0e9594;color:#fff;vertical-align:3px}
 html.dark .rnttp-apptag,html[data-theme="dark"] .rnttp-apptag{background:#2dd4bf;color:#05302b}
 .rnttp-play{width:40px;height:40px;border-radius:50%;border:none;background:#ffd21f;color:#4a3500;font-size:1rem;font-weight:800;cursor:pointer;flex:none;line-height:1}
@@ -190,12 +199,22 @@ p,li{font-size:var(--fs-body)}
 </div>
 <a class="rnttp-popitem" href="/admin-portal/medbuddy.html"><span><span class="t">MedBuddy</span><br><span class="s">Med ID companion · Pain Points Log</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/rnttp-assessment.html"><span><span class="t">Tool Assessment</span><br><span class="s">Dec 10, 2026 · which tools stand</span></span></a>
+<div class="rnttp-month" data-month="2026-11">
+<button type="button" class="rnttp-monthhd" aria-expanded="false"><img class="rnttp-monthic" src="/btn-zodiac-scorpio-holo.png" alt="Scorpio"><span class="rnttp-monthnm">November 2026</span><span class="rnttp-monthchev" aria-hidden="true"></span></button>
+<div class="rnttp-monthbody">
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-01.html"><span><span class="t">Homework · Week 1</span><br><span class="s">Nov 1 – 7, 2026</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-08.html"><span><span class="t">Homework · Week 2</span><br><span class="s">Nov 8 – 14, 2026</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-15.html"><span><span class="t">Homework · Week 3</span><br><span class="s">Nov 15 – 21, 2026</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-22.html"><span><span class="t">Homework · Week 4</span><br><span class="s">Nov 22 – 28, 2026</span></span></a>
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-11-29.html"><span><span class="t">Homework · Week 5</span><br><span class="s">Nov 29 – Dec 5, 2026</span></span></a>
+</div>
+</div>
+<div class="rnttp-month" data-month="2026-12">
+<button type="button" class="rnttp-monthhd" aria-expanded="false"><img class="rnttp-monthic" src="/btn-zodiac-sagittarius-holo.png" alt="Sagittarius"><span class="rnttp-monthnm">December 2026</span><span class="rnttp-monthchev" aria-hidden="true"></span></button>
+<div class="rnttp-monthbody">
 <a class="rnttp-popitem" href="/admin-portal/homework-2026-12-06.html"><span><span class="t">Homework · Week 6</span><br><span class="s">Dec 6 – 12, 2026 · learning & research plan</span></span></a>
+</div>
+</div>
   </div>
 </div>
 <div class="rnttp-pop" id="rnttpAppsPop" role="dialog" aria-label="The three RNTTP apps">
@@ -374,6 +393,61 @@ p,li{font-size:var(--fs-body)}
 </div>
 
 
+<script>
+(function(){
+  var pop=document.getElementById('rnttpIndexPop'); if(!pop)return;
+  var card=pop.querySelector('.rnttp-popcard'); if(!card)return;
+  var SIGNS={'01':'capricorn','02':'aquarius','03':'pisces','04':'aries','05':'taurus','06':'gemini','07':'cancer','08':'leo','09':'virgo','10':'libra','11':'scorpio','12':'sagittarius'};
+  var NAMES={'01':'January','02':'February','03':'March','04':'April','05':'May','06':'June','07':'July','08':'August','09':'September','10':'October','11':'November','12':'December'};
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function makeGroup(key){
+    var y=key.slice(0,4), m=key.slice(5,7), sign=SIGNS[m];
+    var g=document.createElement('div'); g.className='rnttp-month'; g.setAttribute('data-month',key);
+    g.innerHTML='<button type="button" class="rnttp-monthhd" aria-expanded="false"><img class="rnttp-monthic" src="/btn-zodiac-'+sign+'-holo.png" alt="'+cap(sign)+'"><span class="rnttp-monthnm">'+NAMES[m]+' '+y+'</span><span class="rnttp-monthchev" aria-hidden="true"></span></button><div class="rnttp-monthbody"></div>';
+    return g;
+  }
+  function groupFor(key, refNode){
+    var g=pop.querySelector('.rnttp-month[data-month="'+key+'"]');
+    if(g)return g;
+    g=makeGroup(key);
+    var groups=pop.querySelectorAll('.rnttp-month'), placed=false;
+    for(var i=0;i<groups.length;i++){ if(groups[i].getAttribute('data-month')>key){ groups[i].parentNode.insertBefore(g,groups[i]); placed=true; break; } }
+    if(!placed){
+      if(groups.length){ var last=groups[groups.length-1]; last.parentNode.insertBefore(g,last.nextSibling); }
+      else if(refNode){ refNode.parentNode.insertBefore(g,refNode); }
+      else { card.appendChild(g); }
+    }
+    return g;
+  }
+  var strays=card.querySelectorAll('a.rnttp-popitem[href*="homework-"]');
+  Array.prototype.forEach.call(strays,function(a){
+    if(a.closest('.rnttp-monthbody'))return;
+    var m=/homework-(\d{4})-(\d{2})-\d{2}/.exec(a.getAttribute('href')||''); if(!m)return;
+    var g=groupFor(m[1]+'-'+m[2], a);
+    g.querySelector('.rnttp-monthbody').appendChild(a);
+  });
+  function collapseAll(except){
+    pop.querySelectorAll('.rnttp-month.open').forEach(function(g){
+      if(g===except)return;
+      g.classList.remove('open');
+      var hd=g.querySelector('.rnttp-monthhd'); if(hd)hd.setAttribute('aria-expanded','false');
+    });
+  }
+  pop.addEventListener('click',function(e){
+    var hd=e.target.closest('.rnttp-monthhd');
+    if(hd){
+      var g=hd.closest('.rnttp-month'), willOpen=!g.classList.contains('open');
+      collapseAll(g);
+      g.classList.toggle('open',willOpen);
+      hd.setAttribute('aria-expanded',willOpen?'true':'false');
+      return;
+    }
+    collapseAll(null);
+  });
+  document.addEventListener('click',function(e){ if(!pop.contains(e.target)) collapseAll(null); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') collapseAll(null); });
+})();
+</script>
 <script>
 (function(){
   if(window.__rnttpStd)return; window.__rnttpStd=1;
